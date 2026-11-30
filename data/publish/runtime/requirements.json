@@ -1,6 +1,6 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "count": 274,
+  "count": 284,
   "entity_type": "Requirement",
   "items": [
     {
@@ -176,12 +176,12 @@
     },
     {
       "applicable_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },
       "category": "ACC",
-      "description": "Auditorias periódicas removem permissões obsoletas; registos de revisão mantidos e datados.",
+      "description": "Auditorias periódicas removem permissões obsoletas; registos de revisão mantidos e datados; cadência mínima (escolha do Manual): anual em L1, semestral em L2, trimestral em L3.",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "name": "Revisão periódica de permissões",
@@ -276,7 +276,7 @@
         "L3": true
       },
       "category": "API",
-      "description": "Canal TLS obrigatório; certificados válidos; cabeçalhos de segurança (HSTS, etc.) activos.",
+      "description": "Canal TLS obrigatório; certificados válidos, com alerta antes da expiração; cabeçalhos de segurança (HSTS, etc.) activos.",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "name": "Protecção por TLS e certificados actualizados",
@@ -428,7 +428,7 @@
         "L3": true
       },
       "category": "ARC",
-      "description": "Evidência de isolamento activo entre domínios sensíveis: políticas de rede, firewalls lógicos ou segmentação de APIs; testável e auditável.",
+      "description": "Evidência de isolamento activo entre domínios sensíveis: políticas de rede, firewalls lógicos ou segmentação de APIs; testável e auditável. As regras de filtragem de rede que protegem a aplicação (security groups, network policies, regras de firewall e de WAF) estão definidas como código, cada uma justificada, com dono e aprovada; a criação, a alteração e a remoção ficam registadas; as regras são revistas anualmente em L1 e L2 e semestralmente em L3, e as obsoletas removidas (cadência: escolha do Manual). A firewall da rede da organização fica fora do âmbito.",
       "domain": "architecture",
       "evidence_types": [],
       "name": "Controlos técnicos de isolamento entre domínios sensíveis",
@@ -580,7 +580,7 @@
         "L3": true
       },
       "category": "ARC",
-      "description": "Sistemas que integram componentes AI/ML (LLMs, modelos preditivos, RAG, agentes autónomos) têm padrões arquitetónicos dedicados: trust boundaries explícitas entre training data / model artifacts / inference endpoints / tool invocations agenticas; controlos de input sanitization e output filtering específicos para prompt injection directa e indirecta (LLM01-2025, AML.T0051.001); rate limiting e isolamento de chamadas a LLM; aprovação de tool invocations agenticas com escopo limitado (AML.T0086); proveniência de modelos e datasets documentada (AML.T0010, LLM03-2025); arquitectura considera scenarios de model theft (ML05-2023) e training data poisoning (AML.T0020); zonas de confiança incluem componentes AI como participantes distintos (não como bibliotecas opacas).",
+      "description": "Sistemas que integram componentes AI/ML (LLMs, modelos preditivos, RAG, agentes autónomos) têm padrões arquitetónicos dedicados: trust boundaries explícitas entre training data / model artifacts / inference endpoints / tool invocations agenticas; controlos de input sanitization e output filtering específicos para prompt injection directa e indirecta (LLM01-2025, AML.T0051.001); rate limiting e isolamento de chamadas a LLM; aprovação de tool invocations agenticas com escopo limitado (AML.T0086); proveniência de modelos e datasets documentada (AML.T0010, LLM03-2025); arquitectura considera scenarios de model theft (ML05-2023) e training data poisoning (AML.T0020); zonas de confiança incluem componentes AI como participantes distintos (não como bibliotecas opacas). Supervisão humana mínima, proporcional à autonomia: quem supervisiona pode ignorar ou anular o output do componente, parar o componente em estado seguro ou passar a um fallback sem IA, e recebe sinais de anomalia (degradação, drift, respostas fora do esperado). Em sistemas que geram ou manipulam imagem, vídeo ou áudio realistas: filtros e classificadores de segurança de conteúdo na entrada e na saída, que bloqueiam a geração de imagens íntimas não consentidas de pessoas identificáveis e de material de abuso sexual de crianças; a utilização indevida detectada é bloqueada, registada e corrigida.",
       "domain": "architecture",
       "evidence_types": [],
       "name": "Padrões arquitetónicos específicos para sistemas com componentes AI/ML",
@@ -618,7 +618,7 @@
         "L3": true
       },
       "category": "AUT",
-      "description": "Login sem segundo factor é rejeitado; evidência de bloqueio em logs.",
+      "description": "Login sem segundo factor é rejeitado; evidência de bloqueio em logs. Contam como segundo factor um autenticador criptográfico (WebAuthn/FIDO2, passkey), um código TOTP ou uma aprovação push com correspondência de número; uma passkey ou chave de segurança com verificação do utilizador (PIN ou biometria local, AUT-012) cumpre sozinha o MFA. Em L3, a aplicação oferece autenticação resistente a phishing (WebAuthn/FIDO2) e exige-a às contas de administração; códigos por SMS ou e-mail não são aceites como segundo factor.",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "name": "MFA obrigatório",
@@ -794,6 +794,63 @@
       "evidence_types": [],
       "name": "Alerta de acessos suspeitos",
       "requirement_id": "AUT-010",
+      "source_anchors": null,
+      "source_anchors_provenance": null,
+      "source_bundle": "02-requisitos-seguranca",
+      "source_chapter": 2,
+      "source_file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
+      "type": "base"
+    },
+    {
+      "applicable_levels": {
+        "L1": true,
+        "L2": true,
+        "L3": true
+      },
+      "category": "AUT",
+      "description": "A aplicação não é entregue nem posta em produção com contas ou credenciais por defeito; credenciais iniciais únicas por instalação e alteradas no primeiro uso; contas por defeito de componentes e plataformas desactivadas ou com a credencial alterada.",
+      "domain": "application-security-requirements",
+      "evidence_types": [],
+      "name": "Sem credenciais por defeito",
+      "requirement_id": "AUT-011",
+      "source_anchors": null,
+      "source_anchors_provenance": null,
+      "source_bundle": "02-requisitos-seguranca",
+      "source_chapter": 2,
+      "source_file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
+      "type": "base"
+    },
+    {
+      "applicable_levels": {
+        "L1": true,
+        "L2": true,
+        "L3": true
+      },
+      "category": "AUT",
+      "description": "Quando a aplicação aceita passkeys, chaves de segurança ou outro autenticador WebAuthn/FIDO2: no registo e em cada autenticação, o servidor valida um desafio aleatório de uso único, a origem e o identificador da relying party, a assinatura com a chave pública registada e, quando a política o exige, a indicação de verificação do utilizador; um contador de assinaturas que regride, ou sinal equivalente, é tratado como possível clonagem e registado. A biometria (impressão digital, reconhecimento facial) serve apenas para desbloquear a credencial no dispositivo: o servidor recebe só a asserção assinada e nunca recebe, guarda nem compara dados biométricos. A chave pública guardada não é segredo; o AUT-006 aplica-se aos segredos.",
+      "domain": "application-security-requirements",
+      "evidence_types": [],
+      "name": "Autenticadores criptográficos e biometria local",
+      "requirement_id": "AUT-012",
+      "source_anchors": null,
+      "source_anchors_provenance": null,
+      "source_bundle": "02-requisitos-seguranca",
+      "source_chapter": 2,
+      "source_file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
+      "type": "base"
+    },
+    {
+      "applicable_levels": {
+        "L1": true,
+        "L2": true,
+        "L3": true
+      },
+      "category": "AUT",
+      "description": "A recuperação de acesso usa um token aleatório, de uso único e com expiração curta, e não revela se a conta existe; cada recuperação e cada factor adicionado ou removido são notificados ao utilizador por um canal já registado. Em L2 e L3, o utilizador vê os seus autenticadores (nome, data de registo, último uso) e revoga qualquer um, com reautenticação (AUT-009); revogar um autenticador ou recuperar a conta termina as sessões estabelecidas com ele; perdido um factor, a recuperação exige outro autenticador registado, códigos de recuperação de uso único ou reverificação forte da identidade, nunca apenas o e-mail, e a biometria nunca é factor único de recuperação. Em L3, as recuperações de contas de administração são registadas e revistas.",
+      "domain": "application-security-requirements",
+      "evidence_types": [],
+      "name": "Gestão e recuperação dos factores de autenticação",
+      "requirement_id": "AUT-013",
       "source_anchors": null,
       "source_anchors_provenance": null,
       "source_bundle": "02-requisitos-seguranca",
@@ -1663,7 +1720,7 @@
         "L3": true
       },
       "category": "DEP",
-      "description": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; PRs não integrados automaticamente sem revisão.",
+      "description": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (auto-merge) admitida só para actualizações patch ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações minor e major exigem revisão humana.",
       "domain": "dependencies-sbom-sca",
       "evidence_types": [],
       "name": "Actualização automatizada com análise de impacto",
@@ -1701,7 +1758,7 @@
         "L3": true
       },
       "category": "DEP",
-      "description": "Evidência rastreável desde o componente identificado no SBOM até à CVE associada e à acção tomada (PR de correcção, actualização de versão ou excepção formalizada com justificação e data de revisão).",
+      "description": "Evidência rastreável desde o componente identificado no SBOM até à CVE associada e à acção tomada (PR de correcção, actualização de versão ou excepção formalizada com justificação e data de revisão); fontes de informação sobre vulnerabilidades definidas (bases públicas, avisos de fornecedores, CSIRT) e revistas a intervalos planeados.",
       "domain": "dependencies-sbom-sca",
       "evidence_types": [],
       "name": "Rastreabilidade SBOM → vulnerabilidade → correcção",
@@ -2214,7 +2271,7 @@
         "L3": true
       },
       "category": "DST",
-      "description": "Artefactos assinados ou validados por hash antes de publicação; verificação automatizada.",
+      "description": "Artefactos assinados ou validados por hash antes de publicação; verificação automatizada; as actualizações distribuídas a utilizadores ou clientes levam assinatura ou hash publicados, que o produto ou quem instala verifica antes da instalação.",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "name": "Assinatura digital ou checksum",
@@ -2347,7 +2404,7 @@
         "L3": true
       },
       "category": "ENC",
-      "description": "Apenas algoritmos aprovados e tamanhos de chave adequados em uso (ex: AES-256, RSA ≥ 2048, curvas elípticas aprovadas); algoritmos fracos ou deprecados (MD5, SHA-1 para integridade, DES) ausentes; lista de primitivas aprovadas documentada.",
+      "description": "Apenas algoritmos aprovados e tamanhos de chave adequados em uso (ex: AES-256, RSA ≥ 2048, curvas elípticas aprovadas); algoritmos fracos ou deprecados (MD5, SHA-1 para integridade, DES) ausentes; lista de primitivas aprovadas documentada. Inventário das primitivas, bibliotecas e protocolos criptográficos por componente, mantido com o SBOM; a lista de primitivas é revista pelo menos anualmente e sempre que um aviso de criptoanálise a afecte (incluindo a transição pós-quântica). Em L3, os algoritmos podem ser trocados por configuração, sem alterar o código.",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "name": "Algoritmos e configurações criptográficas robustas",
@@ -2423,10 +2480,10 @@
         "L3": true
       },
       "category": "ENC",
-      "description": "Política de rotação definida por tipo de segredo; rotação executada nos prazos definidos; evidência de rotação auditável; ausência de chaves sem data de expiração para material crítico.",
+      "description": "Política de rotação definida por tipo de segredo; rotação executada nos prazos definidos; evidência de rotação auditável; ausência de chaves sem data de expiração para material crítico. Cada chave criptográfica tem ciclo de vida definido (geração, distribuição, armazenamento, cópia de segurança, arquivo, recuperação, revogação e destruição), com regras de utilização por tipo de chave; as chaves retiradas guardam-se só para decifrar dados existentes. Os certificados constam de um inventário com dono, validade e local de guarda da chave, com alerta antes da expiração e renovação automatizada quando possível ([Política 18 §6.4](/sbd-toe/assets/policies/policy-gestao-segredos#64-ciclo-de-vida-das-chaves-e-inventário-de-certificados)).",
       "domain": "application-security-requirements",
       "evidence_types": [],
-      "name": "Rotação periódica de chaves e segredos",
+      "name": "Ciclo de vida de chaves, segredos e certificados",
       "requirement_id": "ENC-007",
       "source_anchors": null,
       "source_anchors_provenance": null,
@@ -2620,21 +2677,19 @@
       "requirement_id": "FIL-001",
       "source_anchors": [
         {
-          "context": "`UNIT-V5.2.1`, `UNIT-V5.1.1`",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.2.1"
         },
         {
-          "context": "`UNIT-V5.2.1`, `UNIT-V5.1.1`",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.1.1"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 190,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -2655,26 +2710,23 @@
       "requirement_id": "FIL-002",
       "source_anchors": [
         {
-          "context": "`UNIT-V5.2.2`, `UNIT-V5.1.1`, CWE-434",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.2.2"
         },
         {
-          "context": "`UNIT-V5.2.2`, `UNIT-V5.1.1`, CWE-434",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.1.1"
         },
         {
-          "context": "`UNIT-V5.2.2`, `UNIT-V5.1.1`, CWE-434",
           "kind": "cwe",
           "ref": "CWE-434"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 190,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -2695,26 +2747,23 @@
       "requirement_id": "FIL-003",
       "source_anchors": [
         {
-          "context": "`UNIT-V5.2.3`, `UNIT-V5.2.5`, `UNIT-V5.3.3`",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.2.3"
         },
         {
-          "context": "`UNIT-V5.2.3`, `UNIT-V5.2.5`, `UNIT-V5.3.3`",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.2.5"
         },
         {
-          "context": "`UNIT-V5.2.3`, `UNIT-V5.2.5`, `UNIT-V5.3.3`",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.3.3"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 190,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -2735,16 +2784,15 @@
       "requirement_id": "FIL-004",
       "source_anchors": [
         {
-          "context": "`UNIT-V5.2.4`",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.2.4"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 190,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -2765,26 +2813,23 @@
       "requirement_id": "FIL-005",
       "source_anchors": [
         {
-          "context": "`UNIT-V5.3.1`, `UNIT-V5.3.2`, CWE-434",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.3.1"
         },
         {
-          "context": "`UNIT-V5.3.1`, `UNIT-V5.3.2`, CWE-434",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.3.2"
         },
         {
-          "context": "`UNIT-V5.3.1`, `UNIT-V5.3.2`, CWE-434",
           "kind": "cwe",
           "ref": "CWE-434"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 190,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -2805,21 +2850,19 @@
       "requirement_id": "FIL-006",
       "source_anchors": [
         {
-          "context": "`UNIT-V5.4.1`, `UNIT-V5.4.2` (a cláusula de conteúdo não interpretável no domínio da aplicação é prescrição editorial do SbD-ToE)",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.4.1"
         },
         {
-          "context": "`UNIT-V5.4.1`, `UNIT-V5.4.2` (a cláusula de conteúdo não interpretável no domínio da aplicação é prescrição editorial do SbD-ToE)",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.4.2"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 190,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -2840,16 +2883,15 @@
       "requirement_id": "FIL-007",
       "source_anchors": [
         {
-          "context": "`UNIT-V5.4.3` (a cláusula \"e gera registo\" é prescrição editorial)",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.4.3"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 190,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -2870,16 +2912,15 @@
       "requirement_id": "FIL-008",
       "source_anchors": [
         {
-          "context": "`UNIT-V5.2.6`",
           "kind": "substrate_unit",
           "ref": "UNIT-V5.2.6"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 190,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -3140,11 +3181,68 @@
         "L3": true
       },
       "category": "GOV",
-      "description": "O acesso de contractors activos a sistemas (repositórios, CI/CD, bases de dados, cloud IAM, VPN) é revisto periodicamente — semestral em L1, trimestral em L2/L3 — validando, por terceiro, que cada acesso permanece necessário ao projeto; acesso excessivo ou obsoleto é removido no próprio dia; a revisão é assinada (Tech Lead + Security Champion), as mudanças ficam em audit trail e um relatório consolidado (% mantido / % removido) é entregue. Triggers adicionais: mudança de projeto, incidente.",
+      "description": "O acesso aos sistemas (repositórios, CI/CD, bases de dados, cloud IAM, VPN) é revisto periodicamente: o de contractors activos semestralmente em L1 e trimestralmente em L2/L3; o das identidades internas pelo menos anualmente em L1, semestralmente em L2 e trimestralmente em L3; o das contas privilegiadas e de administração trimestralmente em todos os níveis (cadências internas e das privilegiadas: escolha do Manual). A revisão valida, por identidade, que cada acesso permanece necessário ao projeto; acesso excessivo ou obsoleto é removido no próprio dia; a revisão é assinada (Tech Lead + Security Champion), as mudanças ficam em audit trail e um relatório consolidado (% mantido / % removido) é entregue. Triggers adicionais: mudança de projeto, incidente.",
       "domain": "governance-and-procurement",
       "evidence_types": [],
-      "name": "Revisão periódica de acesso de terceiros (least privilege)",
+      "name": "Revisão periódica de acesso aos sistemas de suporte (least privilege)",
       "requirement_id": "GOV-014",
+      "source_anchors": null,
+      "source_anchors_provenance": null,
+      "source_bundle": "14-governanca-contratacao",
+      "source_chapter": 14,
+      "source_file": "14-governanca-contratacao/addon/00-catalogo-requisitos.md",
+      "type": "domain-specific"
+    },
+    {
+      "applicable_levels": {
+        "L1": true,
+        "L2": true,
+        "L3": true
+      },
+      "category": "GOV",
+      "description": "Política de divulgação coordenada de vulnerabilidades publicada, com o âmbito dos sistemas abrangidos e um canal de receção de relatos externos (p. ex. security.txt segundo o RFC 9116, ou endereço dedicado); receção acusada e avaliação inicial feita em prazos definidos (escolha do Manual: acusação em 5 dias úteis, avaliação inicial em 15 dias); relatos confirmados tratados como findings, com os SLA da Política 19 §4.3 (TST-003); utilizadores afectados informados da correcção ou da mitigação; divulgação coordenada com o autor do relato.",
+      "domain": "governance-and-procurement",
+      "evidence_types": [],
+      "name": "Divulgação coordenada de vulnerabilidades com canal de receção publicado",
+      "requirement_id": "GOV-015",
+      "source_anchors": null,
+      "source_anchors_provenance": null,
+      "source_bundle": "14-governanca-contratacao",
+      "source_chapter": 14,
+      "source_file": "14-governanca-contratacao/addon/00-catalogo-requisitos.md",
+      "type": "domain-specific"
+    },
+    {
+      "applicable_levels": {
+        "L1": true,
+        "L2": true,
+        "L3": true
+      },
+      "category": "GOV",
+      "description": "Acesso privilegiado e de administração aos sistemas que suportam a aplicação (produção, cloud, CI/CD, bases de dados, consolas de administração) feito com contas dedicadas e individuais, separadas das de uso corrente, com privilégios restritos ao necessário: em L1, contas dedicadas, autenticação multifator e registo das acções; em L2, também acesso concedido por necessidade e limitado no tempo (just-in-time), acesso de emergência (break-glass) registado e revisto, e consolas de administração restritas a quem administra; em L3, também gestão de acessos privilegiados automatizada (PAM) e registo das sessões privilegiadas. Ligações de prestadores autorizadas e limitadas no tempo.",
+      "domain": "governance-and-procurement",
+      "evidence_types": [],
+      "name": "Contas privilegiadas e de administração dos sistemas de suporte",
+      "requirement_id": "GOV-016",
+      "source_anchors": null,
+      "source_anchors_provenance": null,
+      "source_bundle": "14-governanca-contratacao",
+      "source_chapter": 14,
+      "source_file": "14-governanca-contratacao/addon/00-catalogo-requisitos.md",
+      "type": "domain-specific"
+    },
+    {
+      "applicable_levels": {
+        "L1": true,
+        "L2": true,
+        "L3": true
+      },
+      "category": "GOV",
+      "description": "Cada identidade com acesso aos sistemas da aplicação é única e associada a uma pessoa ou, sendo de sistema ou de máquina, a um responsável; concessão, alteração e retirada de acessos registadas (entrada, mudança de função, saída), com a retirada nos prazos da Política 33 §7.2, também para identidades internas; identidades partilhadas só por necessidade documentada e aprovada, registadas e consideradas no risco; em L2, desprovisionamento a partir do IdP ou do registo de RH; em L3, provisionamento automatizado e reconciliação periódica entre identidades e pessoas.",
+      "domain": "governance-and-procurement",
+      "evidence_types": [],
+      "name": "Ciclo de vida das identidades com acesso aos sistemas",
+      "requirement_id": "GOV-017",
       "source_anchors": null,
       "source_anchors_provenance": null,
       "source_bundle": "14-governanca-contratacao",
@@ -3679,16 +3777,16 @@
       "requirement_id": "INT-009",
       "source_anchors": [
         {
-          "context": "[autoria] SbD-ToE — ciclo de vida de mensagens (idempotência, DLQ, replay, ordem); sem âncora externa no corpus à data",
-          "kind": "authorship",
-          "ref": "SbD-ToE"
+          "kind": "declared_marker",
+          "meaning": "sem fonte externa; prescrição do SbD-ToE",
+          "ref": "AUTORIA-SBDTOE"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 297,
-        "marker": "**Fontes**",
-        "marker_scope": "(INT-009…012)"
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -3709,16 +3807,16 @@
       "requirement_id": "INT-010",
       "source_anchors": [
         {
-          "context": "[autoria] SbD-ToE — ciclo de vida de mensagens (idempotência, DLQ, replay, ordem); sem âncora externa no corpus à data",
-          "kind": "authorship",
-          "ref": "SbD-ToE"
+          "kind": "declared_marker",
+          "meaning": "sem fonte externa; prescrição do SbD-ToE",
+          "ref": "AUTORIA-SBDTOE"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 297,
-        "marker": "**Fontes**",
-        "marker_scope": "(INT-009…012)"
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -3739,16 +3837,16 @@
       "requirement_id": "INT-011",
       "source_anchors": [
         {
-          "context": "[autoria] SbD-ToE — ciclo de vida de mensagens (idempotência, DLQ, replay, ordem); sem âncora externa no corpus à data",
-          "kind": "authorship",
-          "ref": "SbD-ToE"
+          "kind": "declared_marker",
+          "meaning": "sem fonte externa; prescrição do SbD-ToE",
+          "ref": "AUTORIA-SBDTOE"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 297,
-        "marker": "**Fontes**",
-        "marker_scope": "(INT-009…012)"
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -3769,16 +3867,16 @@
       "requirement_id": "INT-012",
       "source_anchors": [
         {
-          "context": "[autoria] SbD-ToE — ciclo de vida de mensagens (idempotência, DLQ, replay, ordem); sem âncora externa no corpus à data",
-          "kind": "authorship",
-          "ref": "SbD-ToE"
+          "kind": "declared_marker",
+          "meaning": "sem fonte externa; prescrição do SbD-ToE",
+          "ref": "AUTORIA-SBDTOE"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 297,
-        "marker": "**Fontes**",
-        "marker_scope": "(INT-009…012)"
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -4262,7 +4360,45 @@
     },
     {
       "applicable_levels": {
+        "L1": true,
+        "L2": true,
+        "L3": true
+      },
+      "category": "OPS",
+      "description": "Cópias de segurança dos dados e da configuração necessários para repor a aplicação, com âmbito e frequência definidos pela criticidade (RPO): em L1, cópias existentes, com acesso controlado e guardadas fora do sistema de origem; em L2, frequência derivada do RPO, pelo menos uma cópia isolada ou imutável e integridade verificada regularmente; em L3, verificação automatizada e cópia num domínio de falha separado. Restauro testado a partir das cópias (escolha do Manual: anual em L1, semestral em L2, trimestral em L3), com tempo e completude registados face ao RTO e ao RPO e falhas corrigidas.",
+      "domain": "operations-monitoring",
+      "evidence_types": [],
+      "name": "Cópias de segurança com restauro testado",
+      "requirement_id": "OPS-016",
+      "source_anchors": null,
+      "source_anchors_provenance": null,
+      "source_bundle": "12-monitorizacao-operacoes",
+      "source_chapter": 12,
+      "source_file": "12-monitorizacao-operacoes/addon/00-catalogo-requisitos.md",
+      "type": "domain-specific"
+    },
+    {
+      "applicable_levels": {
         "L1": false,
+        "L2": true,
+        "L3": true
+      },
+      "category": "OPS",
+      "description": "RTO e RPO definidos por aplicação a partir da classificação de risco (ou da BIA existente, ver Cap. 01); procedimento de recuperação do sistema documentado, com condições de activação, ordem de recuperação e dependências (incluindo fornecedores); revisto após alterações significativas; em L3, exercitado pelo menos uma vez por ano (escolha do Manual), com o RTO medido.",
+      "domain": "operations-monitoring",
+      "evidence_types": [],
+      "name": "Objectivos e procedimento de recuperação da aplicação",
+      "requirement_id": "OPS-017",
+      "source_anchors": null,
+      "source_anchors_provenance": null,
+      "source_bundle": "12-monitorizacao-operacoes",
+      "source_chapter": 12,
+      "source_file": "12-monitorizacao-operacoes/addon/00-catalogo-requisitos.md",
+      "type": "domain-specific"
+    },
+    {
+      "applicable_levels": {
+        "L1": true,
         "L2": true,
         "L3": true
       },
@@ -4274,21 +4410,20 @@
       "requirement_id": "PRI-001",
       "source_anchors": [
         {
-          "context": "[autoria] SbD-ToE (ameaça de referência: CWE-359)",
-          "kind": "cwe",
-          "ref": "CWE-359"
+          "kind": "declared_marker",
+          "meaning": "sem fonte externa; prescrição do SbD-ToE",
+          "ref": "AUTORIA-SBDTOE"
         },
         {
-          "context": "[autoria] SbD-ToE (ameaça de referência: CWE-359)",
-          "kind": "authorship",
-          "ref": "SbD-ToE"
+          "kind": "cwe",
+          "ref": "CWE-359"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 258,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -4297,33 +4432,32 @@
     },
     {
       "applicable_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },
       "category": "PRI",
-      "description": "Conjuntos de dados pessoais têm prazo de retenção definido; o apagamento no fim do prazo é executado e verificável por amostragem ou evidência automática.",
+      "description": "Conjuntos de dados pessoais têm prazo de retenção definido; o apagamento no fim do prazo é executado, chega às réplicas, caches e sistemas a jusante, e é verificável por amostragem ou evidência automática; nas cópias de segurança, os dados expiram com o ciclo de retenção das cópias, num prazo declarado. A anonimização irreversível é alternativa aceite ao apagamento. Quando a organização trata dados por conta de um cliente, no fim do serviço os dados e as respectivas cópias são apagados ou devolvidos, conforme o contrato, com evidência.",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "name": "Retenção de dados pessoais com prazo e apagamento efectivo",
       "requirement_id": "PRI-002",
       "source_anchors": [
         {
-          "context": "[autoria] SbD-ToE (ameaça de referência: CWE-359)",
-          "kind": "cwe",
-          "ref": "CWE-359"
+          "kind": "declared_marker",
+          "meaning": "sem fonte externa; prescrição do SbD-ToE",
+          "ref": "AUTORIA-SBDTOE"
         },
         {
-          "context": "[autoria] SbD-ToE (ameaça de referência: CWE-359)",
-          "kind": "authorship",
-          "ref": "SbD-ToE"
+          "kind": "cwe",
+          "ref": "CWE-359"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 258,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -4332,33 +4466,32 @@
     },
     {
       "applicable_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },
       "category": "PRI",
-      "description": "Existe mecanismo testado para apagar e para exportar os dados pessoais de um titular identificado, sem intervenção manual em base de dados.",
+      "description": "Existe mecanismo testado, sem intervenção manual em base de dados, para, sobre os dados pessoais de um titular identificado: exportar uma cópia em formato estruturado, de uso corrente e de leitura automática; rectificar e completar; apagar, incluindo réplicas, caches e sistemas a jusante. As rectificações e os apagamentos propagam-se aos destinatários conhecidos (em L2/L3, os registados em PRI-004). Um pedido recebido fora do canal autenticado só é executado depois de verificada a identidade de quem pede. Em L1, basta um procedimento documentado com função administrativa ou script testado; em L2/L3, é funcionalidade da aplicação ou do backoffice e cada execução fica registada.",
       "domain": "application-security-requirements",
       "evidence_types": [],
-      "name": "Capacidade técnica de apagamento e exportação a pedido",
+      "name": "Capacidade técnica de acesso, rectificação, apagamento e exportação a pedido",
       "requirement_id": "PRI-003",
       "source_anchors": [
         {
-          "context": "[autoria] SbD-ToE (ameaça de referência: CWE-359)",
-          "kind": "cwe",
-          "ref": "CWE-359"
+          "kind": "declared_marker",
+          "meaning": "sem fonte externa; prescrição do SbD-ToE",
+          "ref": "AUTORIA-SBDTOE"
         },
         {
-          "context": "[autoria] SbD-ToE (ameaça de referência: CWE-359)",
-          "kind": "authorship",
-          "ref": "SbD-ToE"
+          "kind": "cwe",
+          "ref": "CWE-359"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 258,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -4372,28 +4505,27 @@
         "L3": true
       },
       "category": "PRI",
-      "description": "Inventário associa cada conjunto de dados pessoais à finalidade e ao sistema que o trata; alterações de finalidade são registadas.",
+      "description": "Inventário associa cada conjunto de dados pessoais à finalidade, ao sistema que o trata e aos destinatários, internos e externos, a quem é comunicado; alterações de finalidade ou de destinatários são registadas.",
       "domain": "application-security-requirements",
       "evidence_types": [],
-      "name": "Registo de finalidade por conjunto de dados pessoais",
+      "name": "Registo de finalidade e destinatários por conjunto de dados pessoais",
       "requirement_id": "PRI-004",
       "source_anchors": [
         {
-          "context": "[autoria] SbD-ToE (ameaça de referência: CWE-359)",
-          "kind": "cwe",
-          "ref": "CWE-359"
+          "kind": "declared_marker",
+          "meaning": "sem fonte externa; prescrição do SbD-ToE",
+          "ref": "AUTORIA-SBDTOE"
         },
         {
-          "context": "[autoria] SbD-ToE (ameaça de referência: CWE-359)",
-          "kind": "authorship",
-          "ref": "SbD-ToE"
+          "kind": "cwe",
+          "ref": "CWE-359"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 258,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -4407,28 +4539,94 @@
         "L3": true
       },
       "category": "PRI",
-      "description": "Existe um conceito documentado de tratamento de PII em registos (o que se regista, mascarado como, por quanto tempo) e a sua aplicação é verificada.",
+      "description": "Existe um conceito documentado de tratamento de PII em registos (o que se regista, mascarado como, por quanto tempo) e a sua aplicação é verificada. Nos registos e cópias imutáveis (WORM), os dados pessoais entram só como identificador pseudónimo; qualquer conteúdo identificador vai cifrado com uma chave por titular, e o apagamento cumpre-se destruindo essa chave (Política 29 §8).",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "name": "Conceito documentado e aplicado de PII em registos",
       "requirement_id": "PRI-005",
       "source_anchors": [
         {
-          "context": "actividade DSOMM \"PII logging concept\" (`UNIT-DSOMM-ACTIVITY-613A73DC4F6049DBA6CE4FB7BF8519F9`: \"A concept how to log PII is documented and applied\") e CWE-359",
           "kind": "dsomm_activity_unit",
           "ref": "UNIT-DSOMM-ACTIVITY-613A73DC4F6049DBA6CE4FB7BF8519F9"
         },
         {
-          "context": "actividade DSOMM \"PII logging concept\" (`UNIT-DSOMM-ACTIVITY-613A73DC4F6049DBA6CE4FB7BF8519F9`: \"A concept how to log PII is documented and applied\") e CWE-359",
           "kind": "cwe",
           "ref": "CWE-359"
         }
       ],
       "source_anchors_provenance": {
         "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-        "line": 258,
-        "marker": "**Fontes**",
-        "marker_scope": null
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
+      },
+      "source_bundle": "02-requisitos-seguranca",
+      "source_chapter": 2,
+      "source_file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
+      "type": "base"
+    },
+    {
+      "applicable_levels": {
+        "L1": true,
+        "L2": true,
+        "L3": true
+      },
+      "category": "PRI",
+      "description": "Quando a aplicação trata dados com base em consentimento, ou permite recusar um tratamento (p. ex. comunicações de marketing, definição de perfis): cada consentimento fica registado de forma auditável (titular, momento, finalidade, versão do texto apresentado); a retirada ou a oposição está disponível pelo mesmo canal e não exige mais esforço do que o consentimento; produz efeito nos tratamentos dependentes e persiste, sem ser reposta por reimportações ou sincronizações.",
+      "domain": "application-security-requirements",
+      "evidence_types": [],
+      "name": "Gestão técnica do consentimento e das preferências de oposição",
+      "requirement_id": "PRI-006",
+      "source_anchors": [
+        {
+          "kind": "declared_marker",
+          "meaning": "sem fonte externa; prescrição do SbD-ToE",
+          "ref": "AUTORIA-SBDTOE"
+        },
+        {
+          "kind": "cwe",
+          "ref": "CWE-359"
+        }
+      ],
+      "source_anchors_provenance": {
+        "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
+      },
+      "source_bundle": "02-requisitos-seguranca",
+      "source_chapter": 2,
+      "source_file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
+      "type": "base"
+    },
+    {
+      "applicable_levels": {
+        "L1": true,
+        "L2": true,
+        "L3": true
+      },
+      "category": "PRI",
+      "description": "As definições de partilha, visibilidade e tratamento opcional começam na opção mais protectora: os tratamentos opcionais exigem acção do utilizador (opt-in) e os perfis e conteúdos pessoais não ficam visíveis a um número indeterminado de pessoas sem intervenção do utilizador; a configuração por defeito é verificada em teste.",
+      "domain": "application-security-requirements",
+      "evidence_types": [],
+      "name": "Privacidade por defeito nas definições voltadas ao utilizador",
+      "requirement_id": "PRI-007",
+      "source_anchors": [
+        {
+          "kind": "declared_marker",
+          "meaning": "sem fonte externa; prescrição do SbD-ToE",
+          "ref": "AUTORIA-SBDTOE"
+        },
+        {
+          "kind": "cwe",
+          "ref": "CWE-359"
+        }
+      ],
+      "source_anchors_provenance": {
+        "file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
+        "line": null,
+        "marker": "sbdtoe_sources",
+        "marker_scope": "front_matter"
       },
       "source_bundle": "02-requisitos-seguranca",
       "source_chapter": 2,
@@ -4836,12 +5034,12 @@
     },
     {
       "applicable_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },
       "category": "THR",
-      "description": "O processo utiliza uma metodologia estruturada — STRIDE como baseline; LINDDUN em aplicações com fluxos de dados pessoais ou contexto de privacidade; PASTA ou equivalente para contextos de alto risco; a metodologia escolhida é declarada no artefacto, aplicada de forma consistente e cobre no mínimo os elementos críticos identificados nos DFDs.",
+      "description": "Em L1, quando a aplicação trata dados pessoais, exige-se só a vertente LINDDUN em forma leve: as sete categorias percorridas sobre os fluxos de dados pessoais, com as ameaças ligadas aos requisitos PRI-*. Em L2 e L3, o processo utiliza uma metodologia estruturada — STRIDE como baseline; LINDDUN em aplicações com fluxos de dados pessoais ou contexto de privacidade; PASTA ou equivalente para contextos de alto risco; a metodologia escolhida é declarada no artefacto, aplicada de forma consistente e cobre no mínimo os elementos críticos identificados nos DFDs.",
       "domain": null,
       "evidence_types": [],
       "name": "Metodologia estruturada aplicada com cobertura mínima garantida",
@@ -4936,7 +5134,7 @@
         "L3": true
       },
       "category": "THR",
-      "description": "Sistemas que integram componentes de inteligência artificial ou machine learning (modelos preditivos, LLMs em interface conversacional, sistemas de RAG, agentes autónomos com tool invocation) têm threat model estendido que cobre ameaças adversariais específicas — model poisoning, prompt injection directa e indirecta, training data poisoning, model theft, evasion attacks, AI supply chain compromise — referenciadas a catálogos estabelecidos (MITRE ATLAS, NIST AI 100-2 e2025); o modelo identifica trust boundaries adicionais para training data, model artifacts, inference endpoints e tool invocations; STRIDE ou LINDDUN são complementados (não substituídos) com framing AI/ML conforme aplicável.",
+      "description": "Sistemas que integram componentes de inteligência artificial ou machine learning (modelos preditivos, LLMs em interface conversacional, sistemas de RAG, agentes autónomos com tool invocation) têm threat model estendido que cobre ameaças adversariais específicas — model poisoning, prompt injection directa e indirecta, training data poisoning, model theft, evasion attacks, AI supply chain compromise — referenciadas a catálogos estabelecidos (MITRE ATLAS, NIST AI 100-2 e2025); o modelo identifica trust boundaries adicionais para training data, model artifacts, inference endpoints e tool invocations; STRIDE ou LINDDUN são complementados (não substituídos) com framing AI/ML conforme aplicável. Em sistemas que geram ou manipulam imagem, vídeo ou áudio realistas, o modelo cobre também a utilização indevida razoavelmente previsível do conteúdo gerado (imagens íntimas não consentidas, material de abuso sexual de crianças, falsificações profundas de pessoas reais), e as salvaguardas são avaliadas com red-team e testes de segurança de conteúdo antes de cada versão.",
       "domain": null,
       "evidence_types": [],
       "name": "Threat modeling estendido para sistemas com componentes AI/ML",

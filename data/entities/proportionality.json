@@ -1,11 +1,11 @@
 {
   "agent": "lifecycle_extractor",
-  "generated_at": "2026-09-27T16:34:47Z",
+  "generated_at": "2026-09-28T13:40:47Z",
   "items": [
     {
       "L1": "Obrigatório - Classificação simplificada, apenas eixos principais",
       "L2": "Obrigatório - Classificação completa com validação formal por AppSec Engineer",
-      "L3": "Obrigatório - Classificação formal, validada e aprovada por AppSec Engineer + GRC/Compliance",
+      "L3": "Obrigatório - Classificação formal, validada por AppSec Engineer + GRC/Compliance e aprovada pelo CISO ou equivalente",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-01"
@@ -59,8 +59,8 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado",
-      "L2": "Recomendado (obrigatório)",
+      "L1": "Obrigatório (checklist simplificada; aprovação registada antes da produção)",
+      "L2": "Obrigatório",
       "L3": "Obrigatório (formal + assinatura)",
       "confidence": 0.93,
       "evidence": [
@@ -74,7 +74,7 @@
     },
     {
       "L1": "Opcional (STRIDE básico)",
-      "L2": "Recomendado (STRIDE completo)",
+      "L2": "Obrigatório (STRIDE completo)",
       "L3": "Obrigatório (STRIDE + MITRE ATT&CK)",
       "confidence": 0.93,
       "evidence": [
@@ -129,7 +129,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Subconjunto essencial",
+      "L1": "Obrigatório - Subconjunto essencial",
       "L2": "Obrigatório - Catálogo completo aplicável a L2",
       "L3": "Obrigatório - Catálogo completo aplicável a L3 + reforços",
       "confidence": 0.93,
@@ -143,7 +143,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Apenas requisitos críticos",
+      "L1": "Obrigatório - Requisitos aplicáveis marcados e rastreáveis no backlog",
       "L2": "Obrigatório - Cobertura total dos requisitos selecionados",
       "L3": "Obrigatório - Cobertura total + rastreabilidade reforçada",
       "confidence": 0.93,
@@ -171,7 +171,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Validação básica dos requisitos críticos",
+      "L1": "Obrigatório - Validação básica dos requisitos críticos",
       "L2": "Obrigatório - Cobertura integral dos requisitos selecionados",
       "L3": "Obrigatório - Cobertura integral + revisão independente",
       "confidence": 0.93,
@@ -185,7 +185,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Revisão simplificada",
+      "L1": "Obrigatório - Revisão simplificada, documentada e com responsável identificado",
       "L2": "Obrigatório - Revisão formal",
       "L3": "Obrigatório - Revisão formal + mitigação exigida",
       "confidence": 0.93,
@@ -227,7 +227,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - SAST básico; SCA recomendado",
+      "L1": "Obrigatório - SAST e SCA com bloqueio de findings Critical/High",
       "L2": "Obrigatório - SAST + SCA obrigatórios; limiares configurados",
       "L3": "Obrigatório - SAST + SCA + DAST; gates rigorosos; SBOM + assinatura obrigatórios",
       "confidence": 0.93,
@@ -241,7 +241,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Revisão humana e SAST básico",
+      "L1": "Obrigatório - Revisão humana e gates de SAST/SCA",
       "L2": "Obrigatório - Revisão + SAST/SCA obrigatórios",
       "L3": "Obrigatório - Revisão + SAST/SCA + validações reforçadas e AppSec review",
       "confidence": 0.93,
@@ -367,7 +367,7 @@
       "warnings": []
     },
     {
-      "L1": "Opcional - Aceitação informal",
+      "L1": "Sim (quando exista risco aceite) - Registo simples e referenciável da aceitação (ticket ou nota), com quem pediu, avaliou e aprovou",
       "L2": "Obrigatório - Documentação formal",
       "L3": "Obrigatório - Documentação formal + mitigação compensatória",
       "confidence": 0.93,
@@ -423,7 +423,7 @@
       "warnings": []
     },
     {
-      "L1": "Opcional - Checklist simplificada",
+      "L1": "Obrigatório - Forma leve: as sete categorias LINDDUN percorridas sobre os fluxos de dados pessoais, com as ameaças ligadas aos requisitos PRI-",
       "L2": "Obrigatório - Análise formal de privacidade",
       "L3": "Obrigatório - LINDDUN completo + validação independente (DPO)",
       "confidence": 0.93,
@@ -549,7 +549,7 @@
       "warnings": []
     },
     {
-      "L1": "Opcional - Ficha simplificada e controlos essenciais",
+      "L1": "Obrigatório - Ficha simplificada: zonas de confiança, exposição externa justificada, isolamento de domínios sensíveis e controlos nas fronteiras",
       "L2": "Obrigatório - Ficha detalhada + rastreabilidade mínima",
       "L3": "Obrigatório - Ficha completa + revisão independente + evidência reforçada",
       "confidence": 0.93,
@@ -591,7 +591,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Âmbito reduzido (integrações críticas)",
+      "L1": "Obrigatório - Todas as fronteiras de confiança identificadas, com controlos explícitos em cada uma; revisão aprofundada focada nas integrações críticas",
       "L2": "Obrigatório - Âmbito completo",
       "L3": "Obrigatório - Âmbito completo + validações reforçadas (conforme risco)",
       "confidence": 0.93,
@@ -801,7 +801,7 @@
       "warnings": []
     },
     {
-      "L1": "Opcional - Justificação simples",
+      "L1": "Obrigatório - Registo formal com justificação, compensação, aprovador e prazo",
       "L2": "Obrigatório - Revalidação na expiração (TTL da Política 05 §7: 60 dias Low/Medium, 30 dias High)",
       "L3": "Obrigatório - Validação executiva + métricas de risco",
       "confidence": 0.93,
@@ -941,7 +941,7 @@
       "warnings": []
     },
     {
-      "L1": "Lockfile presente; pinning recomendado",
+      "L1": "Lockfile obrigatório, sem latest//ranges não limitados, + verificação de hash",
       "L2": "Lockfile obrigatório + verificação de hash",
       "L3": "Lockfile + hash + proveniência verificada (attestation) e gate bloqueante",
       "confidence": 0.93,
@@ -997,7 +997,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Linters básicos + SAST leve",
+      "L1": "Obrigatório - Linters de segurança + SAST com bloqueio de findings High/Critical",
       "L2": "Obrigatório - SAST completo + gating de severidade",
       "L3": "Obrigatório - SAST + validações adicionais (IaC/DAST)",
       "confidence": 0.93,
@@ -1039,7 +1039,7 @@
       "warnings": []
     },
     {
-      "L1": "Opcional - Uso de regras upstream default",
+      "L1": "Obrigatório - Regras upstream default, aprovadas e revistas dentro do período de validade",
       "L2": "Obrigatório - Curadoria organizacional obrigatória",
       "L3": "Obrigatório - Policy-as-code + distribuição controlada",
       "confidence": 0.93,
@@ -1109,7 +1109,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Linters básicos (style, typos)",
+      "L1": "Obrigatório - Linter com regras de segurança activo localmente (hook ou IDE)",
       "L2": "Obrigatório - Linters obrigatórios + secrets scanning",
       "L3": "Obrigatório - Pre-commit + SAST leve local + validação de padrões",
       "confidence": 0.93,
@@ -1123,7 +1123,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Deteção de padrões críticos apenas (eval, exec)",
+      "L1": "Obrigatório - Deteção de padrões críticos e high (eval, exec, SQL, XSS)",
       "L2": "Obrigatório - Deteção expandida (críticos + high: SQL, XSS)",
       "L3": "Obrigatório - Deteção completa + contexto e reforço educativo",
       "confidence": 0.93,
@@ -1179,7 +1179,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Versão única do pipeline com aprovação manual",
+      "L1": "Obrigatório - Pipeline versionado no repositório; alterações só por PR com revisão",
       "L2": "Obrigatório - Versionamento e revisão obrigatória",
       "L3": "Obrigatório - Controlo de alterações assinado e validação reforçada de proveniência",
       "confidence": 0.93,
@@ -1193,8 +1193,8 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Validação base (SAST, secrets)",
-      "L2": "Obrigatório - Inclusão de IaC e análise de dependências",
+      "L1": "Obrigatório - Validação base bloqueante (SAST, SCA, secrets) + SBOM por build; scan de imagens quando existam containers",
+      "L2": "Obrigatório - Base L1 + inclusão de IaC",
       "L3": "Obrigatório - Validação completa incluindo containers e SBOM",
       "confidence": 0.93,
       "evidence": [
@@ -1207,7 +1207,7 @@
       "warnings": []
     },
     {
-      "L1": "Opcional - Segredos armazenados encriptados + masking",
+      "L1": "Obrigatório - Segredos em cofre ou variáveis protegidas da plataforma + masking",
       "L2": "Obrigatório - OIDC implementado com TTL controlado",
       "L3": "Obrigatório - Tokens efémeros automáticos e rotação frequente",
       "confidence": 0.93,
@@ -1235,7 +1235,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Assinatura recomendada + verificação manual em releases",
+      "L1": "Obrigatório - Hash verificável gerado no build + verificação antes da promoção, com rejeição em falha (assinatura recomendada)",
       "L2": "Obrigatório - Assinatura automática + verificação obrigatória",
       "L3": "Obrigatório - Bloqueio automático + validações reforçadas de proveniência",
       "confidence": 0.93,
@@ -1249,7 +1249,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Bloqueio apenas em Critical",
+      "L1": "Obrigatório - Bloqueio High/Critical",
       "L2": "Obrigatório - Bloqueio High/Critical + aprovação AppSec para exceções",
       "L3": "Obrigatório - Bloqueio automático + governança reforçada (incl. GRC em exceções)",
       "confidence": 0.93,
@@ -1263,7 +1263,7 @@
       "warnings": []
     },
     {
-      "L1": "Opcional - Scans de imagens base periódicos",
+      "L1": "Obrigatório - Scan de imagens no pipeline (Critical bloqueia) + SBOM por build",
       "L2": "Obrigatório - SBOM obrigatório + validação de base images",
       "L3": "Obrigatório - Scans contínuos + correlação de CVEs + bloqueios em risco crítico",
       "confidence": 0.93,
@@ -1501,8 +1501,8 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Linters + aviso",
-      "L2": "Obrigatório - Linters + scanners + bloqueio severo",
+      "L1": "Obrigatório - Linters + scanners de segurança + validação de política; falha bloqueia o apply",
+      "L2": "Obrigatório - Linters + scanners + validação de política; falha bloqueia o apply",
       "L3": "Obrigatório - Linters + scanners + policies + cobertura 100%",
       "confidence": 0.93,
       "evidence": [
@@ -1529,7 +1529,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Naming simples + git básico",
+      "L1": "Obrigatório - Naming simples + histórico Git intacto, tags semânticas por release e notas de versão",
       "L2": "Obrigatório - Naming + convenções commit + tagging",
       "L3": "Obrigatório - Naming + convenções + tagging semântico + CHANGELOG",
       "confidence": 0.93,
@@ -1627,7 +1627,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Rollback manual documentado",
+      "L1": "Obrigatório - Rollback manual documentado e testado anualmente",
       "L2": "Obrigatório - Snapshots automáticos",
       "L3": "Obrigatório - Rollback automatizado e kill-switch",
       "confidence": 0.93,
@@ -1725,7 +1725,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Imagens oficiais com versão (não latest)",
+      "L1": "Obrigatório - Imagens oficiais de origem aprovada com versão (não latest) + sem ferramentas interativas não justificadas",
       "L2": "Obrigatório - Digest fixo + validação Hadolint + sem ferramentas interativas",
       "L3": "Obrigatório - Digest fixo + Hadolint + multi-stage + Distroless + scanner integrado na build",
       "confidence": 0.93,
@@ -1739,7 +1739,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Aviso de Critical + Medium",
+      "L1": "Obrigatório - Bloqueio de Critical; aviso de High/Medium",
       "L2": "Obrigatório - Bloqueio de High/Critical",
       "L3": "Obrigatório - Bloqueio de Medium+",
       "confidence": 0.93,
@@ -1754,7 +1754,7 @@
     },
     {
       "L1": "Recomendado - Assinatura opcional, aviso se não assinada",
-      "L2": "Recomendado - Assinatura recomendada, verificação em Admission Control",
+      "L2": "Obrigatório - Assinatura obrigatória, verificação em Admission Control com rejeição de imagens sem assinatura válida",
       "L3": "Obrigatório - Assinatura obrigatória, verificação bloqueante",
       "confidence": 0.93,
       "evidence": [
@@ -1767,7 +1767,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Validação básica (non-root) em modo audit",
+      "L1": "Obrigatório - Non-root com enforcement activo (containers como root rejeitados); restantes policies em modo audit",
       "L2": "Obrigatório - Policies restritivas em modo enforce",
       "L3": "Obrigatório - Policies completas + auditoria detalhada + revisão periódica",
       "confidence": 0.93,
@@ -1809,7 +1809,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Aviso para registries não confiáveis",
+      "L1": "Obrigatório - Allowlist de origens aprovadas para imagens base, com rejeição de origem não aprovada; aviso para restantes registries não confiáveis",
       "L2": "Obrigatório - Allowlist com bloqueio por origem, digest recomendado",
       "L3": "Obrigatório - Allowlist restritivo + digest-only obrigatório + assinatura verificada",
       "confidence": 0.93,
@@ -1823,7 +1823,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Secret scanning, credenciais não em env vars",
+      "L1": "Obrigatório - Secret scanning ativo no pipeline; credenciais não embebidas na imagem nem em env vars",
       "L2": "Obrigatório - Secret scanning obrigatório, OIDC com TTL curto",
       "L3": "Obrigatório - Secret scanning + OIDC + rotação automática + auditoria contínua",
       "confidence": 0.93,
@@ -1837,7 +1837,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - SA dedicadas, permissões razoáveis",
+      "L1": "Obrigatório - SA dedicadas (não default), sem permissões desnecessárias",
       "L2": "Obrigatório - SA dedicada obrigatória, RBAC mínimo validado",
       "L3": "Obrigatório - SA dedicada + RBAC mínimo + revisão periódica + no wildcard permissions",
       "confidence": 0.93,
@@ -1879,7 +1879,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Catálogo simples + revisão ad-hoc",
+      "L1": "Obrigatório - Catálogo simples de imagens base aprovadas, mantido, com decisão de seleção documentada + revisão ad-hoc",
       "L2": "Obrigatório - Aprovação formal + revisão trimestral + depreciação com prazos",
       "L3": "Obrigatório - Aprovação formal + revisão mensal/event-driven + revogação rápida bloqueante",
       "confidence": 0.93,
@@ -1893,7 +1893,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Promoção automatizada com logging e rastreabilidade",
+      "L1": "Obrigatório - Aprovação explícita antes de produção; promoção automatizada entre ambientes não produtivos com logging e rastreabilidade",
       "L2": "Obrigatório - Aprovação explícita + revalidação mínima por ambiente",
       "L3": "Obrigatório - Aprovação explícita + revalidação reforçada + TTL curto + auditoria",
       "confidence": 0.93,
@@ -1907,7 +1907,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Exceções registadas, TTL opcional mas incentivado",
+      "L1": "Obrigatório - Exceções registadas com justificação, compensação, aprovador e prazo",
       "L2": "Obrigatório - TTL obrigatório + compensações mínimas + revisão mensal",
       "L3": "Obrigatório - TTL curto + compensações reforçadas + revisão semanal/mensal + auditoria",
       "confidence": 0.93,
@@ -1949,7 +1949,7 @@
       "warnings": []
     },
     {
-      "L1": "Autenticação sempre obrigatória; container hardening e limites recomendados",
+      "L1": "Autenticação sempre obrigatória; non-root, versão do runtime pinned e SCA obrigatórios; restante hardening e limites recomendados",
       "L2": "Container hardening + network policy + rate limit/max_tokens + pinning/SCA obrigatórios",
       "L3": "Tudo de L2 + auditoria por principal reforçada e revisão periódica",
       "confidence": 0.93,
@@ -1978,7 +1978,7 @@
     },
     {
       "L1": "Obrigatório - SAST + checklist",
-      "L2": "Obrigatório - + DAST autenticado",
+      "L2": "Obrigatório - + DAST autenticado + PenTest anual",
       "L3": "Obrigatório - + fuzzing/IAST + PenTest",
       "confidence": 0.93,
       "evidence": [
@@ -2076,7 +2076,7 @@
     },
     {
       "L1": "Política C1–C4; eval suite recomendada (A1)",
-      "L2": "C1–C4 obrigatórios; eval suite como gate para agentes A2+",
+      "L2": "C1–C4 obrigatórios; eval suite como gate obrigatório em cada promoção que altere modelo, skill files ou system prompts",
       "L3": "+ red-team manual periódico, drift em janelas curtas e telemetria de produção (A4)",
       "confidence": 0.93,
       "evidence": [
@@ -2089,8 +2089,8 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado",
-      "L2": "Obrigatório",
+      "L1": "Obrigatório (assinatura ou hash verificado) + rejeição automática",
+      "L2": "Obrigatório + rejeição automática",
       "L3": "Obrigatório + rejeição automática",
       "confidence": 0.93,
       "evidence": [
@@ -2104,7 +2104,7 @@
     },
     {
       "L1": "Opcional",
-      "L2": "Recomendado",
+      "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
       "evidence": [
@@ -2117,7 +2117,7 @@
       "warnings": []
     },
     {
-      "L1": "Aviso",
+      "L1": "Bloqueio Critical",
       "L2": "Bloqueio High/Critical",
       "L3": "Bloqueio Medium+",
       "confidence": 0.93,
@@ -2131,9 +2131,9 @@
       "warnings": []
     },
     {
-      "L1": "Manual",
-      "L2": "Automatizado",
-      "L3": "Automatizado + testado periodicamente",
+      "L1": "Manual documentado + testado anualmente",
+      "L2": "Automatizado + testado trimestralmente",
+      "L3": "Automatizado + testado trimestralmente",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-04"
@@ -2145,7 +2145,7 @@
       "warnings": []
     },
     {
-      "L1": "Básica",
+      "L1": "Completa (quem aprovou, artefacto + commit SHA, quando, ambiente, gates)",
       "L2": "Completa",
       "L3": "Completa + auditoria contínua",
       "confidence": 0.93,
@@ -2187,7 +2187,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado",
+      "L1": "Obrigatório (secret scanning bloqueante, sem segredos embebidos; OIDC recomendado)",
       "L2": "Obrigatório",
       "L3": "Obrigatório + rotação automática",
       "confidence": 0.93,
@@ -2229,7 +2229,7 @@
       "warnings": []
     },
     {
-      "L1": "SAST + aviso",
+      "L1": "SAST + bloqueio Critical",
       "L2": "SAST + DAST + bloqueio High/Critical",
       "L3": "SAST + DAST + bloqueio Medium+",
       "confidence": 0.93,
@@ -2243,9 +2243,9 @@
       "warnings": []
     },
     {
-      "L1": "Manual documentado",
-      "L2": "Automatizado (binário + config)",
-      "L3": "Automatizado todos os tipos + testado",
+      "L1": "Manual documentado + testado anualmente",
+      "L2": "Automatizado (binário + config) + testado trimestralmente",
+      "L3": "Automatizado todos os tipos + testado trimestralmente",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-12"
@@ -2271,7 +2271,7 @@
       "warnings": []
     },
     {
-      "L1": "Âmbito mínimo documentado; sem partilha entre apps",
+      "L1": "Âmbito e duração mínimos documentados; sem partilha entre apps; logs de uso disponíveis",
       "L2": "OIDC/workload identity (tokens efémeros); isolamento por app",
       "L3": "OIDC obrigatório + auditoria periódica de âmbito e logs de uso",
       "confidence": 0.93,
@@ -2285,8 +2285,8 @@
       "warnings": []
     },
     {
-      "L1": "Básico",
-      "L2": "Estruturado",
+      "L1": "Estruturado, persistido fora da instância",
+      "L2": "Estruturado + centralizado (SIEM ou equivalente)",
       "L3": "Estruturado + correlação em SIEM",
       "confidence": 0.93,
       "evidence": [
@@ -2299,8 +2299,8 @@
       "warnings": []
     },
     {
-      "L1": "Básico",
-      "L2": "Definição parcial",
+      "L1": "Catálogo de eventos críticos definido, verificado e revisto por release",
+      "L2": "Catálogo definido e verificado, revisto por release",
       "L3": "Definição completa + revisão trimestral",
       "confidence": 0.93,
       "evidence": [
@@ -2355,7 +2355,7 @@
       "warnings": []
     },
     {
-      "L1": "Básico (técnica)",
+      "L1": "Técnica + segurança (eventos críticos)",
       "L2": "Técnica + segurança",
       "L3": "Completo (técnica, segurança, negócio, conformidade, CI/CD)",
       "confidence": 0.93,
@@ -2369,7 +2369,7 @@
       "warnings": []
     },
     {
-      "L1": "Local: 30 dias (operacionais), 90 dias (segurança)",
+      "L1": "Persistidos fora da instância, protegidos contra alteração; 30 dias (operacionais), 90 dias (segurança)",
       "L2": "WORM + 1 ano (segurança)",
       "L3": "WORM + 2 anos (segurança) + integridade verificável",
       "confidence": 0.93,
@@ -2425,7 +2425,7 @@
       "warnings": []
     },
     {
-      "L1": "Logging local + mapeamento de domínios básico",
+      "L1": "Logging estruturado persistido fora da instância + catálogo de eventos críticos + mapeamento de domínios básico",
       "L2": "Matriz aplicada; SIEM e alertas implementados",
       "L3": "Matriz aplicada + revisão contínua com métricas",
       "confidence": 0.93,
@@ -2467,8 +2467,8 @@
       "warnings": []
     },
     {
-      "L1": "Redacção básica de credenciais",
-      "L2": "Redacção + exceções formais (TTL da Política 05 §7)",
+      "L1": "Redacção de credenciais, tokens e PII, verificada por amostragem + exceções formais com prazo",
+      "L2": "Redacção verificada por amostragem + exceções formais (TTL da Política 05 §7) + alerta pré-expiração",
       "L3": "Redacção verificada por amostragem + exceções (TTL da Política 05 §7) + reavaliação pré-expiração",
       "confidence": 0.93,
       "evidence": [
@@ -2495,7 +2495,7 @@
       "warnings": []
     },
     {
-      "L1": "Não aplicável",
+      "L1": "KEV na priorização (exploração ativa antecipa o SLA)",
       "L2": "Mapeamento ATT&CK das regras críticas + KEV na priorização",
       "L3": "Cobertura ATT&CK completa + EPSS/KEV com revisão contínua",
       "confidence": 0.93,
@@ -2523,7 +2523,7 @@
       "warnings": []
     },
     {
-      "L1": "Básico",
+      "L1": "Obrigatório (conteúdo básico)",
       "L2": "Obrigatório",
       "L3": "Obrigatório + avaliação prática",
       "confidence": 0.93,
@@ -2608,7 +2608,7 @@
     },
     {
       "L1": "Opcional / ad-hoc",
-      "L2": "Recomendado por épico",
+      "L2": "Obrigatório em alterações arquiteturais significativas (peer-led recomendado por épico)",
       "L3": "Obrigatório antes de design finalizador",
       "confidence": 0.93,
       "evidence": [
@@ -2621,7 +2621,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado anual",
+      "L1": "Anual (mínimo)",
       "L2": "Semestral (mínimo)",
       "L3": "Semestral (mínimo) + rotativo por ameaça",
       "confidence": 0.93,
@@ -2636,7 +2636,7 @@
     },
     {
       "L1": "Ocasional",
-      "L2": "Anual",
+      "L2": "Anual + por trigger",
       "L3": "Anual + contínua por trigger",
       "confidence": 0.93,
       "evidence": [
@@ -2691,7 +2691,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado",
+      "L1": "Obrigatório (trilho mínimo)",
       "L2": "Obrigatório",
       "L3": "Obrigatório + anual",
       "confidence": 0.93,
@@ -2733,7 +2733,7 @@
       "warnings": []
     },
     {
-      "L1": "Reformação informal + nova tentativa",
+      "L1": "Remediação definida (reformação + nova tentativa) + acesso técnico bloqueado até aprovação",
       "L2": "Plano de remediação documentado + bloqueio de acesso",
       "L3": "Plano formal + limite de tentativas + escalonamento a AppSec e auditoria",
       "confidence": 0.93,
@@ -2789,8 +2789,8 @@
       "warnings": []
     },
     {
-      "L1": "Opcional",
-      "L2": "Recomendado",
+      "L1": "Obrigatório (registo formal; aprovação pelo gestor da aplicação)",
+      "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
       "evidence": [
@@ -2803,7 +2803,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado",
+      "L1": "Obrigatório (cláusulas mínimas)",
       "L2": "Obrigatório",
       "L3": "Obrigatório + auditorias",
       "confidence": 0.93,
@@ -2818,7 +2818,7 @@
     },
     {
       "L1": "Opcional",
-      "L2": "Recomendado",
+      "L2": "Obrigatório (anual)",
       "L3": "Obrigatório",
       "confidence": 0.93,
       "evidence": [
@@ -2832,7 +2832,7 @@
     },
     {
       "L1": "Básico",
-      "L2": "Recomendado",
+      "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
       "evidence": [
@@ -2846,7 +2846,7 @@
     },
     {
       "L1": "Básico",
-      "L2": "Recomendado",
+      "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
       "evidence": [
@@ -2859,8 +2859,8 @@
       "warnings": []
     },
     {
-      "L1": "Opcional",
-      "L2": "Recomendado",
+      "L1": "Obrigatório (questionário ou checklist)",
+      "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
       "evidence": [
@@ -2874,7 +2874,7 @@
     },
     {
       "L1": "Básico",
-      "L2": "Recomendado",
+      "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
       "evidence": [
@@ -2888,7 +2888,7 @@
     },
     {
       "L1": "Básico",
-      "L2": "Recomendado",
+      "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
       "evidence": [
@@ -2901,7 +2901,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado",
+      "L1": "Obrigatório",
       "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
@@ -2930,7 +2930,7 @@
     },
     {
       "L1": "Básico",
-      "L2": "Recomendado",
+      "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
       "evidence": [
@@ -2943,8 +2943,8 @@
       "warnings": []
     },
     {
-      "L1": "Básico",
-      "L2": "Recomendado",
+      "L1": "Obrigatório (modelo aprovado pela direção)",
+      "L2": "Obrigatório (+ alçadas por nível)",
       "L3": "Obrigatório",
       "confidence": 0.93,
       "evidence": [
@@ -2958,7 +2958,7 @@
     },
     {
       "L1": "Básico",
-      "L2": "Recomendado",
+      "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
       "evidence": [
@@ -2972,8 +2972,8 @@
     },
     {
       "L1": "Anual",
-      "L2": "Semestral",
-      "L3": "Trimestral / evento crítico",
+      "L2": "Anual / evento crítico",
+      "L3": "Semestral / evento crítico",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-14"
@@ -2986,7 +2986,7 @@
     },
     {
       "L1": "Básico",
-      "L2": "Recomendado",
+      "L2": "Obrigatório",
       "L3": "Obrigatório + quiz validado",
       "confidence": 0.93,
       "evidence": [
@@ -2999,7 +2999,7 @@
       "warnings": []
     },
     {
-      "L1": "Básico",
+      "L1": "Obrigatório (onboarding equivalente ao dos colaboradores, concluído antes do acesso)",
       "L2": "Obrigatório",
       "L3": "Obrigatório + 80% score requerido",
       "confidence": 0.93,
@@ -3083,17 +3083,17 @@
       "warnings": []
     }
   ],
-  "run_id": "20260927T163447Z",
+  "run_id": "20260928T134047Z",
   "source": {
     "branch": "HEAD",
-    "commit_sha": "53bd772556323c9d9e04f18d2ec09433702d9170",
+    "commit_sha": "27a181719aa321de8ff53c91f0e02d3e49049137",
     "corpus_root": "manuals_src/docs/sbd-toe",
     "repo_url": "https://github.com/SbD-ToE/sbd-toe-manual.git"
   },
   "stats": {
     "errors": 0,
     "processed_files": 253,
-    "processed_sections": 2569,
+    "processed_sections": 2543,
     "skipped": 0,
     "warnings": 52
   },

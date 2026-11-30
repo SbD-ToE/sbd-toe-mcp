@@ -1,6 +1,6 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "count": 274,
+  "count": 284,
   "entity_type": "EvidencePattern",
   "items": [
     {
@@ -443,7 +443,7 @@
       "requirement_category": "ACC",
       "requirement_name": "Revisão periódica de permissões",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "02-requisitos-seguranca",
       "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
       "source_mode": "explicit",
@@ -1007,8 +1007,8 @@
         }
       ],
       "id": "EP-ARC-006",
-      "maps_to_control_id": "CTRL-infrastructure-segmentacao-e-controlo-arquitetural-dceb3c1f0b",
-      "maps_to_control_name": "Segmentação e controlo arquitetural",
+      "maps_to_control_id": "CTRL-governance-arquitetura-segura-e-rastreavel-74562442c4",
+      "maps_to_control_name": "Arquitetura segura e rastreável",
       "maps_to_requirement_id": "ARC-006",
       "requirement_category": "ARC",
       "requirement_name": "Controlos técnicos de isolamento entre domínios sensíveis",
@@ -1351,7 +1351,7 @@
         "ci_cd",
         "documentation"
       ],
-      "evidence_expectation": "Sistemas que integram componentes AI/ML (LLMs, modelos preditivos, RAG, agentes autónomos) têm padrões arquitetónicos dedicados: trust boundaries explícitas entre training data / model artifacts / inference endpoints / tool invocations agenticas; controlos de input sanitization e output filtering específicos para prompt injection directa e indirecta (LLM01-2025, AML.T0051.001); rate limiting e isolamento de chamadas a LLM; aprovação de tool invocations agenticas com escopo limitado (AML.T0086); proveniência de modelos e datasets documentada (AML.T0010, LLM03-2025); arquitectura considera scenarios de model theft (ML05-2023) e training data poisoning (AML.T0020); zonas de confiança incluem componentes AI como participantes distintos (não como bibliotecas opacas).",
+      "evidence_expectation": "Sistemas que integram componentes AI/ML (LLMs, modelos preditivos, RAG, agentes autónomos) têm padrões arquitetónicos dedicados: trust boundaries explícitas entre training data / model artifacts / inference endpoints / tool invocations agenticas; controlos de input sanitization e output filtering específicos para prompt injection directa e indirecta (LLM01-2025, AML.T0051.001); rate limiting e isolamento de chamadas a LLM; aprovação de tool invocations agenticas com escopo limitado (AML.T0086); proveniência de modelos e datasets documentada (AML.T0010, LLM03-2025); arquitectura considera scenarios de model theft (ML05-2023) e training data poisoning (AML.T0020); zonas de confiança incluem componentes AI como participantes distintos (não como bibliotecas opacas). Supervisão humana mínima, proporcional à autonomia: quem supervisiona pode ignorar ou anular o *output* do componente, parar o componente em estado seguro ou passar a um *fallback* sem IA, e recebe sinais de anomalia (degradação, *drift*, respostas fora do esperado). Em sistemas que geram ou manipulam imagem, vídeo ou áudio realistas: filtros e classificadores de segurança de conteúdo na entrada e na saída, que bloqueiam a geração de imagens íntimas não consentidas de pessoas identificáveis e de material de abuso sexual de crianças; a utilização indevida detectada é bloqueada, registada e corrigida.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-release-gate-57ec988cdb",
@@ -1441,9 +1441,10 @@
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "logs"
+        "logs",
+        "config"
       ],
-      "evidence_expectation": "Log de autenticação falhada sem MFA. Captura do bloqueio.",
+      "evidence_expectation": "Log de autenticação falhada sem MFA. Captura do bloqueio. Configuração dos factores aceites. Em L3, log da rejeição do administrador sem factor resistente a *phishing*.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
         "ART-log-stream-b67ee06f7e"
@@ -1470,7 +1471,7 @@
       "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Tentar login sem segundo factor. Confirmar rejeição e logs de falha.",
+      "verification_logic": "Tentar login sem segundo factor. Confirmar rejeição e logs de falha. Confirmar que os factores aceites são os do requisito. Em L3, tentar o login de uma conta de administração sem WebAuthn/FIDO2 e confirmar a rejeição.",
       "verification_when": null
     },
     {
@@ -1845,6 +1846,136 @@
       "source_mode": "explicit",
       "supported_signal_ids": [],
       "verification_logic": "Simular login anómalo. Confirmar notificação ao utilizador e registo.",
+      "verification_when": null
+    },
+    {
+      "authority_class": "normative",
+      "confidence_model": "deterministic",
+      "detectable_in": [
+        "ci_cd"
+      ],
+      "evidence_expectation": "Inventário de contas sem credenciais por defeito. Evidência do fluxo de primeiro acesso.",
+      "evidence_type": "workflow",
+      "expected_artifact_type_ids": [
+        "ART-dependency-inventory-4ddd43ae4f",
+        "ART-operational-evidence-f5e852756f"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-dependency-inventory-4ddd43ae4f",
+          "confidence": 0.66,
+          "name": "Dependency Inventory",
+          "shared_salient_tokens": [
+            "componente",
+            "inventario"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-operational-evidence-f5e852756f",
+          "confidence": 0.54,
+          "name": "Operational Evidence",
+          "shared_salient_tokens": [
+            "evidencia"
+          ]
+        }
+      ],
+      "id": "EP-AUT-011",
+      "maps_to_control_id": "CTRL-identity-identidade-autenticacao-e-sessoes-aplicacionais-c9d3f51e82",
+      "maps_to_control_name": "Identidade, autenticação e sessões aplicacionais",
+      "maps_to_requirement_id": "AUT-011",
+      "requirement_category": "AUT",
+      "requirement_name": "Sem credenciais por defeito",
+      "responsible_roles": [],
+      "risk_level_hint": "L1+",
+      "source_bundle": "02-requisitos-seguranca",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
+      "supported_signal_ids": [],
+      "verification_logic": "Verificar que não existem contas nem credenciais por defeito activas na aplicação e nos componentes em produção. Confirmar alteração da credencial inicial no primeiro uso.",
+      "verification_when": null
+    },
+    {
+      "authority_class": "normative",
+      "confidence_model": "deterministic",
+      "detectable_in": [
+        "logs",
+        "ci_cd",
+        "config"
+      ],
+      "evidence_expectation": "Logs das asserções rejeitadas, por motivo. Configuração da biblioteca WebAuthn. Esquema de dados da credencial (só chave pública, identificador e contador).",
+      "evidence_type": "log",
+      "expected_artifact_type_ids": [
+        "ART-artifact-signature-1d67811ec5",
+        "ART-signature-attestation-67e300d959"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-artifact-signature-1d67811ec5",
+          "confidence": 0.88,
+          "name": "Artifact Signature",
+          "shared_salient_tokens": [
+            "assinatura"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-signature-attestation-67e300d959",
+          "confidence": 0.88,
+          "name": "Signature Attestation",
+          "shared_salient_tokens": [
+            "assinatura"
+          ]
+        }
+      ],
+      "id": "EP-AUT-012",
+      "maps_to_control_id": "CTRL-identity-identidade-autenticacao-e-sessoes-aplicacionais-c9d3f51e82",
+      "maps_to_control_name": "Identidade, autenticação e sessões aplicacionais",
+      "maps_to_requirement_id": "AUT-012",
+      "requirement_category": "AUT",
+      "requirement_name": "Autenticadores criptográficos e biometria local",
+      "responsible_roles": [],
+      "risk_level_hint": "L1+ (se aplicável)",
+      "source_bundle": "02-requisitos-seguranca",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
+      "supported_signal_ids": [],
+      "verification_logic": "Repetir uma asserção já usada, enviar uma asserção com origem ou identificador da *relying party* alheios e outra com assinatura inválida, e confirmar a rejeição de todas. Com verificação do utilizador exigida, enviar uma asserção sem ela e confirmar a rejeição. Confirmar que o servidor não recebe nem guarda dados biométricos.",
+      "verification_when": null
+    },
+    {
+      "authority_class": "normative",
+      "confidence_model": "deterministic",
+      "detectable_in": [
+        "logs",
+        "ci_cd"
+      ],
+      "evidence_expectation": "Log da recuperação e notificação enviada. Captura da lista de autenticadores e da revogação. Log das sessões terminadas e da asserção rejeitada depois da revogação.",
+      "evidence_type": "log",
+      "expected_artifact_type_ids": [
+        "ART-log-stream-b67ee06f7e"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-log-stream-b67ee06f7e",
+          "confidence": 0.68,
+          "name": "Log Stream",
+          "shared_salient_tokens": [
+            "log"
+          ]
+        }
+      ],
+      "id": "EP-AUT-013",
+      "maps_to_control_id": "CTRL-identity-identidade-autenticacao-e-sessoes-aplicacionais-c9d3f51e82",
+      "maps_to_control_name": "Identidade, autenticação e sessões aplicacionais",
+      "maps_to_requirement_id": "AUT-013",
+      "requirement_category": "AUT",
+      "requirement_name": "Gestão e recuperação dos factores de autenticação",
+      "responsible_roles": [],
+      "risk_level_hint": "L1+",
+      "source_bundle": "02-requisitos-seguranca",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
+      "supported_signal_ids": [],
+      "verification_logic": "Pedir uma recuperação e confirmar um *token* de uso único e expirável, resposta idêntica para contas inexistentes e notificação ao utilizador. Em L2+, simular a perda do segundo factor e confirmar que o e-mail sozinho não basta; revogar um autenticador e confirmar que as sessões associadas terminam e que ele deixa de autenticar.",
       "verification_when": null
     },
     {
@@ -3788,29 +3919,30 @@
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "logs"
+        "logs",
+        "documentation"
       ],
-      "evidence_expectation": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; PRs não integrados automaticamente sem revisão.",
+      "evidence_expectation": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (*auto-merge*) admitida só para actualizações *patch* ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações *minor* e *major* exigem revisão humana.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
-        "ART-review-checklist-de29054201",
-        "ART-test-report-b11c5dfb8a"
+        "ART-approval-record-6fe32eb803",
+        "ART-release-gate-57ec988cdb"
       ],
       "expected_artifacts": [
         {
-          "artifact_type_id": "ART-review-checklist-de29054201",
-          "confidence": 0.54,
-          "name": "Review Checklist",
+          "artifact_type_id": "ART-approval-record-6fe32eb803",
+          "confidence": 0.68,
+          "name": "Approval Record",
           "shared_salient_tokens": [
-            "revisao"
+            "registo"
           ]
         },
         {
-          "artifact_type_id": "ART-test-report-b11c5dfb8a",
-          "confidence": 0.54,
-          "name": "Test Report",
+          "artifact_type_id": "ART-release-gate-57ec988cdb",
+          "confidence": 0.68,
+          "name": "Release Gate",
           "shared_salient_tokens": [
-            "teste"
+            "gate"
           ]
         }
       ],
@@ -3826,7 +3958,7 @@
       "source_document": "010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; PRs não integrados automaticamente sem revisão.",
+      "verification_logic": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (*auto-merge*) admitida só para actualizações *patch* ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações *minor* e *major* exigem revisão humana.",
       "verification_when": null
     },
     {
@@ -3881,7 +4013,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Evidência rastreável desde o componente identificado no SBOM até à CVE associada e à acção tomada (PR de correcção, actualização de versão ou excepção formalizada com justificação e data de revisão).",
+      "evidence_expectation": "Evidência rastreável desde o componente identificado no SBOM até à CVE associada e à acção tomada (PR de correcção, actualização de versão ou excepção formalizada com justificação e data de revisão); fontes de informação sobre vulnerabilidades definidas (bases públicas, avisos de fornecedores, CSIRT) e revistas a intervalos planeados.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-sbom-ec0b691fce",
@@ -3917,7 +4049,7 @@
       "source_document": "010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Evidência rastreável desde o componente identificado no SBOM até à CVE associada e à acção tomada (PR de correcção, actualização de versão ou excepção formalizada com justificação e data de revisão).",
+      "verification_logic": "Evidência rastreável desde o componente identificado no SBOM até à CVE associada e à acção tomada (PR de correcção, actualização de versão ou excepção formalizada com justificação e data de revisão); fontes de informação sobre vulnerabilidades definidas (bases públicas, avisos de fornecedores, CSIRT) e revistas a intervalos planeados.",
       "verification_when": null
     },
     {
@@ -5384,26 +5516,28 @@
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
-      "detectable_in": [],
-      "evidence_expectation": "Apenas algoritmos aprovados e tamanhos de chave adequados em uso (ex: AES-256, RSA ≥ 2048, curvas elípticas aprovadas); algoritmos fracos ou deprecados (MD5, SHA-1 para integridade, DES) ausentes; lista de primitivas aprovadas documentada.",
-      "evidence_type": "artifact",
+      "detectable_in": [
+        "config"
+      ],
+      "evidence_expectation": "Apenas algoritmos aprovados e tamanhos de chave adequados em uso (ex: AES-256, RSA ≥ 2048, curvas elípticas aprovadas); algoritmos fracos ou deprecados (MD5, SHA-1 para integridade, DES) ausentes; lista de primitivas aprovadas documentada. Inventário das primitivas, bibliotecas e protocolos criptográficos por componente, mantido com o SBOM; a lista de primitivas é revista pelo menos anualmente e sempre que um aviso de criptoanálise a afecte (incluindo a transição pós-quântica). Em L3, os algoritmos podem ser trocados por configuração, sem alterar o código.",
+      "evidence_type": "config",
       "expected_artifact_type_ids": [
-        "ART-approval-record-6fe32eb803",
-        "ART-release-gate-57ec988cdb"
+        "ART-sbom-ec0b691fce",
+        "ART-approval-record-6fe32eb803"
       ],
       "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-sbom-ec0b691fce",
+          "confidence": 0.88,
+          "name": "Sbom",
+          "shared_salient_tokens": [
+            "sbom"
+          ]
+        },
         {
           "artifact_type_id": "ART-approval-record-6fe32eb803",
           "confidence": 0.68,
           "name": "Approval Record",
-          "shared_salient_tokens": [
-            "aprovacao"
-          ]
-        },
-        {
-          "artifact_type_id": "ART-release-gate-57ec988cdb",
-          "confidence": 0.68,
-          "name": "Release Gate",
           "shared_salient_tokens": [
             "aprovacao"
           ]
@@ -5546,27 +5680,28 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Política de rotação definida por tipo de segredo; rotação executada nos prazos definidos; evidência de rotação auditável; ausência de chaves sem data de expiração para material crítico.",
-      "evidence_type": "workflow",
+      "evidence_expectation": "Política de rotação definida por tipo de segredo; rotação executada nos prazos definidos; evidência de rotação auditável; ausência de chaves sem data de expiração para material crítico. Cada chave criptográfica tem ciclo de vida definido (geração, distribuição, armazenamento, cópia de segurança, arquivo, recuperação, revogação e destruição), com regras de utilização por tipo de chave; as chaves retiradas guardam-se só para decifrar dados existentes. Os certificados constam de um inventário com dono, validade e local de guarda da chave, com alerta antes da expiração e renovação automatizada quando possível (Política 18 §6.4).",
+      "evidence_type": "log",
       "expected_artifact_type_ids": [
-        "ART-policy-report-7e52280504",
-        "ART-operational-evidence-f5e852756f"
+        "ART-alert-policy-c55180d8ab",
+        "ART-policy-report-7e52280504"
       ],
       "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-alert-policy-c55180d8ab",
+          "confidence": 0.66,
+          "name": "Alert Policy",
+          "shared_salient_tokens": [
+            "alerta",
+            "politica"
+          ]
+        },
         {
           "artifact_type_id": "ART-policy-report-7e52280504",
           "confidence": 0.64,
           "name": "Policy Report",
           "shared_salient_tokens": [
             "politica"
-          ]
-        },
-        {
-          "artifact_type_id": "ART-operational-evidence-f5e852756f",
-          "confidence": 0.54,
-          "name": "Operational Evidence",
-          "shared_salient_tokens": [
-            "evidencia"
           ]
         }
       ],
@@ -5575,7 +5710,7 @@
       "maps_to_control_name": "Gestão de segredos e identidades operacionais",
       "maps_to_requirement_id": "ENC-007",
       "requirement_category": "ENC",
-      "requirement_name": "Rotação periódica de chaves e segredos",
+      "requirement_name": "Ciclo de vida de chaves, segredos e certificados",
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
@@ -6734,7 +6869,7 @@
         "ci_cd",
         "documentation"
       ],
-      "evidence_expectation": "O acesso de contractors activos a sistemas (repositórios, CI/CD, bases de dados, cloud IAM, VPN) é revisto periodicamente — semestral em L1, trimestral em L2/L3 — validando, por terceiro, que cada acesso permanece necessário ao projeto; acesso excessivo ou obsoleto é removido no próprio dia; a revisão é assinada (Tech Lead + Security Champion), as mudanças ficam em *audit trail* e um relatório consolidado (% mantido / % removido) é entregue. Triggers adicionais: mudança de projeto, incidente.",
+      "evidence_expectation": "O acesso aos sistemas (repositórios, CI/CD, bases de dados, cloud IAM, VPN) é revisto periodicamente: o de contractors activos semestralmente em L1 e trimestralmente em L2/L3; o das identidades internas pelo menos anualmente em L1, semestralmente em L2 e trimestralmente em L3; o das contas privilegiadas e de administração trimestralmente em todos os níveis (cadências internas e das privilegiadas: escolha do Manual). A revisão valida, por identidade, que cada acesso permanece necessário ao projeto; acesso excessivo ou obsoleto é removido no próprio dia; a revisão é assinada (Tech Lead + Security Champion), as mudanças ficam em *audit trail* e um relatório consolidado (% mantido / % removido) é entregue. Triggers adicionais: mudança de projeto, incidente.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-artifact-signature-1d67811ec5",
@@ -6759,18 +6894,156 @@
         }
       ],
       "id": "EP-GOV-014",
-      "maps_to_control_id": "CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af",
-      "maps_to_control_name": "Gestão de identidades, acessos e ownership",
+      "maps_to_control_id": "CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
+      "maps_to_control_name": "Governação de fornecedores e exceções",
       "maps_to_requirement_id": "GOV-014",
       "requirement_category": "GOV",
-      "requirement_name": "Revisão periódica de acesso de terceiros (least privilege)",
+      "requirement_name": "Revisão periódica de acesso aos sistemas de suporte (least privilege)",
       "responsible_roles": [],
       "risk_level_hint": "L1+",
       "source_bundle": "14-governanca-contratacao",
       "source_document": "010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "O acesso de contractors activos a sistemas (repositórios, CI/CD, bases de dados, cloud IAM, VPN) é revisto periodicamente — semestral em L1, trimestral em L2/L3 — validando, por terceiro, que cada acesso permanece necessário ao projeto; acesso excessivo ou obsoleto é removido no próprio dia; a revisão é assinada (Tech Lead + Security Champion), as mudanças ficam em *audit trail* e um relatório consolidado (% mantido / % removido) é entregue. Triggers adicionais: mudança de projeto, incidente.",
+      "verification_logic": "O acesso aos sistemas (repositórios, CI/CD, bases de dados, cloud IAM, VPN) é revisto periodicamente: o de contractors activos semestralmente em L1 e trimestralmente em L2/L3; o das identidades internas pelo menos anualmente em L1, semestralmente em L2 e trimestralmente em L3; o das contas privilegiadas e de administração trimestralmente em todos os níveis (cadências internas e das privilegiadas: escolha do Manual). A revisão valida, por identidade, que cada acesso permanece necessário ao projeto; acesso excessivo ou obsoleto é removido no próprio dia; a revisão é assinada (Tech Lead + Security Champion), as mudanças ficam em *audit trail* e um relatório consolidado (% mantido / % removido) é entregue. Triggers adicionais: mudança de projeto, incidente.",
+      "verification_when": null
+    },
+    {
+      "authority_class": "normative",
+      "confidence_model": "deterministic",
+      "detectable_in": [
+        "ci_cd"
+      ],
+      "evidence_expectation": "Política de divulgação coordenada de vulnerabilidades publicada, com o âmbito dos sistemas abrangidos e um canal de receção de relatos externos (p. ex. security.txt segundo o RFC 9116, ou endereço dedicado); receção acusada e avaliação inicial feita em prazos definidos (escolha do Manual: acusação em 5 dias úteis, avaliação inicial em 15 dias); relatos confirmados tratados como findings, com os SLA da Política 19 §4.3 (TST-003); utilizadores afectados informados da correcção ou da mitigação; divulgação coordenada com o autor do relato.",
+      "evidence_type": "workflow",
+      "expected_artifact_type_ids": [
+        "ART-sca-report-da2c6d2413",
+        "ART-policy-report-7e52280504"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-sca-report-da2c6d2413",
+          "confidence": 0.88,
+          "name": "Sca Report",
+          "shared_salient_tokens": [
+            "security"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-policy-report-7e52280504",
+          "confidence": 0.64,
+          "name": "Policy Report",
+          "shared_salient_tokens": [
+            "politica"
+          ]
+        }
+      ],
+      "id": "EP-GOV-015",
+      "maps_to_control_id": "CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
+      "maps_to_control_name": "Governação de fornecedores e exceções",
+      "maps_to_requirement_id": "GOV-015",
+      "requirement_category": "GOV",
+      "requirement_name": "Divulgação coordenada de vulnerabilidades com canal de receção publicado",
+      "responsible_roles": [],
+      "risk_level_hint": "L1+",
+      "source_bundle": "14-governanca-contratacao",
+      "source_document": "010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md",
+      "source_mode": "explicit",
+      "supported_signal_ids": [],
+      "verification_logic": "Política de divulgação coordenada de vulnerabilidades publicada, com o âmbito dos sistemas abrangidos e um canal de receção de relatos externos (p. ex. security.txt segundo o RFC 9116, ou endereço dedicado); receção acusada e avaliação inicial feita em prazos definidos (escolha do Manual: acusação em 5 dias úteis, avaliação inicial em 15 dias); relatos confirmados tratados como findings, com os SLA da Política 19 §4.3 (TST-003); utilizadores afectados informados da correcção ou da mitigação; divulgação coordenada com o autor do relato.",
+      "verification_when": null
+    },
+    {
+      "authority_class": "normative",
+      "confidence_model": "deterministic",
+      "detectable_in": [
+        "ci_cd",
+        "documentation"
+      ],
+      "evidence_expectation": "Acesso privilegiado e de administração aos sistemas que suportam a aplicação (produção, cloud, CI/CD, bases de dados, consolas de administração) feito com contas dedicadas e individuais, separadas das de uso corrente, com privilégios restritos ao necessário: em L1, contas dedicadas, autenticação multifator e registo das acções; em L2, também acesso concedido por necessidade e limitado no tempo (*just-in-time*), acesso de emergência (*break-glass*) registado e revisto, e consolas de administração restritas a quem administra; em L3, também gestão de acessos privilegiados automatizada (PAM) e registo das sessões privilegiadas. Ligações de prestadores autorizadas e limitadas no tempo.",
+      "evidence_type": "workflow",
+      "expected_artifact_type_ids": [
+        "ART-artifact-provenance-8b1bffca3c",
+        "ART-pipeline-config-f8f2ba893d"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-artifact-provenance-8b1bffca3c",
+          "confidence": 0.62,
+          "name": "Artifact Provenance",
+          "shared_salient_tokens": [
+            "pipeline"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-pipeline-config-f8f2ba893d",
+          "confidence": 0.62,
+          "name": "Pipeline Config",
+          "shared_salient_tokens": [
+            "pipeline"
+          ]
+        }
+      ],
+      "id": "EP-GOV-016",
+      "maps_to_control_id": "CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af",
+      "maps_to_control_name": "Gestão de identidades, acessos e ownership",
+      "maps_to_requirement_id": "GOV-016",
+      "requirement_category": "GOV",
+      "requirement_name": "Contas privilegiadas e de administração dos sistemas de suporte",
+      "responsible_roles": [],
+      "risk_level_hint": "L1+",
+      "source_bundle": "14-governanca-contratacao",
+      "source_document": "010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md",
+      "source_mode": "explicit",
+      "supported_signal_ids": [],
+      "verification_logic": "Acesso privilegiado e de administração aos sistemas que suportam a aplicação (produção, cloud, CI/CD, bases de dados, consolas de administração) feito com contas dedicadas e individuais, separadas das de uso corrente, com privilégios restritos ao necessário: em L1, contas dedicadas, autenticação multifator e registo das acções; em L2, também acesso concedido por necessidade e limitado no tempo (*just-in-time*), acesso de emergência (*break-glass*) registado e revisto, e consolas de administração restritas a quem administra; em L3, também gestão de acessos privilegiados automatizada (PAM) e registo das sessões privilegiadas. Ligações de prestadores autorizadas e limitadas no tempo.",
+      "verification_when": null
+    },
+    {
+      "authority_class": "normative",
+      "confidence_model": "deterministic",
+      "detectable_in": [
+        "ci_cd",
+        "documentation"
+      ],
+      "evidence_expectation": "Cada identidade com acesso aos sistemas da aplicação é única e associada a uma pessoa ou, sendo de sistema ou de máquina, a um responsável; concessão, alteração e retirada de acessos registadas (entrada, mudança de função, saída), com a retirada nos prazos da Política 33 §7.2, também para identidades internas; identidades partilhadas só por necessidade documentada e aprovada, registadas e consideradas no risco; em L2, desprovisionamento a partir do IdP ou do registo de RH; em L3, provisionamento automatizado e reconciliação periódica entre identidades e pessoas.",
+      "evidence_type": "workflow",
+      "expected_artifact_type_ids": [
+        "ART-approval-record-6fe32eb803",
+        "ART-release-gate-57ec988cdb"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-approval-record-6fe32eb803",
+          "confidence": 0.7,
+          "name": "Approval Record",
+          "shared_salient_tokens": [
+            "aprovacao",
+            "registo"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-release-gate-57ec988cdb",
+          "confidence": 0.68,
+          "name": "Release Gate",
+          "shared_salient_tokens": [
+            "aprovacao"
+          ]
+        }
+      ],
+      "id": "EP-GOV-017",
+      "maps_to_control_id": "CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
+      "maps_to_control_name": "Governação de fornecedores e exceções",
+      "maps_to_requirement_id": "GOV-017",
+      "requirement_category": "GOV",
+      "requirement_name": "Ciclo de vida das identidades com acesso aos sistemas",
+      "responsible_roles": [],
+      "risk_level_hint": "L1+",
+      "source_bundle": "14-governanca-contratacao",
+      "source_document": "010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md",
+      "source_mode": "explicit",
+      "supported_signal_ids": [],
+      "verification_logic": "Cada identidade com acesso aos sistemas da aplicação é única e associada a uma pessoa ou, sendo de sistema ou de máquina, a um responsável; concessão, alteração e retirada de acessos registadas (entrada, mudança de função, saída), com a retirada nos prazos da Política 33 §7.2, também para identidades internas; identidades partilhadas só por necessidade documentada e aprovada, registadas e consideradas no risco; em L2, desprovisionamento a partir do IdP ou do registo de RH; em L3, provisionamento automatizado e reconciliação periódica entre identidades e pessoas.",
       "verification_when": null
     },
     {
@@ -9112,25 +9385,26 @@
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "ci_cd",
+        "config"
       ],
-      "evidence_expectation": "Cada campo de dados pessoais recolhido está associado a uma finalidade registada; campos sem finalidade são removidos do fluxo de recolha.",
+      "evidence_expectation": "Cópias de segurança dos dados e da configuração necessários para repor a aplicação, com âmbito e frequência definidos pela criticidade (RPO): em L1, cópias existentes, com acesso controlado e guardadas fora do sistema de origem; em L2, frequência derivada do RPO, pelo menos uma cópia isolada ou imutável e integridade verificada regularmente; em L3, verificação automatizada e cópia num domínio de falha separado. Restauro testado a partir das cópias (escolha do Manual: anual em L1, semestral em L2, trimestral em L3), com tempo e completude registados face ao RTO e ao RPO e falhas corrigidas.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [],
       "expected_artifacts": [],
-      "id": "EP-PRI-001",
-      "maps_to_control_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
-      "maps_to_control_name": "Criptografia aplicacional e protecção de dados",
-      "maps_to_requirement_id": "PRI-001",
-      "requirement_category": "PRI",
-      "requirement_name": "Minimização dos dados pessoais recolhidos",
+      "id": "EP-OPS-016",
+      "maps_to_control_id": "CTRL-monitoring-monitorizacao-e-resposta-operacional-1797f0af70",
+      "maps_to_control_name": "Monitorização e resposta operacional",
+      "maps_to_requirement_id": "OPS-016",
+      "requirement_category": "OPS",
+      "requirement_name": "Cópias de segurança com restauro testado",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
-      "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "risk_level_hint": "L1+",
+      "source_bundle": "12-monitorizacao-operacoes",
+      "source_document": "010-sbd-manual/12-monitorizacao-operacoes/addon/00-catalogo-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Cópias de segurança dos dados e da configuração necessários para repor a aplicação, com âmbito e frequência definidos pela criticidade (RPO): em L1, cópias existentes, com acesso controlado e guardadas fora do sistema de origem; em L2, frequência derivada do RPO, pelo menos uma cópia isolada ou imutável e integridade verificada regularmente; em L3, verificação automatizada e cópia num domínio de falha separado. Restauro testado a partir das cópias (escolha do Manual: anual em L1, semestral em L2, trimestral em L3), com tempo e completude registados face ao RTO e ao RPO e falhas corrigidas.",
       "verification_when": null
     },
     {
@@ -9139,27 +9413,111 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Conjuntos de dados pessoais têm prazo de retenção definido; o apagamento no fim do prazo é executado e verificável por amostragem ou evidência automática.",
+      "evidence_expectation": "RTO e RPO definidos por aplicação a partir da classificação de risco (ou da BIA existente, ver Cap. 01); procedimento de recuperação do sistema documentado, com condições de activação, ordem de recuperação e dependências (incluindo fornecedores); revisto após alterações significativas; em L3, exercitado pelo menos uma vez por ano (escolha do Manual), com o RTO medido.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
-        "ART-operational-evidence-f5e852756f",
-        "ART-validation-evidence-79f6aaf0ec"
+        "ART-sca-report-da2c6d2413"
       ],
       "expected_artifacts": [
         {
-          "artifact_type_id": "ART-operational-evidence-f5e852756f",
+          "artifact_type_id": "ART-sca-report-da2c6d2413",
           "confidence": 0.54,
-          "name": "Operational Evidence",
+          "name": "Sca Report",
           "shared_salient_tokens": [
-            "evidencia"
+            "dependencia"
+          ]
+        }
+      ],
+      "id": "EP-OPS-017",
+      "maps_to_control_id": "CTRL-monitoring-monitorizacao-e-resposta-operacional-1797f0af70",
+      "maps_to_control_name": "Monitorização e resposta operacional",
+      "maps_to_requirement_id": "OPS-017",
+      "requirement_category": "OPS",
+      "requirement_name": "Objectivos e procedimento de recuperação da aplicação",
+      "responsible_roles": [],
+      "risk_level_hint": "L2+",
+      "source_bundle": "12-monitorizacao-operacoes",
+      "source_document": "010-sbd-manual/12-monitorizacao-operacoes/addon/00-catalogo-requisitos.md",
+      "source_mode": "explicit",
+      "supported_signal_ids": [],
+      "verification_logic": "RTO e RPO definidos por aplicação a partir da classificação de risco (ou da BIA existente, ver Cap. 01); procedimento de recuperação do sistema documentado, com condições de activação, ordem de recuperação e dependências (incluindo fornecedores); revisto após alterações significativas; em L3, exercitado pelo menos uma vez por ano (escolha do Manual), com o RTO medido.",
+      "verification_when": null
+    },
+    {
+      "authority_class": "normative",
+      "confidence_model": "deterministic",
+      "detectable_in": [
+        "ci_cd",
+        "documentation"
+      ],
+      "evidence_expectation": "Lista de campos com finalidade associada.",
+      "evidence_type": "workflow",
+      "expected_artifact_type_ids": [
+        "ART-approval-record-6fe32eb803",
+        "ART-finding-register-b39d52b4e7"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-approval-record-6fe32eb803",
+          "confidence": 0.54,
+          "name": "Approval Record",
+          "shared_salient_tokens": [
+            "registo"
           ]
         },
         {
-          "artifact_type_id": "ART-validation-evidence-79f6aaf0ec",
+          "artifact_type_id": "ART-finding-register-b39d52b4e7",
           "confidence": 0.54,
-          "name": "Validation Evidence",
+          "name": "Finding Register",
           "shared_salient_tokens": [
-            "evidencia"
+            "registo"
+          ]
+        }
+      ],
+      "id": "EP-PRI-001",
+      "maps_to_control_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+      "maps_to_control_name": "Criptografia aplicacional e protecção de dados",
+      "maps_to_requirement_id": "PRI-001",
+      "requirement_category": "PRI",
+      "requirement_name": "Minimização dos dados pessoais recolhidos",
+      "responsible_roles": [],
+      "risk_level_hint": "L1+",
+      "source_bundle": "02-requisitos-seguranca",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
+      "supported_signal_ids": [],
+      "verification_logic": "Comparar os campos de dados pessoais recolhidos com o registo de finalidades. Confirmar que não há campos sem finalidade.",
+      "verification_when": null
+    },
+    {
+      "authority_class": "normative",
+      "confidence_model": "deterministic",
+      "detectable_in": [
+        "ci_cd",
+        "config",
+        "documentation"
+      ],
+      "evidence_expectation": "Configuração de retenção. Evidência de apagamento ou anonimização por amostragem.",
+      "evidence_type": "workflow",
+      "expected_artifact_type_ids": [
+        "ART-approval-record-6fe32eb803",
+        "ART-finding-register-b39d52b4e7"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-approval-record-6fe32eb803",
+          "confidence": 0.54,
+          "name": "Approval Record",
+          "shared_salient_tokens": [
+            "registo"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-finding-register-b39d52b4e7",
+          "confidence": 0.54,
+          "name": "Finding Register",
+          "shared_salient_tokens": [
+            "registo"
           ]
         }
       ],
@@ -9170,45 +9528,68 @@
       "requirement_category": "PRI",
       "requirement_name": "Retenção de dados pessoais com prazo e apagamento efectivo",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
-      "verification_when": null
-    },
-    {
-      "authority_class": "normative",
-      "confidence_model": "deterministic",
-      "detectable_in": [],
-      "evidence_expectation": "Existe mecanismo testado para apagar e para exportar os dados pessoais de um titular identificado, sem intervenção manual em base de dados.",
-      "evidence_type": "workflow",
-      "expected_artifact_type_ids": [],
-      "expected_artifacts": [],
-      "id": "EP-PRI-003",
-      "maps_to_control_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
-      "maps_to_control_name": "Criptografia aplicacional e protecção de dados",
-      "maps_to_requirement_id": "PRI-003",
-      "requirement_category": "PRI",
-      "requirement_name": "Capacidade técnica de apagamento e exportação a pedido",
-      "responsible_roles": [],
-      "risk_level_hint": "L2+",
-      "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
-      "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Verificar prazos definidos e amostrar registos acima do prazo, incluindo réplicas e sistemas a jusante. Confirmar o prazo declarado para as cópias de segurança.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "ci_cd",
+        "documentation"
       ],
-      "evidence_expectation": "Inventário associa cada conjunto de dados pessoais à finalidade e ao sistema que o trata; alterações de finalidade são registadas.",
+      "evidence_expectation": "Ficheiro exportado. Registo das execuções. Evidência de propagação.",
       "evidence_type": "workflow",
+      "expected_artifact_type_ids": [
+        "ART-approval-record-6fe32eb803",
+        "ART-finding-register-b39d52b4e7"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-approval-record-6fe32eb803",
+          "confidence": 0.54,
+          "name": "Approval Record",
+          "shared_salient_tokens": [
+            "registo"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-finding-register-b39d52b4e7",
+          "confidence": 0.54,
+          "name": "Finding Register",
+          "shared_salient_tokens": [
+            "registo"
+          ]
+        }
+      ],
+      "id": "EP-PRI-003",
+      "maps_to_control_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+      "maps_to_control_name": "Criptografia aplicacional e protecção de dados",
+      "maps_to_requirement_id": "PRI-003",
+      "requirement_category": "PRI",
+      "requirement_name": "Capacidade técnica de acesso, rectificação, apagamento e exportação a pedido",
+      "responsible_roles": [],
+      "risk_level_hint": "L1+",
+      "source_bundle": "02-requisitos-seguranca",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
+      "supported_signal_ids": [],
+      "verification_logic": "Executar exportação, rectificação e apagamento para um titular de teste. Confirmar formato de leitura automática, propagação a jusante e verificação de identidade em pedidos fora do canal autenticado.",
+      "verification_when": null
+    },
+    {
+      "authority_class": "normative",
+      "confidence_model": "deterministic",
+      "detectable_in": [
+        "documentation"
+      ],
+      "evidence_expectation": "Inventário actualizado com histórico de alterações.",
+      "evidence_type": "document",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
         "ART-dependency-inventory-4ddd43ae4f"
@@ -9236,24 +9617,71 @@
       "maps_to_control_name": "Criptografia aplicacional e protecção de dados",
       "maps_to_requirement_id": "PRI-004",
       "requirement_category": "PRI",
-      "requirement_name": "Registo de finalidade por conjunto de dados pessoais",
+      "requirement_name": "Registo de finalidade e destinatários por conjunto de dados pessoais",
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Rever o inventário. Confirmar finalidade, sistema e destinatários por conjunto de dados, e o registo de alterações.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
+        "logs",
         "documentation"
       ],
-      "evidence_expectation": "Existe um conceito documentado de tratamento de PII em registos (o que se regista, mascarado como, por quanto tempo) e a sua aplicação é verificada.",
-      "evidence_type": "document",
+      "evidence_expectation": "Conceito documentado. Amostras de log conformes.",
+      "evidence_type": "log",
+      "expected_artifact_type_ids": [
+        "ART-log-stream-b67ee06f7e",
+        "ART-approval-record-6fe32eb803"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-log-stream-b67ee06f7e",
+          "confidence": 0.68,
+          "name": "Log Stream",
+          "shared_salient_tokens": [
+            "log"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-approval-record-6fe32eb803",
+          "confidence": 0.54,
+          "name": "Approval Record",
+          "shared_salient_tokens": [
+            "registo"
+          ]
+        }
+      ],
+      "id": "EP-PRI-005",
+      "maps_to_control_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+      "maps_to_control_name": "Criptografia aplicacional e protecção de dados",
+      "maps_to_requirement_id": "PRI-005",
+      "requirement_category": "PRI",
+      "requirement_name": "Conceito documentado e aplicado de PII em registos",
+      "responsible_roles": [],
+      "risk_level_hint": "L2+",
+      "source_bundle": "02-requisitos-seguranca",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
+      "supported_signal_ids": [],
+      "verification_logic": "Rever o conceito de PII em registos e amostrar logs. Nos registos imutáveis, confirmar pseudónimos e chaves por titular.",
+      "verification_when": null
+    },
+    {
+      "authority_class": "normative",
+      "confidence_model": "deterministic",
+      "detectable_in": [
+        "ci_cd",
+        "documentation"
+      ],
+      "evidence_expectation": "Registo de consentimento com versão do texto. Evidência do efeito da retirada.",
+      "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
         "ART-finding-register-b39d52b4e7"
@@ -9276,19 +9704,55 @@
           ]
         }
       ],
-      "id": "EP-PRI-005",
+      "id": "EP-PRI-006",
       "maps_to_control_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
       "maps_to_control_name": "Criptografia aplicacional e protecção de dados",
-      "maps_to_requirement_id": "PRI-005",
+      "maps_to_requirement_id": "PRI-006",
       "requirement_category": "PRI",
-      "requirement_name": "Conceito documentado e aplicado de PII em registos",
+      "requirement_name": "Gestão técnica do consentimento e das preferências de oposição",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Dar e retirar consentimento (ou opor-se) com um titular de teste. Confirmar registo auditável, esforço equivalente, efeito nos tratamentos dependentes e persistência após sincronização.",
+      "verification_when": null
+    },
+    {
+      "authority_class": "normative",
+      "confidence_model": "deterministic",
+      "detectable_in": [
+        "ci_cd"
+      ],
+      "evidence_expectation": "Captura ou teste automatizado das definições por defeito.",
+      "evidence_type": "workflow",
+      "expected_artifact_type_ids": [
+        "ART-test-report-b11c5dfb8a"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-test-report-b11c5dfb8a",
+          "confidence": 0.54,
+          "name": "Test Report",
+          "shared_salient_tokens": [
+            "teste"
+          ]
+        }
+      ],
+      "id": "EP-PRI-007",
+      "maps_to_control_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+      "maps_to_control_name": "Criptografia aplicacional e protecção de dados",
+      "maps_to_requirement_id": "PRI-007",
+      "requirement_category": "PRI",
+      "requirement_name": "Privacidade por defeito nas definições voltadas ao utilizador",
+      "responsible_roles": [],
+      "risk_level_hint": "L1+",
+      "source_bundle": "02-requisitos-seguranca",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
+      "supported_signal_ids": [],
+      "verification_logic": "Criar uma conta nova e verificar as definições iniciais de partilha, visibilidade e tratamento opcional.",
       "verification_when": null
     },
     {
@@ -10117,10 +10581,11 @@
         "ci_cd",
         "documentation"
       ],
-      "evidence_expectation": "O processo utiliza uma metodologia estruturada — STRIDE como baseline; LINDDUN em aplicações com fluxos de dados pessoais ou contexto de privacidade; PASTA ou equivalente para contextos de alto risco; a metodologia escolhida é declarada no artefacto, aplicada de forma consistente e cobre no mínimo os elementos críticos identificados nos DFDs.",
+      "evidence_expectation": "Em L1, quando a aplicação trata dados pessoais, exige-se só a vertente LINDDUN em forma leve: as sete categorias percorridas sobre os fluxos de dados pessoais, com as ameaças ligadas aos requisitos PRI-*. Em L2 e L3, o processo utiliza uma metodologia estruturada — STRIDE como baseline; LINDDUN em aplicações com fluxos de dados pessoais ou contexto de privacidade; PASTA ou equivalente para contextos de alto risco; a metodologia escolhida é declarada no artefacto, aplicada de forma consistente e cobre no mínimo os elementos críticos identificados nos DFDs.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
-        "ART-risk-acceptance-record-ebea5da638"
+        "ART-risk-acceptance-record-ebea5da638",
+        "ART-threat-model-3a09510d13"
       ],
       "expected_artifacts": [
         {
@@ -10129,6 +10594,14 @@
           "name": "Risk Acceptance Record",
           "shared_salient_tokens": [
             "risco"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-threat-model-3a09510d13",
+          "confidence": 0.54,
+          "name": "Threat Model",
+          "shared_salient_tokens": [
+            "ameaca"
           ]
         }
       ],
@@ -10139,12 +10612,12 @@
       "requirement_category": "THR",
       "requirement_name": "Metodologia estruturada aplicada com cobertura mínima garantida",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "03-threat-modeling",
       "source_document": "010-sbd-manual/03-threat-modeling/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "O processo utiliza uma metodologia estruturada — STRIDE como baseline; LINDDUN em aplicações com fluxos de dados pessoais ou contexto de privacidade; PASTA ou equivalente para contextos de alto risco; a metodologia escolhida é declarada no artefacto, aplicada de forma consistente e cobre no mínimo os elementos críticos identificados nos DFDs.",
+      "verification_logic": "Em L1, quando a aplicação trata dados pessoais, exige-se só a vertente LINDDUN em forma leve: as sete categorias percorridas sobre os fluxos de dados pessoais, com as ameaças ligadas aos requisitos PRI-*. Em L2 e L3, o processo utiliza uma metodologia estruturada — STRIDE como baseline; LINDDUN em aplicações com fluxos de dados pessoais ou contexto de privacidade; PASTA ou equivalente para contextos de alto risco; a metodologia escolhida é declarada no artefacto, aplicada de forma consistente e cobre no mínimo os elementos críticos identificados nos DFDs.",
       "verification_when": null
     },
     {
@@ -10248,7 +10721,7 @@
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-threat-model-3a09510d13",
-        "ART-incident-metrics-946f5d7447"
+        "ART-container-image-51e2624252"
       ],
       "expected_artifacts": [
         {
@@ -10261,11 +10734,11 @@
           ]
         },
         {
-          "artifact_type_id": "ART-incident-metrics-946f5d7447",
+          "artifact_type_id": "ART-container-image-51e2624252",
           "confidence": 0.54,
-          "name": "Incident Metrics",
+          "name": "Container Image",
           "shared_salient_tokens": [
-            "incidente"
+            "release"
           ]
         }
       ],
@@ -10338,13 +10811,21 @@
         "logs",
         "ci_cd"
       ],
-      "evidence_expectation": "Sistemas que integram componentes de inteligência artificial ou machine learning (modelos preditivos, LLMs em interface conversacional, sistemas de RAG, agentes autónomos com tool invocation) têm threat model estendido que cobre ameaças adversariais específicas — model poisoning, prompt injection directa e indirecta, training data poisoning, model theft, evasion attacks, AI supply chain compromise — referenciadas a catálogos estabelecidos (MITRE ATLAS, NIST AI 100-2 e2025); o modelo identifica trust boundaries adicionais para training data, model artifacts, inference endpoints e tool invocations; STRIDE ou LINDDUN são complementados (não substituídos) com framing AI/ML conforme aplicável.",
+      "evidence_expectation": "Sistemas que integram componentes de inteligência artificial ou machine learning (modelos preditivos, LLMs em interface conversacional, sistemas de RAG, agentes autónomos com tool invocation) têm threat model estendido que cobre ameaças adversariais específicas — model poisoning, prompt injection directa e indirecta, training data poisoning, model theft, evasion attacks, AI supply chain compromise — referenciadas a catálogos estabelecidos (MITRE ATLAS, NIST AI 100-2 e2025); o modelo identifica trust boundaries adicionais para training data, model artifacts, inference endpoints e tool invocations; STRIDE ou LINDDUN são complementados (não substituídos) com framing AI/ML conforme aplicável. Em sistemas que geram ou manipulam imagem, vídeo ou áudio realistas, o modelo cobre também a utilização indevida razoavelmente previsível do conteúdo gerado (imagens íntimas não consentidas, material de abuso sexual de crianças, falsificações profundas de pessoas reais), e as salvaguardas são avaliadas com *red-team* e testes de segurança de conteúdo antes de cada versão.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
-        "ART-threat-model-3a09510d13",
-        "ART-data-flow-diagram-5cb5415fa5"
+        "ART-container-image-51e2624252",
+        "ART-threat-model-3a09510d13"
       ],
       "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-container-image-51e2624252",
+          "confidence": 0.64,
+          "name": "Container Image",
+          "shared_salient_tokens": [
+            "imagem"
+          ]
+        },
         {
           "artifact_type_id": "ART-threat-model-3a09510d13",
           "confidence": 0.56,
@@ -10352,14 +10833,6 @@
           "shared_salient_tokens": [
             "model",
             "threat"
-          ]
-        },
-        {
-          "artifact_type_id": "ART-data-flow-diagram-5cb5415fa5",
-          "confidence": 0.54,
-          "name": "Data Flow Diagram",
-          "shared_salient_tokens": [
-            "data"
           ]
         }
       ],
@@ -10375,7 +10848,7 @@
       "source_document": "010-sbd-manual/03-threat-modeling/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Sistemas que integram componentes de inteligência artificial ou machine learning (modelos preditivos, LLMs em interface conversacional, sistemas de RAG, agentes autónomos com tool invocation) têm threat model estendido que cobre ameaças adversariais específicas — model poisoning, prompt injection directa e indirecta, training data poisoning, model theft, evasion attacks, AI supply chain compromise — referenciadas a catálogos estabelecidos (MITRE ATLAS, NIST AI 100-2 e2025); o modelo identifica trust boundaries adicionais para training data, model artifacts, inference endpoints e tool invocations; STRIDE ou LINDDUN são complementados (não substituídos) com framing AI/ML conforme aplicável.",
+      "verification_logic": "Sistemas que integram componentes de inteligência artificial ou machine learning (modelos preditivos, LLMs em interface conversacional, sistemas de RAG, agentes autónomos com tool invocation) têm threat model estendido que cobre ameaças adversariais específicas — model poisoning, prompt injection directa e indirecta, training data poisoning, model theft, evasion attacks, AI supply chain compromise — referenciadas a catálogos estabelecidos (MITRE ATLAS, NIST AI 100-2 e2025); o modelo identifica trust boundaries adicionais para training data, model artifacts, inference endpoints e tool invocations; STRIDE ou LINDDUN são complementados (não substituídos) com framing AI/ML conforme aplicável. Em sistemas que geram ou manipulam imagem, vídeo ou áudio realistas, o modelo cobre também a utilização indevida razoavelmente previsível do conteúdo gerado (imagens íntimas não consentidas, material de abuso sexual de crianças, falsificações profundas de pessoas reais), e as salvaguardas são avaliadas com *red-team* e testes de segurança de conteúdo antes de cada versão.",
       "verification_when": null
     },
     {

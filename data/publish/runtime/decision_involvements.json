@@ -1,6 +1,6 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "count": 208,
+  "count": 210,
   "entity_type": "DecisionInvolvement",
   "items": [
     {
@@ -113,7 +113,7 @@
     },
     {
       "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:90",
-      "anchor_text": "| L3 | Sim | Classificação formal, **validada e aprovada por AppSec Engineer + GRC/Compliance** |",
+      "anchor_text": "| L3 | Sim | Classificação formal, **validada por AppSec Engineer + GRC/Compliance e aprovada pelo CISO ou equivalente** |",
       "applicable_levels": {
         "L1": false,
         "L2": false,
@@ -129,7 +129,23 @@
     },
     {
       "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:90",
-      "anchor_text": "| L3 | Sim | Classificação formal, **validada e aprovada por AppSec Engineer + GRC/Compliance** |",
+      "anchor_text": "| L3 | Sim | Classificação formal, **validada por AppSec Engineer + GRC/Compliance e aprovada pelo CISO ou equivalente** |",
+      "applicable_levels": {
+        "L1": false,
+        "L2": false,
+        "L3": true
+      },
+      "bundle_id": "01-classificacao-aplicacoes",
+      "involvement_id": "DI-01-0090-gestao-executiva",
+      "kind": "approves",
+      "refs": [],
+      "role_canonical": true,
+      "role_id": "gestao-executiva",
+      "source_mode": "derived"
+    },
+    {
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:90",
+      "anchor_text": "| L3 | Sim | Classificação formal, **validada por AppSec Engineer + GRC/Compliance e aprovada pelo CISO ou equivalente** |",
       "applicable_levels": {
         "L1": false,
         "L2": false,
@@ -312,7 +328,7 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:432",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:441",
       "anchor_text": "- [ ] **Em L3: aprovação adicional por Gestão Executiva/CISO antes de renovação**",
       "applicable_levels": {
         "L1": false,
@@ -320,7 +336,7 @@
         "L3": true
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0432-gestao-executiva",
+      "involvement_id": "DI-01-0441-gestao-executiva",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -328,11 +344,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:433",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:442",
       "anchor_text": "- [ ] **Se biz impact relevante: Product Owner notificado e de acordo**",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0433-product-owner",
+      "involvement_id": "DI-01-0442-product-owner",
       "kind": "consulted",
       "refs": [],
       "role_canonical": true,
@@ -340,7 +356,7 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:447",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:456",
       "anchor_text": "| L3 | Política 05 §7 (30 dias; High 14 dias) | Na expiração | **Obrigatório + Gestão Executiva** |",
       "applicable_levels": {
         "L1": false,
@@ -348,7 +364,7 @@
         "L3": true
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0447-gestao-executiva",
+      "involvement_id": "DI-01-0456-gestao-executiva",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -356,11 +372,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:452",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:461",
       "anchor_text": "| Governação + Segurança | Decisão de aceitar risco; alerta 15d antes expiração | **GRC/Compliance (cria, registra) + AppSec Engineer (revalida, aprova) + Gestão Executiva/CISO (aprova L3) + Product Owner (notificado se impacto negócio)** |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0452-appsec-engineer",
+      "involvement_id": "DI-01-0461-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -368,7 +384,7 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:452",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:461",
       "anchor_text": "| Governação + Segurança | Decisão de aceitar risco; alerta 15d antes expiração | **GRC/Compliance (cria, registra) + AppSec Engineer (revalida, aprova) + Gestão Executiva/CISO (aprova L3) + Product Owner (notificado se impacto negócio)** |",
       "applicable_levels": {
         "L1": false,
@@ -376,7 +392,7 @@
         "L3": true
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0452-gestao-executiva",
+      "involvement_id": "DI-01-0461-gestao-executiva",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -384,11 +400,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:452",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:461",
       "anchor_text": "| Governação + Segurança | Decisão de aceitar risco; alerta 15d antes expiração | **GRC/Compliance (cria, registra) + AppSec Engineer (revalida, aprova) + Gestão Executiva/CISO (aprova L3) + Product Owner (notificado se impacto negócio)** |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0452-product-owner",
+      "involvement_id": "DI-01-0461-product-owner",
       "kind": "consulted",
       "refs": [],
       "role_canonical": true,
@@ -396,11 +412,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:484",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:493",
       "anchor_text": "- [ ] **AppSec Engineer aprova antes do deploy**",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0484-appsec-engineer",
+      "involvement_id": "DI-01-0493-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -408,11 +424,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:504",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:513",
       "anchor_text": "| Construção + Entrega | Criação/atualização de artefacto | **DevOps/SRE (proprietário, implementa controlos) + Arquitetos (valida alinhamento) + AppSec Engineer (aprova)** | Approval antes de deploy: 2 dias úteis |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0504-appsec-engineer",
+      "involvement_id": "DI-01-0513-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -420,11 +436,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:561",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:570",
       "anchor_text": "| Governação + Reporting | Fim de período (mensal/trimestral) | **GRC/Compliance (coleta dados, consolida, redige) + AppSec Engineer (valida métricas técnicas) + Gestão Executiva/CISO (aprova distribuição)** | Reporte: 10 dias úteis após fi",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0561-gestao-executiva",
+      "involvement_id": "DI-01-0570-gestao-executiva",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -432,11 +448,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:615",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:624",
       "anchor_text": "| Governação + Conformidade | Kick-off (criação políticas), anualmente (revisão) | **Gestão Executiva/CISO (assina, aprova) + GRC/Compliance (redige, distribui, treina) + AppSec Engineer (input técnico) + Auditores Internos (valida conformi",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0615-gestao-executiva",
+      "involvement_id": "DI-01-0624-gestao-executiva",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -444,11 +460,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:659",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:668",
       "anchor_text": "| Classificação / Design | Após classificação inicial ou quando se introduz automação/assistência com impacto nos atributos | AppSec Engineer + Arquitetos de Software | Antes da aprovação de arquitetura |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0659-appsec-engineer",
+      "involvement_id": "DI-01-0668-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -456,11 +472,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:659",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:668",
       "anchor_text": "| Classificação / Design | Após classificação inicial ou quando se introduz automação/assistência com impacto nos atributos | AppSec Engineer + Arquitetos de Software | Antes da aprovação de arquitetura |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0659-arquitetos-software",
+      "involvement_id": "DI-01-0668-arquitetos-software",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -468,7 +484,7 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:761",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:770",
       "anchor_text": "- [ ] Aprovação registada pela autoridade proporcional ao nível: L1 Tech Lead, L2 AppSec Engineer, L3 CISO — datada e atribuída ao responsável",
       "applicable_levels": {
         "L1": false,
@@ -476,7 +492,7 @@
         "L3": true
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0761-appsec-engineer",
+      "involvement_id": "DI-01-0770-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -484,7 +500,7 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:761",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:770",
       "anchor_text": "- [ ] Aprovação registada pela autoridade proporcional ao nível: L1 Tech Lead, L2 AppSec Engineer, L3 CISO — datada e atribuída ao responsável",
       "applicable_levels": {
         "L1": true,
@@ -492,7 +508,7 @@
         "L3": true
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0761-gestao-executiva",
+      "involvement_id": "DI-01-0770-gestao-executiva",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -500,7 +516,7 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:761",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:770",
       "anchor_text": "- [ ] Aprovação registada pela autoridade proporcional ao nível: L1 Tech Lead, L2 AppSec Engineer, L3 CISO — datada e atribuída ao responsável",
       "applicable_levels": {
         "L1": false,
@@ -508,7 +524,7 @@
         "L3": false
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0761-tech-lead",
+      "involvement_id": "DI-01-0770-tech-lead",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -516,11 +532,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:772",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:781",
       "anchor_text": "| Entrada no inventário; aprovação por Tech Lead | Inventário com audit trail; aprovação por AppSec Engineer | Inventário com rastreamento granular; aprovação por CISO/equivalente |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0772-appsec-engineer",
+      "involvement_id": "DI-01-0781-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -528,11 +544,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:772",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:781",
       "anchor_text": "| Entrada no inventário; aprovação por Tech Lead | Inventário com audit trail; aprovação por AppSec Engineer | Inventário com rastreamento granular; aprovação por CISO/equivalente |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0772-gestao-executiva",
+      "involvement_id": "DI-01-0781-gestao-executiva",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -540,11 +556,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:772",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:781",
       "anchor_text": "| Entrada no inventário; aprovação por Tech Lead | Inventário com audit trail; aprovação por AppSec Engineer | Inventário com rastreamento granular; aprovação por CISO/equivalente |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0772-tech-lead",
+      "involvement_id": "DI-01-0781-tech-lead",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -552,7 +568,7 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:800",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:809",
       "anchor_text": "| Gate 1 · Requisitos & Risco (Cap 01) | QA + AppSec Engineer | ✓ Classificação de risco atribuída (L1/L2/L3)<br/>✓ Matriz de controlos aplicáveis extraída<br/>✓ Ameaças esperadas mapeadas (STRIDE, MITRE ATT&CK)<br/>✓ Nenhuma exceção de ris",
       "applicable_levels": {
         "L1": true,
@@ -560,7 +576,7 @@
         "L3": true
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0800-appsec-engineer",
+      "involvement_id": "DI-01-0809-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -568,7 +584,7 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:800",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:809",
       "anchor_text": "| Gate 1 · Requisitos & Risco (Cap 01) | QA + AppSec Engineer | ✓ Classificação de risco atribuída (L1/L2/L3)<br/>✓ Matriz de controlos aplicáveis extraída<br/>✓ Ameaças esperadas mapeadas (STRIDE, MITRE ATT&CK)<br/>✓ Nenhuma exceção de ris",
       "applicable_levels": {
         "L1": true,
@@ -576,7 +592,7 @@
         "L3": true
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0800-qa",
+      "involvement_id": "DI-01-0809-qa",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -584,11 +600,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:801",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:810",
       "anchor_text": "| Gate 2 · Requisitos de Segurança (Cap 02) | AppSec Engineer | ✓ Requisitos funcionalidade + segurança completos<br/>✓ Gestão de exceções: todas as exceções têm aprovação + SLA<br/>✓ Rastreamento requisito ↔ teste ↔ evidência completo | Re",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0801-appsec-engineer",
+      "involvement_id": "DI-01-0810-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -596,7 +612,7 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:804",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:813",
       "anchor_text": "| Gate 5 · Infraestrutura & Containers (Cap 08/09) | DevOps + Arquitetos | ✓ IaC versionado, aprovado, testado (Terraform, Helm, CloudFormation)<br/>✓ Imagens container: base segura, SBOM, scanning, assinadas<br/>✓ Policies de runtime (OPA/",
       "applicable_levels": {
         "L1": false,
@@ -604,7 +620,7 @@
         "L3": true
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0804-arquitetos-software",
+      "involvement_id": "DI-01-0813-arquitetos-software",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -612,7 +628,7 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:804",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:813",
       "anchor_text": "| Gate 5 · Infraestrutura & Containers (Cap 08/09) | DevOps + Arquitetos | ✓ IaC versionado, aprovado, testado (Terraform, Helm, CloudFormation)<br/>✓ Imagens container: base segura, SBOM, scanning, assinadas<br/>✓ Policies de runtime (OPA/",
       "applicable_levels": {
         "L1": false,
@@ -620,7 +636,7 @@
         "L3": true
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0804-devops-sre",
+      "involvement_id": "DI-01-0813-devops-sre",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -628,11 +644,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:805",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:814",
       "anchor_text": "| Gate 6 · Deploy & Monitorização (Cap 11/12) | DevOps + AppSec Engineer + SRE | ✓ Apenas artefactos assinados são promovidos<br/>✓ Ambiente staging validado (testes + aprovações concluídas)<br/>✓ Monitorização + alertas ativados pré-deploy",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0805-appsec-engineer",
+      "involvement_id": "DI-01-0814-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -640,11 +656,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:805",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:814",
       "anchor_text": "| Gate 6 · Deploy & Monitorização (Cap 11/12) | DevOps + AppSec Engineer + SRE | ✓ Apenas artefactos assinados são promovidos<br/>✓ Ambiente staging validado (testes + aprovações concluídas)<br/>✓ Monitorização + alertas ativados pré-deploy",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0805-devops-sre",
+      "involvement_id": "DI-01-0814-devops-sre",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -652,11 +668,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:821",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:830",
       "anchor_text": "| Planeamento | `matriz-controlos.md` | Developer / Scrum Master / Team Lead | Backlog / wiki | requisitos referenciados (Cap. 02); aprovado AppSec |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0821-appsec-engineer",
+      "involvement_id": "DI-01-0830-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -664,11 +680,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:821",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:830",
       "anchor_text": "| Planeamento | `matriz-controlos.md` | Developer / Scrum Master / Team Lead | Backlog / wiki | requisitos referenciados (Cap. 02); aprovado AppSec |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0821-developer",
+      "involvement_id": "DI-01-0830-developer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -676,11 +692,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:821",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:830",
       "anchor_text": "| Planeamento | `matriz-controlos.md` | Developer / Scrum Master / Team Lead | Backlog / wiki | requisitos referenciados (Cap. 02); aprovado AppSec |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0821-scrum-master",
+      "involvement_id": "DI-01-0830-scrum-master",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -688,7 +704,7 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:823",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:832",
       "anchor_text": "| Release | `checklist-go-live.md` | QA | Pipeline CI/CD | Aprovação formal AppSec Engineer + Gestão (L3) |",
       "applicable_levels": {
         "L1": false,
@@ -696,7 +712,7 @@
         "L3": true
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0823-appsec-engineer",
+      "involvement_id": "DI-01-0832-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -704,7 +720,7 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:823",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:832",
       "anchor_text": "| Release | `checklist-go-live.md` | QA | Pipeline CI/CD | Aprovação formal AppSec Engineer + Gestão (L3) |",
       "applicable_levels": {
         "L1": false,
@@ -712,7 +728,7 @@
         "L3": true
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0823-qa",
+      "involvement_id": "DI-01-0832-qa",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -720,11 +736,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:824",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:833",
       "anchor_text": "| Operação | `risco-residual.md` | GRC/Compliance | Ferramenta GRC / repo | Owner + TTL + critérios encerramento; aprovação |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0824-grc-compliance",
+      "involvement_id": "DI-01-0833-grc-compliance",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -732,11 +748,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:827",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:836",
       "anchor_text": "| Artefactos | `artefactos-tecnicos.md` | DevOps/SRE + Arquitetos | Repo `platform/docs` | Classificação por artefacto, rastreamento REQ, aprovação AppSec |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0827-appsec-engineer",
+      "involvement_id": "DI-01-0836-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -744,11 +760,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:827",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:836",
       "anchor_text": "| Artefactos | `artefactos-tecnicos.md` | DevOps/SRE + Arquitetos | Repo `platform/docs` | Classificação por artefacto, rastreamento REQ, aprovação AppSec |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0827-arquitetos-software",
+      "involvement_id": "DI-01-0836-arquitetos-software",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -756,11 +772,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:827",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:836",
       "anchor_text": "| Artefactos | `artefactos-tecnicos.md` | DevOps/SRE + Arquitetos | Repo `platform/docs` | Classificação por artefacto, rastreamento REQ, aprovação AppSec |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0827-devops-sre",
+      "involvement_id": "DI-01-0836-devops-sre",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -768,11 +784,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:829",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:838",
       "anchor_text": "| Governação | `politicas-organizacionais.md` (4 políticas) | GRC/Compliance + AppSec | Docs / Wiki / Política | Aprovação Gestão Executiva, treinamento + attestation, auditoria |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0829-appsec-engineer",
+      "involvement_id": "DI-01-0838-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -780,11 +796,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:829",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:838",
       "anchor_text": "| Governação | `politicas-organizacionais.md` (4 políticas) | GRC/Compliance + AppSec | Docs / Wiki / Política | Aprovação Gestão Executiva, treinamento + attestation, auditoria |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0829-gestao-executiva",
+      "involvement_id": "DI-01-0838-gestao-executiva",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -792,11 +808,11 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:829",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:838",
       "anchor_text": "| Governação | `politicas-organizacionais.md` (4 políticas) | GRC/Compliance + AppSec | Docs / Wiki / Política | Aprovação Gestão Executiva, treinamento + attestation, auditoria |",
       "applicable_levels": null,
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0829-grc-compliance",
+      "involvement_id": "DI-01-0838-grc-compliance",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -804,15 +820,15 @@
       "source_mode": "derived"
     },
     {
-      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:845",
-      "anchor_text": "| US-05 - Validação go-live | (Rec.) | ✔ | ✔ | Aprovação AppSec + Gestão em L3 |",
+      "anchor": "01-classificacao-aplicacoes/aplicacao-lifecycle.md:854",
+      "anchor_text": "| US-05 - Validação go-live | ✔ | ✔ | ✔ | Aprovação AppSec + Gestão em L3 |",
       "applicable_levels": {
         "L1": false,
         "L2": false,
         "L3": true
       },
       "bundle_id": "01-classificacao-aplicacoes",
-      "involvement_id": "DI-01-0845-appsec-engineer",
+      "involvement_id": "DI-01-0854-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
@@ -1659,7 +1675,7 @@
     },
     {
       "anchor": "06-desenvolvimento-seguro/aplicacao-lifecycle.md:755",
-      "anchor_text": "| Proveniência sinalizada; SAST com baseline básica | Proveniência identificada + revisão humana para origem não interna; baseline aprovada por AppSec + thresholds por perfil | + *policy-as-code* do gate, auditoria periódica da baseline e d",
+      "anchor_text": "| Proveniência sinalizada; SAST com baseline aprovada por AppSec e bloqueio High/Critical | Proveniência identificada + revisão humana para origem não interna; baseline aprovada por AppSec + thresholds por perfil | + *policy-as-code* do gat",
       "applicable_levels": null,
       "bundle_id": "06-desenvolvimento-seguro",
       "involvement_id": "DI-06-0755-appsec-engineer",
@@ -2671,6 +2687,18 @@
       "refs": [],
       "role_canonical": true,
       "role_id": "security-champion",
+      "source_mode": "derived"
+    },
+    {
+      "anchor": "13-formacao-onboarding/aplicacao-lifecycle.md:715",
+      "anchor_text": "| Remediação definida (reformação + nova tentativa) + acesso técnico bloqueado até aprovação | Plano de remediação documentado + bloqueio de acesso | Plano formal + limite de tentativas + escalonamento a AppSec e auditoria |",
+      "applicable_levels": null,
+      "bundle_id": "13-formacao-onboarding",
+      "involvement_id": "DI-13-0715-appsec-engineer",
+      "kind": "approves",
+      "refs": [],
+      "role_canonical": true,
+      "role_id": "appsec-engineer",
       "source_mode": "derived"
     },
     {

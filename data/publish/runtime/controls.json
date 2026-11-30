@@ -454,7 +454,7 @@
       "applicable_levels_provenance": {
         "min_link_confidence": 0.8,
         "mode": "derived",
-        "n_links": 21,
+        "n_links": 23,
         "source_requirement_ids": [
           "API-005",
           "ENC-001",
@@ -476,6 +476,8 @@
           "PRI-003",
           "PRI-004",
           "PRI-005",
+          "PRI-006",
+          "PRI-007",
           "SES-004"
         ],
         "via": "requirement_control_links"
@@ -570,13 +572,14 @@
       "applicable_levels_provenance": {
         "min_link_confidence": 0.87,
         "mode": "derived",
-        "n_links": 11,
+        "n_links": 12,
         "source_requirement_ids": [
           "ARC-001",
           "ARC-002",
           "ARC-003",
           "ARC-004",
           "ARC-005",
+          "ARC-006",
           "ARC-007",
           "ARC-009",
           "ARC-010",
@@ -1080,9 +1083,9 @@
         "L3": true
       },
       "applicable_levels_provenance": {
-        "min_link_confidence": 0.87,
+        "min_link_confidence": 0.84,
         "mode": "derived",
-        "n_links": 9,
+        "n_links": 12,
         "source_requirement_ids": [
           "GOV-003",
           "GOV-004",
@@ -1092,6 +1095,9 @@
           "GOV-009",
           "GOV-010",
           "GOV-013",
+          "GOV-014",
+          "GOV-015",
+          "GOV-017",
           "INT-008"
         ],
         "via": "requirement_control_links"
@@ -1315,7 +1321,7 @@
       ],
       "anchor_kind": "practice",
       "applicable_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },
@@ -1448,7 +1454,7 @@
           "CFG-004",
           "DST-001",
           "DST-005",
-          "GOV-014"
+          "GOV-016"
         ],
         "via": "requirement_control_links"
       },
@@ -1546,7 +1552,7 @@
       "applicable_levels_provenance": {
         "min_link_confidence": 0.8,
         "mode": "derived",
-        "n_links": 32,
+        "n_links": 35,
         "source_requirement_ids": [
           "ACC-001",
           "ACC-002",
@@ -1570,6 +1576,9 @@
           "AUT-008",
           "AUT-009",
           "AUT-010",
+          "AUT-011",
+          "AUT-012",
+          "AUT-013",
           "ENC-004",
           "INT-002",
           "SES-001",
@@ -1958,11 +1967,10 @@
       "applicable_levels_provenance": {
         "min_link_confidence": 0.8,
         "mode": "derived",
-        "n_links": 8,
+        "n_links": 7,
         "source_requirement_ids": [
           "API-002",
           "ARC-001",
-          "ARC-006",
           "ARC-008",
           "ARC-011",
           "ARC-013",
@@ -2051,7 +2059,7 @@
       "applicable_levels_provenance": {
         "min_link_confidence": 0.8,
         "mode": "derived",
-        "n_links": 34,
+        "n_links": 36,
         "source_requirement_ids": [
           "API-004",
           "API-007",
@@ -2086,6 +2094,8 @@
           "OPS-013",
           "OPS-014",
           "OPS-015",
+          "OPS-016",
+          "OPS-017",
           "PRI-005"
         ],
         "via": "requirement_control_links"

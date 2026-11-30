@@ -1,9 +1,9 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
   "assertion_notes": "v2.7 (Q1 — «posse» não existe na fonte e a palavra sai do vocabulário servido): defining_chapter_ids afirma produced_or_operated_by (as práticas autoradas do capítulo produzem/operam o artefacto; 45/45, 35 com >1 — a multiplicidade é facto) e NÃO afirma exclusividade, casa única, nem exigência; evidence_chapter_ids afirma required_as_evidence_by e NÃO afirma produção; nenhuma das duas afirma prioridade entre capítulos nem implicação entre produção e exigência (Jaccard 0,36). O nome defining_chapter_ids mantém-se por aditividade — nos CONTROLOS «defining» é possessivo legítimo (17/20 com um único capítulo definidor no template); nos artefactos era nome herdado, corrigido por documentação, não por rename.",
-  "chapter_relation_count": 469,
+  "chapter_relation_count": 470,
   "count": 45,
-  "count_semantics": "`count` = distinct ArtifactRequirement records (45); `chapter_ids` rows form the chapter<->artifact relation (469 rows) — sum them for relation edges, never for totals.",
+  "count_semantics": "`count` = distinct ArtifactRequirement records (45); `chapter_ids` rows form the chapter<->artifact relation (470 rows) — sum them for relation edges, never for totals.",
   "distinct_count": 45,
   "entity_type": "ArtifactRequirement",
   "evidence_chapter_coverage": {
@@ -685,7 +685,8 @@
         "10-testes-seguranca",
         "11-deploy-seguro",
         "12-monitorizacao-operacoes",
-        "13-formacao-onboarding"
+        "13-formacao-onboarding",
+        "14-governanca-contratacao"
       ],
       "mandatory": true,
       "required_for_levels": {
@@ -1030,6 +1031,7 @@
         "00-fundamentos",
         "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
+        "03-threat-modeling",
         "04-arquitetura-segura",
         "05-dependencias-sbom-sca",
         "07-cicd-seguro",
@@ -1045,6 +1047,7 @@
         "00-fundamentos",
         "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
+        "03-threat-modeling",
         "04-arquitetura-segura",
         "05-dependencias-sbom-sca",
         "07-cicd-seguro",
@@ -1071,6 +1074,7 @@
       ],
       "evidence_chapter_ids": [
         "02-requisitos-seguranca",
+        "03-threat-modeling",
         "07-cicd-seguro",
         "08-iac-infraestrutura",
         "09-containers-imagens",
@@ -1962,7 +1966,6 @@
       "evidence_chapter_ids": [
         "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
-        "03-threat-modeling",
         "12-monitorizacao-operacoes"
       ],
       "mandatory": true,
@@ -2367,7 +2370,8 @@
         "08-iac-infraestrutura",
         "10-testes-seguranca",
         "12-monitorizacao-operacoes",
-        "13-formacao-onboarding"
+        "13-formacao-onboarding",
+        "14-governanca-contratacao"
       ],
       "mandatory": true,
       "required_for_levels": {
@@ -2893,7 +2897,6 @@
         "02-requisitos-seguranca",
         "03-threat-modeling",
         "04-arquitetura-segura",
-        "05-dependencias-sbom-sca",
         "06-desenvolvimento-seguro",
         "14-governanca-contratacao"
       ],
@@ -3012,7 +3015,7 @@
       ],
       "mandatory": true,
       "required_for_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },
@@ -3503,7 +3506,9 @@
         "08-iac-infraestrutura",
         "09-containers-imagens",
         "10-testes-seguranca",
-        "13-formacao-onboarding"
+        "12-monitorizacao-operacoes",
+        "13-formacao-onboarding",
+        "14-governanca-contratacao"
       ],
       "mandatory": true,
       "required_for_levels": {
@@ -4103,7 +4108,7 @@
       ],
       "mandatory": true,
       "required_for_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },

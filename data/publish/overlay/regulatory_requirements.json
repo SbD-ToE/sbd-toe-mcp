@@ -1,0 +1,753 @@
+{
+  "artifact_type": "regulatory_requirements",
+  "contract": "2.1",
+  "count": 21,
+  "items": [
+    {
+      "base": {
+        "citacao": {
+          "en": "the support period shall be at least five years",
+          "pt": "o período de apoio é de, pelo menos, cinco anos"
+        },
+        "obrigacoes": [
+          "CRA-13-8-p2",
+          "CRA-13-8-p3",
+          "CRA-13-8-p5",
+          "CRA-13-9",
+          "CRA-13-11",
+          "CRA-13-19-p2",
+          "CRA-AnxII-7",
+          "CRA-AnxVII-4"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2024/2847, Article 13(8), (9), (11) and (19); Annex II, point 7; Annex VII, point 4",
+          "pt": "Reg. (UE) 2024/2847, art. 13.º, n.os 8, 9, 11 e 19; anexo II, ponto 7; anexo VII, ponto 4"
+        }
+      },
+      "contexto": "CTX-CRA",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "Support period determined per product with the criteria of Article 13(8) (expected use time, reasonable user expectations, nature and purpose of the product) and of at least five years, unless the expected use is shorter; rationale recorded in the technical documentation; end date of support stated in the information to the user; users notified of the end of support where technically feasible; each security update kept available for at least 10 years after issue or for the remainder of the support period, whichever is longer; public archives of earlier versions with a clear warning of the risks of use outside the support period.",
+        "pt": "Período de apoio determinado por produto com os critérios do art. 13.º, n.º 8 (tempo de utilização previsto, expectativas razoáveis dos utilizadores, natureza e finalidade do produto) e com pelo menos cinco anos, salvo utilização prevista inferior; fundamentação registada na documentação técnica; data de fim do apoio indicada nas informações ao utilizador; utilizadores notificados do fim do apoio quando tecnicamente viável; cada actualização de segurança mantida disponível pelo menos 10 anos após a emissão ou pelo resto do período de apoio, se for mais longo; arquivos públicos de versões anteriores com aviso claro dos riscos de uso fora do período de apoio."
+      },
+      "grau": null,
+      "id": "CTX-CRA-R01",
+      "niveis": null,
+      "nome": {
+        "en": "Support period determined, communicated and honoured",
+        "pt": "Período de apoio determinado, comunicado e cumprido"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A product and documentation duty, with no dedicated technical control in the Manual.",
+        "pt": "Dever de produto e de documentação, sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "ensure that, where security updates are available to address identified security issues, they are disseminated without delay",
+          "pt": "Assegurar que as atualizações de segurança disponíveis para resolver problemas de segurança identificados sejam distribuídas sem demora"
+        },
+        "obrigacoes": [
+          "CRA-AnxI-P1-2c",
+          "CRA-AnxI-P2-2",
+          "CRA-AnxI-P2-7",
+          "CRA-AnxI-P2-8",
+          "CRA-AnxII-8c",
+          "CRA-AnxII-8e"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2024/2847, Annex I, Part I, point 2(c), and Part II, points 2, 7 and 8; Annex II, point 8(c) and (e)",
+          "pt": "Reg. (UE) 2024/2847, anexo I, parte I, ponto 2, al. c), e parte II, pontos 2, 7 e 8; anexo II, ponto 8, als. c) e e)"
+        }
+      },
+      "contexto": "CTX-CRA",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "Automatic security updates enabled by default where applicable, with a clear opt-out mechanism, notification of available updates and the option to postpone them temporarily; security updates disseminated without delay and free of charge (unless otherwise agreed with a business user for a tailor-made product), separate from functionality updates where technically feasible and accompanied by advisory messages on the action to be taken; secure and verifiable distribution (DST-003); instructions for installing updates and for turning off automatic updates in the information to the user.",
+        "pt": "Actualizações de segurança automáticas configuradas por defeito quando aplicável, com mecanismo de autoexclusão claro, notificação das actualizações disponíveis e opção de adiamento temporário; actualizações de segurança distribuídas sem demora e de forma gratuita (salvo acordo com um utilizador profissional sobre produto personalizado), separadas das actualizações de funcionalidades quando tecnicamente viável e acompanhadas de orientações sobre as medidas a tomar; distribuição segura e verificável (DST-003); instruções para instalar as actualizações e para desligar as automáticas nas informações ao utilizador."
+      },
+      "grau": null,
+      "id": "CTX-CRA-R02",
+      "niveis": null,
+      "nome": {
+        "en": "Distribution and mechanism of security updates at the user",
+        "pt": "Distribuição e mecanismo de actualizações de segurança no utilizador"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "The technical control for distribution integrity is DST-003, which the requirement references; the rest is a product duty.",
+        "pt": "O controlo técnico da integridade da distribuição é DST-003, que o requisito referencia; o resto é dever de produto."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "once a security update has been made available, share and publicly disclose information about fixed vulnerabilities",
+          "pt": "Uma vez disponibilizada uma atualização de segurança, partilhar e divulgar publicamente informações sobre as vulnerabilidades corrigidas"
+        },
+        "obrigacoes": [
+          "CRA-AnxI-P2-4"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2024/2847, Annex I, Part II, point 4",
+          "pt": "Reg. (UE) 2024/2847, anexo I, parte II, ponto 4"
+        }
+      },
+      "contexto": "CTX-CRA",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "Once the security update is available, a public advisory on the fixed vulnerabilities, with a description, information allowing the affected product to be identified, impacts, severity and clear and accessible remediation information; delay of the disclosure only in duly justified, recorded cases, until users have had the possibility to apply the fix.",
+        "pt": "Depois de disponibilizada a actualização de segurança, aviso público sobre as vulnerabilidades corrigidas, com descrição, informação que permita identificar o produto afectado, impactos, gravidade e informação clara e acessível para a correcção; adiamento da divulgação só em casos devidamente justificados, registados, até os utilizadores terem tido a possibilidade de aplicar a correcção."
+      },
+      "grau": null,
+      "id": "CTX-CRA-R03",
+      "niveis": null,
+      "nome": {
+        "en": "Public security advisories on fixed vulnerabilities",
+        "pt": "Avisos de segurança públicos sobre vulnerabilidades corrigidas"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A public communication duty; it complements GOV-015 (information to affected users).",
+        "pt": "Dever de comunicação pública; complementa GOV-015 (informação aos utilizadores afectados)."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "report the vulnerability to the person or entity manufacturing or maintaining the component",
+          "pt": "os fabricantes devem comunicar a vulnerabilidade à pessoa ou entidade responsável pelo fabrico ou pela manutenção do componente"
+        },
+        "obrigacoes": [
+          "CRA-13-6-a",
+          "CRA-13-6-b"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2024/2847, Article 13(6)",
+          "pt": "Reg. (UE) 2024/2847, art. 13.º, n.º 6"
+        }
+      },
+      "contexto": "CTX-CRA",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "A vulnerability identified in a component integrated in the product (including an open-source component) reported to the person or entity manufacturing or maintaining it; a fix developed by the organisation shared with the person responsible for the component, where appropriate in a machine-readable format; the vulnerability handled in accordance with Part II of Annex I (DEP-007, DEP-010).",
+        "pt": "Vulnerabilidade identificada num componente integrado no produto (incluindo de código aberto) comunicada à pessoa ou entidade que o fabrica ou mantém; correcção desenvolvida pela organização partilhada com o responsável pelo componente, se for caso disso em formato legível por máquina; vulnerabilidade tratada segundo a parte II do anexo I (DEP-007, DEP-010)."
+      },
+      "grau": null,
+      "id": "CTX-CRA-R04",
+      "niveis": null,
+      "nome": {
+        "en": "Reporting of component vulnerabilities to the maintainer",
+        "pt": "Comunicação ao mantenedor de vulnerabilidades em componentes"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A supply-chain communication duty, with no dedicated technical control.",
+        "pt": "Dever de comunicação na cadeia de fornecimento, sem controlo técnico próprio."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "shall maintain redundant ICT capacities equipped with resources, capabilities and functions that are adequate to ensure business needs",
+          "pt": "mantêm capacidades de TIC redundantes equipadas com recursos, capacidade e funções suficientes"
+        },
+        "obrigacoes": [
+          "DORA-12-4",
+          "DORA-11-6-a"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2022/2554, Article 12(4), and Article 11(6), point (a)",
+          "pt": "Reg. (UE) 2022/2554, art. 12.º, n.º 4, e art. 11.º, n.º 6, al. a)"
+        }
+      },
+      "contexto": "CTX-DORA",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "Redundant ICT capacities, with resources, capabilities and functions adequate to business needs, for the systems the application depends on (microenterprises assess the need based on their risk profile); response and recovery plans tested at least yearly, including, for entities other than microenterprises, cyber-attack scenarios and switchover between the primary ICT infrastructure and the redundant capacity.",
+        "pt": "Capacidades de TIC redundantes, com recursos, capacidade e funções adequados às necessidades do negócio, para os sistemas de que a aplicação depende (as microempresas avaliam a necessidade pelo perfil de risco); planos de resposta e recuperação testados pelo menos uma vez por ano, incluindo, nas entidades que não sejam microempresas, cenários de ciberataque e de comutação entre a infraestrutura primária e a capacidade redundante."
+      },
+      "grau": null,
+      "id": "CTX-DORA-R01",
+      "niveis": null,
+      "nome": {
+        "en": "Redundant ICT capacities and switchover testing",
+        "pt": "Capacidades de TIC redundantes e teste de comutação"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "An architecture and capacity decision, with no dedicated technical control in the Manual; the test relies on OPS-016 and OPS-017.",
+        "pt": "Decisão de arquitectura e de capacidade, sem controlo técnico próprio no Manual; o teste apoia-se em OPS-016 e OPS-017."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "shall ensure sufficient availability of resources by at least partial redundancy of the following",
+          "pt": "asseguram a disponibilidade suficiente de recursos através, no mínimo, da redundância parcial dos seguintes elementos"
+        },
+        "obrigacoes": [
+          "NIS2-IR2690-4.2.4",
+          "NIS2-IR2690-4.2.5"
+        ],
+        "referencia": {
+          "en": "Implementing Regulation (EU) 2024/2690, Annex, points 4.2.4 and 4.2.5",
+          "pt": "Reg. de Execução (UE) 2024/2690, anexo, pontos 4.2.4 e 4.2.5"
+        }
+      },
+      "contexto": "CTX-NIS2",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "Based on the risk assessment and the continuity plan, sufficient availability of resources through at least partial redundancy of the network and information systems and of the communication channels the application depends on; resources monitored and adjusted according to the backup and redundancy requirements.",
+        "pt": "Com base na avaliação de riscos e no plano de continuidade, disponibilidade suficiente de recursos através de redundância, pelo menos parcial, dos sistemas de rede e informação e dos canais de comunicação de que a aplicação depende; recursos acompanhados e ajustados em função dos requisitos de cópias de segurança e de redundância."
+      },
+      "grau": "PERTINENTE",
+      "id": "CTX-NIS2-R01",
+      "niveis": null,
+      "nome": {
+        "en": "At least partial redundancy",
+        "pt": "Redundância pelo menos parcial"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "An architecture and capacity decision, with no dedicated technical control in the Manual.",
+        "pt": "Decisão de arquitectura e de capacidade, sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "such personal data shall, with the exception of storage, only be processed with the data subject's consent",
+          "pt": "os dados pessoais só podem, à exceção da conservação, ser objeto de tratamento com o consentimento do titular"
+        },
+        "obrigacoes": [
+          "RGPD-18-1",
+          "RGPD-18-2"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2016/679, Article 18(1) and (2)",
+          "pt": "Reg. (UE) 2016/679, art. 18.º, n.os 1 e 2"
+        }
+      },
+      "contexto": "CTX-RGPD",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "Ability to flag a data subject's personal data as restricted; the flag is honoured on every processing path (application, integrations, exports, analytics), which then only store the data, save with the data subject's consent or under the exceptions of Article 18(2); the flag propagates to the recipients recorded in PRI-004, and lifting the restriction is logged.",
+        "pt": "Capacidade de marcar os dados pessoais de um titular como limitados; a marca é respeitada em todos os caminhos de tratamento (aplicação, integrações, exportações, análise), que passam a só conservar os dados, salvo consentimento do titular ou as excepções do art. 18.º, n.º 2; a marca propaga-se aos destinatários registados em PRI-004 e o levantamento da limitação fica registado."
+      },
+      "grau": null,
+      "id": "CTX-RGPD-R01",
+      "niveis": null,
+      "nome": {
+        "en": "Restriction of processing",
+        "pt": "Limitação do tratamento"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A functional capability of the application, verified in testing together with PRI-003; no dedicated technical control in the Manual.",
+        "pt": "Capacidade funcional da aplicação, verificada em teste com PRI-003; sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "shall take reasonable steps, including technical measures",
+          "pt": "toma as medidas que forem razoáveis, incluindo de caráter técnico"
+        },
+        "obrigacoes": [
+          "RGPD-17-2"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2016/679, Article 17(2)",
+          "pt": "Reg. (UE) 2016/679, art. 17.º, n.º 2"
+        }
+      },
+      "contexto": "CTX-RGPD",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "Where the application made personal data public and must later erase them: the reasonable technical steps to inform those processing them (e.g. removal requests to known search engines and aggregators, no-index headers and metadata, invalidation of public caches) are defined and carried out with the erasure, and logged.",
+        "pt": "Quando a aplicação tornou públicos dados pessoais que depois tem de apagar: as medidas técnicas razoáveis para informar quem os trata (p. ex. pedido de remoção a motores de busca e a agregadores conhecidos, cabeçalhos e metadados de não indexação, invalidação de caches públicas) estão definidas e são executadas com o apagamento, com registo."
+      },
+      "grau": null,
+      "id": "CTX-RGPD-R02",
+      "niveis": null,
+      "nome": {
+        "en": "Erasure of data made public",
+        "pt": "Apagamento de dados tornados públicos"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A procedure attached to the erasure in PRI-003; no dedicated technical control in the Manual.",
+        "pt": "Procedimento ligado ao apagamento de PRI-003; sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "shall make reasonable efforts to verify in such cases that consent is given or authorised by the holder of parental responsibility over the child",
+          "pt": "envida todos os esforços adequados para verificar que o consentimento foi dado ou autorizado pelo titular das responsabilidades parentais da criança"
+        },
+        "obrigacoes": [
+          "RGPD-8-2"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2016/679, Article 8(2)",
+          "pt": "Reg. (UE) 2016/679, art. 8.º, n.º 2"
+        }
+      },
+      "contexto": "CTX-RGPD",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "Where an information society service is offered directly to children on the basis of consent: age is verified against the applicable threshold (16, or the national threshold, not below 13), and consent from the holder of parental responsibility is obtained and verified by means appropriate to the available technology, recorded under PRI-006.",
+        "pt": "Quando um serviço da sociedade da informação é oferecido directamente a crianças com base em consentimento: a idade é verificada abaixo do limiar aplicável (16 anos, ou o limiar nacional, não inferior a 13) e o consentimento do titular das responsabilidades parentais é obtido e verificado com os meios adequados à tecnologia disponível, com registo em PRI-006."
+      },
+      "grau": null,
+      "id": "CTX-RGPD-R03",
+      "niveis": null,
+      "nome": {
+        "en": "Age and parental consent verification",
+        "pt": "Verificação da idade e do consentimento parental"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "The means of verification depends on the service and the available technology; no dedicated technical control in the Manual.",
+        "pt": "O meio de verificação depende do serviço e da tecnologia disponível; sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "the data subject may exercise his or her right to object by automated means using technical specifications",
+          "pt": "o titular dos dados pode exercer o seu direito de oposição por meios automatizados, utilizando especificações técnicas"
+        },
+        "obrigacoes": [
+          "RGPD-21-5"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2016/679, Article 21(5)",
+          "pt": "Reg. (UE) 2016/679, art. 21.º, n.º 5"
+        }
+      },
+      "contexto": "CTX-RGPD",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "In information society services, automated objection signals sent by the browser or user agent (e.g. Global Privacy Control) are recognised and treated as a valid objection, with the same effect as an objection given through the interface (PRI-006).",
+        "pt": "Nos serviços da sociedade da informação, os sinais automatizados de oposição enviados pelo navegador ou pelo agente do utilizador (p. ex. Global Privacy Control) são reconhecidos e tratados como oposição válida, com o mesmo efeito da oposição dada pela interface (PRI-006)."
+      },
+      "grau": null,
+      "id": "CTX-RGPD-R04",
+      "niveis": null,
+      "nome": {
+        "en": "Objection by automated means",
+        "pt": "Oposição por meios automatizados"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "Verified in testing together with PRI-006; no dedicated technical control in the Manual.",
+        "pt": "Verificado em teste com PRI-006; sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "at least the right to obtain human intervention on the part of the controller, to express his or her point of view and to contest the decision",
+          "pt": "o direito de, pelo menos, obter intervenção humana por parte do responsável, manifestar o seu ponto de vista e contestar a decisão"
+        },
+        "obrigacoes": [
+          "RGPD-22-1",
+          "RGPD-22-3",
+          "RGPD-22-4"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2016/679, Article 22(1), (3) and (4)",
+          "pt": "Reg. (UE) 2016/679, art. 22.º, n.os 1, 3 e 4"
+        }
+      },
+      "contexto": "CTX-RGPD",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "Decisions taken solely by automated processing, including profiling, with legal or similarly significant effects on the person are identified in the inventory; where permitted, the application allows the person to obtain human intervention, express their point of view and contest the decision, and each challenge is logged with its outcome; these decisions do not use special categories of data, save for the exceptions of Article 22(4). When the decision is supported by an Annex III high-risk AI system, CTX-AIA-RE-R03 also applies.",
+        "pt": "As decisões tomadas exclusivamente por tratamento automatizado, incluindo a definição de perfis, com efeitos jurídicos ou significativos para a pessoa estão identificadas no inventário; quando admitidas, a aplicação permite obter intervenção humana, manifestar o ponto de vista e contestar a decisão, e cada contestação fica registada com o resultado; estas decisões não usam categorias especiais de dados, salvo as excepções do art. 22.º, n.º 4. Quando a decisão é apoiada por um sistema de IA de risco elevado do anexo III, aplica-se também CTX-AIA-RE-R03."
+      },
+      "grau": null,
+      "id": "CTX-RGPD-R05",
+      "niveis": null,
+      "nome": {
+        "en": "Solely automated decisions",
+        "pt": "Decisões exclusivamente automatizadas"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A functional and process capability; no dedicated technical control in the Manual.",
+        "pt": "Capacidade funcional e de processo; sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "in a clear and distinguishable manner at the latest at the time of the first interaction or exposure",
+          "pt": "de forma clara e percetível o mais tardar aquando da primeira interação ou exposição"
+        },
+        "obrigacoes": [
+          "AIA-50-1",
+          "AIA-50-3",
+          "AIA-50-4-a",
+          "AIA-50-5"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2024/1689, Article 50(1), (3), (4) (first subparagraph) and (5)",
+          "pt": "Reg. (UE) 2024/1689, art. 50.º, n.os 1, 3, 4 (1.º parágrafo) e 5"
+        }
+      },
+      "contexto": "CTX-AIA-RE",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "People who interact directly with the system are informed that they are interacting with an AI system, unless this is obvious from the context; people exposed to emotion recognition or biometric categorisation are informed of that operation; image, audio or video content that constitutes a deep fake is disclosed as generated or manipulated. The information is clear and distinguishable, given at the latest at the first interaction or exposure, and meets the accessibility requirements; the presence of the notice is verified in testing.",
+        "pt": "As pessoas que interagem directamente com o sistema são informadas de que estão a interagir com um sistema de IA, salvo se for óbvio pelo contexto; as pessoas expostas a reconhecimento de emoções ou a categorização biométrica são informadas desse funcionamento; o conteúdo de imagem, áudio ou vídeo que constitua falsificação profunda é divulgado como gerado ou manipulado. A informação é clara e perceptível, dada o mais tardar na primeira interacção ou exposição, e cumpre os requisitos de acessibilidade; a presença do aviso é verificada em teste."
+      },
+      "grau": "ART50",
+      "id": "CTX-AIA-RE-R01",
+      "niveis": null,
+      "nome": {
+        "en": "Informing people that they are interacting with AI",
+        "pt": "Informar que se interage com IA"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "An interface and content requirement, verified in functional testing; no dedicated technical control in the Manual.",
+        "pt": "Requisito de interface e de conteúdo, verificado em teste funcional; sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "are marked in a machine-readable format and detectable as artificially generated or manipulated",
+          "pt": "sejam marcados num formato legível por máquina e detetáveis como tendo sido artificialmente gerados ou manipulados"
+        },
+        "obrigacoes": [
+          "AIA-50-2",
+          "AIA-111-4"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2024/1689, Article 50(2), and Article 111(4)",
+          "pt": "Reg. (UE) 2024/1689, art. 50.º, n.º 2, e art. 111.º, n.º 4"
+        }
+      },
+      "contexto": "CTX-AIA-RE",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "The audio, image, video or text outputs generated or manipulated by the system are marked in a machine-readable format and detectable as artificial (e.g. provenance metadata, content credentials, watermarking), with a solution that is effective, interoperable and robust as far as technically feasible; the marking is verified in testing and is not stripped by later pipeline steps; the exceptions of Article 50(2) (assistive function for standard editing, no substantial alteration of the input data) are recorded.",
+        "pt": "Os resultados de áudio, imagem, vídeo ou texto gerados ou manipulados pelo sistema são marcados num formato legível por máquina e detectáveis como artificiais (p. ex. metadados de proveniência, credenciais de conteúdo, marca de água), com uma solução eficaz, interoperável e sólida na medida do tecnicamente viável; a marcação é verificada em teste e não é removida pelos passos seguintes do pipeline; as excepções do art. 50.º, n.º 2 (apoio à edição normalizada, sem alteração substancial dos dados de entrada) ficam registadas."
+      },
+      "grau": "ART50",
+      "id": "CTX-AIA-RE-R02",
+      "niveis": null,
+      "nome": {
+        "en": "Marking of synthetic content",
+        "pt": "Marcação de conteúdo sintético"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "The marking technique depends on the type of content and the state of the art; no dedicated technical control in the Manual.",
+        "pt": "A técnica de marcação depende do tipo de conteúdo e do estado da arte; sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "clear and meaningful explanations of the role of the AI system in the decision-making procedure and the main elements of the decision taken",
+          "pt": "explicações claras e pertinentes sobre o papel do sistema de IA no processo de tomada de decisão e sobre os principais elementos da decisão tomada"
+        },
+        "obrigacoes": [
+          "AIA-26-11",
+          "AIA-86-1"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2024/1689, Article 26(11), and Article 86(1)",
+          "pt": "Reg. (UE) 2024/1689, art. 26.º, n.º 11, e art. 86.º, n.º 1"
+        }
+      },
+      "contexto": "CTX-AIA-RE",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "When an Annex III high-risk AI system supports decisions about natural persons: the persons are informed that they are subject to its use; the application records, per decision, the system's output and the main elements that determined it (OPS-011), so that it can give the affected person clear and meaningful explanations of the role of the system and the main elements of the decision. When the decision is solely automated and personal data are involved, CTX-RGPD-R05 also applies.",
+        "pt": "Quando um sistema de IA de risco elevado do anexo III apoia decisões sobre pessoas singulares: as pessoas são informadas de que estão sujeitas à sua utilização; a aplicação regista, por decisão, o resultado do sistema e os principais elementos que o determinaram (OPS-011), de modo a poder dar à pessoa afectada explicações claras e pertinentes sobre o papel do sistema e os principais elementos da decisão. Quando a decisão é exclusivamente automatizada e há dados pessoais, aplica-se também CTX-RGPD-R05."
+      },
+      "grau": null,
+      "id": "CTX-AIA-RE-R03",
+      "niveis": null,
+      "nome": {
+        "en": "Informing and explaining to affected persons",
+        "pt": "Informar e explicar às pessoas afectadas"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A functional and process capability; the per-decision record relies on OPS-011.",
+        "pt": "Capacidade funcional e de processo; o registo por decisão apoia-se em OPS-011."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "assess the existence of recurring incidents on a monthly basis",
+          "pt": "avaliar mensalmente a existência de incidentes recorrentes"
+        },
+        "obrigacoes": [
+          "DORA-17-3-b",
+          "DORA-18-1",
+          "DORA-RTS1772-8-2",
+          "DORA-RTS1772-8-2-p2"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2022/2554, Articles 17(3), point (b), and 18(1); Delegated Regulation (EU) 2024/1772, Article 8(2)",
+          "pt": "Reg. (UE) 2022/2554, arts. 17.º, n.º 3, al. b), e 18.º, n.º 1; Reg. Delegado (UE) 2024/1772, art. 8.º, n.º 2"
+        }
+      },
+      "contexto": "CTX-DORA",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "ICT-related incidents are classified and their impact determined with the criteria of Article 18(1) (clients, counterparts and transactions affected; reputation; duration and downtime; geographical spread; data losses; criticality of the services; economic impact) and with the materiality thresholds of Delegated Regulation (EU) 2024/1772, from the impact data in the record (Policy 32 §4.3). Every month, the existence of recurring incidents is assessed: those that occurred at least twice within six months, with the same apparent root cause, and that collectively meet the criteria count as one major incident (except microenterprises and the entities of Article 16(1)).",
+        "pt": "Os incidentes de TIC classificam-se e o seu impacto determina-se com os critérios do art. 18.º, n.º 1 (clientes, contrapartes e transacções afectados; reputação; duração e indisponibilidade; distribuição geográfica; perdas de dados; criticidade dos serviços; impacto económico) e com os limiares de materialidade do Reg. Delegado (UE) 2024/1772, a partir dos dados de impacto do registo (Política 32 §4.3). Mensalmente, avalia-se a existência de incidentes recorrentes: os que ocorreram pelo menos duas vezes em seis meses, com a mesma causa primária aparente, e cumprem em conjunto os critérios contam como um incidente de caráter severo (excepto microempresas e as entidades do art. 16.º, n.º 1)."
+      },
+      "grau": null,
+      "id": "CTX-DORA-R02",
+      "niveis": null,
+      "nome": {
+        "en": "Classification of ICT-related incidents and aggregation of recurring ones",
+        "pt": "Classificação dos incidentes de TIC e agregação dos recorrentes"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A process criterion applied through Policy 32 (§4.3, §4.7 and §6.1); no dedicated technical control in the Manual.",
+        "pt": "Critério de processo aplicado pela Política 32 (§4.3, §4.7 e §6.1); sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "Financial entities shall record all ICT-related incidents and significant cyber threats",
+          "pt": "As entidades financeiras registam todos os incidentes relacionados com as TIC, bem como as ciberameaças significativas"
+        },
+        "obrigacoes": [
+          "DORA-17-2"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2022/2554, Article 17(2)",
+          "pt": "Reg. (UE) 2022/2554, art. 17.º, n.º 2"
+        }
+      },
+      "contexto": "CTX-DORA",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "Besides incidents, the significant cyber threats that affect the application or its systems are recorded (description, source, systems targeted, assessment and measures), with the option of voluntary notification to the competent authority (Article 19(2)).",
+        "pt": "Além dos incidentes, as ciberameaças significativas que afectam a aplicação ou os seus sistemas ficam registadas (descrição, fonte, sistemas visados, avaliação e medidas), com a possibilidade de notificação voluntária à autoridade competente (art. 19.º, n.º 2)."
+      },
+      "grau": null,
+      "id": "CTX-DORA-R03",
+      "niveis": null,
+      "nome": {
+        "en": "Record of significant cyber threats",
+        "pt": "Registo de ciberameaças significativas"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A process record; no dedicated technical control in the Manual.",
+        "pt": "Registo de processo; sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "An incident shall be considered to be significant if",
+          "pt": "Considera-se que um incidente é significativo se"
+        },
+        "obrigacoes": [
+          "NIS2-23-3"
+        ],
+        "referencia": {
+          "en": "Directive (EU) 2022/2555, Article 23(3)",
+          "pt": "Diretiva (UE) 2022/2555, art. 23.º, n.º 3"
+        }
+      },
+      "contexto": "CTX-NIS2",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "An incident is assessed as significant, from the impact data in the record (Policy 32 §4.3), when it has caused or is capable of causing severe operational disruption of the services or financial loss to the entity, or considerable material or non-material damage to other persons; the assessment and the decision are recorded.",
+        "pt": "Um incidente é avaliado como significativo, a partir dos dados de impacto do registo (Política 32 §4.3), quando causou ou pode causar graves perturbações operacionais dos serviços ou perdas financeiras à entidade, ou danos materiais ou imateriais consideráveis a outras pessoas; a avaliação e a decisão ficam registadas."
+      },
+      "grau": null,
+      "id": "CTX-NIS2-R02",
+      "niveis": null,
+      "nome": {
+        "en": "Significant incident criterion",
+        "pt": "Critério de incidente significativo"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A process criterion applied through Policy 32 (§4.3, §4.7 and §6.1); no dedicated technical control in the Manual.",
+        "pt": "Critério de processo aplicado pela Política 32 (§4.3, §4.7 e §6.1); sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "have occurred at least twice within six months",
+          "pt": "Ocorreram pelo menos duas vezes num período de seis meses"
+        },
+        "obrigacoes": [
+          "NIS2-IR2690-art3",
+          "NIS2-IR2690-art4",
+          "NIS2-IR2690-3.4.2"
+        ],
+        "referencia": {
+          "en": "Implementing Regulation (EU) 2024/2690, Articles 3 and 4 and Annex, point 3.4.2",
+          "pt": "Reg. de Execução (UE) 2024/2690, arts. 3.º e 4.º e anexo, ponto 3.4.2"
+        }
+      },
+      "contexto": "CTX-NIS2",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "For relevant entities, the criteria of Article 3 of Implementing Regulation (EU) 2024/2690 apply (direct financial losses above EUR 500 000 or 5 % of turnover, whichever is lower; exfiltration of trade secrets; death or considerable damage to health; malicious access capable of causing severe disruption; and the criteria specific to each entity type). Every quarter, the existence of recurring incidents is assessed: those that occurred at least twice within six months, with the same apparent root cause, and that collectively meet the financial criterion count as one significant incident.",
+        "pt": "Nas entidades pertinentes, aplicam-se os critérios do art. 3.º do Reg. de Execução (UE) 2024/2690 (perdas financeiras directas acima de 500 000 EUR ou 5 % do volume de negócios, o que for menor; fuga de segredos comerciais; morte ou danos consideráveis à saúde; acesso malicioso com risco de perturbação grave; e os critérios específicos por tipo de entidade). Trimestralmente, avalia-se a existência de incidentes recorrentes: os que ocorreram pelo menos duas vezes em seis meses, com a mesma causa primária aparente, e cumprem em conjunto o critério financeiro contam como um incidente significativo."
+      },
+      "grau": "PERTINENTE",
+      "id": "CTX-NIS2-R03",
+      "niveis": null,
+      "nome": {
+        "en": "Significant incident thresholds and aggregation of recurring incidents",
+        "pt": "Limiares de incidente significativo e agregação dos recorrentes"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A process criterion applied through Policy 32 (§4.3, §4.7 and §6.1); no dedicated technical control in the Manual.",
+        "pt": "Critério de processo aplicado pela Política 32 (§4.3, §4.7 e §6.1); sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "an incident having an impact on the security of the product with digital elements shall be considered to be severe",
+          "pt": "um incidente com impacto na segurança do produto com elementos digitais é considerado grave se"
+        },
+        "obrigacoes": [
+          "CRA-14-3"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2024/2847, Article 14(3) and (5)",
+          "pt": "Reg. (UE) 2024/2847, art. 14.º, n.os 3 e 5"
+        }
+      },
+      "contexto": "CTX-CRA",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "An incident with an impact on the security of the product is assessed as severe when it affects or is capable of affecting the product's ability to protect the availability, authenticity, integrity or confidentiality of sensitive or important data or functions, or when it leads or is capable of leading to the introduction or execution of malicious code in the product or in a user's systems; the assessment is recorded and, if severe, follows the time limits and content of Policy 32 §6 and §6.1.",
+        "pt": "Um incidente com impacto na segurança do produto é avaliado como grave quando afecta ou pode afectar a capacidade do produto de proteger a disponibilidade, autenticidade, integridade ou confidencialidade de dados ou funções sensíveis ou importantes, ou quando introduz ou pode introduzir código mal-intencionado no produto ou nos sistemas de um utilizador; a avaliação fica registada e, sendo grave, segue os prazos e o conteúdo da Política 32 §6 e §6.1."
+      },
+      "grau": null,
+      "id": "CTX-CRA-R05",
+      "niveis": null,
+      "nome": {
+        "en": "Severe incident criterion",
+        "pt": "Critério de incidente grave"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A process criterion applied through Policy 32 (§4.3, §4.7 and §6.1); no dedicated technical control in the Manual.",
+        "pt": "Critério de processo aplicado pela Política 32 (§4.3, §4.7 e §6.1); sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "The controller shall document any personal data breaches",
+          "pt": "O responsável pelo tratamento documenta quaisquer violações de dados pessoais"
+        },
+        "obrigacoes": [
+          "RGPD-33-5"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2016/679, Article 33(5)",
+          "pt": "Reg. (UE) 2016/679, art. 33.º, n.º 5"
+        }
+      },
+      "contexto": "CTX-RGPD",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "All personal data breaches are documented, whether notified or not: facts, effects, remedial action and the rationale for the decision to notify or not to notify, so that the supervisory authority can verify compliance.",
+        "pt": "Todas as violações de dados pessoais ficam documentadas, notificadas ou não: factos, efeitos, medidas de reparação e a fundamentação da decisão de notificar ou não notificar, de forma que a autoridade de controlo possa verificar o cumprimento."
+      },
+      "grau": null,
+      "id": "CTX-RGPD-R06",
+      "niveis": null,
+      "nome": {
+        "en": "Register of personal data breaches",
+        "pt": "Registo de violações de dados pessoais"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A process record, relying on the incident record of Policy 32; no dedicated technical control in the Manual.",
+        "pt": "Registo de processo, apoiado no registo de incidentes da Política 32; sem controlo técnico próprio no Manual."
+      }
+    },
+    {
+      "base": {
+        "citacao": {
+          "en": "The post-market monitoring system shall be based on a post-market monitoring plan",
+          "pt": "O sistema de acompanhamento pós-comercialização deve basear-se num plano de acompanhamento pós-comercialização"
+        },
+        "obrigacoes": [
+          "AIA-72-1",
+          "AIA-72-2",
+          "AIA-72-3",
+          "AIA-AnxIV-9"
+        ],
+        "referencia": {
+          "en": "Regulation (EU) 2024/1689, Article 72(1) to (3), and Annex IV, point 9",
+          "pt": "Reg. (UE) 2024/1689, art. 72.º, n.os 1 a 3, e anexo IV, ponto 9"
+        }
+      },
+      "contexto": "CTX-AIA-RE",
+      "controlos": [],
+      "criterio_aceitacao": {
+        "en": "When the organisation is the provider: a post-market monitoring plan per system, part of the technical documentation (Annex IV, point 9), naming the signals collected in production (OPS-011) and those provided by deployers, the performance criteria against which they are analysed, the cadence and owner of the analysis, and the triggers for corrective action (rollback, reclassification, threat model review, serious incident notification); the analysis is active and systematic over the lifetime and includes, where relevant, the interaction with other AI systems. Model drift metrics are pending the AppSec Core AISVS/SAIF round.",
+        "pt": "Quando a organização é o prestador: plano de acompanhamento pós-comercialização por sistema, integrado na documentação técnica (anexo IV, ponto 9), que nomeia os sinais recolhidos em produção (OPS-011) e os fornecidos pelos responsáveis pela implantação, os critérios de desempenho contra os quais são analisados, a cadência e o responsável da análise, e os gatilhos para acção correctiva (rollback, reclassificação, revisão do threat model, notificação de incidente grave); a análise é activa e sistemática ao longo da vida útil e inclui, se for caso disso, a interacção com outros sistemas de IA. As métricas de desvio do modelo ficam pendentes da ronda AISVS/SAIF do AppSec Core."
+      },
+      "grau": null,
+      "id": "CTX-AIA-RE-R04",
+      "niveis": null,
+      "nome": {
+        "en": "Post-market monitoring plan",
+        "pt": "Plano de acompanhamento pós-comercialização"
+      },
+      "origem": "acrescentado",
+      "overlay_id": "regulatorio",
+      "sem_controlo_razao": {
+        "en": "A provider plan and process, relying on the OPS-011 signals; no dedicated technical control in the Manual.",
+        "pt": "Plano e processo do prestador, apoiados nos sinais do OPS-011; sem controlo técnico próprio no Manual."
+      }
+    }
+  ],
+  "note": "requisitos ACRESCENTADOS pelos regimes (CTX-<regime>-Rnn): vivem só no overlay — o núcleo do Manual é agnóstico à regulação (decisão do lead 2026-09-27); não são requisitos do master"
+}

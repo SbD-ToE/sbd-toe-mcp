@@ -1,8 +1,8 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "chapter_relation_count": 469,
+  "chapter_relation_count": 470,
   "count": 45,
-  "count_semantics": "`count` = distinct Artifact records (45); `chapter_occurrences` rows form the chapter<->artifact relation (469 rows) — sum them for relation edges, never for totals.",
+  "count_semantics": "`count` = distinct Artifact records (45); `chapter_occurrences` rows form the chapter<->artifact relation (470 rows) — sum them for relation edges, never for totals.",
   "distinct_count": 45,
   "entity_type": "Artifact",
   "items": [
@@ -559,6 +559,7 @@
         "00-fundamentos",
         "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
+        "03-threat-modeling",
         "04-arquitetura-segura",
         "05-dependencias-sbom-sca",
         "07-cicd-seguro",
@@ -1730,7 +1731,7 @@
     },
     {
       "applicable_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },
@@ -2329,7 +2330,7 @@
     },
     {
       "applicable_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },

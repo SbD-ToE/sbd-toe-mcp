@@ -1,7 +1,7 @@
 {
   "artifacts": [
     {
-      "count": 274,
+      "count": 284,
       "entity_type": "Requirement",
       "file": "requirements.json",
       "name": "requirements",
@@ -76,7 +76,7 @@
       "source_artifact": "data/entities/sdlc_phases_canonical_s6.json"
     },
     {
-      "chapter_relation_count": 469,
+      "chapter_relation_count": 470,
       "count": 45,
       "distinct_count": 45,
       "entity_type": "Artifact",
@@ -99,7 +99,7 @@
       "source_artifact": "data/entities/mitigated_threats.json"
     },
     {
-      "count": 274,
+      "count": 284,
       "entity_type": "EvidencePattern",
       "file": "evidence_patterns.json",
       "name": "evidence_patterns",
@@ -109,7 +109,7 @@
       "source_artifact": "data/entities/evidence_patterns.json"
     },
     {
-      "chapter_relation_count": 469,
+      "chapter_relation_count": 470,
       "count": 45,
       "distinct_count": 45,
       "entity_type": "ArtifactRequirement",
@@ -122,7 +122,7 @@
       "source_artifact": "data/entities/artifact_requirements.json"
     },
     {
-      "count": 208,
+      "count": 210,
       "entity_type": "DecisionInvolvement",
       "file": "decision_involvements.json",
       "name": "decision_involvements",
@@ -133,7 +133,7 @@
       "source_artifact": "data/entities/decision_involvements.json"
     },
     {
-      "count": 306,
+      "count": 316,
       "entity_type": "RequirementControlLink",
       "file": "requirement_control_links.json",
       "name": "requirement_control_links",
@@ -266,5 +266,5 @@
       ]
     }
   },
-  "version": "manual-v1.16.0+sbdtoe-ontology-v2.11"
+  "version": "manual-v1.17.1+sbdtoe-ontology-v2.11"
 }

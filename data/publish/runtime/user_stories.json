@@ -1606,14 +1606,14 @@
       "bdd": [
         "Dado que o sistema trata dados pessoais",
         "Quando executo Threat Modeling",
-        "Então incluo análise LINDDUN com ameaças, mitigação e mapeamento para os requisitos de privacidade do Cap. 02 (PRI-001–PRI-005) - E crio privacy-dfd com trust boundaries específicos"
+        "Então incluo análise LINDDUN com ameaças, mitigação e mapeamento para os requisitos de privacidade do Cap. 02 (PRI-001–PRI-007) - E crio privacy-dfd com trust boundaries específicos"
       ],
       "benefit": "garantir cobertura de ameaças de privacidade",
       "chapter_id": "03-threat-modeling",
       "checklist_items": [
         "privacy-dfd criado",
         "Lista LINDDUN preenchida",
-        "Ligação aos requisitos de privacidade do Cap. 02 (PRI-001–PRI-005)",
+        "Ligação aos requisitos de privacidade do Cap. 02 (PRI-001–PRI-007)",
         "Ameaças classificadas quanto a severidade e mitigação",
         "Evidência arquivada no repositório de arquitetura"
       ],
@@ -4362,7 +4362,7 @@
         "Secrets scanning ativo",
         "IaC scanning (quando aplicável)",
         "Logs/artefactos de execução guardados",
-        "Falhas High bloqueiam merge (L2/L3)"
+        "Falhas High/Critical bloqueiam merge (L1–L3)"
       ],
       "confidence": 0.95,
       "context": null,
@@ -4505,7 +4505,7 @@
         "Assinatura automática",
         "Proveniência gerada",
         "Verificação antes de release",
-        "Rejeição automática em falha (L2/L3)"
+        "Rejeição automática em falha (L1–L3)"
       ],
       "confidence": 0.95,
       "context": null,
@@ -11370,7 +11370,7 @@
         "registo_grc"
       ],
       "bdd": [
-        "Dado um novo fornecedor classificado como L2 ou L3",
+        "Dado um novo fornecedor com acesso a dados, código ou pipelines",
         "Quando o fluxo de validação é iniciado",
         "Então questionário é enviado, analisado por AppSec, e aprovação/exceção é registada"
       ],
@@ -11501,14 +11501,14 @@
         "registo_centralizado_de_owners"
       ],
       "bdd": [
-        "Dado uma aplicação classificada como L2 ou L3",
-        "Quando um Security Champion é designado",
+        "Dado uma aplicação classificada como L1, L2 ou L3",
+        "Quando o owner de segurança é designado",
         "Então ele é responsável pela submissão de exceções, validações, comunicação de risco e cumprimento de políticas"
       ],
       "benefit": "garantir responsabilização clara, continuidade de decisões de segurança e comunicação de risco",
       "chapter_id": "14-governanca-contratacao",
       "checklist_items": [
-        "Security Champion designado por escrito (e-mail oficial, documento, HR system)",
+        "Owner de segurança designado por escrito (e-mail oficial, documento, HR system)",
         "Responsabilidades documentadas (exceções, validação, comunicação, rastreabilidade)",
         "Formação obrigatória em SbD-ToE completada (Cap. 13 - Formação e Onboarding)",
         "Registo centralizado mantido (Git, Confluence, SharePoint)",
@@ -11524,7 +11524,7 @@
         "sdlc integration table extracted",
         "artifact list extracted"
       ],
-      "goal": "designar formalmente um owner de segurança (Security Champion) por cada aplicação crítica",
+      "goal": "designar formalmente um owner de segurança (por exemplo, o Security Champion) por cada aplicação",
       "id": "14-governanca-contratacao-us-09",
       "links": [],
       "practice_id": "14-governanca-contratacao:designacao-formal-de-owners-de-seguranca-por-aplicacao",
