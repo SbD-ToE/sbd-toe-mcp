@@ -3604,8 +3604,14 @@ function applyCostCeiling(
     if (r.status !== "ready_for_codegen" || o.ctx === undefined) {
       throw new Error(`cost ceiling: batch categories=[${categories.join(",")}] did not render ready (${r.status}).`);
     }
+    // 0.23.0: uma categoria que sozinha não cabe é servida pelo ramo irredutível, que declara
+    // `irreducible_note_id` no size_estimate — e essa declaração pesa. Mede-se com ela, para o
+    // `measured_tk` do lote ser o número que a chamada do lote devolve (era ~0,16% abaixo).
+    const plain = (r as { size_estimate: DeclaredSize }).size_estimate.approx_tokens;
+    const { size_estimate: _plain, ...payload } = r as PrepareCodegenContextResult & { size_estimate: DeclaredSize };
+    void _plain;
     return {
-      tk: (r as { size_estimate: DeclaredSize }).size_estimate.approx_tokens,
+      tk: categories.length === 1 && plain > envelope ? withSizeEstimate(payload, detail, { irreducible: true }).size_estimate.approx_tokens : plain,
       ids: o.ctx.selection.selected.map((x) => x.requirement_id)
     };
   };

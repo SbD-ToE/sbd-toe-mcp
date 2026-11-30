@@ -124,19 +124,10 @@ describe("0.21 §6 — decomposição que soma o todo (condição da decisão (a
       expect(batch.with.regulatory_frameworks).toEqual(["RGPD"]);
       const r = handlePrepareCodegenContext({ task: input.task, risk_level: input.risk_level, detail: "lista", ...batch.with }) as { status: string; size_estimate: { approx_tokens: number } };
       expect(r.status).toBe("ready_for_codegen");
-      if (batch.irreducible) {
-        // 2026-09-30 (achado, KG v2.1.0): para um lote IRREDUTÍVEL, `measured_tk` vem de measure()
-        // (chama renderPrepare() directamente); a chamada real (handlePrepareCodegenContext) reentra
-        // em applyCostCeiling, cai no ramo irredutível e RECALCULA o size_estimate sobre o payload já
-        // sem o size_estimate anterior — uma pequena discrepância auto-referencial pré-existente (aqui
-        // 8697 vs 8683, ~0.16%), não introduzida pelo re-pino. Não é uma violação da decisão 0004: o
-        // lote continua ready_for_codegen e continua acima do envelope (declarado), só o número exacto
-        // do preview não bate certo byte a byte com o que a chamada real devolve. Registado para o lead;
-        // fora do âmbito da 0008.
-        expect(r.size_estimate.approx_tokens).toBeGreaterThan(PAYLOAD_PROMISE_TK["lista"]!);
-      } else {
-        expect(r.size_estimate.approx_tokens).toBe(batch.measured_tk);
-      }
+      // 0.23.0: o achado de 2026-09-30 (irredutível 8697 servido vs 8683 medido) ficou corrigido —
+      // a medição do lote irredutível passa pelo mesmo ramo que o serve. Custo declarado = recebido.
+      expect(r.size_estimate.approx_tokens).toBe(batch.measured_tk);
+      if (batch.irreducible) expect(r.size_estimate.approx_tokens).toBeGreaterThan(PAYLOAD_PROMISE_TK["lista"]!);
     }
   });
 
