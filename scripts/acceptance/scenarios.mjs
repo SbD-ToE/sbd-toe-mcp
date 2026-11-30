@@ -857,13 +857,29 @@ export const scenarios = [
       if (!i.needs_input) return fail("declarações inertes deram selecção vazia SEM needs_input (ponto cego P1-A vivo)");
       const inertNames = (i.needs_input.inert_declarations ?? []).join(" ");
       if (!/exposure="local"/.test(inertNames) || !/data_sensitivity="low"/.test(inertNames)) return fail(`needs_input não nomeia as declarações inertes: ${inertNames}`);
-      // 2ª instância da mesma família: activou categorias mas o NÍVEL esvazia
-      const lvl = await c.tool("select_sbd_toe_requirements", { risk_level: "L1", concerns: ["privacy"] });
-      if (!lvl.ok) return fail(lvl.error);
-      if ((lvl.data.selection?.selected?.length ?? 0) !== 0) return fail("fixture do nível mudou");
-      if (!lvl.data.needs_input) return fail("nível esvaziou a selecção SEM needs_input");
-      if (!/N[ÍI]VEL/i.test(lvl.data.needs_input.reason)) return fail("needs_input não explica que o problema é o nível");
-      if ((lvl.data.selection.excluded_by_level ?? []).length === 0) return fail("sem excluded_by_level a provar o que existe noutro nível");
+      // 2ª instância da mesma família: activou categorias mas o NÍVEL esvazia — sonda GENÉRICA
+      // (2026-09-30, KG v2.1.0: privacy@L1 deixou de ser exemplo — PRI-006/007 ganharam L1; um
+      // varrimento confirmou 0 combinações concern×nível vazias hoje. Em vez de fixar um exemplo
+      // que o dado pode voltar a apagar, varre TODOS os concerns publicados × 3 níveis: se algum
+      // vier vazio, tem de vir com needs_input a nomear o NÍVEL + excluded_by_level — mesma forma
+      // do achado genérico já provado em src/serving/cross-surface-invariant.test.ts).
+      const vocabForLevel = await c.tool("read_sbd_toe_resource", { uri: "sbd://toe/activation-vocabulary" });
+      if (!vocabForLevel.ok) return fail(vocabForLevel.error);
+      const vocabForLevelText = typeof vocabForLevel.data?.content === "string" ? vocabForLevel.data.content : JSON.stringify(vocabForLevel.data);
+      const concernValues = (JSON.parse(vocabForLevelText.slice(vocabForLevelText.indexOf("{"))).concerns?.values ?? []).map((e) => String(e.value));
+      if (concernValues.length < 20) return fail("vocabulário demasiado pequeno — fixture mudou");
+      const levelOffenders = [];
+      for (const concern of concernValues) {
+        for (const level of ["L1", "L2", "L3"]) {
+          const r = await c.tool("select_sbd_toe_requirements", { risk_level: level, concerns: [concern] });
+          if (!r.ok) return fail(r.error);
+          if ((r.data.selection?.selected?.length ?? 0) !== 0) continue;
+          if (!r.data.needs_input) { levelOffenders.push(`${concern}@${level}: 0 sem needs_input`); continue; }
+          if (!/N[ÍI]VEL/i.test(r.data.needs_input.reason ?? "")) levelOffenders.push(`${concern}@${level}: needs_input não nomeia o nível`);
+          if ((r.data.selection?.excluded_by_level ?? []).length === 0) levelOffenders.push(`${concern}@${level}: sem excluded_by_level`);
+        }
+      }
+      if (levelOffenders.length > 0) return fail(`vazio por nível sem prova completa: ${levelOffenders.join("; ")}`);
       // P1-B — gralha no conjunto fechado: declarada, nunca silenciosa
       const typo = await c.tool("select_sbd_toe_requirements", { risk_level: "L2", concerns: ["authz", "auth"] });
       if (!typo.ok) return fail(typo.error);
@@ -875,7 +891,7 @@ export const scenarios = [
       const base = await c.tool("select_sbd_toe_requirements", { risk_level: "L2", exposure: "local", mode: "baseline" });
       if (!base.ok) return fail(base.error);
       if ((base.data.selection.selected ?? []).length < 100) return fail("mode=baseline deixou de devolver a baseline");
-      return ok(`inertes → needs_input nomeando ${(i.needs_input.inert_declarations ?? []).length}; nível L1 → needs_input c/ ${lvl.data.selection.excluded_by_level.length} grupos excluded_by_level; gralha 'authz' declarada c/ ${uc.valid_values.length} valores válidos; baseline explícita ${base.data.selection.selected.length}`); } },
+      return ok(`inertes → needs_input nomeando ${(i.needs_input.inert_declarations ?? []).length}; varrimento ${concernValues.length} concerns × 3 níveis sem ofensor (0 vazios mudos); gralha 'authz' declarada c/ ${uc.valid_values.length} valores válidos; baseline explícita ${base.data.selection.selected.length}`); } },
 
   { id: "TC-F-38", axis: "F", title: "0.20.0-beta.22: nada acontece sem traço — stack_token, named_rule, concern_slice_mapping e enum gerado", tool: "select_sbd_toe_requirements",
     run: async (c) => {
@@ -1321,12 +1337,26 @@ export const scenarios = [
       if (!typo.ok) return fail(typo.error);
       if (!typo.data.unsupported_concerns?.values?.includes("authz")) return fail("valor por resolver descartado em silêncio");
       if (!/N[ÃA]O são zero requisitos|manual-grounded/i.test(typo.data.unsupported_concerns?.note ?? "")) return fail("a nota não proíbe a conclusão falsa");
-      // nível vazio: resolvido, mas o nível não tem
-      const l1 = await c.tool("consult_security_requirements", { risk_level: "L1", concerns: ["privacy"] });
-      if (!l1.ok) return fail(l1.error);
-      if (!l1.data.empty_at_level) return fail("privacy@L1 dá 0 sem declarar que o problema é o NÍVEL");
-      if (!(l1.data.empty_at_level.present_at_levels ?? []).includes("L2")) return fail("empty_at_level não diz onde existem");
-      return ok(`${values.length} concerns resolvidos e concordantes com o vocabulário; rule_trace verdadeiro; gralha declarada; privacy@L1 com empty_at_level (existem em ${l1.data.empty_at_level.present_at_levels.join("/")})`); } },
+      // nível vazio: resolvido, mas o nível não tem — sonda GENÉRICA (2026-09-30, KG v2.1.0:
+      // privacy@L1 deixou de ser exemplo — PRI-006/007 ganharam L1; um varrimento a
+      // select_sbd_toe_requirements/consult_security_requirements confirmou 0 combinações
+      // concern×nível vazias no substrato actual). Varre L1 e L3 (L2 já vai no varrimento
+      // acima) — se algum concern vier vazio nalgum nível, tem de vir com empty_at_level a
+      // dizer onde existe.
+      const emptyLevelOffenders = [];
+      for (const entry of values) {
+        const name = String(entry.value);
+        for (const level of ["L1", "L3"]) {
+          const r = await c.tool("consult_security_requirements", { risk_level: level, concerns: [name] });
+          if (!r.ok) return fail(r.error);
+          if ((r.data.meta?.requirementCount ?? 0) !== 0) continue;
+          if (r.data.unsupported_concerns) continue; // já coberto pelo varrimento de zeros acima
+          if (!r.data.empty_at_level) { emptyLevelOffenders.push(`${name}@${level}: 0 sem empty_at_level`); continue; }
+          if ((r.data.empty_at_level.present_at_levels ?? []).length === 0) emptyLevelOffenders.push(`${name}@${level}: empty_at_level não diz onde existem`);
+        }
+      }
+      if (emptyLevelOffenders.length > 0) return fail(`vazio por nível sem prova completa: ${emptyLevelOffenders.join("; ")}`);
+      return ok(`${values.length} concerns resolvidos e concordantes com o vocabulário; rule_trace verdadeiro; gralha declarada; varrimento L1/L3 sem ofensor (0 vazios mudos)`); } },
 
   { id: "TC-F-51", axis: "F", title: "0.20.0-beta.27 (B+C): guia manda CONTRAPROVAR e as superfícies concordam sobre o mesmo bundle", tool: "read_sbd_toe_resource",
     run: async (c) => {
