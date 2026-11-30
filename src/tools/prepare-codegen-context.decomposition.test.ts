@@ -175,3 +175,42 @@ describe("0.21 §6 — decomposição que soma o todo (condição da decisão (a
     }
   });
 });
+
+// 0.23.0 — handover 2026-11-01 (Curator → Pontifex), caso T06 do RR: um lote proposto a 7 924 tk
+// media 9 443 quando o consumidor lhe juntava as `slice_families` do pedido original, porque o
+// lote sem famílias não o dizia. Com famílias em jogo, todos os lotes declaram as suas (`[]`
+// incluído) e o `with` literal de cada um serve-se pronto pelo custo declarado.
+describe("lotes com slice_families em jogo declaram as suas — o `with` literal cabe (caso T06)", () => {
+  const base = { task: "T06", task_role: "recorded_context", risk_level: "L2", detail: "lista" };
+  const families = ["ACO-SCBI", "ACO-RPR"];
+  type Batch = { with: { categories: string[]; slice_families?: string[] }; measured_tk: number; irreducible: boolean };
+  type Blocked = { status: string; suggestions?: string[]; requirement_ceiling?: { promise_tk: number; batches: Batch[] } };
+
+  it("cada lote traz slice_families explícito, o texto nomeia-o, e o with literal sai pronto pelo custo medido", () => {
+    const top = handlePrepareCodegenContext({ ...base, categories: ["CIC", "CNT", "DEP", "DPL", "DST"], slice_families: families } as never) as unknown as Blocked;
+    expect(top.status).toBe("needs_decomposition");
+    const rc = top.requirement_ceiling!;
+    expect(rc.batches.length).toBeGreaterThanOrEqual(2);
+    expect(top.suggestions?.[0]).toMatch(/medido com as `slice_families` DESSE lote/);
+    const declared = new Set<string>();
+    for (const batch of rc.batches) {
+      expect(Array.isArray(batch.with.slice_families)).toBe(true);
+      for (const f of batch.with.slice_families!) declared.add(f);
+      const r = handlePrepareCodegenContext({ ...base, ...batch.with } as never) as unknown as { status: string; size_estimate: { approx_tokens: number } };
+      expect(r.status).toBe("ready_for_codegen");
+      expect(r.size_estimate.approx_tokens).toBe(batch.measured_tk);
+      if (!batch.irreducible) expect(batch.measured_tk).toBeLessThanOrEqual(rc.promise_tk);
+    }
+    // a união dos lotes não perde nenhuma família do pedido
+    expect([...declared].sort()).toEqual([...families].sort());
+    // pelo menos um lote vai SEM famílias — é esse o caso que o consumidor lia mal
+    expect(rc.batches.some((bt) => bt.with.slice_families!.length === 0)).toBe(true);
+    expect(top.suggestions?.[0]).toMatch(/slice_families=\[\]/);
+  });
+
+  it("sem famílias em jogo, os lotes não ganham a chave (forma inalterada)", () => {
+    const top = handlePrepareCodegenContext({ ...base, categories: ["CIC", "CNT", "DEP", "DPL", "DST"] } as never) as unknown as Blocked;
+    if (top.status !== "needs_decomposition") return; // sem famílias o pedido pode caber
+    for (const batch of top.requirement_ceiling!.batches) expect(batch.with.slice_families).toBeUndefined();
+  });
+});

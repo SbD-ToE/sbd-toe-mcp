@@ -3662,6 +3662,11 @@ function applyCostCeiling(
   const concernsForCategory = (category: string): string[] =>
     [...new Set([...input.concerns, ...activation.concerns])].filter((c) => categoriesForConcerns([c as Concern]).has(category)).sort();
   const union = new Set<string>();
+  // 0.23.0 (handover 2026-11-01, Curator): quando o pedido tem famílias de fatia em jogo, TODOS os
+  // lotes declaram as suas `slice_families` — incluindo `[]`. Um lote sem a chave era lido como
+  // «mantém as do pedido», e o lote medido a 7 924 tk voltava a exceder (9 443) quando o consumidor
+  // lhe juntava as famílias originais. O custo medido vale para o `with` exacto, e a proposta di-lo.
+  const familiesInPlay = activation.sliceFamilies.length > 0 || bins.some((bin) => familiesFor(bin.categories).length > 0);
   const batches: DecompositionBatch[] = bins.map((bin) => {
     const m = measure(bin.categories);
     for (const id of m.ids) union.add(id);
@@ -3671,7 +3676,7 @@ function applyCostCeiling(
       with: {
         categories: [...categories],
         ...(carried.mode !== undefined ? { mode: carried.mode } : {}),
-        ...(familiesFor(categories).length > 0 ? { slice_families: familiesFor(categories) } : {}),
+        ...(familiesInPlay ? { slice_families: familiesFor(categories) } : {}),
         ...carried
       },
       requirements: m.ids.length,
@@ -3692,7 +3697,7 @@ function applyCostCeiling(
     ...(carried.changed_files ? ["changed_files"] : []),
     ...(carried.regulatory_frameworks || carried.include_regulatory_overlay ? ["overlay"] : [])
   ];
-  const anyFamilies = batches.some((bt) => (bt.with.slice_families?.length ?? 0) > 0);
+  const anyFamilies = familiesInPlay;
   const b = blocked(
     input,
     raw,
@@ -3706,8 +3711,10 @@ function applyCostCeiling(
         "repete com task + risk_level + detail + `categories` do lote" +
         (preserved.length > 0 || anyFamilies ? ` + o \`with\` do lote tal e qual (${[...preserved, ...(anyFamilies ? ["slice_families"] : [])].join("/")})` : "") +
         ". Cada lote é o teu pedido restrito às suas categorias: os mesmos requisitos e o mesmo contexto (fatias AppSec Core e manual_grounding) para elas" +
-        ". Cada lote é a partição EXACTA das categorias que a tua declaração activou — exposure/data_sensitivity estão lá pelo seu efeito (re-declará-los somaria as suas categorias a todos os lotes). Cada lote foi medido e cabe no envelope, salvo irredutível declarado. Lotes: " +
-        batches.map((bt, i) => `${i + 1}) categories=[${bt.with.categories.map((c) => `"${c}"`).join(", ")}] (${bt.requirements} reqs, ${bt.measured_tk} tk${bt.irreducible ? ", IRREDUTÍVEL: sai pronto e declarado fora do envelope" : ""}; de ${bt.derived_from.concerns.map((c) => `"${c}"`).join(", ") || "activadores"}${bt.derived_from.exposure ? `, exposure=${bt.derived_from.exposure}` : ""}${bt.derived_from.data_sensitivity ? `, data_sensitivity=${bt.derived_from.data_sensitivity}` : ""})`).join("; ") +
+        ". Cada lote é a partição EXACTA das categorias que a tua declaração activou — exposure/data_sensitivity estão lá pelo seu efeito (re-declará-los somaria as suas categorias a todos os lotes). Cada lote foi medido e cabe no envelope, salvo irredutível declarado." +
+        (anyFamilies ? " O custo de cada lote foi medido com as `slice_families` DESSE lote: usa-as tal e qual, e `[]` quer dizer nenhuma — juntar as do pedido original a um lote muda o custo e pode voltar a exceder o envelope." : "") +
+        " Lotes: " +
+        batches.map((bt, i) => `${i + 1}) categories=[${bt.with.categories.map((c) => `"${c}"`).join(", ")}] (${bt.requirements} reqs, ${bt.measured_tk} tk${anyFamilies ? `, slice_families=[${(bt.with.slice_families ?? []).map((f) => `"${f}"`).join(", ")}]` : ""}${bt.irreducible ? ", IRREDUTÍVEL: sai pronto e declarado fora do envelope" : ""}; de ${bt.derived_from.concerns.map((c) => `"${c}"`).join(", ") || "activadores"}${bt.derived_from.exposure ? `, exposure=${bt.derived_from.exposure}` : ""}${bt.derived_from.data_sensitivity ? `, data_sensitivity=${bt.derived_from.data_sensitivity}` : ""})`).join("; ") +
         ".",
       `Em alternativa usa detail="full" (sem envelope — preço declarado em size_estimate) ou reduz o âmbito da task.`
     ],
