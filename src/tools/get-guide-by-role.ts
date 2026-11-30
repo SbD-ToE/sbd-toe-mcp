@@ -713,14 +713,14 @@ export function handleGetGuideByRole(
    * A banda trunca a 25 e apontava para `resolve_entities(record_type="decision_involvement")`,
    * tipo que o resolvedor recusava: 62 dos 87 envolvimentos do AppSec ficavam inalcançáveis. O
    * tipo passou a ser servido, e a indicação leva o FILTRO do âmbito e o `limit` — sem eles o
-   * consumidor recebia os envolvimentos de todos os papéis, cortados a 50. O resolvedor não tem
-   * segunda página (tecto 200): acima disso diz-se como partir, em vez de se prometer o todo.
+   * consumidor recebia os envolvimentos de todos os papéis, cortados a 50. O resolvedor não serve uma
+   * página acima de 200 registos: acima disso a indicação manda seguir `coverage.nextOffset`.
    */
   const decisionReachWith = (role: string | undefined, total: number): string => {
     const filters = role === undefined ? "" : `, filters={"role_id":"${role}"}`;
     const call = `resolve_entities(record_type="decision_involvement"${filters}, limit=${Math.min(total, 200)})`;
     return total > 200
-      ? `${call} — devolve 200 de ${total}; parte por capítulo com filters={"bundle_id":"<capítulo>"} (os capítulos estão em \`chapters\`)`
+      ? `${call} — devolve 200 de ${total}; segue \`coverage.nextOffset\` (parâmetro \`offset\`) até ser null`
       : call;
   };
 

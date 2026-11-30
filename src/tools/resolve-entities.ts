@@ -86,6 +86,8 @@ export interface ResolveEntitiesResult {
   entities: unknown[];
   total: number;
   limit: number;
+  /** 0.23.0: índice (base 0) do primeiro registo desta página. */
+  offset?: number;
   meta: {
     filtersApplied: Record<string, unknown>;
     note: string;
@@ -98,24 +100,32 @@ export interface ResolveEntitiesResult {
   next?: Affordance[];
 }
 
-type RuntimeV0RecordType =
-  | "requirement"
-  | "control"
-  | "practice"
-  | "assignment"
-  | "user_story"
-  | "role"
-  | "phase"
-  | "artifact"
-  | "threat"
-  | "evidence_pattern"
-  | "signal"
-  | "antipattern"
-  | "requirement_control_link"
-  | "signal_evidence_link"
-  | "antipattern_requirement_link"
-  | "antipattern_threat_link"
-  | "decision_involvement";
+/**
+ * 0.23.0 — a ÚNICA lista dos tipos v0. O tipo, as colecções servidas e o conjunto que valida o
+ * `record_type` derivam daqui; estavam escritos em três sítios, e foi assim que
+ * `decision_involvement` ficou anunciado por uma tool e recusado por esta.
+ */
+export const RUNTIME_V0_RECORD_TYPES = [
+  "requirement",
+  "control",
+  "practice",
+  "assignment",
+  "user_story",
+  "role",
+  "phase",
+  "artifact",
+  "threat",
+  "evidence_pattern",
+  "signal",
+  "antipattern",
+  "requirement_control_link",
+  "signal_evidence_link",
+  "antipattern_requirement_link",
+  "antipattern_threat_link",
+  "decision_involvement"
+] as const;
+
+type RuntimeV0RecordType = (typeof RUNTIME_V0_RECORD_TYPES)[number];
 
 type RuntimeV1RecordType =
   | "appsec_slice"
@@ -147,6 +157,11 @@ const OVERLAY_RECORD_TYPES: ReadonlySet<OverlayRecordType> = new Set([
   "regulatory_playbook"
 ]);
 
+/** Todos os `record_type` que esta tool resolve (v0 + v1 + overlay). */
+export function validRecordTypes(): string[] {
+  return [...RUNTIME_V0_RECORD_TYPES, ...RUNTIME_V1_RECORD_TYPES, ...OVERLAY_RECORD_TYPES].sort();
+}
+
 export function isRuntimeV1RecordType(value: string): value is RuntimeV1RecordType {
   return RUNTIME_V1_RECORD_TYPES.has(value as RuntimeV1RecordType);
 }
@@ -169,30 +184,30 @@ function loadRuntimeV0Items(): unknown[] {
   if (_runtimeV0Cache) return _runtimeV0Cache;
 
   const ontology = getOntologyData();
-  const collections: Array<[RuntimeV0RecordType, unknown[]]> = [
-    ["requirement", ontology.requirements],
-    ["control", ontology.controls],
-    ["practice", ontology.practices ?? []],
-    ["assignment", ontology.assignments],
-    ["user_story", ontology.userStories],
-    ["role", ontology.roles],
-    ["phase", ontology.phases ?? []],
-    ["artifact", ontology.artifacts ?? []],
-    ["threat", ontology.threats],
-    ["evidence_pattern", ontology.evidencePatterns ?? []],
-    ["signal", ontology.signals ?? []],
-    ["antipattern", ontology.antipatterns ?? []],
-    ["requirement_control_link", ontology.requirementControlLinks ?? []],
-    ["signal_evidence_link", ontology.signalEvidenceLinks ?? []],
-    ["antipattern_requirement_link", ontology.antipatternRequirementLinks ?? []],
-    ["antipattern_threat_link", ontology.antipatternThreatLinks ?? []],
-    // 0.23.0 (handover 2026-11-15, achado 1): o guia por papel truncava a banda de decisão a 25 e
-    // mandava buscar o resto AQUI — e este tipo não existia. Filtrável por role_id, bundle_id, kind.
-    ["decision_involvement", ontology.decisionInvolvements ?? []]
-  ];
+  // Record<…> sobre a lista única: um tipo acrescentado à lista sem colecção não compila.
+  const collections: Record<RuntimeV0RecordType, unknown[]> = {
+    requirement: ontology.requirements,
+    control: ontology.controls,
+    practice: ontology.practices ?? [],
+    assignment: ontology.assignments,
+    user_story: ontology.userStories,
+    role: ontology.roles,
+    phase: ontology.phases ?? [],
+    artifact: ontology.artifacts ?? [],
+    threat: ontology.threats,
+    evidence_pattern: ontology.evidencePatterns ?? [],
+    signal: ontology.signals ?? [],
+    antipattern: ontology.antipatterns ?? [],
+    requirement_control_link: ontology.requirementControlLinks ?? [],
+    signal_evidence_link: ontology.signalEvidenceLinks ?? [],
+    antipattern_requirement_link: ontology.antipatternRequirementLinks ?? [],
+    antipattern_threat_link: ontology.antipatternThreatLinks ?? [],
+    // handover 2026-11-15, achado 1: filtrável por role_id, bundle_id, kind.
+    decision_involvement: ontology.decisionInvolvements ?? []
+  };
 
-  _runtimeV0Cache = collections.flatMap(([record_type, items]) =>
-    withRecordType(record_type, items)
+  _runtimeV0Cache = RUNTIME_V0_RECORD_TYPES.flatMap((record_type) =>
+    withRecordType(record_type, collections[record_type])
   );
   return _runtimeV0Cache;
 }
@@ -307,6 +322,11 @@ export function _resolveEntities(
       ? Math.min(Math.round(rawLimit), MAX_LIMIT)
       : DEFAULT_LIMIT;
 
+  // 0.23.0: `offset` — a segunda página que esta superfície não tinha. Fora do intervalo ⇒ página
+  // vazia com o total inteiro (nunca erro, nunca total errado).
+  const rawOffset = args["offset"];
+  const offset = typeof rawOffset === "number" && rawOffset > 0 ? Math.floor(rawOffset) : 0;
+
   const rawFilters = args["filters"];
   const filters: Record<string, unknown> =
     typeof rawFilters === "object" && rawFilters !== null && !Array.isArray(rawFilters)
@@ -345,7 +365,7 @@ export function _resolveEntities(
 
   const STRIP_FIELDS = new Set(["confidence", "warnings", "evidence", "record_type"]);
   const ARRAY_CAP = 8;
-  const entities = matched.slice(0, limit).map((item) => {
+  const entities = matched.slice(offset, offset + limit).map((item) => {
     if (typeof item !== "object" || item === null) return item;
     const out: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(item as Record<string, unknown>)) {
@@ -367,6 +387,7 @@ export function _resolveEntities(
     entities,
     total: matched.length,
     limit,
+    offset,
     meta: {
       filtersApplied: filters,
       note: options.note ?? DEFAULT_NOTE + (unknownFilterFields.length > 0 ? " AVISO: unknown_filter_fields presentes — o total NÃO reflecte esses campos; usa valid_fields." : ""),
@@ -443,31 +464,38 @@ function emptyOverlayResult(
 }
 
 /**
- * 0.20.0-beta.42 — COBERTURA DECLARADA (célula `pagination` da matriz).
+ * COBERTURA DECLARADA (célula `pagination` da matriz).
  *
- * A superfície servia `total: 273` e devolvia 5, e o consumidor não tinha como saber que
- * estava a olhar para uma fatia — nem como chegar ao resto: **o schema tem `limit` e não tem
- * `offset`**. O silêncio aqui é o mesmo da b.41, noutra forma: um resultado truncado sem
- * banda. Declara-se o que se devolveu, quanto existe, que está truncado, e que o caminho
- * para estreitar é `filters` — porque uma segunda página, esta superfície não a tem.
+ * 0.20.0-beta.42: a superfície servia `total: 273` e devolvia 5 sem dizer que era uma fatia.
+ * 0.23.0: passa a haver segunda página. O schema só tinha `limit` (tecto 200), e um conjunto
+ * maior — os 210 envolvimentos de decisão, os 316 vínculos requisito→controlo — não se lia
+ * inteiro por caminho nenhum. `offset` + `coverage.nextOffset`, a mesma convenção das outras
+ * tools paginadas: seguir `nextOffset` até `null` devolve o todo, e `total` é sempre o inteiro.
  */
-function withCoverage<T extends { entities?: unknown[]; total?: number; limit?: number }>(payload: T): T {
+function withCoverage<T extends { entities?: unknown[]; total?: number; limit?: number; offset?: number }>(payload: T): T {
   const returned = Array.isArray(payload.entities) ? payload.entities.length : 0;
   const total = typeof payload.total === "number" ? payload.total : returned;
-  const truncated = returned < total;
+  const offset = typeof payload.offset === "number" ? Math.min(payload.offset, total) : 0;
+  const end = offset + returned;
+  const hasMore = end < total;
   return {
     ...payload,
     coverage: {
       returned,
       total,
-      truncated,
+      truncated: returned < total,
       ...(typeof payload.limit === "number" ? { limit: payload.limit } : {}),
-      pagination: "limit_only",
-      note: truncated
-        ? `Estás a ver ${returned} de ${total}. **Esta superfície não tem \`offset\`** — não há segunda ` +
-          "página. Para chegar ao resto, ESTREITA com `filters` (dot-notation, {in:[…]}, {gte,lte}) ou sobe " +
-          "o `limit`. Se leres estes como se fossem todos, lês uma fatia arbitrária."
-        : `${returned} de ${total} — o conjunto veio completo.`
+      offset,
+      nextOffset: hasMore ? end : null,
+      hasMore,
+      pagination: "offset",
+      note: hasMore
+        ? `Estás a ver ${returned} de ${total} (registos ${offset + 1}–${end}). Para o resto, repete a chamada com ` +
+          `\`offset: ${end}\` e segue \`coverage.nextOffset\` até ser \`null\`; ou estreita com \`filters\`. ` +
+          "Se leres estes como se fossem todos, lês uma fatia."
+        : returned < total
+          ? `${returned} de ${total} — última página (registos ${returned === 0 ? "nenhum" : `${offset + 1}–${end}`}); o resto está nas páginas anteriores.`
+          : `${returned} de ${total} — o conjunto veio completo.`
     }
   };
 }
@@ -494,7 +522,7 @@ function resolveEntitiesCore(
       note:
         "AppSec Core v1 records. Filters support dot-notation, {gte,lte}, {in:[...]} and array membership. Provenance: data/publish/runtime/v1/*."
     });
-    return { provenance: RUNTIME_V1_PROVENANCE, ...result };
+    return withCoverage({ provenance: RUNTIME_V1_PROVENANCE, ...result });
   }
 
   if (isOverlayRecordType(recordType)) {
@@ -518,7 +546,7 @@ function resolveEntitiesCore(
   // 0.19.3 (ronda 6, item 6): record_type VALIDADO contra o enum — valor desconhecido
   // devolve resposta DECLARADA com a lista dos válidos (mesmo tratamento dos filtros,
   // 0.17.0). Morre o total:0 silencioso; caso de teste: "ctrl_acore_alignment".
-  const RUNTIME_V0_SET = new Set<string>(["requirement", "control", "practice", "assignment", "user_story", "role", "phase", "artifact", "threat", "evidence_pattern", "signal", "antipattern", "requirement_control_link", "signal_evidence_link", "antipattern_requirement_link", "antipattern_threat_link", "decision_involvement"]);
+  const RUNTIME_V0_SET = new Set<string>(RUNTIME_V0_RECORD_TYPES);
   if (!RUNTIME_V0_SET.has(recordType)) {
     const valid = [...RUNTIME_V0_SET, ...RUNTIME_V1_RECORD_TYPES, ...OVERLAY_RECORD_TYPES].sort();
     return {

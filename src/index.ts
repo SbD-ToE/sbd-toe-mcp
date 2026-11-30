@@ -1548,6 +1548,10 @@ class McpRuntime {
               limit: {
                 type: "number",
                 description: "Max results to return. Default: 50, max: 200."
+              },
+              offset: {
+                type: "number",
+                description: "0-based index of the first record to return. Follow `coverage.nextOffset` until it is null to read the whole set; `total` is always the full count."
               }
             },
             required: ["record_type"],
