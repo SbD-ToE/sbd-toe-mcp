@@ -28,8 +28,8 @@ implementar).
 `resolve_entities(record_type="decision_involvement")`, tipo que o resolvedor recusava. `decision_involvement` passa a ser
 um `record_type` servido (filtros `role_id`, `bundle_id`, `kind`), e o `reach_with` leva o filtro do papel e o `limit`:
 para o AppSec, `resolve_entities(record_type="decision_involvement", filters={"role_id":"appsec-engineer"}, limit=88)`
-devolve 88 de 88. Sem papel o conjunto (210) excede o tecto de 200 do resolvedor, e a indicação diz como partir por
-capítulo.
+devolve 88 de 88. Sem papel o conjunto (210) excede o tecto de 200 por página, e a indicação manda seguir
+`coverage.nextOffset`.
 
 **Defeito — um lote proposto dentro do envelope excedia-o quando pedido com as famílias do pedido original** (handover
 2026-11-01, Curator → Pontifex; caso T06 do RR). A medição do lote estava certa para o seu `with` literal (7 924 tk); o
@@ -39,7 +39,23 @@ o texto da proposta nomeia as de cada lote e diz que o custo foi medido com elas
 `slice_families: []` nos lotes sem famílias (dois snapshots do caso bloqueado actualizados). O guia de codegen servido
 ensina o mesmo.
 
-Suite **867/867** · aceitação **182, 0 FAIL, gate PASS** (TC-F-74 e TC-F-75 novos) · Eixo H **10/10**.
+**Lacuna — os excertos de política não nomeavam a política** (mesmo handover de 2026-11-15, achado 3). Cada excerto de
+`search_sbd_toe_manual` passa a levar `Documento: <document_id> — «título»`, e os excertos do mesmo documento listam-se
+juntos no fim da resposta. O título é a raiz do caminho de secção e só se serve quando todos os chunks do documento a
+partilham; em 21 dos 413 documentos do bundle não há raiz única, e a linha diz «título não publicado» em vez de eleger
+uma. O título do documento como campo publicado continua a ser dado do KG.
+
+**`resolve_entities` tem segunda página.** Só existia `limit` (tecto 200), e conjuntos maiores — 210 envolvimentos de
+decisão, 316 vínculos requisito→controlo — não se liam inteiros. Novo parâmetro `offset`; `coverage` ganha `offset`,
+`nextOffset` e `hasMore`, e `coverage.pagination` passa de `"limit_only"` a `"offset"`. Seguir `nextOffset` até `null`
+devolve o todo; `total` é sempre o inteiro. Os registos AppSec Core v1 passam a levar `coverage` como os outros.
+- Os tipos de registo v0 derivam de **uma lista** (`RUNTIME_V0_RECORD_TYPES`); estavam escritos em três sítios. Um teste
+  varre o código servido e os prompts: nenhum `record_type` anunciado fica fora do conjunto que o resolvedor serve.
+
+**`measured_tk` de um lote irredutível = custo recebido.** A medição não passava pelo ramo que serve o irredutível e
+ficava ~0,16% abaixo (8 683 medido, 8 697 servido; achado de 2026-09-30). Mede-se agora pelo mesmo ramo.
+
+Suite **874/874** · aceitação **184, 0 FAIL, gate PASS** (TC-F-74 a TC-F-77 novos) · Eixo H **10/10**.
 
 ## 0.22.0 — 2026-09-28 — KG v2.0.0 (contrato v2.0) · o envelope é a regra · lotes com o contexto do pedido · activadores largos com contexto do dado
 

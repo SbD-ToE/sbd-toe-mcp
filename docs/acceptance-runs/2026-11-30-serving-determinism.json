@@ -10,12 +10,12 @@
     {
       "tool": "search_sbd_toe_manual",
       "status": "byte-idêntico",
-      "bytes": 4519
+      "bytes": 5234
     },
     {
       "tool": "answer_sbd_toe_manual",
       "status": "byte-idêntico",
-      "bytes": 4677
+      "bytes": 5392
     },
     {
       "tool": "inspect_sbd_toe_retrieval",

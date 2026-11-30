@@ -8,8 +8,8 @@ A mesma chamada em cada um; payloads comparados **byte a byte**. Repetir no mesm
 
 | Superfície | Resultado | Bytes | Voláteis presentes |
 |---|---|---|---|
-| `search_sbd_toe_manual` | byte-idêntico | 4519 | — |
-| `answer_sbd_toe_manual` | byte-idêntico | 4677 | — |
+| `search_sbd_toe_manual` | byte-idêntico | 5234 | — |
+| `answer_sbd_toe_manual` | byte-idêntico | 5392 | — |
 | `inspect_sbd_toe_retrieval` | byte-idêntico | 16191 | — |
 | `list_sbd_toe_chapters` | byte-idêntico | 4296 | — |
 | `query_sbd_toe_entities` | byte-idêntico | 1234 | — |

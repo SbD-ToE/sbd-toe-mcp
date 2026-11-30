@@ -2393,6 +2393,36 @@ export const scenarios = [
       }
       if (families.some((f) => !declared.has(f))) return fail(`a união dos lotes perdeu famílias: ${families.filter((f) => !declared.has(f))}`);
       return ok(`${rc.batches.length} lotes servidos sozinhos pelo custo declarado (envelope ${rc.promise_tk}): ${costs.join("; ")}`); } },
+  { id: "TC-F-76", axis: "F", title: "0.23.0: resolve_entities tem segunda página — seguir coverage.nextOffset lê inteiro um conjunto acima do tecto de 200", tool: "resolve_entities",
+    run: async (c) => {
+      const ids = new Set(); let offset = 0; let pages = 0; let total = -1;
+      while (offset !== null) {
+        const r = await c.tool("resolve_entities", { record_type: "decision_involvement", limit: 200, offset }); if (!r.ok) return fail(r.error);
+        const d = r.data.data ?? r.data;
+        if (total === -1) total = d.total; else if (d.total !== total) return fail(`o total mudou entre páginas: ${total} → ${d.total}`);
+        if (d.coverage?.pagination !== "offset") return fail(`coverage.pagination = ${d.coverage?.pagination}`);
+        for (const e of d.entities) ids.add(e.involvement_id);
+        offset = d.coverage.nextOffset; if (++pages > 20) return fail("o cursor não termina");
+      }
+      if (total <= 200) return fail(`fixture mudou: decision_involvement tem ${total} registos (≤ tecto), o caso não prova a segunda página`);
+      if (ids.size !== total) return fail(`lidos ${ids.size} de ${total}`);
+      const beyond = await c.tool("resolve_entities", { record_type: "decision_involvement", offset: 100000 });
+      const bd = beyond.data.data ?? beyond.data;
+      if (bd.entities.length !== 0 || bd.total !== total || bd.coverage.nextOffset !== null) return fail("offset fora do intervalo não dá página vazia com o total inteiro");
+      return ok(`${total} envolvimentos lidos em ${pages} páginas pelo cursor; offset fora do intervalo → página vazia, total ${bd.total}`); } },
+  { id: "TC-F-77", axis: "F", title: "0.23.0 (handover 2026-11-15, achado 3): cada excerto de search_sbd_toe_manual nomeia o seu documento e os do mesmo documento saem agrupados", tool: "search_sbd_toe_manual",
+    run: async (c) => {
+      const r = await c.tool("search_sbd_toe_manual", { question: "Política de gestão de exceções de segurança alçadas por nível e severidade", topK: 5 }); if (!r.ok) return fail(r.error);
+      const t = r.text;
+      const doc = "020-assets-policies-05-policy-gestao-excecoes";
+      const named = t.split("\n").filter((l) => l.startsWith(`Documento: ${doc} — «`));
+      if (named.length < 2) return fail(`título e secção da política não saem ligados pelo document_id (${named.length} excertos com a linha Documento)`);
+      const group = t.split("\n").find((l) => l.startsWith(`- ${doc}: `));
+      if (!group || (group.match(/\[M\d+\]/g) ?? []).length < 2) return fail("os excertos do mesmo documento não saem agrupados");
+      const blocks = t.split("\n\n").filter((b) => /^\[M\d+\]/.test(b) && b.includes("Fonte: mcp_chunks"));
+      const orphan = blocks.filter((b) => !/^Documento: \S+ — /m.test(b));
+      if (orphan.length > 0) return fail(`${orphan.length} excertos de mcp_chunks sem linha Documento`);
+      return ok(`${blocks.length} excertos, todos com documento; ${named.length} da política de excepções ligados: ${group.trim()}`); } },
 
   { id: "TC-G-01", axis: "G", title: "trace válido: determinismo + paginação G1 (3 lentes, total, cursor, sem IRIs)", tool: "trace_sbd_toe_graph",
     run: async (c) => {
