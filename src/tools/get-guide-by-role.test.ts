@@ -297,3 +297,52 @@ describe("get_guide_by_role — level sharpening", () => {
     }
   });
 });
+
+// 0.23.0 — handover 2026-11-15 (consumidor → Pontifex), achado 1: a banda de decisão truncava a
+// 25 e o `reach_with` nomeava um record_type que o resolvedor recusava. Prova por EXECUÇÃO do
+// caminho anunciado, para todos os papéis que truncam — não por comparação de texto.
+describe("get_guide_by_role — o reach_with da banda de decisão executa-se e devolve o todo", () => {
+  const parseReachWith = (reach: string): Record<string, unknown> => {
+    const m = /^resolve_entities\(record_type="([a-z_]+)"(?:, filters=(\{.*?\}))?, limit=(\d+)\)/.exec(reach);
+    if (!m) throw new Error(`reach_with não é uma chamada executável: ${reach}`);
+    return { record_type: m[1], ...(m[2] ? { filters: JSON.parse(m[2]) } : {}), limit: Number(m[3]) };
+  };
+
+  it("cada papel com banda truncada chega aos restantes pelo caminho anunciado", async () => {
+    const { handleResolveEntities } = await import("./resolve-entities.js");
+    const { getOntologyData } = await import("./ontology-loader.js");
+    const roles = [...new Set((getOntologyData().decisionInvolvements ?? []).map((d) => d.role_id))];
+    let truncatedSeen = 0;
+    for (const role of roles) {
+      const out = handleGetGuideByRole({ risk_level: "L2", role }) as unknown as {
+        decision_involvements?: { total: number; values: Array<{ involvement_id: string }>; truncated?: { returned: number; total: number; reach_with: string } };
+      };
+      const band = out.decision_involvements;
+      if (!band?.truncated) continue;
+      truncatedSeen += 1;
+      const res = handleResolveEntities(parseReachWith(band.truncated.reach_with));
+      expect(res.meta.unknown_record_type).toBeUndefined();
+      expect(res.unknown_filter_fields).toBeUndefined();
+      expect(res.total).toBe(band.total);
+      expect(res.entities).toHaveLength(band.total);
+      const reached = new Set((res.entities as Array<{ involvement_id: string }>).map((e) => e.involvement_id));
+      for (const v of band.values) expect(reached.has(v.involvement_id)).toBe(true);
+    }
+    // o bundle pinado tem pelo menos um papel acima de 25 (appsec-engineer); sem ele o teste não prova nada
+    expect(truncatedSeen).toBeGreaterThan(0);
+  });
+
+  it("decision_involvement filtra por papel, capítulo e espécie", async () => {
+    const { handleResolveEntities } = await import("./resolve-entities.js");
+    const all = handleResolveEntities({ record_type: "decision_involvement", limit: 1 });
+    expect(all.total).toBeGreaterThan(0);
+    const narrowed = handleResolveEntities({ record_type: "decision_involvement", filters: { role_id: "appsec-engineer", kind: "approves" }, limit: 200 });
+    expect(narrowed.total).toBeGreaterThan(0);
+    expect(narrowed.total).toBeLessThan(all.total);
+    for (const e of narrowed.entities as Array<{ role_id: string; kind: string; anchor: string }>) {
+      expect(e.role_id).toBe("appsec-engineer");
+      expect(e.kind).toBe("approves");
+      expect(e.anchor.length).toBeGreaterThan(0);
+    }
+  });
+});

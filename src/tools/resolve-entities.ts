@@ -114,7 +114,8 @@ type RuntimeV0RecordType =
   | "requirement_control_link"
   | "signal_evidence_link"
   | "antipattern_requirement_link"
-  | "antipattern_threat_link";
+  | "antipattern_threat_link"
+  | "decision_involvement";
 
 type RuntimeV1RecordType =
   | "appsec_slice"
@@ -184,7 +185,10 @@ function loadRuntimeV0Items(): unknown[] {
     ["requirement_control_link", ontology.requirementControlLinks ?? []],
     ["signal_evidence_link", ontology.signalEvidenceLinks ?? []],
     ["antipattern_requirement_link", ontology.antipatternRequirementLinks ?? []],
-    ["antipattern_threat_link", ontology.antipatternThreatLinks ?? []]
+    ["antipattern_threat_link", ontology.antipatternThreatLinks ?? []],
+    // 0.23.0 (handover 2026-11-15, achado 1): o guia por papel truncava a banda de decisão a 25 e
+    // mandava buscar o resto AQUI — e este tipo não existia. Filtrável por role_id, bundle_id, kind.
+    ["decision_involvement", ontology.decisionInvolvements ?? []]
   ];
 
   _runtimeV0Cache = collections.flatMap(([record_type, items]) =>
@@ -514,7 +518,7 @@ function resolveEntitiesCore(
   // 0.19.3 (ronda 6, item 6): record_type VALIDADO contra o enum — valor desconhecido
   // devolve resposta DECLARADA com a lista dos válidos (mesmo tratamento dos filtros,
   // 0.17.0). Morre o total:0 silencioso; caso de teste: "ctrl_acore_alignment".
-  const RUNTIME_V0_SET = new Set<string>(["requirement", "control", "practice", "assignment", "user_story", "role", "phase", "artifact", "threat", "evidence_pattern", "signal", "antipattern", "requirement_control_link", "signal_evidence_link", "antipattern_requirement_link", "antipattern_threat_link"]);
+  const RUNTIME_V0_SET = new Set<string>(["requirement", "control", "practice", "assignment", "user_story", "role", "phase", "artifact", "threat", "evidence_pattern", "signal", "antipattern", "requirement_control_link", "signal_evidence_link", "antipattern_requirement_link", "antipattern_threat_link", "decision_involvement"]);
   if (!RUNTIME_V0_SET.has(recordType)) {
     const valid = [...RUNTIME_V0_SET, ...RUNTIME_V1_RECORD_TYPES, ...OVERLAY_RECORD_TYPES].sort();
     return {

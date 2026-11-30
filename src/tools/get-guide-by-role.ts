@@ -707,6 +707,23 @@ export function handleGetGuideByRole(
    * a ausência de um papel aqui não é ausência de responsabilidade, é ausência de estrutura
    * publicada de onde a derivar.
    */
+  /*
+   * 0.23.0 (handover 2026-11-15, achado 1) — O CAMINHO ANUNCIADO TEM DE EXISTIR.
+   *
+   * A banda trunca a 25 e apontava para `resolve_entities(record_type="decision_involvement")`,
+   * tipo que o resolvedor recusava: 62 dos 87 envolvimentos do AppSec ficavam inalcançáveis. O
+   * tipo passou a ser servido, e a indicação leva o FILTRO do âmbito e o `limit` — sem eles o
+   * consumidor recebia os envolvimentos de todos os papéis, cortados a 50. O resolvedor não tem
+   * segunda página (tecto 200): acima disso diz-se como partir, em vez de se prometer o todo.
+   */
+  const decisionReachWith = (role: string | undefined, total: number): string => {
+    const filters = role === undefined ? "" : `, filters={"role_id":"${role}"}`;
+    const call = `resolve_entities(record_type="decision_involvement"${filters}, limit=${Math.min(total, 200)})`;
+    return total > 200
+      ? `${call} — devolve 200 de ${total}; parte por capítulo com filters={"bundle_id":"<capítulo>"} (os capítulos estão em \`chapters\`)`
+      : call;
+  };
+
   const decisionBand = (() => {
     const all = getOntologyData().decisionInvolvements ?? [];
     if (all.length === 0) return undefined;
@@ -774,7 +791,7 @@ export function handleGetGuideByRole(
         anchor_text: d.anchor_text
       })),
       ...(scoped.length > 25
-        ? { truncated: { returned: 25, total: scoped.length, reach_with: `resolve_entities(record_type="decision_involvement")` } }
+        ? { truncated: { returned: 25, total: scoped.length, reach_with: decisionReachWith(role, scoped.length) } }
         : {})
     };
   })();
