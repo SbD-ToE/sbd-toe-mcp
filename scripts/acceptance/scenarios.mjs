@@ -2358,6 +2358,41 @@ export const scenarios = [
       const one2 = await c.tool("generate_sbd_toe_skill", { role: "qa", format: "skill" });
       const fora2 = one2.data.meta?.coverage?.chapters_outside ?? [];
       return ok(`artefacto datado nos dois sabores e no ramo sem role; meta.provenance com Manual ${mp.manual.tag}; cobertura nomeia ${fora2.length} capítulos fora da fatia (qa) e ${(one.data.meta?.coverage?.chapters_outside ?? []).length} (developer)`); } },
+  { id: "TC-F-74", axis: "F", title: "0.23.0 (handover 2026-11-15, achado 1): o reach_with da banda de decisão EXECUTA-SE — decision_involvement resolve e devolve o todo do papel", tool: "get_guide_by_role",
+    run: async (c) => {
+      const g = await c.tool("get_guide_by_role", { risk_level: "L2", role: "appsec" }); if (!g.ok) return fail(g.error);
+      const band = g.data.decision_involvements;
+      if (!band?.truncated) return fail("fixture mudou: a banda de decisão do appsec deixou de truncar");
+      const m = /^resolve_entities\(record_type="([a-z_]+)"(?:, filters=(\{.*?\}))?, limit=(\d+)\)/.exec(band.truncated.reach_with);
+      if (!m) return fail(`reach_with não é uma chamada executável: ${band.truncated.reach_with}`);
+      const r = await c.tool("resolve_entities", { record_type: m[1], ...(m[2] ? { filters: JSON.parse(m[2]) } : {}), limit: Number(m[3]) }); if (!r.ok) return fail(r.error);
+      const d = r.data.data ?? r.data;
+      if (d.meta?.unknown_record_type) return fail(`o caminho anunciado é recusado: record_type "${d.meta.unknown_record_type}" desconhecido`);
+      if (d.total !== band.total || (d.entities ?? []).length !== band.total) return fail(`o caminho devolve ${(d.entities ?? []).length}/${d.total}, a banda anuncia ${band.total}`);
+      const reached = new Set(d.entities.map((e) => e.involvement_id));
+      if (!band.values.every((v) => reached.has(v.involvement_id))) return fail("os 25 da banda não estão todos no conjunto alcançado");
+      if (!d.entities.every((e) => typeof e.anchor === "string" && e.anchor.length > 0)) return fail("envolvimento sem âncora no resolvedor");
+      return ok(`appsec: banda ${band.truncated.returned}/${band.total}; ${band.truncated.reach_with} → ${d.entities.length}/${d.total}, todos com âncora`); } },
+  { id: "TC-F-75", axis: "F", title: "0.23.0 (handover 2026-11-01, caso T06 do RR): com slice_families em jogo cada lote declara as suas ([] incluído) e o `with` literal sai pronto pelo custo medido", tool: "prepare_sbd_toe_codegen_context",
+    run: async (c) => {
+      const base = { task: "T06", task_role: "recorded_context", risk_level: "L2", detail: "lista" };
+      const families = ["ACO-SCBI", "ACO-RPR"];
+      const top = await c.tool("prepare_sbd_toe_codegen_context", { ...base, categories: ["CIC", "CNT", "DEP", "DPL", "DST"], slice_families: families }); if (!top.ok) return fail(top.error);
+      if (top.data.status !== "needs_decomposition") return fail(`fixture mudou: o pedido T06 saiu ${top.data.status}`);
+      const rc = top.data.requirement_ceiling;
+      if (!/medido com as `slice_families` DESSE lote/.test(top.data.suggestions?.[0] ?? "")) return fail("a proposta não diz que o custo vale para as slice_families do lote");
+      const declared = new Set(); const costs = [];
+      for (const b of rc.batches) {
+        if (!Array.isArray(b.with.slice_families)) return fail(`lote [${b.with.categories}] sem slice_families explícito`);
+        for (const f of b.with.slice_families) declared.add(f);
+        const r = await c.tool("prepare_sbd_toe_codegen_context", { ...base, ...b.with }); if (!r.ok) return fail(r.error);
+        if (r.data.status !== "ready_for_codegen") return fail(`lote [${b.with.categories}] pedido sozinho saiu ${r.data.status}`);
+        if (r.data.size_estimate.approx_tokens !== b.measured_tk) return fail(`lote [${b.with.categories}]: declarado ${b.measured_tk} tk, recebido ${r.data.size_estimate.approx_tokens}`);
+        if (!b.irreducible && b.measured_tk > rc.promise_tk) return fail(`lote [${b.with.categories}] acima do envelope sem ser irredutível`);
+        costs.push(`[${b.with.categories}]+[${b.with.slice_families}]=${b.measured_tk}`);
+      }
+      if (families.some((f) => !declared.has(f))) return fail(`a união dos lotes perdeu famílias: ${families.filter((f) => !declared.has(f))}`);
+      return ok(`${rc.batches.length} lotes servidos sozinhos pelo custo declarado (envelope ${rc.promise_tk}): ${costs.join("; ")}`); } },
 
   { id: "TC-G-01", axis: "G", title: "trace válido: determinismo + paginação G1 (3 lentes, total, cursor, sem IRIs)", tool: "trace_sbd_toe_graph",
     run: async (c) => {

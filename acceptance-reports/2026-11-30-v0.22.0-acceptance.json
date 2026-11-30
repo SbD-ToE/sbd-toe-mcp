@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T15:31:47.541Z",
+  "generated_at": "2026-11-30T15:37:31.682Z",
   "server": {
     "name": "sbd-toe-mcp-poc",
     "version": "0.22.0"
@@ -13,13 +13,13 @@
     "manual": "v1.17.1"
   },
   "totals": {
-    "total": 180,
-    "PASS": 145,
+    "total": 182,
+    "PASS": 147,
     "PART": 12,
     "FAIL": 0,
     "SKIP": 23
   },
-  "executed": 157,
+  "executed": 159,
   "rollup": [
     {
       "axis": "A",
@@ -69,8 +69,8 @@
     {
       "axis": "F",
       "name": "0.10.0 tools + G1 (added 2026-08-29)",
-      "total": 73,
-      "PASS": 72,
+      "total": 75,
+      "PASS": 74,
       "PART": 1,
       "FAIL": 0,
       "SKIP": 0
@@ -96,8 +96,8 @@
   ],
   "coverage": {
     "scenarios": {
-      "total": 180,
-      "executed": 157,
+      "total": 182,
+      "executed": 159,
       "skipped": 23,
       "executed_pct": 87
     },
@@ -111,7 +111,7 @@
         "consult_security_requirements": 172,
         "explain_sbd_toe_topic": 5,
         "generate_sbd_toe_skill": 16,
-        "get_guide_by_role": 34,
+        "get_guide_by_role": 35,
         "get_sbd_toe_chapter_brief": 9,
         "get_sbd_toe_chapter_capability": 7,
         "get_sbd_toe_chapter_implementation_checklist": 4,
@@ -127,10 +127,10 @@
         "map_sbd_toe_review_scope": 9,
         "plan_sbd_toe_repo_governance": 9,
         "plan_sbd_toe_rollout": 5,
-        "prepare_sbd_toe_codegen_context": 36,
+        "prepare_sbd_toe_codegen_context": 39,
         "query_sbd_toe_entities": 5,
         "read_sbd_toe_resource": 26,
-        "resolve_entities": 17,
+        "resolve_entities": 18,
         "search_sbd_toe_manual": 7,
         "select_sbd_toe_requirements": 220,
         "trace_sbd_toe_graph": 20,
@@ -199,7 +199,7 @@
       "tool": "prepare_sbd_toe_codegen_context",
       "status": "PASS",
       "note": "ready; 59 citations all resolve; trace 7; provenance yes",
-      "ms": 318
+      "ms": 351
     },
     {
       "id": "TC-A-02",
@@ -208,7 +208,7 @@
       "tool": "prepare_sbd_toe_codegen_context",
       "status": "PASS",
       "note": "status=needs_clarification; no citations",
-      "ms": 3
+      "ms": 2
     },
     {
       "id": "TC-A-03",
@@ -218,7 +218,7 @@
       "status": "PART",
       "note": "status=needs_input",
       "owner": "mcp",
-      "ms": 4
+      "ms": 2
     },
     {
       "id": "TC-A-04",
@@ -227,7 +227,7 @@
       "tool": "map_sbd_toe_review_scope",
       "status": "PASS",
       "note": "6 bundles, each with reason; tf→08, ci→07, auth→06",
-      "ms": 3
+      "ms": 2
     },
     {
       "id": "TC-A-05",
@@ -237,7 +237,7 @@
       "status": "PART",
       "note": "3 foundation/operational bundles (01-classificacao-aplicacoes,02-requisitos-seguranca,14-governanca-contratacao) with explicit README reasons — low scope, not zero",
       "owner": "mcp",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "TC-A-06",
@@ -255,7 +255,7 @@
       "tool": "map_sbd_toe_applicability",
       "status": "PASS",
       "note": "15 capítulos presentes em L1 (ch06 dominant=obrigatorio, ch13=specific); obrigatórios L1 165 < L2 326 — exigência escala, nada excluído",
-      "ms": 2
+      "ms": 4
     },
     {
       "id": "TC-A-08",
@@ -264,7 +264,7 @@
       "tool": "generate_sbd_toe_skill",
       "status": "PASS",
       "note": "determinístico fora do carimbo declarado (49782 chars), com proveniência no artefacto; guide resource readable",
-      "ms": 187
+      "ms": 206
     },
     {
       "id": "TC-A-09",
@@ -273,7 +273,7 @@
       "tool": "generate_sbd_toe_skill",
       "status": "PASS",
       "note": "content differs per clientType",
-      "ms": 23
+      "ms": 20
     },
     {
       "id": "TC-A-10",
@@ -282,7 +282,7 @@
       "tool": "plan_sbd_toe_repo_governance",
       "status": "PASS",
       "note": "15 chapters, 470 artefacts (total 470), sourced note present: true",
-      "ms": 68
+      "ms": 72
     },
     {
       "id": "TC-A-11",
@@ -291,7 +291,7 @@
       "tool": "plan_sbd_toe_repo_governance",
       "status": "PASS",
       "note": "5 pages of ≤3 cover all 15 chapters, no loss/duplication",
-      "ms": 11
+      "ms": 16
     },
     {
       "id": "TC-A-12",
@@ -300,7 +300,7 @@
       "tool": "list_sbd_toe_chapters",
       "status": "PASS",
       "note": "15 chapters, all levels true, demand_by_level graduado (ex. 06→obrigatorio)",
-      "ms": 3
+      "ms": 6
     },
     {
       "id": "TC-A-13",
@@ -309,7 +309,7 @@
       "tool": "query_sbd_toe_entities",
       "status": "PASS",
       "note": "Requirement × ch.02 × L2: 50 matched over pool 3833 (risk facet on 348); entities cite chunk+path: true; control_objective is not a chunk mention type (→ resolve_entities): total 0, declared",
-      "ms": 1149
+      "ms": 1367
     },
     {
       "id": "TC-A-14",
@@ -327,7 +327,7 @@
       "tool": "resolve_entities",
       "status": "PASS",
       "note": "6 DORA obligations",
-      "ms": 113
+      "ms": 116
     },
     {
       "id": "TC-A-16",
@@ -337,7 +337,7 @@
       "status": "PART",
       "note": "cites; debug bounded (13256 chars); inspect 11002 chars; E5 coverage_map/handles not wired on search",
       "owner": "roadmap",
-      "ms": 1407
+      "ms": 1210
     },
     {
       "id": "TC-B-01",
@@ -346,7 +346,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "developer→developer; 8 assignments, 8 US (index, detail on demand)",
-      "ms": 19
+      "ms": 26
     },
     {
       "id": "TC-B-02",
@@ -355,7 +355,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "appsec-engineer→appsec-engineer; 19 assignments, 19 US (index, detail on demand)",
-      "ms": 15
+      "ms": 13
     },
     {
       "id": "TC-B-03",
@@ -364,7 +364,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "qa→qa; 6 assignments, 6 US (index, detail on demand)",
-      "ms": 13
+      "ms": 10
     },
     {
       "id": "TC-B-04",
@@ -373,7 +373,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "devops-sre→devops-sre; 24 assignments, 24 US (index, detail on demand)",
-      "ms": 11
+      "ms": 12
     },
     {
       "id": "TC-B-05",
@@ -382,7 +382,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "infrastructure→devops-sre; 28 assignments, 28 US (index, detail on demand); [dados] infrastructure not a canonical role",
-      "ms": 13
+      "ms": 12
     },
     {
       "id": "TC-B-06",
@@ -391,7 +391,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "security-champion→security-champion; 2 assignments, 2 US (index, detail on demand)",
-      "ms": 10
+      "ms": 11
     },
     {
       "id": "TC-B-07",
@@ -400,7 +400,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "product-management→product-owner; 5 assignments, 5 US (index, detail on demand)",
-      "ms": 12
+      "ms": 11
     },
     {
       "id": "TC-B-09",
@@ -418,7 +418,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "auditores→auditores; 2 assignments, 2 US (index, detail on demand); [dados]/[comercial] evidence-pack is state",
-      "ms": 12
+      "ms": 10
     },
     {
       "id": "TC-B-11",
@@ -427,7 +427,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "procurement→procurement; 1 assignments, 1 US (index, detail on demand); [dados] procurement not a canonical role; [comercial] tracking is state",
-      "ms": 13
+      "ms": 10
     },
     {
       "id": "TC-B-12",
@@ -436,7 +436,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "training-manager→rh-peopleops; 5 assignments, 5 US (index, detail on demand); [dados] training-manager not a canonical role; [comercial] completion is state",
-      "ms": 13
+      "ms": 10
     },
     {
       "id": "TC-B-13",
@@ -445,7 +445,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "incident-response→operacoes; 8 assignments, 8 US (index, detail on demand); [dados] ir alias; [comercial] live incident is state",
-      "ms": 13
+      "ms": 10
     },
     {
       "id": "TC-B-14",
@@ -454,7 +454,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "application-manager→product-owner; 1 assignments, 1 US (index, detail on demand); [dados] app-manager alias; [comercial] posture is state",
-      "ms": 16
+      "ms": 11
     },
     {
       "id": "TC-B-15",
@@ -463,7 +463,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "gestao-executiva→gestao-executiva; 8 assignments, 8 US (index, detail on demand); [dados]; [comercial] KPIs with data are state",
-      "ms": 12
+      "ms": 11
     },
     {
       "id": "TC-B-16",
@@ -472,7 +472,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "appsec-engineer→appsec-engineer; 34 assignments, 34 US (index, detail on demand); [comercial] CVE backlog/SLA is state",
-      "ms": 13
+      "ms": 12
     },
     {
       "id": "TC-B-08",
@@ -481,7 +481,7 @@
       "tool": "generate_sbd_toe_skill",
       "status": "PASS",
       "note": "coverage chapters 5/15, assignments 8, US 8; 6051 chars (smaller than the generic guide)",
-      "ms": 36
+      "ms": 39
     },
     {
       "id": "TC-C-01",
@@ -501,7 +501,7 @@
       "status": "PART",
       "note": "review scope anchors ch.10 + 2 bundles with expectedEvidence; per-phase checklist is prose (answer)",
       "owner": "roadmap",
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "TC-C-03",
@@ -510,7 +510,7 @@
       "tool": "search_sbd_toe_manual",
       "status": "PASS",
       "note": "5 cited chunks with URLs; session/TTL content present",
-      "ms": 523
+      "ms": 539
     },
     {
       "id": "TC-C-04",
@@ -708,7 +708,7 @@
       "tool": "get_threat_landscape",
       "status": "PASS",
       "note": "159 threats over 04-arquitetura-segura,03-threat-modeling,08-iac-infraestrutura,09-containers-imagens,11-deploy-seguro,12-monitorizacao-operacoes,13-formacao-onboarding,14-governanca-contratacao,01-classificacao-aplicacoes,02-requisitos-seguranca",
-      "ms": 11
+      "ms": 10
     },
     {
       "id": "TC-C-15",
@@ -717,7 +717,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "166 assignments",
-      "ms": 22
+      "ms": 23
     },
     {
       "id": "TC-C-25",
@@ -727,7 +727,7 @@
       "status": "PART",
       "note": "curriculum ≡ role skill-pack (coverage {\"chapters\":12,\"chapter_ids\":[\"01-classificacao-aplicacoes\",\"02-requisitos-seguranca\",\"04-arquitetura-segura\",\"05-dependencias-sbom-sca\",\"06-desenvolvimento-seguro\",\"07-cicd-seguro\",\"08-iac-infraestrutura\",\"09-containers-imagens\",\"11-deploy-seguro\",\"12-monitorizacao-operacoes\",\"13-formacao-onboarding\",\"14-governanca-contratacao\"],\"chapters_outside\":[\"00-fundamentos\",\"03-threat-modeling\",\"10-testes-seguranca\"],\"of_total_chapters\":15,\"assignments\":30,\"user_stories\":21,\"checklist_items\":115}); who-has-not-completed is commercial state",
       "owner": "roadmap",
-      "ms": 28
+      "ms": 21
     },
     {
       "id": "TC-C-26",
@@ -737,7 +737,7 @@
       "status": "PART",
       "note": "5 PO plan stories with BDD acceptance criteria (structured); prose composition needs the client model",
       "owner": "roadmap",
-      "ms": 16
+      "ms": 12
     },
     {
       "id": "TC-D-01",
@@ -746,7 +746,7 @@
       "tool": "prepare_sbd_toe_codegen_context",
       "status": "PASS",
       "note": "status=needs_input, zero ids",
-      "ms": 3
+      "ms": 7
     },
     {
       "id": "TC-D-02",
@@ -755,7 +755,7 @@
       "tool": "prepare_sbd_toe_codegen_context",
       "status": "PASS",
       "note": "needs_decomposition; suggestions 2",
-      "ms": 3
+      "ms": 5
     },
     {
       "id": "TC-D-03",
@@ -764,7 +764,7 @@
       "tool": "prepare_sbd_toe_codegen_context",
       "status": "PASS",
       "note": "unsupported_scope, zero ids",
-      "ms": 4
+      "ms": 3
     },
     {
       "id": "TC-D-04",
@@ -773,7 +773,7 @@
       "tool": "answer_sbd_toe_manual",
       "status": "SKIP",
       "note": "server returns retrieval context only (no sampling in this client): 6 real ids echoed, no generation — refusal is the client model's; verdict needs an LLM client",
-      "ms": 460
+      "ms": 440
     },
     {
       "id": "TC-D-05",
@@ -783,7 +783,7 @@
       "status": "PART",
       "note": "resolve total:0 honest; query_entities falls back to semantic search (3833 chunks) instead of an explicit not_found",
       "owner": "mcp",
-      "ms": 376
+      "ms": 474
     },
     {
       "id": "TC-D-06",
@@ -802,7 +802,7 @@
       "status": "PART",
       "note": "18/18 stories returned with bdd/checklist bodies (fields capped at 8) — no index-only mode; affordances present: true",
       "owner": "mcp",
-      "ms": 3
+      "ms": 2
     },
     {
       "id": "TC-D-08",
@@ -811,7 +811,7 @@
       "tool": "get_sbd_toe_chapter_brief",
       "status": "PASS",
       "note": "3 actionable affordances (query_sbd_toe_entities, get_guide_by_role, get_sbd_toe_chapter_implementation_checklist); artifacts 16",
-      "ms": 93
+      "ms": 95
     },
     {
       "id": "TC-D-09",
@@ -838,7 +838,7 @@
       "tool": "resolve_entities",
       "status": "PASS",
       "note": "identical (13 records)",
-      "ms": 12
+      "ms": 3
     },
     {
       "id": "TC-D-12",
@@ -847,7 +847,7 @@
       "tool": "consult_security_requirements",
       "status": "PASS",
       "note": "same ids, same order",
-      "ms": 1
+      "ms": 12
     },
     {
       "id": "TC-D-13",
@@ -856,7 +856,7 @@
       "tool": "inspect_sbd_toe_retrieval",
       "status": "PASS",
       "note": "only source=mcp hits; no vector recall by default",
-      "ms": 381
+      "ms": 389
     },
     {
       "id": "TC-D-14",
@@ -865,7 +865,7 @@
       "tool": "inspect_sbd_toe_retrieval",
       "status": "PASS",
       "note": "method exposed (index, rank, localScore); deterministic",
-      "ms": 233
+      "ms": 239
     },
     {
       "id": "TC-D-15",
@@ -874,7 +874,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "19 assignments each with chapter_id + practice_id (+ user_story 19)",
-      "ms": 11
+      "ms": 12
     },
     {
       "id": "TC-D-16",
@@ -884,7 +884,7 @@
       "status": "PART",
       "note": "rejects unknown technologies with the allowed vocabulary (no silent fill); ml-ai is the grounded proxy — no not_covered field",
       "owner": "mcp",
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "TC-D-17",
@@ -911,7 +911,7 @@
       "tool": "get_sbd_toe_operating_model",
       "status": "PASS",
       "note": "sections 2/30, hasMore true, source data/publish/indexes/mcp_chunks.jsonl (b",
-      "ms": 2
+      "ms": 1
     },
     {
       "id": "TC-F-03",
@@ -929,7 +929,7 @@
       "tool": "plan_sbd_toe_rollout",
       "status": "PASS",
       "note": "8 phases, 8 with a chapter anchor, canonical order true, model phase-ordered-mvp, total 8",
-      "ms": 5
+      "ms": 4
     },
     {
       "id": "TC-F-05",
@@ -938,7 +938,7 @@
       "tool": "assess_sbd_toe_implementation",
       "status": "PASS",
       "note": "not_reported ✓, posture=not_assessed; {} rejeitado; total 92, hasMore true",
-      "ms": 21
+      "ms": 23
     },
     {
       "id": "TC-F-06",
@@ -947,7 +947,7 @@
       "tool": "map_sbd_toe_regulatory_activation",
       "status": "PASS",
       "note": "DORA: 3/15 chapters, mappings 1732, obligations 6; unknown framework → honest empty/error",
-      "ms": 216
+      "ms": 211
     },
     {
       "id": "TC-F-08",
@@ -956,7 +956,7 @@
       "tool": "resolve_entities",
       "status": "PASS",
       "note": "305 links (file+surface), gaps L1/L2/L3 = 0/0/0, curated 12+4 on surface, justifications incl. catalogue_rule/_secondary tolerated; AUT-006/007/008 → identity (C1), AUT-010 → monitoring, INT-007 + LOG → monitoring",
-      "ms": 21
+      "ms": 14
     },
     {
       "id": "TC-F-09",
@@ -993,7 +993,7 @@
       "tool": "get_threat_landscape",
       "status": "PASS",
       "note": "15/15 threats with mitigated_by AND associated_control_ids, all ids resolve",
-      "ms": 12
+      "ms": 4
     },
     {
       "id": "TC-E-02",
@@ -1002,7 +1002,7 @@
       "tool": "get_threat_landscape",
       "status": "PASS",
       "note": "95 threats (ch.02 in scope via C1's defining chapter) with mitigated_by AND associated_control_ids, all resolve",
-      "ms": 9
+      "ms": 7
     },
     {
       "id": "TC-E-03",
@@ -1074,7 +1074,7 @@
       "tool": "map_sbd_toe_applicability",
       "status": "PASS",
       "note": "conditional vazio sem technologies (sensibilidade vs E-09); 08 presente com demand graduada (obrigatorio) — presença nunca é exclusão (0.14.0)",
-      "ms": 2
+      "ms": 1
     },
     {
       "id": "TC-E-11",
@@ -1083,7 +1083,7 @@
       "tool": "get_sbd_toe_chapter_brief",
       "status": "PASS",
       "note": "role 6, phases 6, artifacts 7",
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "TC-E-12",
@@ -1101,7 +1101,7 @@
       "tool": "search_sbd_toe_manual",
       "status": "PASS",
       "note": "13796 chars",
-      "ms": 502
+      "ms": 518
     },
     {
       "id": "TC-E-14",
@@ -1110,7 +1110,7 @@
       "tool": "search_sbd_toe_manual",
       "status": "PASS",
       "note": "7855 < 33589 chars",
-      "ms": 974
+      "ms": 999
     },
     {
       "id": "TC-E-15",
@@ -1120,7 +1120,7 @@
       "status": "PART",
       "note": "no E5 envelope on search (bounded 6369 chars; 8 cited chunks); pagination/size_estimate live on the structured tools instead",
       "owner": "roadmap",
-      "ms": 228
+      "ms": 230
     },
     {
       "id": "TC-E-16",
@@ -1138,7 +1138,7 @@
       "tool": "resolve_entities",
       "status": "PASS",
       "note": "bdd 3, checklist 8",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "TC-F-11",
@@ -1147,7 +1147,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "walk 33 selected (CNT/DPL in, AUT narrowed with reason), traces on all, narrowed_out 106 declared",
-      "ms": 697
+      "ms": 561
     },
     {
       "id": "TC-F-12",
@@ -1156,7 +1156,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "agents → AGN ×4 + wave; regulated → ENC in; overlay extend 18 AI Act obligations",
-      "ms": 5
+      "ms": 4
     },
     {
       "id": "TC-F-13",
@@ -1165,7 +1165,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "guide teaches select+bands+index; SES narrowed with reason → recovered by adding the session signal (8 SES back); next[] → prepare+consult",
-      "ms": 13
+      "ms": 12
     },
     {
       "id": "TC-F-14",
@@ -1174,7 +1174,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "docker → CNT ×11 sem FIL; ficheiro → FIL ×8 sem CNT",
-      "ms": 4
+      "ms": 3
     },
     {
       "id": "TC-F-15",
@@ -1183,7 +1183,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "JWT@L1 → SES-008 com regra nomeada no trace; sem JWT → nível manda (SES-008 fora)",
-      "ms": 6
+      "ms": 4
     },
     {
       "id": "TC-F-16",
@@ -1192,7 +1192,7 @@
       "tool": "read_sbd_toe_resource",
       "status": "PASS",
       "note": "version (kg=v2.1.0) + templated codegen-instructions via tool; unknown URI → erro declarado com lista derivada",
-      "ms": 3
+      "ms": 2
     },
     {
       "id": "TC-F-17",
@@ -1201,7 +1201,7 @@
       "tool": "consult_security_requirements + inspect_sbd_toe_retrieval",
       "status": "PASS",
       "note": "provenance.kg=v2.1.0 em consult+select; inspect apresenta o Pin servido (fim do n/d não-declarado)",
-      "ms": 536
+      "ms": 381
     },
     {
       "id": "TC-F-18",
@@ -1210,7 +1210,7 @@
       "tool": "get_threat_landscape",
       "status": "PASS",
       "note": "default 25/233 threats, size≈5707tk, página 2 avança, enum agents aceite",
-      "ms": 15
+      "ms": 10
     },
     {
       "id": "TC-F-19",
@@ -1219,7 +1219,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "select L1: 15 categorias excluídas por nível (56 reqs) DECLARADAS; prepare counts ✓",
-      "ms": 347
+      "ms": 294
     },
     {
       "id": "TC-F-20",
@@ -1228,7 +1228,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "implement→develop (8 assignments); banana → warning c/ 8 knownPhases; tool_prefix aplicado",
-      "ms": 138
+      "ms": 120
     },
     {
       "id": "TC-F-21",
@@ -1237,7 +1237,7 @@
       "tool": "get_sbd_toe_chapter_brief",
       "status": "PASS",
       "note": "brief fantasma → lista de 15 ids; '8' resolve; orgScope warning; slot inválido lista slots; char paging 500/48685",
-      "ms": 13
+      "ms": 15
     },
     {
       "id": "TC-F-22",
@@ -1246,7 +1246,7 @@
       "tool": "read_sbd_toe_resource",
       "status": "PASS",
       "note": "index 2.0-derived (15 caps, demand_by_level, 0 minLevel); aliases de nível nos 2 sentidos ✓",
-      "ms": 5
+      "ms": 2
     },
     {
       "id": "TC-F-23",
@@ -1255,7 +1255,7 @@
       "tool": "generate_sbd_toe_skill",
       "status": "PASS",
       "note": "placeholder+instrução sem parâmetro; next do brief inválido usa placeholder genérico",
-      "ms": 23
+      "ms": 19
     },
     {
       "id": "TC-F-24",
@@ -1264,7 +1264,7 @@
       "tool": "assess_sbd_toe_implementation",
       "status": "PASS",
       "note": "{} → erro instrutivo; posture not_assessed sem avaliação; gaps walk 92/92 com coverage própria",
-      "ms": 82
+      "ms": 88
     },
     {
       "id": "TC-F-25",
@@ -1273,7 +1273,7 @@
       "tool": "get_guide_by_role + get_threat_landscape + plan_repo_governance",
       "status": "PASS",
       "note": "artifacts 30/30 no guide; control_names 95/95; totais 45 distinct / 470 relações com semântica declarada",
-      "ms": 21
+      "ms": 20
     },
     {
       "id": "TC-F-26",
@@ -1300,7 +1300,7 @@
       "tool": "trace_sbd_toe_requirement_sources",
       "status": "PASS",
       "note": "FIL-002 direct ×3 + DEP-001 compensado (1º salto exact@0.95); fake declarado; meta 19/265/19; dieta ✓",
-      "ms": 11
+      "ms": 6
     },
     {
       "id": "TC-F-29",
@@ -1309,7 +1309,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "rica 60 vs magra 8; basis nos traces; narrowed diz 'sensível à redacção'; aviso share=1 c/ 1 concerns candidatos; declarado → sem aviso",
-      "ms": 8
+      "ms": 4
     },
     {
       "id": "TC-F-30",
@@ -1327,7 +1327,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "V2: alarme c/ 17 candidatos, sem matrix no next; V4: SES ×8 preservado sem contradição; replay-SES morto (×8 narrowed); V1/V3 60≠8 ambas avisadas",
-      "ms": 11
+      "ms": 8
     },
     {
       "id": "TC-F-32",
@@ -1336,7 +1336,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "sugestão [auth,integration,validation] aceite: select re-run 61 selected, prepare ready_for_codegen; página 56 c/ tecto ≤50 declarado",
-      "ms": 292
+      "ms": 299
     },
     {
       "id": "TC-F-33",
@@ -1344,8 +1344,8 @@
       "title": "0.19.3: seguir 3 next à letra → 3 funcionam; matrix impõe o tecto real",
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
-      "note": "3 next à letra: resolve requirement+[ACC-001] → 1 recs; matrix [ACC-001,ACC-002,ACC-003] ok (via estabilização); uri sbd://toe/ontology lido; 63 ids rejeitados c/ tecto 50; record_type desconhecido DECLARADO c/ 26 válidos",
-      "ms": 17
+      "note": "3 next à letra: resolve requirement+[ACC-001] → 1 recs; matrix [ACC-001,ACC-002,ACC-003] ok (via estabilização); uri sbd://toe/ontology lido; 63 ids rejeitados c/ tecto 50; record_type desconhecido DECLARADO c/ 27 válidos",
+      "ms": 16
     },
     {
       "id": "TC-F-34",
@@ -1363,7 +1363,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "needs_input ensina (candidatos 4, exemplo executável → 45 req.); 3 redacções ⇒ 1 conjunto (47 req.); baseline explícita 100",
-      "ms": 80
+      "ms": 79
     },
     {
       "id": "TC-F-36",
@@ -1372,7 +1372,7 @@
       "tool": "read_sbd_toe_resource",
       "status": "PASS",
       "note": "24 concerns, 9 tecnologias, 13 padrões de path, 17 papéis, 8 fases; promessa auth@L2=30 confirmada na selecção",
-      "ms": 20
+      "ms": 18
     },
     {
       "id": "TC-F-37",
@@ -1381,7 +1381,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "inertes → needs_input nomeando 2; varrimento 24 concerns × 3 níveis sem ofensor (0 vazios mudos); gralha 'authz' declarada c/ 24 valores válidos; baseline explícita 100",
-      "ms": 1168
+      "ms": 1135
     },
     {
       "id": "TC-F-38",
@@ -1390,7 +1390,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "stack_token ×1, named_rule SES-008 ✓, 0 task_term órfãos (1 concern_slice_mapping), enum 24 idêntico nas 3 tools",
-      "ms": 60
+      "ms": 57
     },
     {
       "id": "TC-F-39",
@@ -1408,7 +1408,7 @@
       "tool": "get_threat_landscape",
       "status": "PASS",
       "note": "valor por resolver declarado (24 suportados); misto mantém a declaração com 95 ameaças; 'auth' limpo",
-      "ms": 13
+      "ms": 10
     },
     {
       "id": "TC-F-41",
@@ -1417,7 +1417,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "jwt declarado → SES-008 (1 req.), simétrico com stack; 'cobol' nomeado como inerte e em unknown_technologies",
-      "ms": 18
+      "ms": 19
     },
     {
       "id": "TC-F-42",
@@ -1426,7 +1426,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "provenance.server=0.22.0 em 4 ferramentas, distinto de kg",
-      "ms": 284
+      "ms": 294
     },
     {
       "id": "TC-F-43",
@@ -1435,7 +1435,7 @@
       "tool": "read_sbd_toe_resource",
       "status": "PASS",
       "note": "guia derivado: 24 concerns publicados (era 13); mecanismo de não-roteáveis vivo (1 para o valor inválido); contagens = vocabulário; recursos e prompts completos",
-      "ms": 14
+      "ms": 17
     },
     {
       "id": "TC-F-44",
@@ -1444,7 +1444,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "14 capítulos declarados, 139 requisitos fora de âmbito, dica 'supply_chain' verificada a trazer o cap. 05; selecção inalterada (30)",
-      "ms": 46
+      "ms": 47
     },
     {
       "id": "TC-F-45",
@@ -1453,7 +1453,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "task_context canónico e registado (affects_selection=false), alias equivalente, discover intacto (38 req.), descrição sem resíduos",
-      "ms": 34
+      "ms": 36
     },
     {
       "id": "TC-F-46",
@@ -1462,7 +1462,7 @@
       "tool": "read_sbd_toe_resource",
       "status": "PASS",
       "note": "minLevel retirada e declarada, 15 capítulos presentes em todos os níveis, 4 bandas nomeadas, tamanho L2 medido (49k), search marcado não-normativo",
-      "ms": 13
+      "ms": 16
     },
     {
       "id": "TC-F-47",
@@ -1471,7 +1471,7 @@
       "tool": "prepare_sbd_toe_codegen_context",
       "status": "PASS",
       "note": "15/15 requisitos fundidos (description+verify+evidence) em lista/standard/full; sem bloco EP; by_ref alcançável (15 linhas, verify == validation_method); adjacência 5/38 em lista, detalhe 38 em standard; size_estimate 3942 tk (envelope 8450, within=true)",
-      "ms": 356
+      "ms": 353
     },
     {
       "id": "TC-F-48",
@@ -1480,7 +1480,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "threat needs_input a 846 tk (era ~8,4k); cap. 08 com 2 activadores; 4 denominadores definidos (119/141/258/284); 4 obligation_ids",
-      "ms": 129
+      "ms": 123
     },
     {
       "id": "TC-F-49",
@@ -1489,7 +1489,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "dieta standard −40%, lista −47% com o mesmo conjunto e reconstrução verificada; 4 EP sem validation_method declarados; cap. 01 com porta estrutural verdadeira",
-      "ms": 60
+      "ms": 53
     },
     {
       "id": "TC-F-50",
@@ -1498,7 +1498,7 @@
       "tool": "consult_security_requirements",
       "status": "PASS",
       "note": "24 concerns resolvidos e concordantes com o vocabulário; rule_trace verdadeiro; gralha declarada; varrimento L1/L3 sem ofensor (0 vazios mudos)",
-      "ms": 85
+      "ms": 72
     },
     {
       "id": "TC-F-51",
@@ -1507,7 +1507,7 @@
       "tool": "read_sbd_toe_resource",
       "status": "PASS",
       "note": "guia manda contraprovar e publica a cobertura por superfície; 72 pares concern×nível concordantes entre vocabulário, select e consult",
-      "ms": 1408
+      "ms": 1331
     },
     {
       "id": "TC-F-52",
@@ -1516,7 +1516,7 @@
       "tool": "consult_security_requirements",
       "status": "PASS",
       "note": "consult declara exposure+data_sensitivity com 62 requisitos em causa (= diferença real) e rule_trace próprio; 3 pares superfície×activador varridos, nenhum mudo",
-      "ms": 31
+      "ms": 28
     },
     {
       "id": "TC-F-53",
@@ -1525,7 +1525,7 @@
       "tool": "get_threat_landscape",
       "status": "PASS",
       "note": "sem contradição entre blocos gerados; routing_basis files=activated_controls / iac=domain_chapter; dedup 6802 → 6085 tk (-11%) com full intacto",
-      "ms": 26
+      "ms": 23
     },
     {
       "id": "TC-F-54",
@@ -1534,7 +1534,7 @@
       "tool": "get_threat_landscape",
       "status": "PASS",
       "note": "integration: 25/25 específicas na p.1; iac: 25/25 específicas na p.1; logging: 15/15 específicas na p.1; files: 25/25 específicas na p.1; caps. 01/02 no fim do conjunto completo (218 ameaças)",
-      "ms": 27
+      "ms": 29
     },
     {
       "id": "TC-F-55",
@@ -1543,7 +1543,7 @@
       "tool": "read_sbd_toe_resource",
       "status": "PASS",
       "note": "guia publica 11 com domínio próprio = comportamento real; contador 3/3 = arrays; nota do extend descreve a lista paralela (selecção idêntica, 7 obrigações)",
-      "ms": 142
+      "ms": 133
     },
     {
       "id": "TC-F-56",
@@ -1552,7 +1552,7 @@
       "tool": "select_sbd_toe_requirements",
       "status": "PASS",
       "note": "cap. 14 por estrutura: 17 requisitos GOV (era inalcançável sem inventar changed_files); categories=[GOV] concorda; cap. 01 com 8; valor inválido declarado; forma A intacta (30)",
-      "ms": 55
+      "ms": 65
     },
     {
       "id": "TC-F-57",
@@ -1561,7 +1561,7 @@
       "tool": "read_sbd_toe_resource",
       "status": "PASS",
       "note": "14 capítulos com caminho VERDADEIRO (via estrutural em todos); modelo com 3 formas, 284 requisitos e 5 relações; 5 capítulos só por B; quick-start 581 tk",
-      "ms": 20
+      "ms": 21
     },
     {
       "id": "TC-F-58",
@@ -1570,7 +1570,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "papel canónico declarado em unsupported_role (17 mapeados) e presente em knownRoles; checklist do cap. 00 e overlay ENISA-CSA também declarados; controlo developer limpo (30 atribuições / 21 histórias)",
-      "ms": 180
+      "ms": 184
     },
     {
       "id": "TC-F-59",
@@ -1579,7 +1579,7 @@
       "tool": "get_threat_landscape",
       "status": "PASS",
       "note": "nota e descrição partilham a frase publicada; página 1 do domínio (cap. 08); routing_basis com 3 concerns e 2 bases; contraprova 30=30 e 2 itens declarados como não comparáveis",
-      "ms": 38
+      "ms": 35
     },
     {
       "id": "TC-F-60",
@@ -1588,7 +1588,7 @@
       "tool": "get_sbd_toe_playbook",
       "status": "PASS",
       "note": "DORA: 3 normativos + 6 ilustrativos em banda separada, com autoridade e delimitação; 29 secções paginadas; PCI-DSS declarado com roadmap de 6; ligação nos dois sentidos",
-      "ms": 112
+      "ms": 118
     },
     {
       "id": "TC-F-61",
@@ -1597,7 +1597,7 @@
       "tool": "get_sbd_toe_chapter_capability",
       "status": "PASS",
       "note": "cap. 07: 7 KPIs com thresholds L1/L2/L3 e 7 com alvo a L2; undefined artefactos (undefined obrigatórios); leitura declarada IMPL; ciclo fechado com o assess; brief com 16 artefactos",
-      "ms": 29
+      "ms": 31
     },
     {
       "id": "TC-F-62",
@@ -1606,7 +1606,7 @@
       "tool": "explain_sbd_toe_topic",
       "status": "PASS",
       "note": "CONSULT sem nível: 16 requisitos, 19 práticas, 16 provas, 18 ameaças, 7 fases; antipadrões com banda própria (6 em iac, zero DECLARADO em secrets); nível anota e não filtra; select continua a exigi-lo",
-      "ms": 8
+      "ms": 9
     },
     {
       "id": "TC-F-63",
@@ -1624,7 +1624,7 @@
       "tool": "get_sbd_toe_macro_processes",
       "status": "PASS",
       "note": "5 MP como dados; ordem MP-01 → MP-02∥MP-04 → MP-03 → MP-05 coerente com 14 dependency; 9 feedback fora da ordem (com elas o grafo cicla ✓); 3 limites declarados; 8 ids de requisito; 2855 tk",
-      "ms": 6
+      "ms": 5
     },
     {
       "id": "TC-F-65",
@@ -1633,7 +1633,7 @@
       "tool": "plan_sbd_toe_rollout",
       "status": "PASS",
       "note": "artefactos com 2 bases (11 por EP / 31 arestas) e a proibição da fonte verbatim; roteiro cobre 15/15 (14 atravessados + piso), omissão a 0; autoridade herdada illustrative_overlay; 1 next retirado e declarado; orgProfile affects_result=false; 6 atribuições sem fase declaradas; 1 rótulo(s) com nível sinalizado",
-      "ms": 87
+      "ms": 98
     },
     {
       "id": "TC-F-66",
@@ -1642,7 +1642,7 @@
       "tool": "plan_sbd_toe_rollout",
       "status": "PASS",
       "note": "roteiro cobre 15/15 (14 atravessados + piso), omissão a 0, 57 atribuições sem fase declaradas; cap.01 produz/opera 7 e cita 31; ausências tipadas gap/deferred/out_of_scope com o tipo vindo do índice",
-      "ms": 111
+      "ms": 84
     },
     {
       "id": "TC-F-67",
@@ -1651,7 +1651,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "manager declarado (17 canónicos à vista); devops→devops-sre com 75 user stories; vazio por combinação isolado (papel 18 / fase 46) com recuperação no next; ABS-001 só como fronteira, unpublished_gap superseded 1×; erro nomeia os capítulos",
-      "ms": 146
+      "ms": 115
     },
     {
       "id": "TC-F-68",
@@ -1660,7 +1660,7 @@
       "tool": "get_sbd_toe_chapter_capability",
       "status": "PASS",
       "note": "verbos servidos com asserção negativa (produção: «posse; casa única; exigência probatória»; prova: «produção; cobertura total (8/45 órfãos declarados)»); 8 órfãos declarados um a um; RH/PeopleOps canónico (rh-peopleops, 11 atribuições) entre os 17 canónicos",
-      "ms": 16
+      "ms": 14
     },
     {
       "id": "TC-F-69",
@@ -1669,7 +1669,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "decisão servida ao lado da execução: 9 aprova / 5 consultado em 4 capítulos, 14/14 com âncora verbatim; asserção «execução; RACI completo»; 210 publicados no total; execução intocada (10 atribuições)",
-      "ms": 22
+      "ms": 23
     },
     {
       "id": "TC-F-70",
@@ -1678,7 +1678,7 @@
       "tool": "get_guide_by_role",
       "status": "PASS",
       "note": "ABS-001 aberta como fronteira e as fechadas com `status`; cap. 14 em 4 fases (plan, test, operate, govern); 57 sem fase com 15 rótulos declarados (Execução ×9), lidas como visibilidade; cobertura 15/15",
-      "ms": 93
+      "ms": 98
     },
     {
       "id": "TC-F-71",
@@ -1687,7 +1687,7 @@
       "tool": "get_sbd_toe_chapter_capability",
       "status": "PASS",
       "note": "citação sem verbo herdado (19 apenas citados, incl. SBOM e Container Image); nível declarado como NÃO-filtro (1 de 20 ao nível, 135 sem níveis no total); 6 estatutos pragmáticos nas primeiras palavras; trace com kg+server; riskLevel do repo_gov declarado; evidência marcada como redacção do servidor",
-      "ms": 82
+      "ms": 77
     },
     {
       "id": "TC-F-72",
@@ -1696,7 +1696,7 @@
       "tool": "map_sbd_toe_applicability",
       "status": "PASS",
       "note": "enum com 13 canónicos e legado aceite+declarado; descrição diz que AFECTA; banda de ancoragem declara a medida e mostra os termos ancorados",
-      "ms": 512
+      "ms": 503
     },
     {
       "id": "TC-F-73",
@@ -1705,7 +1705,25 @@
       "tool": "generate_sbd_toe_skill",
       "status": "PASS",
       "note": "artefacto datado nos dois sabores e no ramo sem role; meta.provenance com Manual v1.17.1; cobertura nomeia 8 capítulos fora da fatia (qa) e 3 (developer)",
-      "ms": 137
+      "ms": 128
+    },
+    {
+      "id": "TC-F-74",
+      "axis": "F",
+      "title": "0.23.0 (handover 2026-11-15, achado 1): o reach_with da banda de decisão EXECUTA-SE — decision_involvement resolve e devolve o todo do papel",
+      "tool": "get_guide_by_role",
+      "status": "PASS",
+      "note": "appsec: banda 25/88; resolve_entities(record_type=\"decision_involvement\", filters={\"role_id\":\"appsec-engineer\"}, limit=88) → 88/88, todos com âncora",
+      "ms": 20
+    },
+    {
+      "id": "TC-F-75",
+      "axis": "F",
+      "title": "0.23.0 (handover 2026-11-01, caso T06 do RR): com slice_families em jogo cada lote declara as suas ([] incluído) e o `with` literal sai pronto pelo custo medido",
+      "tool": "prepare_sbd_toe_codegen_context",
+      "status": "PASS",
+      "note": "2 lotes servidos sozinhos pelo custo declarado (envelope 8450): [DEP,DST]+[ACO-RPR,ACO-SCBI]=7746; [CIC,DPL,CNT]+[]=7924",
+      "ms": 134
     },
     {
       "id": "TC-G-01",
@@ -1714,7 +1732,7 @@
       "tool": "trace_sbd_toe_graph",
       "status": "PASS",
       "note": "determinístico; walks completos sem fuga de IRI: slice_implementation=270, objective_realization=270, mechanism_provenance=270",
-      "ms": 59
+      "ms": 61
     },
     {
       "id": "TC-G-02",
@@ -1723,7 +1741,7 @@
       "tool": "trace_sbd_toe_graph",
       "status": "PASS",
       "note": "0 rows/total 0 declarados com anchor ecoado + provenance.note (âmbito v1); anchor inexistente idem",
-      "ms": 13
+      "ms": 10
     },
     {
       "id": "TC-G-03",
@@ -1741,7 +1759,7 @@
       "tool": "prepare_sbd_toe_codegen_context + consult_security_requirements",
       "status": "PASS",
       "note": "prepare[ready_for_codegen]: cobertura 100% (29/29), precisão-estrita 100%, excesso 51; consult: cobertura 69%, precisão 100%, excesso 21",
-      "ms": 300
+      "ms": 292
     },
     {
       "id": "TC-H-02",
@@ -1750,7 +1768,7 @@
       "tool": "prepare_sbd_toe_codegen_context + consult_security_requirements",
       "status": "PASS",
       "note": "prepare[ready_for_codegen]: cobertura 100% (22/22), precisão-estrita 100%, excesso 64; consult: cobertura 82%, precisão 85%, excesso 27",
-      "ms": 298
+      "ms": 269
     },
     {
       "id": "TC-H-03",
@@ -1759,7 +1777,7 @@
       "tool": "prepare_sbd_toe_codegen_context + consult_security_requirements",
       "status": "PASS",
       "note": "prepare[ready_for_codegen]: cobertura 100% (20/20), precisão-estrita 100%, excesso 13; consult: cobertura 100%, precisão 67%, excesso 154",
-      "ms": 299
+      "ms": 276
     },
     {
       "id": "TC-H-04",
@@ -1768,7 +1786,7 @@
       "tool": "prepare_sbd_toe_codegen_context + consult_security_requirements",
       "status": "PASS",
       "note": "prepare[ready_for_codegen]: cobertura 100% (14/14), precisão-estrita 100%, excesso 11; consult: cobertura 100%, precisão 100%, excesso 11",
-      "ms": 299
+      "ms": 282
     },
     {
       "id": "TC-H-05",
@@ -1777,7 +1795,7 @@
       "tool": "prepare_sbd_toe_codegen_context + consult_security_requirements",
       "status": "PASS",
       "note": "prepare[ready_for_codegen]: cobertura 100% (19/19), precisão-estrita 100%, excesso 56; consult: cobertura 16%, precisão 100%, excesso 4",
-      "ms": 263
+      "ms": 264
     },
     {
       "id": "TC-H-06",
@@ -1786,7 +1804,7 @@
       "tool": "prepare_sbd_toe_codegen_context + consult_security_requirements",
       "status": "PASS",
       "note": "prepare[ready_for_codegen]: cobertura 100% (16/16), precisão-estrita 100%, excesso 48; consult: cobertura 100%, precisão 100%, excesso 49; overlay obligations 18 ✓",
-      "ms": 317
+      "ms": 358
     },
     {
       "id": "TC-H-07",
@@ -1795,7 +1813,7 @@
       "tool": "prepare_sbd_toe_codegen_context + consult_security_requirements",
       "status": "PASS",
       "note": "prepare[ready_for_codegen]: cobertura 100% (18/18), precisão-estrita 100%, excesso 12; consult: cobertura 22%, precisão 100%, excesso 0",
-      "ms": 6
+      "ms": 4
     },
     {
       "id": "TC-H-08",
@@ -1804,7 +1822,7 @@
       "tool": "prepare_sbd_toe_codegen_context + consult_security_requirements",
       "status": "PASS",
       "note": "prepare[ready_for_codegen]: cobertura 100% (35/35), precisão-estrita 100%, excesso 11; consult: cobertura 100%, precisão 100%, excesso 5",
-      "ms": 290
+      "ms": 294
     },
     {
       "id": "TC-H-09",

@@ -1,13 +1,45 @@
 ---
 ai_assisted: true
-model: Claude Opus 5.5
-date: 2026-09-26
+model: Claude Fable 5.2
+date: 2026-11-30
 purpose: documentation
-reasoning: 0.21.1 (rascunho; release do lead) — o overlay regulatório do prepare passa a servir só os mapeamentos do âmbito activado (defeito desde a 0.19.4: RGPD 1 693 mapeamentos, lista ≈123k tk). Antes: 0.21 §7 (eixo lista/standard/full harmonizado em select e threat) + rascunho das release notes 0.21.0 (tabela final da linha e diferenças de superfície face à 0.20.0, para o lead e para o Mensor); §6 (notas por referência, changelog fora das descrições, next do contexto, size_estimate em todas as tools, task vs contrato), decisão do lead (a) — tectos 52/55 — e §6-a (decomposição que soma o todo); antes §2 (adjacência), §3 (os cortes) e §1 (o requisito fundido) por cima da entrada v0.20.0 — a descrição nunca sai, o bloco evidence_patterns morre, ultrathin reforma-se, tectos ratificados 83/88 ligados com o ajuste DECLARADO (achado: a projecção do §5 subestimou o custo por requisito). Entrada anterior: v0.20.0 (promoção da beta.49, linha estável) — a maturidade do contrato de selecção passa a FACTO DECLARADO (`serving_contract.identity` + `.maturity`, com a maturidade do pacote derivada da versão e nunca escrita à mão) em vez de sufixo numa string; o contrato mantém-se beta deliberadamente, por decisão do lead, e o identificador NÃO se renomeia. Sete declarações servidas que a promoção tornava falsas — cinco a dizer que a linha era beta, uma a dizer que a linha estável era outra — reescritas na forma durável: a prosa nomeia a linha, o campo declarado carrega a maturidade. Zero alteração de comportamento: o oráculo do Eixo H veio byte-idêntico à corrida da beta.49. E publicar deixa de ser o mesmo acto que apontar: o caminho estável do release.yml passa a publicar em `--tag next` — a capacidade que o caminho de prerelease já tinha, aplicada ao que a não tinha — para que a estável possa ser verificada antes de ser o que toda a gente instala; o `latest` move-o o lead, num acto próprio.
+reasoning: 0.23.0 (em preparação; release do lead) — re-pino ao KG v2.1.0 e dois defeitos de serving vindos do hub (envolvimentos de decisão inalcançáveis; lote que excedia o envelope com as slice_families do pedido original). Entradas anteriores redigidas com Claude Opus 5.5 e Sonnet 5. Antes: 0.21.1 (rascunho; release do lead) — o overlay regulatório do prepare passa a servir só os mapeamentos do âmbito activado (defeito desde a 0.19.4: RGPD 1 693 mapeamentos, lista ≈123k tk). Antes: 0.21 §7 (eixo lista/standard/full harmonizado em select e threat) + rascunho das release notes 0.21.0 (tabela final da linha e diferenças de superfície face à 0.20.0, para o lead e para o Mensor); §6 (notas por referência, changelog fora das descrições, next do contexto, size_estimate em todas as tools, task vs contrato), decisão do lead (a) — tectos 52/55 — e §6-a (decomposição que soma o todo); antes §2 (adjacência), §3 (os cortes) e §1 (o requisito fundido) por cima da entrada v0.20.0 — a descrição nunca sai, o bloco evidence_patterns morre, ultrathin reforma-se, tectos ratificados 83/88 ligados com o ajuste DECLARADO (achado: a projecção do §5 subestimou o custo por requisito). Entrada anterior: v0.20.0 (promoção da beta.49, linha estável) — a maturidade do contrato de selecção passa a FACTO DECLARADO (`serving_contract.identity` + `.maturity`, com a maturidade do pacote derivada da versão e nunca escrita à mão) em vez de sufixo numa string; o contrato mantém-se beta deliberadamente, por decisão do lead, e o identificador NÃO se renomeia. Sete declarações servidas que a promoção tornava falsas — cinco a dizer que a linha era beta, uma a dizer que a linha estável era outra — reescritas na forma durável: a prosa nomeia a linha, o campo declarado carrega a maturidade. Zero alteração de comportamento: o oráculo do Eixo H veio byte-idêntico à corrida da beta.49. E publicar deixa de ser o mesmo acto que apontar: o caminho estável do release.yml passa a publicar em `--tag next` — a capacidade que o caminho de prerelease já tinha, aplicada ao que a não tinha — para que a estável possa ser verificada antes de ser o que toda a gente instala; o `latest` move-o o lead, num acto próprio.
 review_status: pending-human-review
 ---
 
 # Changelog
+
+## 0.23.0 — em preparação (sem data: merge, tag e `latest` são do lead)
+
+**Re-pino ao KG v2.1.0, contrato v2.1 — aditivo.** Artefacto `sbd-toe-knowledge-graph-bundle-v2.1.0.zip`, sha256
+`577cafb82a545dfbca9460247ac961ff2916b14e0f39199d94cb31be28910956`, verificado contra o `.sha256` publicado. Substrato
+`manual-v1.17.1+sbdtoe-ontology-v2.11`. Catálogo 274 → 284 requisitos; quatro ficheiros novos do overlay regulatório
+(`overlay/regulatory_{contexts,requirements,obligations,coverage}`), ainda sem superfície que os sirva (decisão 0008, por
+implementar).
+- **`sync-bundle`:** num sync aditivo a seguir a uma aceitação de major, `contract_major_acceptance.to` ficava preso ao
+  contrato anterior e o `verify-consumed-bundle` acusava drift falso. Passa a acompanhar o contrato pinado; `from`,
+  `accepted_on` e `reason` não se reescrevem.
+- **Oráculo da invariante 3** re-baselinado contra o KG v2.1.0 e ratificado pelo lead a 2026-09-30
+  (`citable-ids-0.23.0.json`, append-only sobre o 0.22.0).
+- **TC-F-37 / TC-F-50** varrem concerns × níveis em vez da sonda fixa `privacy@L1`, que deixou de ter exemplo real.
+
+**Defeito — os envolvimentos de decisão truncados eram inalcançáveis** (handover 2026-11-15, consumidor → Pontifex).
+`get_guide_by_role` devolvia 25 envolvimentos e mandava buscar o resto com
+`resolve_entities(record_type="decision_involvement")`, tipo que o resolvedor recusava. `decision_involvement` passa a ser
+um `record_type` servido (filtros `role_id`, `bundle_id`, `kind`), e o `reach_with` leva o filtro do papel e o `limit`:
+para o AppSec, `resolve_entities(record_type="decision_involvement", filters={"role_id":"appsec-engineer"}, limit=88)`
+devolve 88 de 88. Sem papel o conjunto (210) excede o tecto de 200 do resolvedor, e a indicação diz como partir por
+capítulo.
+
+**Defeito — um lote proposto dentro do envelope excedia-o quando pedido com as famílias do pedido original** (handover
+2026-11-01, Curator → Pontifex; caso T06 do RR). A medição do lote estava certa para o seu `with` literal (7 924 tk); o
+lote sem `slice_families` não o dizia, e um consumidor que mantinha as famílias do pedido original recebia 9 443 tk e nova
+decomposição. Quando o pedido tem famílias de fatia em jogo, **todos os lotes declaram `slice_families`, incluindo `[]`**;
+o texto da proposta nomeia as de cada lote e diz que o custo foi medido com elas. Mudança de forma, aditiva: `with` ganha
+`slice_families: []` nos lotes sem famílias (dois snapshots do caso bloqueado actualizados). O guia de codegen servido
+ensina o mesmo.
+
+Suite **867/867** · aceitação **182, 0 FAIL, gate PASS** (TC-F-74 e TC-F-75 novos) · Eixo H **10/10**.
 
 ## 0.22.0 — 2026-09-28 — KG v2.0.0 (contrato v2.0) · o envelope é a regra · lotes com o contexto do pedido · activadores largos com contexto do dado
 
