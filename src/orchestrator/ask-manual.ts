@@ -1,3 +1,4 @@
+import { documentHeading, isPublishedDocument } from "../serving/chunk-index.js";
 import { loadBundleProvenance } from "../version-info.js";
 import { getConfig } from "../config.js";
 import { retrievePublishedContext } from "../backend/semantic-index-gateway.js";
@@ -103,12 +104,43 @@ function formatContextForChat(retrieval: RetrievalBundle): string {
           `Fonte: ${record.indexName}`,
           `Capítulo: ${record.chapter ?? "n/d"}`,
           `Secção: ${record.section ?? "n/d"}`,
+          ...(documentLine(record.documentTitle) ? [documentLine(record.documentTitle)!] : []),
           `URL: ${record.url ?? "n/d"}`,
           `Excerto: ${record.excerpt}`
         ].join("\n")
       )
-      .join("\n\n")
+      .join("\n\n"),
+    ...sameDocumentBlock(retrieval.selected)
   ].join("\n");
+}
+
+/*
+ * 0.23.0 (handover 2026-11-15, achado 3) — CADA EXCERTO NOMEIA O SEU DOCUMENTO.
+ *
+ * O título de uma política e a secção que interessa saíam como dois resultados sem nada que os
+ * ligasse; o consumidor inferia o parentesco de identificadores de excerto seguidos. O bundle
+ * publica o `document_id` de cada chunk: serve-se, com o título quando o documento o tem, e os
+ * excertos do mesmo documento listam-se juntos no fim.
+ */
+function documentLine(documentId: string | undefined): string | undefined {
+  if (documentId === undefined || !isPublishedDocument(documentId)) return undefined;
+  const heading = documentHeading(documentId);
+  return `Documento: ${documentId} — ${heading !== undefined ? `«${heading}»` : "título não publicado (o documento não tem uma raiz de secção única)"}`;
+}
+
+function sameDocumentBlock(selected: RetrievalBundle["selected"]): string[] {
+  const byDocument = new Map<string, string[]>();
+  for (const record of selected) {
+    if (record.documentTitle === undefined || !isPublishedDocument(record.documentTitle)) continue;
+    byDocument.set(record.documentTitle, [...(byDocument.get(record.documentTitle) ?? []), record.citationId]);
+  }
+  const shared = [...byDocument].filter(([, ids]) => ids.length > 1);
+  if (shared.length === 0) return [];
+  return [
+    "",
+    "Excertos do mesmo documento (pelo `document_id` publicado, não por proximidade):",
+    ...shared.map(([id, ids]) => `- ${id}: ${ids.map((c) => `[${c}]`).join(", ")}`)
+  ];
 }
 
 function formatDebugAppendix(

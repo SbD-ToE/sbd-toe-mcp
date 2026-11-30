@@ -83,6 +83,36 @@ export function loadChunkIndex(): ManualChunk[] {
   return cached;
 }
 
+let headings: Map<string, string | undefined> | undefined;
+
+/**
+ * 0.23.0 (handover 2026-11-15, achado 3) — o título do documento-pai de um excerto.
+ *
+ * O bundle publica `document_id` em cada chunk e não publica o título do documento. O que publica é
+ * o caminho de secção, cuja raiz é o H1 quando o documento tem um. Serve-se essa raiz só quando
+ * TODOS os chunks do documento a partilham; num documento com várias raízes (sem H1) não se elege
+ * uma — devolve-se `undefined` e quem chama declara que o título não está publicado.
+ */
+export function documentHeading(documentId: string): string | undefined {
+  if (headings === undefined) {
+    const roots = new Map<string, Set<string>>();
+    for (const c of loadChunkIndex()) {
+      if (!c.document_id) continue;
+      const root = c.section_path.split(" / ")[0] ?? "";
+      const set = roots.get(c.document_id) ?? new Set<string>();
+      set.add(root);
+      roots.set(c.document_id, set);
+    }
+    headings = new Map([...roots].map(([id, set]) => [id, set.size === 1 && [...set][0] !== "" ? [...set][0] : undefined]));
+  }
+  return headings.get(documentId);
+}
+
+export function isPublishedDocument(documentId: string): boolean {
+  documentHeading(documentId);
+  return headings!.has(documentId);
+}
+
 export interface ChunkFilter {
   bundle_id?: string;
   profile?: string;
