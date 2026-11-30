@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { handlePlanRepoGovernance } from "./plan-repo-governance.js";
+import { handlePlanRepoGovernance, activeLevelsByChapter } from "./plan-repo-governance.js";
+import type { Requirement } from "./ontology-loader.js";
 
 describe("handlePlanRepoGovernance (runtime bundle)", () => {
   it("returns byChapter + note; riskLevel null when not provided, echoed when provided", () => {
@@ -82,12 +83,27 @@ describe("handlePlanRepoGovernance — pagination", () => {
 
 // Requirement-first applicability ladder (serving fix, brief #3b) — ontology path.
 describe("handlePlanRepoGovernance — requirement-first ladder", () => {
-  it("excludes a chapter with no L1 requirements (ch03 threat-modeling) from L1", () => {
-    // ch03 has 0 requirements applicable at L1 in the substrate → must not appear at L1.
-    const l1 = handlePlanRepoGovernance({ riskLevel: "L1" }).byChapter.map((c) => c.chapterId);
-    const l3 = handlePlanRepoGovernance({ riskLevel: "L3" }).byChapter.map((c) => c.chapterId);
-    expect(l1).not.toContain("03-threat-modeling");
-    expect(l3).toContain("03-threat-modeling");
+  it("excludes a chapter with no L1-applicable requirements from L1 (unit-level: ladder derivation)", () => {
+    // 2026-09-30 (KG v2.1.0 re-pin): the real substrate's ch03 (threat-modeling) gained an
+    // L1-applicable requirement (THR-003, conditional light-LINDDUN in L1), so no chapter in
+    // the current bundle is L1-free any more — every chapter now has >=1 L1 requirement. The
+    // exclusion mechanism itself (activeLevelsByChapter) is still real; test it directly against
+    // synthetic requirements instead of pinning to whichever chapter is incidentally req-free
+    // today, which content updates keep invalidating.
+    const req = (source_chapter: number, applicable_levels: Requirement["applicable_levels"]): Requirement => ({
+      requirement_id: `TST-${source_chapter}`,
+      type: "requirement",
+      category: "TST",
+      name: "synthetic",
+      applicable_levels,
+      source_chapter,
+    });
+    const ladder = activeLevelsByChapter([
+      req(3, { L1: false, L2: true, L3: true }),
+      req(14, { L1: true, L2: true, L3: true }),
+    ]);
+    expect(ladder.get(3)).toEqual(new Set(["L2", "L3"]));
+    expect(ladder.get(14)).toEqual(new Set(["L1", "L2", "L3"]));
   });
 
   it("L1 artefact set is a non-strict subset of L3 (ladder never adds going down)", () => {

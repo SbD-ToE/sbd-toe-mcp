@@ -90,7 +90,7 @@
         "id": "ACC-010",
         "name": "Revisão periódica de permissões",
         "type": "base",
-        "description": "Auditorias periódicas removem permissões obsoletas; registos de revisão mantidos e datados.",
+        "description": "Auditorias periódicas removem permissões obsoletas; registos de revisão mantidos e datados; cadência mínima (escolha do Manual): anual em L1, semestral em L2, trimestral em L3.",
         "verify": "Verificar existência de processo de revisão periódica. Confirmar remoção de permissões obsoletas.",
         "evidence": "Registos de revisão datados. Evidência de limpeza de permissões."
       },
@@ -130,7 +130,7 @@
         "id": "API-005",
         "name": "Protecção por TLS e certificados actualizados",
         "type": "base",
-        "description": "Canal TLS obrigatório; certificados válidos; cabeçalhos de segurança (HSTS, etc.) activos.",
+        "description": "Canal TLS obrigatório; certificados válidos, com alerta antes da expiração; cabeçalhos de segurança (HSTS, etc.) activos.",
         "verify": "Verificar certificados e versão TLS. Confirmar cabeçalhos de segurança activos.",
         "evidence": "Scanner TLS. Headers de resposta."
       },
@@ -154,9 +154,9 @@
         "id": "AUT-001",
         "name": "MFA obrigatório",
         "type": "base",
-        "description": "Login sem segundo factor é rejeitado; evidência de bloqueio em logs.",
-        "verify": "Tentar login sem segundo factor. Confirmar rejeição e logs de falha.",
-        "evidence": "Log de autenticação falhada sem MFA. Captura do bloqueio."
+        "description": "Login sem segundo factor é rejeitado; evidência de bloqueio em logs. Contam como segundo factor um autenticador criptográfico (WebAuthn/FIDO2, passkey), um código TOTP ou uma aprovação push com correspondência de número; uma passkey ou chave de segurança com verificação do utilizador (PIN ou biometria local, AUT-012) cumpre sozinha o MFA. Em L3, a aplicação oferece autenticação resistente a phishing (WebAuthn/FIDO2) e exige-a às contas de administração; códigos por SMS ou e-mail não são aceites como segundo factor.",
+        "verify": "Tentar login sem segundo factor. Confirmar rejeição e logs de falha. Confirmar que os factores aceites são os do requisito. Em L3, tentar o login de uma conta de administração sem WebAuthn/FIDO2 e confirmar a rejeição.",
+        "evidence": "Log de autenticação falhada sem MFA. Captura do bloqueio. Configuração dos factores aceites. Em L3, log da rejeição do administrador sem factor resistente a *phishing*."
       },
       {
         "id": "AUT-002",
@@ -229,6 +229,30 @@
         "description": "Acessos anómalos geram alerta ou notificação ao utilizador; log do evento disponível.",
         "verify": "Simular login anómalo. Confirmar notificação ao utilizador e registo.",
         "evidence": "Exemplo de notificação enviada. Log do evento crítico detectado."
+      },
+      {
+        "id": "AUT-011",
+        "name": "Sem credenciais por defeito",
+        "type": "base",
+        "description": "A aplicação não é entregue nem posta em produção com contas ou credenciais por defeito; credenciais iniciais únicas por instalação e alteradas no primeiro uso; contas por defeito de componentes e plataformas desactivadas ou com a credencial alterada.",
+        "verify": "Verificar que não existem contas nem credenciais por defeito activas na aplicação e nos componentes em produção. Confirmar alteração da credencial inicial no primeiro uso.",
+        "evidence": "Inventário de contas sem credenciais por defeito. Evidência do fluxo de primeiro acesso."
+      },
+      {
+        "id": "AUT-012",
+        "name": "Autenticadores criptográficos e biometria local",
+        "type": "base",
+        "description": "Quando a aplicação aceita passkeys, chaves de segurança ou outro autenticador WebAuthn/FIDO2: no registo e em cada autenticação, o servidor valida um desafio aleatório de uso único, a origem e o identificador da relying party, a assinatura com a chave pública registada e, quando a política o exige, a indicação de verificação do utilizador; um contador de assinaturas que regride, ou sinal equivalente, é tratado como possível clonagem e registado. A biometria (impressão digital, reconhecimento facial) serve apenas para desbloquear a credencial no dispositivo: o servidor recebe só a asserção assinada e nunca recebe, guarda nem compara dados biométricos. A chave pública guardada não é segredo; o AUT-006 aplica-se aos segredos.",
+        "verify": "Repetir uma asserção já usada, enviar uma asserção com origem ou identificador da *relying party* alheios e outra com assinatura inválida, e confirmar a rejeição de todas. Com verificação do utilizador exigida, enviar uma asserção sem ela e confirmar a rejeição. Confirmar que o servidor não recebe nem guarda dados biométricos.",
+        "evidence": "Logs das asserções rejeitadas, por motivo. Configuração da biblioteca WebAuthn. Esquema de dados da credencial (só chave pública, identificador e contador)."
+      },
+      {
+        "id": "AUT-013",
+        "name": "Gestão e recuperação dos factores de autenticação",
+        "type": "base",
+        "description": "A recuperação de acesso usa um token aleatório, de uso único e com expiração curta, e não revela se a conta existe; cada recuperação e cada factor adicionado ou removido são notificados ao utilizador por um canal já registado. Em L2 e L3, o utilizador vê os seus autenticadores (nome, data de registo, último uso) e revoga qualquer um, com reautenticação (AUT-009); revogar um autenticador ou recuperar a conta termina as sessões estabelecidas com ele; perdido um factor, a recuperação exige outro autenticador registado, códigos de recuperação de uso único ou reverificação forte da identidade, nunca apenas o e-mail, e a biometria nunca é factor único de recuperação. Em L3, as recuperações de contas de administração são registadas e revistas.",
+        "verify": "Pedir uma recuperação e confirmar um *token* de uso único e expirável, resposta idêntica para contas inexistentes e notificação ao utilizador. Em L2+, simular a perda do segundo factor e confirmar que o e-mail sozinho não basta; revogar um autenticador e confirmar que as sessões associadas terminam e que ele deixa de autenticar.",
+        "evidence": "Log da recuperação e notificação enviada. Captura da lista de autenticadores e da revogação. Log das sessões terminadas e da asserção rejeitada depois da revogação."
       },
       {
         "id": "ERR-001",
@@ -450,27 +474,27 @@
       {
         "signal": "public",
         "kind": "exposure",
-        "would_add": 70
-      },
-      {
-        "signal": "deployment",
-        "kind": "concern",
-        "would_add": 38
+        "would_add": 73
       },
       {
         "signal": "personal",
         "kind": "data_sensitivity",
-        "would_add": 37
+        "would_add": 39
       },
       {
         "signal": "regulated",
         "kind": "data_sensitivity",
-        "would_add": 37
+        "would_add": 39
       },
       {
         "signal": "authenticated",
         "kind": "exposure",
-        "would_add": 36
+        "would_add": 39
+      },
+      {
+        "signal": "internal",
+        "kind": "exposure",
+        "would_add": 39
       }
     ],
     "scanned": 41,
@@ -480,32 +504,32 @@
       {
         "signal": "public",
         "kind": "exposure",
-        "would_add": 70
+        "would_add": 73
+      },
+      {
+        "signal": "personal",
+        "kind": "data_sensitivity",
+        "would_add": 39
+      },
+      {
+        "signal": "regulated",
+        "kind": "data_sensitivity",
+        "would_add": 39
+      },
+      {
+        "signal": "authenticated",
+        "kind": "exposure",
+        "would_add": 39
+      },
+      {
+        "signal": "internal",
+        "kind": "exposure",
+        "would_add": 39
       },
       {
         "signal": "deployment",
         "kind": "concern",
         "would_add": 38
-      },
-      {
-        "signal": "personal",
-        "kind": "data_sensitivity",
-        "would_add": 37
-      },
-      {
-        "signal": "regulated",
-        "kind": "data_sensitivity",
-        "would_add": 37
-      },
-      {
-        "signal": "authenticated",
-        "kind": "exposure",
-        "would_add": 36
-      },
-      {
-        "signal": "internal",
-        "kind": "exposure",
-        "would_add": 36
       },
       {
         "signal": "supply_chain",
@@ -515,7 +539,17 @@
       {
         "signal": "auth",
         "kind": "concern",
-        "would_add": 27
+        "would_add": 30
+      },
+      {
+        "signal": "monitoring",
+        "kind": "concern",
+        "would_add": 22
+      },
+      {
+        "signal": "release",
+        "kind": "concern",
+        "would_add": 22
       },
       {
         "signal": "containers",
@@ -526,16 +560,6 @@
         "signal": "kubernetes",
         "kind": "technology",
         "would_add": 22
-      },
-      {
-        "signal": "monitoring",
-        "kind": "concern",
-        "would_add": 20
-      },
-      {
-        "signal": "release",
-        "kind": "concern",
-        "would_add": 20
       },
       {
         "signal": "agents",
@@ -568,6 +592,11 @@
         "would_add": 14
       },
       {
+        "signal": "monitoring",
+        "kind": "technology",
+        "would_add": 13
+      },
+      {
         "signal": "sca-sbom",
         "kind": "technology",
         "would_add": 13
@@ -584,11 +613,6 @@
       },
       {
         "signal": "iac",
-        "kind": "technology",
-        "would_add": 11
-      },
-      {
-        "signal": "monitoring",
         "kind": "technology",
         "would_add": 11
       },
@@ -648,6 +672,11 @@
         "would_add": 7
       },
       {
+        "signal": "privacy",
+        "kind": "concern",
+        "would_add": 7
+      },
+      {
         "signal": "requirements",
         "kind": "concern",
         "would_add": 7
@@ -661,11 +690,6 @@
         "signal": "ide",
         "kind": "concern",
         "would_add": 6
-      },
-      {
-        "signal": "privacy",
-        "kind": "concern",
-        "would_add": 5
       },
       {
         "signal": "jwt",
@@ -760,7 +784,7 @@
   },
   "manual_grounding": {
     "total_entries": 51,
-    "manual_commit_sha": "53bd772556323c9d9e04f18d2ec09433702d9170",
+    "manual_commit_sha": "27a181719aa321de8ff53c91f0e02d3e49049137",
     "groups": [
       {
         "rastreabilidade_role": "substrate_landing",
@@ -812,7 +836,7 @@
   "citations": {
     "runtime_v0": {
       "source_data": {
-        "data/publish/runtime/requirements.json": 41,
+        "data/publish/runtime/requirements.json": 44,
         "data/publish/runtime/controls.json": 10
       },
       "ids_from": [
@@ -850,10 +874,10 @@
     "named_v1_entities": 39,
     "unnamed_v1_entities": 12,
     "selection": {
-      "eligible": 114,
-      "selected": 41,
+      "eligible": 119,
+      "selected": 44,
       "narrowed_out_categories": 10,
-      "narrowed_out_requirements": 73,
+      "narrowed_out_requirements": 75,
       "excluded_by_level_categories": 5,
       "excluded_by_level_requirements": 7,
       "lexical_share": 1,
@@ -871,8 +895,8 @@
       "ASC-10 mechanisms: declared=6 actual=4 (slice contract status=working_contract)"
     ],
     "verification": {
-      "requirements": 41,
-      "with_verify_and_evidence": 41,
+      "requirements": 44,
+      "with_verify_and_evidence": 44,
       "partial": 0,
       "without_pattern": 0,
       "by_ref": {
@@ -887,7 +911,7 @@
         "note_id": "prepare.verification.by_ref"
       },
       "related_by_control_outside_scope": {
-        "count": 130,
+        "count": 133,
         "ref": {
           "tool": "resolve_entities",
           "with": "record_type=\"evidence_pattern\", filters={\"maps_to_control_id\":{\"in\":[activated_scope.controls[].control_id]}}",
@@ -935,7 +959,7 @@
     "note_id": "prepare.repeat_call_hint"
   },
   "provenance": {
-    "kg": "v2.0.0",
+    "kg": "v2.1.0",
     "server": "<pkg>",
     "runtime_v0": "data/publish/runtime/*.json + data/publish/ontology/*",
     "runtime_v1": "data/publish/runtime/v1/*",
@@ -956,8 +980,8 @@
     }
   ],
   "size_estimate": {
-    "chars": 29510,
-    "approx_tokens": 7378,
+    "chars": 33678,
+    "approx_tokens": 8420,
     "envelope_tk": 9200,
     "within_envelope": true
   }

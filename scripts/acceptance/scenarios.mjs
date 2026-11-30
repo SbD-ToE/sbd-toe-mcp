@@ -285,11 +285,11 @@ export const scenarios = [
       if (!d.coverage) return fail("no coverage envelope (G1)"); const act = d.data?.activated ?? []; if (act.length === 0) return fail("nothing activated"); if (act.length > 3) return fail("page > limit");
       const u = await c.tool("map_sbd_toe_regulatory_activation", { framework: "PCI" }); const honest = !u.ok || (u.data?.data?.activated?.length ?? 0) === 0;
       return ok(`DORA: ${act.length}/${d.coverage.chapters ?? d.coverage.total} chapters, mappings ${d.coverage.mappings}, obligations ${d.coverage.obligations}; unknown framework → ${honest ? "honest empty/error" : "activated?!"}`); } },
-  { id: "TC-F-08", axis: "F", title: "curated requirement→control layer v3 (KG v1.12.0): 306 links (KG v1.12.0: +CIC-011), 0 unlinked, curated 16, catalogue rules tolerated", tool: "resolve_entities",
+  { id: "TC-F-08", axis: "F", title: "curated requirement→control layer v3 (KG v2.1.0): 316 links (+10 requisitos novos, net +10/12 added/2 re-targeted), 0 unlinked, curated 16, catalogue rules tolerated", tool: "resolve_entities",
     run: async (c, ctx) => { const links = await c.tool("resolve_entities", { record_type: "requirement_control_link", limit: 1 }); if (!links.ok) return fail(links.error);
       const gaps = []; for (const L of ["L1", "L2", "L3"]) { const r = await c.tool("consult_security_requirements", { risk_level: L }); gaps.push(r.data?.coverage_gaps?.requirements_without_control_link?.count); }
-      if (links.data.total !== 306) return fail(`links total ${links.data.total} (expected 306 = 141 catalogue-rule + 149 recalculated + 16 curated; KG v1.12.0 (+CIC-011))`, "graph");
-      if (ctx.links.total !== 306) return fail(`published file carries ${ctx.links.total} links`, "graph");
+      if (links.data.total !== 316) return fail(`links total ${links.data.total} (expected 316 = 306 + 10 net; KG v2.1.0, Manual v1.17.1, 2026-09-30)`, "graph");
+      if (ctx.links.total !== 316) return fail(`published file carries ${ctx.links.total} links`, "graph");
       if (gaps.some((g) => g !== 0)) return fail(`coverage_gaps ${gaps}`);
       const cur = ctx.links.curationByCurator; if ((cur["archon-2026-08-29"] ?? 0) !== 12 || (cur["archon-2026-08-30"] ?? 0) !== 4) return fail(`curated on surface ${JSON.stringify(cur)} (expected 12 + 4, incl. GOV-013 CAP secondary)`, "graph");
       const unknownJust = ctx.links.justifications.filter((j) => !["bundle_grounding", "catalogue_rule", "catalogue_rule_secondary", "chapter_grounding", "curated_semantic_review", "domain_mapping", "lexical_alignment", "requirement_domain_hint", "single_control_bundle", "domain_owner_fallback", "foundational_domain_unique", "preferred_domain_unique", "preferred_domain_strong", "preferred_domain_disambiguated", "baseline_domain_lexical"].includes(j));
@@ -553,8 +553,9 @@ export const scenarios = [
       if (names < 90) return fail(`control_names em ${names}/${t.data.threats.length} (esperado ~todos, 233/233 no bundle)`);
       const p = await c.tool("plan_sbd_toe_repo_governance", { riskLevel: "L2", limit: 3 }); if (!p.ok) return fail(p.error);
       const at = p.data.artefact_totals;
-      if (!at || at.distinct_count !== 45 || at.chapter_relation_count !== 469 || !at.count_semantics) return fail(`artefact_totals=${JSON.stringify(at)}`);
-      return ok(`artifacts ${withArts}/${total} no guide; control_names ${names}/${t.data.threats.length}; totais 45 distinct / 469 relações com semântica declarada`); } },
+      // 470 desde o KG v2.1.0 (Manual v1.17.1, 2026-09-30): era 469 (+1, GOV-015..017 em ch.14).
+      if (!at || at.distinct_count !== 45 || at.chapter_relation_count !== 470 || !at.count_semantics) return fail(`artefact_totals=${JSON.stringify(at)}`);
+      return ok(`artifacts ${withArts}/${total} no guide; control_names ${names}/${t.data.threats.length}; totais 45 distinct / 470 relações com semântica declarada`); } },
   { id: "TC-F-26", axis: "F", title: "0.17.0: resolve_entities valida chaves de filtro (caso do lead ACC-001/ACC-003)", tool: "resolve_entities",
     run: async (c) => {
       const bad = await c.tool("resolve_entities", { record_type: "requirement", filters: { id: { in: ["ACC-001", "ACC-003"] } } }); if (!bad.ok) return fail(bad.error);

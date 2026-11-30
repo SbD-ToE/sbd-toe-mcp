@@ -44,12 +44,24 @@ describe("payload-ceilings — o envelope é a regra (0.21.2, decisão 0004)", (
     expect(full.size_estimate.envelope_tk).toBeUndefined(); // full não tem envelope: declara, não recusa
   });
 
-  it("a contagem deixou de decidir: 53 requisitos baratos (auth+validation+logging / L3) cabem e saem prontos em lista — bloqueavam com o tecto 52", () => {
-    const r = handlePrepareCodegenContext({ task: "Rever a segurança da plataforma", risk_level: "L3", concerns: ["auth", "validation", "logging"], detail: "lista" } as never) as Ready;
-    expect(r.status).toBe("ready_for_codegen");
-    expect(r.activated_scope.requirements.length).toBe(53);
-    expect(r.size_estimate.within_envelope).toBe(true);
-    expect(r.size_estimate.approx_tokens).toBeLessThanOrEqual(PAYLOAD_PROMISE_TK["lista"]!);
+  it("a contagem não decide sozinha: auth+validation+logging/L3 (56 reqs, KG v2.1.0) excede o envelope por CUSTO — não por regra de contagem — e decompõe em lotes medidos que cabem e somam o todo", () => {
+    // 2026-09-30 (KG v2.1.0, Manual v1.17.1): este fixture tinha 53 requisitos baratos que cabiam
+    // em lista (ready_for_codegen) apesar de já excederem o extinto tecto por contagem (52) — a
+    // prova original de que a contagem não decide. +3 (AUT-011..013, activados por "auth") sobem-no
+    // para 56, e o payload medido passa agora a exceder os 8 450 tk do envelope. A prova sobrevive
+    // na forma negativa: mesmo bloqueado, o bloqueio é por CUSTO MEDIDO (basis: measured_payload),
+    // não por um limiar de contagem — decompõe em lotes que cabem cada um e cuja união é exacta
+    // (recall 1), exactamente o mecanismo da decisão 0004, não uma rejeição seca por contagem.
+    const r = handlePrepareCodegenContext({ task: "Rever a segurança da plataforma", risk_level: "L3", concerns: ["auth", "validation", "logging"], detail: "lista" } as never) as Blocked;
+    expect(r.status).toBe("needs_decomposition");
+    const rc = r.requirement_ceiling!;
+    expect(rc.basis).toBe("measured_payload");
+    expect(rc.selected).toBe(56);
+    expect(rc.union.recall).toBe(1);
+    for (const b of rc.batches) if (!b.irreducible) expect(b.measured_tk).toBeLessThanOrEqual(PAYLOAD_PROMISE_TK["lista"]!);
+    const full = handlePrepareCodegenContext({ task: "Rever a segurança da plataforma", risk_level: "L3", concerns: ["auth", "validation", "logging"], detail: "full" } as never) as Ready;
+    expect(full.status).toBe("ready_for_codegen"); // full não tem envelope: nunca bloqueia por tecto
+    expect(full.activated_scope.requirements.length).toBe(56);
   });
 
   it("propriedade (decisão 0004 §6.1): toda a resposta pronta em lista/standard cabe no envelope, salvo lote irredutível declarado — cada concern isolado em L2 e L3", { timeout: 300_000 }, () => {

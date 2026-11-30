@@ -1,7 +1,7 @@
 {
   "status": "needs_decomposition",
   "provenance": {
-    "kg": "v2.0.0",
+    "kg": "v2.1.0",
     "server": "<pkg>"
   },
   "mode": "codegen",
@@ -12,10 +12,10 @@
     "mode": "codegen"
   },
   "reasons": [
-    "O payload de 69 requisitos em detail=\"lista\" mede 12568 tk — acima do envelope de 8450 tk deste nível (medido sobre o payload que receberias: requisitos, controlos, entidades, adjacência e overlay)."
+    "O payload de 74 requisitos em detail=\"lista\" mede 14405 tk — acima do envelope de 8450 tk deste nível (medido sobre o payload que receberias: requisitos, controlos, entidades, adjacência e overlay)."
   ],
   "suggestions": [
-    "Divide em 2 lotes que SOMAM O TODO (união = 69 ids, m_recall 1.00 face à selecção inteira): repete com task + risk_level + detail + `categories` do lote + o `with` do lote tal e qual (slice_families). Cada lote é o teu pedido restrito às suas categorias: os mesmos requisitos e o mesmo contexto (fatias AppSec Core e manual_grounding) para elas. Cada lote é a partição EXACTA das categorias que a tua declaração activou — exposure/data_sensitivity estão lá pelo seu efeito (re-declará-los somaria as suas categorias a todos os lotes). Cada lote foi medido e cabe no envelope, salvo irredutível declarado. Lotes: 1) categories=[\"OPS\", \"API\", \"AUT\"] (28 reqs, 8371 tk; de \"api\", \"auth\", \"monitoring\"); 2) categories=[\"VAL\", \"ACC\", \"LOG\", \"ERR\", \"FIL\"] (41 reqs, 7143 tk; de \"auth\", \"files\", \"logging\", \"monitoring\", \"validation\").",
+    "Divide em 3 lotes que SOMAM O TODO (união = 74 ids, m_recall 1.00 face à selecção inteira): repete com task + risk_level + detail + `categories` do lote + o `with` do lote tal e qual (slice_families). Cada lote é o teu pedido restrito às suas categorias: os mesmos requisitos e o mesmo contexto (fatias AppSec Core e manual_grounding) para elas. Cada lote é a partição EXACTA das categorias que a tua declaração activou — exposure/data_sensitivity estão lá pelo seu efeito (re-declará-los somaria as suas categorias a todos os lotes). Cada lote foi medido e cabe no envelope, salvo irredutível declarado. Lotes: 1) categories=[\"OPS\", \"API\"] (20 reqs, 7922 tk; de \"api\", \"monitoring\"); 2) categories=[\"AUT\", \"VAL\", \"ACC\", \"LOG\", \"ERR\"] (46 reqs, 8002 tk; de \"auth\", \"logging\", \"monitoring\", \"validation\"); 3) categories=[\"FIL\"] (8 reqs, 2620 tk; de \"files\").",
     "Em alternativa usa detail=\"full\" (sem envelope — preço declarado em size_estimate) ou reduz o âmbito da task."
   ],
   "partial_activation_trace": [
@@ -143,30 +143,27 @@
   "requirement_ceiling": {
     "detail": "lista",
     "basis": "measured_payload",
-    "selected": 69,
-    "projected_tk": 12568,
+    "selected": 74,
+    "projected_tk": 14405,
     "promise_tk": 8450,
     "batches": [
       {
         "with": {
           "categories": [
             "OPS",
-            "API",
-            "AUT"
+            "API"
           ],
           "slice_families": [
-            "ACO-IAT",
             "ACO-IVF",
             "ACO-SLG"
           ]
         },
-        "requirements": 28,
-        "measured_tk": 8371,
+        "requirements": 20,
+        "measured_tk": 7922,
         "irreducible": false,
         "derived_from": {
           "concerns": [
             "api",
-            "auth",
             "monitoring"
           ]
         }
@@ -174,11 +171,11 @@
       {
         "with": {
           "categories": [
+            "AUT",
             "VAL",
             "ACC",
             "LOG",
-            "ERR",
-            "FIL"
+            "ERR"
           ],
           "slice_families": [
             "ACO-IAT",
@@ -186,22 +183,36 @@
             "ACO-SLG"
           ]
         },
-        "requirements": 41,
-        "measured_tk": 7143,
+        "requirements": 46,
+        "measured_tk": 8002,
         "irreducible": false,
         "derived_from": {
           "concerns": [
             "auth",
-            "files",
             "logging",
             "monitoring",
             "validation"
           ]
         }
+      },
+      {
+        "with": {
+          "categories": [
+            "FIL"
+          ]
+        },
+        "requirements": 8,
+        "measured_tk": 2620,
+        "irreducible": false,
+        "derived_from": {
+          "concerns": [
+            "files"
+          ]
+        }
       }
     ],
     "union": {
-      "requirements": 69,
+      "requirements": 74,
       "recall": 1
     }
   },

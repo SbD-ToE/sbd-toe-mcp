@@ -23,8 +23,10 @@ import { NOTES } from "../serving/notes.js";
 const CASES: Array<[string, PrepareCodegenContextInput]> = [
   ["auth/L2", { task: "Implementar autenticação de utilizadores", risk_level: "L2", concerns: ["auth"] }],
   ["auth+validation/L2", { task: "Adicionar validação de payload e autenticação ao endpoint POST /users/:id/email", risk_level: "L2", concerns: ["auth", "validation"] }],
-  // declaração completa (exposure + data_sensitivity) dentro do tecto: a adjacência não pode nomear o que já foi declarado
-  ["API interna/L2 declarada", { task: "Expor API interna de consulta", risk_level: "L2", exposure: "internal", data_sensitivity: "low", concerns: ["api"] }]
+  // declaração completa (exposure + data_sensitivity) dentro do tecto: a adjacência não pode nomear o que já foi declarado.
+  // 2026-09-30 (KG v2.1.0): a mesma declaração em L2 (46 reqs) passou a exceder o envelope de lista
+  // (8757 > 8450) com o conteúdo novo do Manual v1.17.1 — L1 fica dentro do tecto nos três níveis.
+  ["API interna/L1 declarada", { task: "Expor API interna de consulta", risk_level: "L1", exposure: "internal", data_sensitivity: "low", concerns: ["api"] }]
 ];
 
 type Ready = PrepareCodegenContextResultReadyFull | PrepareCodegenContextResultReadyDieted;
