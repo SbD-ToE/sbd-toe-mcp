@@ -1,0 +1,16 @@
+{
+ "map": "sbd-toe-knowledge-graph-bundle-v3.0.0.zip:data/publish/indexes/id_migrations.jsonl",
+ "entries": 484,
+ "by_kind": {
+  "section": 5,
+  "record": 10,
+  "practice": 2,
+  "assignment": 135,
+  "hint": 9,
+  "mention": 82,
+  "overlay_mapping": 31,
+  "decision_involvement": 210
+ },
+ "files_scanned": 931,
+ "hits": []
+}

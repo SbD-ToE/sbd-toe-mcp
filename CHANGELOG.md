@@ -1,15 +1,62 @@
 ---
 ai_assisted: true
-model: Claude Fable 5.2
-date: 2026-11-30
+model: Claude Opus 5.5
+date: 2026-12-06
 purpose: documentation
-reasoning: 0.23.0 (em preparação; release do lead) — re-pino ao KG v2.1.0 e dois defeitos de serving vindos do hub (envolvimentos de decisão inalcançáveis; lote que excedia o envelope com as slice_families do pedido original). Entradas anteriores redigidas com Claude Opus 5.5 e Sonnet 5. Antes: 0.21.1 (rascunho; release do lead) — o overlay regulatório do prepare passa a servir só os mapeamentos do âmbito activado (defeito desde a 0.19.4: RGPD 1 693 mapeamentos, lista ≈123k tk). Antes: 0.21 §7 (eixo lista/standard/full harmonizado em select e threat) + rascunho das release notes 0.21.0 (tabela final da linha e diferenças de superfície face à 0.20.0, para o lead e para o Mensor); §6 (notas por referência, changelog fora das descrições, next do contexto, size_estimate em todas as tools, task vs contrato), decisão do lead (a) — tectos 52/55 — e §6-a (decomposição que soma o todo); antes §2 (adjacência), §3 (os cortes) e §1 (o requisito fundido) por cima da entrada v0.20.0 — a descrição nunca sai, o bloco evidence_patterns morre, ultrathin reforma-se, tectos ratificados 83/88 ligados com o ajuste DECLARADO (achado: a projecção do §5 subestimou o custo por requisito). Entrada anterior: v0.20.0 (promoção da beta.49, linha estável) — a maturidade do contrato de selecção passa a FACTO DECLARADO (`serving_contract.identity` + `.maturity`, com a maturidade do pacote derivada da versão e nunca escrita à mão) em vez de sufixo numa string; o contrato mantém-se beta deliberadamente, por decisão do lead, e o identificador NÃO se renomeia. Sete declarações servidas que a promoção tornava falsas — cinco a dizer que a linha era beta, uma a dizer que a linha estável era outra — reescritas na forma durável: a prosa nomeia a linha, o campo declarado carrega a maturidade. Zero alteração de comportamento: o oráculo do Eixo H veio byte-idêntico à corrida da beta.49. E publicar deixa de ser o mesmo acto que apontar: o caminho estável do release.yml passa a publicar em `--tag next` — a capacidade que o caminho de prerelease já tinha, aplicada ao que a não tinha — para que a estável possa ser verificada antes de ser o que toda a gente instala; o `latest` move-o o lead, num acto próprio.
+reasoning: 0.23.0 (em preparação; release do lead) — re-pino ao KG v3.0.0 (contrato v3.0, incompatível; Manual v1.18.0): recomendado separado de «não aplicável», linhas que delegam a aprovação servidas, histórias sem atribuições declaradas (redigido com Claude Opus 5.5). Antes, na mesma linha: re-pino ao KG v2.1.0 e dois defeitos de serving vindos do hub (envolvimentos de decisão inalcançáveis; lote que excedia o envelope com as slice_families do pedido original). Entradas anteriores redigidas com Claude Opus 5.5 e Sonnet 5. Antes: 0.21.1 (rascunho; release do lead) — o overlay regulatório do prepare passa a servir só os mapeamentos do âmbito activado (defeito desde a 0.19.4: RGPD 1 693 mapeamentos, lista ≈123k tk). Antes: 0.21 §7 (eixo lista/standard/full harmonizado em select e threat) + rascunho das release notes 0.21.0 (tabela final da linha e diferenças de superfície face à 0.20.0, para o lead e para o Mensor); §6 (notas por referência, changelog fora das descrições, next do contexto, size_estimate em todas as tools, task vs contrato), decisão do lead (a) — tectos 52/55 — e §6-a (decomposição que soma o todo); antes §2 (adjacência), §3 (os cortes) e §1 (o requisito fundido) por cima da entrada v0.20.0 — a descrição nunca sai, o bloco evidence_patterns morre, ultrathin reforma-se, tectos ratificados 83/88 ligados com o ajuste DECLARADO (achado: a projecção do §5 subestimou o custo por requisito). Entrada anterior: v0.20.0 (promoção da beta.49, linha estável) — a maturidade do contrato de selecção passa a FACTO DECLARADO (`serving_contract.identity` + `.maturity`, com a maturidade do pacote derivada da versão e nunca escrita à mão) em vez de sufixo numa string; o contrato mantém-se beta deliberadamente, por decisão do lead, e o identificador NÃO se renomeia. Sete declarações servidas que a promoção tornava falsas — cinco a dizer que a linha era beta, uma a dizer que a linha estável era outra — reescritas na forma durável: a prosa nomeia a linha, o campo declarado carrega a maturidade. Zero alteração de comportamento: o oráculo do Eixo H veio byte-idêntico à corrida da beta.49. E publicar deixa de ser o mesmo acto que apontar: o caminho estável do release.yml passa a publicar em `--tag next` — a capacidade que o caminho de prerelease já tinha, aplicada ao que a não tinha — para que a estável possa ser verificada antes de ser o que toda a gente instala; o `latest` move-o o lead, num acto próprio.
 review_status: pending-human-review
 ---
 
 # Changelog
 
 ## 0.23.0 — em preparação (sem data: merge, tag e `latest` são do lead)
+
+**Re-pino ao KG v3.0.0, contrato v3.0 — INCOMPATÍVEL** (despacho do Orchestrator e «sim» directo do lead na sessão do
+Pontifex, 2026-12-06). Tag anotada `v3.0.0` (objecto `08855a5c`) → merge `0afdc503`; artefacto
+`sbd-toe-knowledge-graph-bundle-v3.0.0.zip`, sha256 `fca119aa191dbe968d94ac333f16a5ec78c76bcd3d44316c622be7406086e165`,
+verificado contra o `.sha256` publicado. Substrato `manual-v1.18.0+sbdtoe-ontology-v2.11` (Manual `63d4ba96`). A aceitação
+da quebra fica no pino (`contract_major_acceptance` v2.1 → v3.0) e o `verify-consumed-bundle` passa a suportar o major v3.
+O KG v2.1.0 (entrada abaixo) nunca chegou a ser servido: a 0.23.0 sai já sobre o v3.0.0.
+- **O que quebra:** `decision_involvements[].involvement_id` deixa de levar o número da linha
+  (`DI-<cap>-<us|cap>-<hash do texto>-<role_id>[-n]`). O MCP não guarda nem junta por este id; o varrimento dos 931
+  ficheiros versionados encontrou 0 ids antigos (`docs/acceptance-runs/2026-12-06-v0.23.0-id-migration.md`). O mapa de
+  migração **não é servido** pelo MCP; vem no artefacto do KG. Lacuna declarada nesse documento: 38 dos 208 ids servidos
+  pela 0.22.0 não estão em nenhum mapa (mudaram no v2.1.0, cujo mapa não cobre envolvimentos).
+- **Recomendado não é «não aplicável».** O contrato v3.0 publica `requirements[].level_status`
+  (`obrigatorio | recomendado | nao_aplicavel`); `applicable_levels` continua `true` só para obrigatório, mas `false` pode
+  ser recomendado. Antes disto a selecção diria «não aplicável a L1» de 7 requisitos que o Manual recomenda a L1
+  (`DEP-011`, `DEP-012`, `DEP-014`, `GOV-013`, `REQ-AGN-003`, `REQ-AGN-004`, `TRN-007`).
+  - O loader lê `level_status` (`levelStatusOf`; num bundle sem ele, deriva-o do booleano como antes).
+  - `select_sbd_toe_requirements`: banda nova **`recommended_at_level`** (mesma forma de `excluded_by_level`), fora de
+    `selected` e da contagem do obrigatório; `excluded_by_level` passa a conter só o não aplicável, com essa razão.
+    `coverage.recommended_at_level_requirements`; o `needs_input` por nível nomeia as duas bandas. O `prepare` conta a banda
+    quando > 0.
+  - `consult_security_requirements`: `recommended_at_level` (ids, com o mesmo filtro de concerns) quando há algum.
+  - `explain_sbd_toe_topic`: `applies_at` = níveis em que é obrigatório; `recommended_at` quando existe;
+    `status_at_your_level` ao lado de `applies_to_your_level`.
+  - Guia do agente: cinco bandas.
+- **Quem aprova nas linhas que delegam.** O envelope de `decision_involvements.json` serve `delegated_lines` (17 linhas
+  que remetem a aprovação para a alçada de uma política ou de outra história). `get_guide_by_role` serve-as em
+  `decision_involvements.delegated_lines`, por papel quando há filtro, com `cited_authority` (extraído verbatim da âncora:
+  Política 03 §7, 05 §6, 26 §4.1, 22 §4.2, US citada), `roles_asserted_by_level`, `roles_not_asserted` e `this_role`. O
+  Product Owner deixa de ser dado como aprovador do *go/no-go* (caps. 05:37 e 10:40): vem como papel nomeado e não afirmado.
+- **Histórias sem atribuições.** Banda `stories_without_assignments` em `get_guide_by_role`: as 23 histórias de que o KG
+  não extraiu atribuições, derivadas do servido e confrontadas com a contagem que o envelope declara
+  (`extraction_declarations.summary.story_without_assignments`), com os papéis que cada uma nomeia. Não são histórias
+  «sem papel». Antes não apareciam em lado nenhum desta superfície.
+- **Dado absorvido:** 9 requisitos mudam de nível (`CLA-007`, `DEP-013`, `DST-004`, `GOV-003`, `GOV-011`, `IAC-004`,
+  `IAC-007` passam a obrigatórios em L1; `DPL-011` em L2; `TRN-007` passa de obrigatório a recomendado em L1), verificados
+  linha a linha contra os catálogos do Manual v1.18.0; 251 decisões; 273 histórias; 1 746 atribuições; 472 relações
+  capítulo↔artefacto.
+- **Aceitação:** TC-F-78 novo (recomendado, PO e histórias); TC-F-25 re-baselinado (470 → 472 relações); TC-F-70 deixa de
+  fixar o rótulo `Execução` do cap. 14, que passou a mapear (emenda 2 do KG) e assere a classe; TC-F-37 (varrimento de
+  vazio por nível) e TC-F-39 (conservação) aceitam a banda de recomendados. **TC-F-66 e TC-F-71 falham por dado do KG** (o cap. 01 passa a «produzir
+  ou operar» Container Image e Iac Plan por casamento de alias na prática `classificacao-de-artefactos-tecnicos-pipeline-iac-imagens`);
+  oráculos mantidos, achado para o Codex.
+
+Suite **884/884** · aceitação **185: 148 PASS, 12 PART, 2 FAIL (dado do KG), 23 SKIP; gate PASS** · Eixo H **10/10**.
+
+**Antes, na mesma linha (KG v2.1.0, não servido):**
 
 **Re-pino ao KG v2.1.0, contrato v2.1 — aditivo.** Artefacto `sbd-toe-knowledge-graph-bundle-v2.1.0.zip`, sha256
 `577cafb82a545dfbca9460247ac961ff2916b14e0f39199d94cb31be28910956`, verificado contra o `.sha256` publicado. Substrato
