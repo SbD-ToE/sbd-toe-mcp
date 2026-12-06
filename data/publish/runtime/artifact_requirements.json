@@ -1,9 +1,9 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
   "assertion_notes": "v2.7 (Q1 — «posse» não existe na fonte e a palavra sai do vocabulário servido): defining_chapter_ids afirma produced_or_operated_by (as práticas autoradas do capítulo produzem/operam o artefacto; 45/45, 35 com >1 — a multiplicidade é facto) e NÃO afirma exclusividade, casa única, nem exigência; evidence_chapter_ids afirma required_as_evidence_by e NÃO afirma produção; nenhuma das duas afirma prioridade entre capítulos nem implicação entre produção e exigência (Jaccard 0,36). O nome defining_chapter_ids mantém-se por aditividade — nos CONTROLOS «defining» é possessivo legítimo (17/20 com um único capítulo definidor no template); nos artefactos era nome herdado, corrigido por documentação, não por rename.",
-  "chapter_relation_count": 470,
+  "chapter_relation_count": 472,
   "count": 45,
-  "count_semantics": "`count` = distinct ArtifactRequirement records (45); `chapter_ids` rows form the chapter<->artifact relation (470 rows) — sum them for relation edges, never for totals.",
+  "count_semantics": "`count` = distinct ArtifactRequirement records (45); `chapter_ids` rows form the chapter<->artifact relation (472 rows) — sum them for relation edges, never for totals.",
   "distinct_count": 45,
   "entity_type": "ArtifactRequirement",
   "evidence_chapter_coverage": {
@@ -72,7 +72,7 @@
         "09-containers-imagens:rbac-minimo-e-serviceaccounts-dedicadas",
         "11-deploy-seguro:separacao-entre-acao-automatica-e-autorizacao-irreversivel",
         "14-governanca-contratacao:preparacao-tecnica-e-validacao-de-contractors-pre-acesso",
-        "14-governanca-contratacao:revisao-trimestral-de-acesso-de-contractors-least-privilege"
+        "14-governanca-contratacao:revisao-periodica-de-acesso-contractors-identidades-internas-e-contas-privilegiadas-least-privilege"
       ],
       "warnings": []
     },
@@ -173,6 +173,7 @@
         "05-dependencias-sbom-sca:validacao-de-release-go-no-go",
         "06-desenvolvimento-seguro:arquivo-central-de-evidencias-de-validacao",
         "06-desenvolvimento-seguro:automatizacao-em-ci-cd-linters-sast",
+        "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
         "06-desenvolvimento-seguro:gate-de-seguranca-pre-release",
         "06-desenvolvimento-seguro:gestao-de-dependencias-no-codigo",
         "06-desenvolvimento-seguro:gestao-de-excecoes-tecnicas",
@@ -225,6 +226,7 @@
         "12-monitorizacao-operacoes:alertas-com-slas-definidos",
         "12-monitorizacao-operacoes:classificacao-e-cobertura-de-dominios-de-monitorizacao",
         "12-monitorizacao-operacoes:cobertura-att-ck-e-priorizacao-epss-kev",
+        "12-monitorizacao-operacoes:copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
         "12-monitorizacao-operacoes:correlacao-de-eventos-e-detecao-comportamental",
         "12-monitorizacao-operacoes:definicao-de-eventos-e-metricas-criticas",
         "12-monitorizacao-operacoes:detecao-de-falha-de-ingestao-e-dashboards-operacionais",
@@ -235,6 +237,8 @@
         "12-monitorizacao-operacoes:logging-estruturado-e-centralizado",
         "12-monitorizacao-operacoes:metricas-de-eficacia-mttd-mttr",
         "12-monitorizacao-operacoes:nao-logging-de-secrets-e-gestao-de-excecoes-operacionais",
+        "12-monitorizacao-operacoes:observabilidade-de-componentes-ai-ml-nao-agentic",
+        "12-monitorizacao-operacoes:post-mortem-de-incidente",
         "12-monitorizacao-operacoes:proporcionalidade-de-controlos-por-risco-l1l3-e-dominios",
         "12-monitorizacao-operacoes:rastreabilidade-e-conformidade-com-regulacoes-ssdf-nis2-iso-27001",
         "12-monitorizacao-operacoes:seguranca-e-integridade-de-logs",
@@ -356,12 +360,13 @@
         "14-governanca-contratacao:consolidacao-de-kpis-de-governacao-e-maturidade",
         "14-governanca-contratacao:controlo-sistematico-e-periodico-por-capitulo-sbd-toe",
         "14-governanca-contratacao:designacao-formal-de-owners-de-seguranca-por-aplicacao",
+        "14-governanca-contratacao:divulgacao-coordenada-de-vulnerabilidades",
         "14-governanca-contratacao:formalizacao-de-modelo-de-governacao-por-nivel-de-risco",
         "14-governanca-contratacao:kpis-de-governacao",
         "14-governanca-contratacao:preparacao-tecnica-e-validacao-de-contractors-pre-acesso",
         "14-governanca-contratacao:rastreabilidade-organizacional",
         "14-governanca-contratacao:repositorio-de-conformidade-por-aplicacao-controlo-sistematico",
-        "14-governanca-contratacao:revisao-trimestral-de-acesso-de-contractors-least-privilege",
+        "14-governanca-contratacao:revisao-periodica-de-acesso-contractors-identidades-internas-e-contas-privilegiadas-least-privilege",
         "14-governanca-contratacao:validacao-periodica-de-aplicacoes-ciclo-de-conformidade"
       ],
       "warnings": []
@@ -653,6 +658,7 @@
       ],
       "confidence": null,
       "defining_chapter_ids": [
+        "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
         "04-arquitetura-segura",
         "05-dependencias-sbom-sca",
@@ -664,7 +670,7 @@
         "12-monitorizacao-operacoes",
         "14-governanca-contratacao"
       ],
-      "description": "Artifact Provenance must be produced and retained as auditable evidence for practices such as Classificação do tipo de controlo na matriz de rastreabilidade, Geração de SBOM e assinatura de artefactos de build, Rastreabilidade de requisitos.",
+      "description": "Artifact Provenance must be produced and retained as auditable evidence for practices such as Políticas Organizacionais Formais (Classificação, Risco, Revisão Periódica, Rastreabilidade), Classificação do tipo de controlo na matriz de rastreabilidade, Geração de SBOM e assinatura de artefactos de build.",
       "evidence": [
         "control CTRL-code-integrity-desenvolvimento-seguro-e-validacao-de-codigo-63dedd7460 references artifact_provenance",
         "control CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2 references artifact_provenance",
@@ -704,6 +710,7 @@
         "CTRL-supply-chain-supply-chain-segura-de-imagens-e-containers-8a8af25a4d"
       ],
       "source_practice_ids": [
+        "01-classificacao-aplicacoes:politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade",
         "02-requisitos-seguranca:classificacao-do-tipo-de-controlo-na-matriz-de-rastreabilidade",
         "02-requisitos-seguranca:geracao-de-sbom-e-assinatura-de-artefactos-de-build",
         "02-requisitos-seguranca:rastreabilidade-de-requisitos",
@@ -726,6 +733,7 @@
         "05-dependencias-sbom-sca:validacao-de-release-go-no-go",
         "06-desenvolvimento-seguro:arquivo-central-de-evidencias-de-validacao",
         "06-desenvolvimento-seguro:automatizacao-em-ci-cd-linters-sast",
+        "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
         "06-desenvolvimento-seguro:gate-de-seguranca-pre-release",
         "06-desenvolvimento-seguro:gestao-de-dependencias-no-codigo",
         "06-desenvolvimento-seguro:gestao-de-excecoes-tecnicas",
@@ -820,6 +828,7 @@
         "14-governanca-contratacao:contratacao-de-provedores-de-modelos-ai",
         "14-governanca-contratacao:controlo-sistematico-e-periodico-por-capitulo-sbd-toe",
         "14-governanca-contratacao:designacao-formal-de-owners-de-seguranca-por-aplicacao",
+        "14-governanca-contratacao:divulgacao-coordenada-de-vulnerabilidades",
         "14-governanca-contratacao:execucao-de-fluxo-formal-de-validacao-de-fornecedores",
         "14-governanca-contratacao:feedback-pos-projeto-e-rating-de-contractors",
         "14-governanca-contratacao:formalizacao-de-modelo-de-governacao-por-nivel-de-risco",
@@ -830,7 +839,7 @@
         "14-governanca-contratacao:rastreabilidade-organizacional",
         "14-governanca-contratacao:reavaliacao-continua-e-rotacao-de-fornecedores-pos-onboarding",
         "14-governanca-contratacao:repositorio-de-conformidade-por-aplicacao-controlo-sistematico",
-        "14-governanca-contratacao:revisao-trimestral-de-acesso-de-contractors-least-privilege",
+        "14-governanca-contratacao:revisao-periodica-de-acesso-contractors-identidades-internas-e-contas-privilegiadas-least-privilege",
         "14-governanca-contratacao:trilho-de-formacao-obrigatoria-pre-acesso-contractors",
         "14-governanca-contratacao:validacao-periodica-de-aplicacoes-ciclo-de-conformidade"
       ],
@@ -935,6 +944,7 @@
         "05-dependencias-sbom-sca:validacao-de-release-go-no-go",
         "06-desenvolvimento-seguro:arquivo-central-de-evidencias-de-validacao",
         "06-desenvolvimento-seguro:automatizacao-em-ci-cd-linters-sast",
+        "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
         "06-desenvolvimento-seguro:gate-de-seguranca-pre-release",
         "06-desenvolvimento-seguro:gestao-de-dependencias-no-codigo",
         "06-desenvolvimento-seguro:gestao-de-excecoes-tecnicas",
@@ -1061,16 +1071,17 @@
       ],
       "confidence": null,
       "defining_chapter_ids": [
+        "01-classificacao-aplicacoes",
         "07-cicd-seguro",
         "09-containers-imagens"
       ],
-      "description": "Container Image must be produced and retained as auditable evidence for practices such as Validação de integridade de imagens base, Aplicação de políticas formais de segurança no runtime com OPA/Kyverno, Aprovação, depreciação e revogação de Golden Base Images (catálogo organizacional).",
+      "description": "Container Image must be produced and retained as auditable evidence for practices such as Classificação de Artefactos Técnicos (Pipeline, IaC, Imagens), Validação de integridade de imagens base, Aplicação de políticas formais de segurança no runtime com OPA/Kyverno.",
       "evidence": [
         "control CTRL-supply-chain-supply-chain-segura-de-imagens-e-containers-8a8af25a4d references container_image",
+        "practice 01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens matched alias 'imagens'",
         "practice 07-cicd-seguro:validacao-de-integridade-de-imagens-base matched alias 'imagens'",
         "practice 09-containers-imagens:aplicacao-de-politicas-formais-de-seguranca-no-runtime-com-opa-kyverno matched alias 'imagens'",
-        "practice 09-containers-imagens:aprovacao-depreciacao-e-revogacao-de-golden-base-images-catalogo-organizacional matched alias 'imagens'",
-        "practice 09-containers-imagens:assinatura-e-verificacao-de-proveniencia-de-imagens-com-cosign-e-rekor matched alias 'imagens'"
+        "practice 09-containers-imagens:aprovacao-depreciacao-e-revogacao-de-golden-base-images-catalogo-organizacional matched alias 'imagens'"
       ],
       "evidence_chapter_ids": [
         "02-requisitos-seguranca",
@@ -1092,6 +1103,7 @@
         "CTRL-supply-chain-supply-chain-segura-de-imagens-e-containers-8a8af25a4d"
       ],
       "source_practice_ids": [
+        "01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens",
         "07-cicd-seguro:validacao-de-integridade-de-imagens-base",
         "09-containers-imagens:aplicacao-de-politicas-formais-de-seguranca-no-runtime-com-opa-kyverno",
         "09-containers-imagens:aprovacao-depreciacao-e-revogacao-de-golden-base-images-catalogo-organizacional",
@@ -1450,10 +1462,10 @@
         "12-monitorizacao-operacoes",
         "14-governanca-contratacao"
       ],
-      "description": "Exception Record must be produced and retained as auditable evidence for practices such as Gestão de Exceções com TTL e Revalidação Obrigatória, Incorporação de restrições legais, normativas e contratuais, Gestão de exceções arquiteturais com controlos compensatórios.",
+      "description": "Exception Record must be produced and retained as auditable evidence for practices such as Exceção a requisito, rastreada na matriz de requisitos, Incorporação de restrições legais, normativas e contratuais, Gestão de exceções arquiteturais com controlos compensatórios.",
       "evidence": [
         "control CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628 references exception_record",
-        "practice 02-requisitos-seguranca:gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria matched alias 'excecoes'",
+        "practice 02-requisitos-seguranca:excecao-a-requisito-rastreada-na-matriz-de-requisitos matched alias 'excecoes'",
         "practice 04-arquitetura-segura:gestao-de-excecoes-arquiteturais-com-controlos-compensatorios matched alias 'excecoes'",
         "practice 05-dependencias-sbom-sca:excecoes-a-cves-formais-e-temporarias matched alias 'excecoes'",
         "practice 06-desenvolvimento-seguro:gestao-de-excecoes-tecnicas matched alias 'excecoes'"
@@ -1472,7 +1484,7 @@
         "CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628"
       ],
       "source_practice_ids": [
-        "02-requisitos-seguranca:gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria",
+        "02-requisitos-seguranca:excecao-a-requisito-rastreada-na-matriz-de-requisitos",
         "02-requisitos-seguranca:incorporacao-de-restricoes-legais-normativas-e-contratuais",
         "04-arquitetura-segura:gestao-de-excecoes-arquiteturais-com-controlos-compensatorios",
         "05-dependencias-sbom-sca:excecoes-a-cves-formais-e-temporarias",
@@ -1500,6 +1512,7 @@
       "artifact_type_id": "ART-finding-register-b39d52b4e7",
       "chapter_ids": [
         "00-fundamentos",
+        "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
         "03-threat-modeling",
         "05-dependencias-sbom-sca",
@@ -1514,6 +1527,7 @@
       ],
       "cited_chapter_ids": [
         "00-fundamentos",
+        "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
         "03-threat-modeling",
         "05-dependencias-sbom-sca",
@@ -1531,7 +1545,7 @@
         "09-containers-imagens",
         "10-testes-seguranca"
       ],
-      "description": "Finding Register must be produced and retained as auditable evidence for practices such as Exceções temporárias a findings/policies com TTL, compensações e revalidação, Avaliação crítica de cobertura real e limitações, Critérios de release e aceitação de risco.",
+      "description": "Finding Register must be produced and retained as auditable evidence for practices such as Exceções temporárias a findings/policies com TTL, compensações e revalidação, Avaliação crítica de cobertura real e limitações, Confirmar a deteção durante os testes de segurança.",
       "evidence": [
         "control CTRL-testing-testes-de-seguranca-baseados-em-risco-55dcb62d34 references finding_register",
         "practice 09-containers-imagens:excecoes-temporarias-a-findings-policies-com-ttl-compensacoes-e-revalidacao matched alias 'findings'",
@@ -1557,6 +1571,7 @@
       "source_practice_ids": [
         "09-containers-imagens:excecoes-temporarias-a-findings-policies-com-ttl-compensacoes-e-revalidacao",
         "10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes",
+        "10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca",
         "10-testes-seguranca:criterios-de-release-e-aceitacao-de-risco",
         "10-testes-seguranca:dast-autenticado-em-staging",
         "10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca",
@@ -1619,6 +1634,7 @@
       ],
       "confidence": null,
       "defining_chapter_ids": [
+        "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
         "03-threat-modeling",
         "06-desenvolvimento-seguro",
@@ -1628,13 +1644,13 @@
         "13-formacao-onboarding",
         "14-governanca-contratacao"
       ],
-      "description": "Governance Kpi must be produced and retained as auditable evidence for practices such as Incorporação de restrições legais, normativas e contratuais, Recolha e thresholds dos indicadores RQS, Validação de arquitetura com threat modeling.",
+      "description": "Governance Kpi must be produced and retained as auditable evidence for practices such as KPIs, Métricas e Reporting de Classificação e Conformidade, Incorporação de restrições legais, normativas e contratuais, Recolha e thresholds dos indicadores RQS.",
       "evidence": [
         "control CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628 references governance_kpi",
         "control CTRL-governance-governacao-organizacional-ownership-e-conformidade-761d416ead references governance_kpi",
+        "practice 01-classificacao-aplicacoes:kpis-metricas-e-reporting-de-classificacao-e-conformidade matched alias 'metricas'",
         "practice 02-requisitos-seguranca:recolha-e-thresholds-dos-indicadores-rqs matched alias 'indicadores'",
-        "practice 03-threat-modeling:validacao-de-arquitetura-com-threat-modeling matched alias 'metricas'",
-        "practice 06-desenvolvimento-seguro:guidelines-de-desenvolvimento-seguro matched alias 'metricas'"
+        "practice 03-threat-modeling:validacao-de-arquitetura-com-threat-modeling matched alias 'metricas'"
       ],
       "evidence_chapter_ids": [
         "12-monitorizacao-operacoes",
@@ -1652,6 +1668,7 @@
         "CTRL-governance-governacao-organizacional-ownership-e-conformidade-761d416ead"
       ],
       "source_practice_ids": [
+        "01-classificacao-aplicacoes:kpis-metricas-e-reporting-de-classificacao-e-conformidade",
         "02-requisitos-seguranca:incorporacao-de-restricoes-legais-normativas-e-contratuais",
         "02-requisitos-seguranca:recolha-e-thresholds-dos-indicadores-rqs",
         "03-threat-modeling:validacao-de-arquitetura-com-threat-modeling",
@@ -1670,6 +1687,7 @@
         "14-governanca-contratacao:contratacao-de-provedores-de-modelos-ai",
         "14-governanca-contratacao:controlo-sistematico-e-periodico-por-capitulo-sbd-toe",
         "14-governanca-contratacao:designacao-formal-de-owners-de-seguranca-por-aplicacao",
+        "14-governanca-contratacao:divulgacao-coordenada-de-vulnerabilidades",
         "14-governanca-contratacao:execucao-de-fluxo-formal-de-validacao-de-fornecedores",
         "14-governanca-contratacao:feedback-pos-projeto-e-rating-de-contractors",
         "14-governanca-contratacao:formalizacao-de-modelo-de-governacao-por-nivel-de-risco",
@@ -1737,6 +1755,7 @@
         "02-requisitos-seguranca:uso-controlado-de-assistentes-automatizados-incluindo-ia-no-desenvolvimento",
         "06-desenvolvimento-seguro:arquivo-central-de-evidencias-de-validacao",
         "06-desenvolvimento-seguro:automatizacao-em-ci-cd-linters-sast",
+        "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
         "06-desenvolvimento-seguro:gate-de-seguranca-pre-release",
         "06-desenvolvimento-seguro:gestao-de-dependencias-no-codigo",
         "06-desenvolvimento-seguro:gestao-de-excecoes-tecnicas",
@@ -1788,15 +1807,16 @@
       ],
       "confidence": null,
       "defining_chapter_ids": [
+        "01-classificacao-aplicacoes",
         "08-iac-infraestrutura"
       ],
-      "description": "Iac Plan must be produced and retained as auditable evidence for practices such as Assinatura e Proveniência de artefactos IaC, Backend remoto, locking e rastreabilidade, Deteção e correção de *drift*.",
+      "description": "Iac Plan must be produced and retained as auditable evidence for practices such as Classificação de Artefactos Técnicos (Pipeline, IaC, Imagens), Assinatura e Proveniência de artefactos IaC, Backend remoto, locking e rastreabilidade.",
       "evidence": [
         "control CTRL-infrastructure-infraestrutura-como-codigo-governada-5228bca905 references iac_plan",
+        "practice 01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens matched alias 'iac'",
         "practice 08-iac-infraestrutura:assinatura-e-proveniencia-de-artefactos-iac matched alias 'iac'",
         "practice 08-iac-infraestrutura:backend-remoto-locking-e-rastreabilidade matched alias 'iac'",
-        "practice 08-iac-infraestrutura:detecao-e-correcao-de-drift matched alias 'iac'",
-        "practice 08-iac-infraestrutura:determinismo-e-reprodutibilidade-do-plan matched alias 'iac'"
+        "practice 08-iac-infraestrutura:detecao-e-correcao-de-drift matched alias 'iac'"
       ],
       "evidence_chapter_ids": [
         "02-requisitos-seguranca"
@@ -1812,6 +1832,7 @@
         "CTRL-infrastructure-infraestrutura-como-codigo-governada-5228bca905"
       ],
       "source_practice_ids": [
+        "01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens",
         "08-iac-infraestrutura:assinatura-e-proveniencia-de-artefactos-iac",
         "08-iac-infraestrutura:backend-remoto-locking-e-rastreabilidade",
         "08-iac-infraestrutura:detecao-e-correcao-de-drift",
@@ -1910,7 +1931,7 @@
         "11-deploy-seguro:gestao-segura-de-segredos-no-deploy",
         "11-deploy-seguro:separacao-entre-acao-automatica-e-autorizacao-irreversivel",
         "14-governanca-contratacao:preparacao-tecnica-e-validacao-de-contractors-pre-acesso",
-        "14-governanca-contratacao:revisao-trimestral-de-acesso-de-contractors-least-privilege"
+        "14-governanca-contratacao:revisao-periodica-de-acesso-contractors-identidades-internas-e-contas-privilegiadas-least-privilege"
       ],
       "warnings": []
     },
@@ -1984,6 +2005,7 @@
         "12-monitorizacao-operacoes:alertas-com-slas-definidos",
         "12-monitorizacao-operacoes:classificacao-e-cobertura-de-dominios-de-monitorizacao",
         "12-monitorizacao-operacoes:cobertura-att-ck-e-priorizacao-epss-kev",
+        "12-monitorizacao-operacoes:copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
         "12-monitorizacao-operacoes:correlacao-de-eventos-e-detecao-comportamental",
         "12-monitorizacao-operacoes:definicao-de-eventos-e-metricas-criticas",
         "12-monitorizacao-operacoes:detecao-de-falha-de-ingestao-e-dashboards-operacionais",
@@ -1994,6 +2016,8 @@
         "12-monitorizacao-operacoes:logging-estruturado-e-centralizado",
         "12-monitorizacao-operacoes:metricas-de-eficacia-mttd-mttr",
         "12-monitorizacao-operacoes:nao-logging-de-secrets-e-gestao-de-excecoes-operacionais",
+        "12-monitorizacao-operacoes:observabilidade-de-componentes-ai-ml-nao-agentic",
+        "12-monitorizacao-operacoes:post-mortem-de-incidente",
         "12-monitorizacao-operacoes:proporcionalidade-de-controlos-por-risco-l1l3-e-dominios",
         "12-monitorizacao-operacoes:rastreabilidade-e-conformidade-com-regulacoes-ssdf-nis2-iso-27001",
         "12-monitorizacao-operacoes:seguranca-e-integridade-de-logs",
@@ -2124,6 +2148,7 @@
         "12-monitorizacao-operacoes:alertas-com-slas-definidos",
         "12-monitorizacao-operacoes:classificacao-e-cobertura-de-dominios-de-monitorizacao",
         "12-monitorizacao-operacoes:cobertura-att-ck-e-priorizacao-epss-kev",
+        "12-monitorizacao-operacoes:copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
         "12-monitorizacao-operacoes:correlacao-de-eventos-e-detecao-comportamental",
         "12-monitorizacao-operacoes:definicao-de-eventos-e-metricas-criticas",
         "12-monitorizacao-operacoes:detecao-de-falha-de-ingestao-e-dashboards-operacionais",
@@ -2134,6 +2159,8 @@
         "12-monitorizacao-operacoes:logging-estruturado-e-centralizado",
         "12-monitorizacao-operacoes:metricas-de-eficacia-mttd-mttr",
         "12-monitorizacao-operacoes:nao-logging-de-secrets-e-gestao-de-excecoes-operacionais",
+        "12-monitorizacao-operacoes:observabilidade-de-componentes-ai-ml-nao-agentic",
+        "12-monitorizacao-operacoes:post-mortem-de-incidente",
         "12-monitorizacao-operacoes:proporcionalidade-de-controlos-por-risco-l1l3-e-dominios",
         "12-monitorizacao-operacoes:rastreabilidade-e-conformidade-com-regulacoes-ssdf-nis2-iso-27001",
         "12-monitorizacao-operacoes:seguranca-e-integridade-de-logs",
@@ -2185,13 +2212,13 @@
         "13-formacao-onboarding",
         "14-governanca-contratacao"
       ],
-      "description": "Onboarding Checklist must be produced and retained as auditable evidence for practices such as Política, Formação e Procedimentos Operacionais, Avaliação crítica de cobertura real e limitações, Decisão Assistida para Findings de Testes de Segurança.",
+      "description": "Onboarding Checklist must be produced and retained as auditable evidence for practices such as Política, Formação e Procedimentos Operacionais, Avaliação crítica de cobertura real e limitações, Confirmar a deteção durante os testes de segurança.",
       "evidence": [
         "control CTRL-governance-capacitacao-e-onboarding-de-seguranca-f84db7abdf references onboarding_checklist",
         "practice 10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes matched alias 'checklist'",
+        "practice 10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca matched alias 'checklist'",
         "practice 10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca matched alias 'checklist'",
-        "practice 10-testes-seguranca:feedback-automatico-de-findings-as-equipas matched alias 'checklist'",
-        "practice 10-testes-seguranca:gestao-centralizada-de-findings-com-triagem-e-sla matched alias 'checklist'"
+        "practice 10-testes-seguranca:feedback-automatico-de-findings-as-equipas matched alias 'checklist'"
       ],
       "evidence_chapter_ids": [
         "06-desenvolvimento-seguro",
@@ -2210,6 +2237,7 @@
       "source_practice_ids": [
         "02-requisitos-seguranca:politica-formacao-e-procedimentos-operacionais",
         "10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes",
+        "10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca",
         "10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca",
         "10-testes-seguranca:feedback-automatico-de-findings-as-equipas",
         "10-testes-seguranca:gestao-centralizada-de-findings-com-triagem-e-sla",
@@ -2354,7 +2382,7 @@
         "09-containers-imagens",
         "10-testes-seguranca"
       ],
-      "description": "Pipeline Config must be produced and retained as auditable evidence for practices such as Adoção de modelo de classificação alternativo (DRP/BIA) mapeado para E/D/I, Análise de risco residual, Aplicação da matriz de controlo.",
+      "description": "Pipeline Config must be produced and retained as auditable evidence for practices such as Aceitação de risco residual proporcional à classificação, Adoção de modelo de classificação alternativo (DRP/BIA) mapeado para E/D/I, Análise de risco residual.",
       "evidence": [
         "control CTRL-code-integrity-desenvolvimento-seguro-e-validacao-de-codigo-63dedd7460 references pipeline_config",
         "control CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2 references pipeline_config",
@@ -2391,26 +2419,33 @@
         "CTRL-testing-testes-de-seguranca-baseados-em-risco-55dcb62d34"
       ],
       "source_practice_ids": [
+        "01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao",
         "01-classificacao-aplicacoes:adocao-de-modelo-de-classificacao-alternativo-drp-bia-mapeado-para-e-d-i",
         "01-classificacao-aplicacoes:analise-de-risco-residual",
         "01-classificacao-aplicacoes:aplicacao-da-matriz-de-controlo",
+        "01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens",
         "01-classificacao-aplicacoes:classificacao-inicial-da-aplicacao",
         "01-classificacao-aplicacoes:interdicoes-de-aceitacao-de-risco-em-automacao-e-apoio-a-decisao",
+        "01-classificacao-aplicacoes:kpis-metricas-e-reporting-de-classificacao-e-conformidade",
         "01-classificacao-aplicacoes:mapeamento-de-ameacas-por-nivel-de-risco",
+        "01-classificacao-aplicacoes:politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade",
         "01-classificacao-aplicacoes:producao-e-manutencao-do-inventario-central-com-autoridade-de-aprovacao-proporcional",
         "01-classificacao-aplicacoes:reforco-de-controlos-por-atributos-do-risco",
+        "01-classificacao-aplicacoes:revisao-periodica-time-based-da-classificacao-cadencia-obrigatoria",
         "01-classificacao-aplicacoes:revisao-por-alteracao-relevante-event-based",
         "01-classificacao-aplicacoes:validacao-antes-do-go-live",
+        "02-requisitos-seguranca:ambiente-de-desenvolvimento-governado",
         "02-requisitos-seguranca:catalogo-de-requisitos-do-projeto-criacao-e-manutencao",
         "02-requisitos-seguranca:classificacao-do-tipo-de-controlo-na-matriz-de-rastreabilidade",
         "02-requisitos-seguranca:classificacao-e-registo-do-mandate-de-agente-ai",
         "02-requisitos-seguranca:definicao-de-criterios-de-validacao",
+        "02-requisitos-seguranca:excecao-a-requisito-rastreada-na-matriz-de-requisitos",
         "02-requisitos-seguranca:gates-automaticos-em-ci-cd-para-requisitos-de-seguranca",
-        "02-requisitos-seguranca:gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria",
         "02-requisitos-seguranca:intent-declaration-por-tool-call-destrutivo-de-agente-ai",
         "02-requisitos-seguranca:rastreabilidade-de-requisitos",
         "02-requisitos-seguranca:recolha-e-thresholds-dos-indicadores-rqs",
         "02-requisitos-seguranca:revisao-por-alteracao-relevante",
+        "02-requisitos-seguranca:revogacao-de-artefacto-comprometido",
         "02-requisitos-seguranca:selecao-de-requisitos-por-criticidade",
         "02-requisitos-seguranca:validacao-de-cobertura-de-testes",
         "02-requisitos-seguranca:validacao-de-tags-sec-lx-e-requisitos-no-pipeline",
@@ -2449,6 +2484,7 @@
         "04-arquitetura-segura:validacao-arquitetural-automatizavel-no-ci-cd-quando-aplicavel",
         "06-desenvolvimento-seguro:arquivo-central-de-evidencias-de-validacao",
         "06-desenvolvimento-seguro:automatizacao-em-ci-cd-linters-sast",
+        "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
         "06-desenvolvimento-seguro:gate-de-seguranca-pre-release",
         "06-desenvolvimento-seguro:gestao-de-dependencias-no-codigo",
         "06-desenvolvimento-seguro:gestao-de-excecoes-tecnicas",
@@ -2521,6 +2557,7 @@
         "09-containers-imagens:segmentacao-de-rede-e-networkpolicy",
         "09-containers-imagens:validacao-automatica-de-vulnerabilidades-em-imagens-no-pipeline-ci-cd",
         "10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes",
+        "10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca",
         "10-testes-seguranca:criterios-de-release-e-aceitacao-de-risco",
         "10-testes-seguranca:dast-autenticado-em-staging",
         "10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca",
@@ -2583,6 +2620,7 @@
       ],
       "confidence": null,
       "defining_chapter_ids": [
+        "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
         "05-dependencias-sbom-sca",
         "07-cicd-seguro",
@@ -2590,13 +2628,13 @@
         "09-containers-imagens",
         "14-governanca-contratacao"
       ],
-      "description": "Policy Report must be produced and retained as auditable evidence for practices such as Política, Formação e Procedimentos Operacionais, Governação documentada de política de severidade, registries e registo de aprovação, Evidência empírica obrigatória (anti “relatórios sem execução”).",
+      "description": "Policy Report must be produced and retained as auditable evidence for practices such as Políticas Organizacionais Formais (Classificação, Risco, Revisão Periódica, Rastreabilidade), Política, Formação e Procedimentos Operacionais, Governação documentada de política de severidade, registries e registo de aprovação.",
       "evidence": [
         "control CTRL-infrastructure-infraestrutura-como-codigo-governada-5228bca905 references policy_report",
+        "practice 01-classificacao-aplicacoes:politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade matched alias 'politicas'",
         "practice 02-requisitos-seguranca:politica-formacao-e-procedimentos-operacionais matched alias 'politica'",
         "practice 05-dependencias-sbom-sca:governacao-documentada-de-politica-de-severidade-registries-e-registo-de-aprovacao matched alias 'politica'",
-        "practice 07-cicd-seguro:evidencia-empirica-obrigatoria-anti-relatorios-sem-execucao matched alias 'relatorios'",
-        "practice 08-iac-infraestrutura:enforcement-automatico-de-politicas matched alias 'politicas'"
+        "practice 07-cicd-seguro:evidencia-empirica-obrigatoria-anti-relatorios-sem-execucao matched alias 'relatorios'"
       ],
       "evidence_chapter_ids": [
         "02-requisitos-seguranca",
@@ -2623,6 +2661,7 @@
         "CTRL-infrastructure-infraestrutura-como-codigo-governada-5228bca905"
       ],
       "source_practice_ids": [
+        "01-classificacao-aplicacoes:politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade",
         "02-requisitos-seguranca:politica-formacao-e-procedimentos-operacionais",
         "05-dependencias-sbom-sca:governacao-documentada-de-politica-de-severidade-registries-e-registo-de-aprovacao",
         "07-cicd-seguro:evidencia-empirica-obrigatoria-anti-relatorios-sem-execucao",
@@ -2813,6 +2852,7 @@
         "06-desenvolvimento-seguro:proveniencia-e-quality-gate-com-baseline-aprovada",
         "07-cicd-seguro:gates-por-risco-separacao-sinal-decisao",
         "10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes",
+        "10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca",
         "10-testes-seguranca:criterios-de-release-e-aceitacao-de-risco",
         "10-testes-seguranca:dast-autenticado-em-staging",
         "10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca",
@@ -2884,13 +2924,13 @@
         "13-formacao-onboarding",
         "14-governanca-contratacao"
       ],
-      "description": "Review Checklist must be produced and retained as auditable evidence for practices such as Adoção de modelo de classificação alternativo (DRP/BIA) mapeado para E/D/I, Análise de risco residual, Aplicação da matriz de controlo.",
+      "description": "Review Checklist must be produced and retained as auditable evidence for practices such as Aceitação de risco residual proporcional à classificação, Adoção de modelo de classificação alternativo (DRP/BIA) mapeado para E/D/I, Análise de risco residual.",
       "evidence": [
         "control CTRL-governance-classificacao-e-governacao-por-risco-97aceecf29 references review_checklist",
         "control CTRL-governance-governacao-organizacional-ownership-e-conformidade-761d416ead references review_checklist",
         "practice 10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes matched alias 'checklist'",
-        "practice 10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca matched alias 'checklist'",
-        "practice 10-testes-seguranca:feedback-automatico-de-findings-as-equipas matched alias 'checklist'"
+        "practice 10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca matched alias 'checklist'",
+        "practice 10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca matched alias 'checklist'"
       ],
       "evidence_chapter_ids": [
         "01-classificacao-aplicacoes",
@@ -2912,32 +2952,40 @@
         "CTRL-governance-governacao-organizacional-ownership-e-conformidade-761d416ead"
       ],
       "source_practice_ids": [
+        "01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao",
         "01-classificacao-aplicacoes:adocao-de-modelo-de-classificacao-alternativo-drp-bia-mapeado-para-e-d-i",
         "01-classificacao-aplicacoes:analise-de-risco-residual",
         "01-classificacao-aplicacoes:aplicacao-da-matriz-de-controlo",
+        "01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens",
         "01-classificacao-aplicacoes:classificacao-inicial-da-aplicacao",
         "01-classificacao-aplicacoes:interdicoes-de-aceitacao-de-risco-em-automacao-e-apoio-a-decisao",
+        "01-classificacao-aplicacoes:kpis-metricas-e-reporting-de-classificacao-e-conformidade",
         "01-classificacao-aplicacoes:mapeamento-de-ameacas-por-nivel-de-risco",
+        "01-classificacao-aplicacoes:politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade",
         "01-classificacao-aplicacoes:producao-e-manutencao-do-inventario-central-com-autoridade-de-aprovacao-proporcional",
         "01-classificacao-aplicacoes:reforco-de-controlos-por-atributos-do-risco",
+        "01-classificacao-aplicacoes:revisao-periodica-time-based-da-classificacao-cadencia-obrigatoria",
         "01-classificacao-aplicacoes:revisao-por-alteracao-relevante-event-based",
         "01-classificacao-aplicacoes:validacao-antes-do-go-live",
+        "02-requisitos-seguranca:ambiente-de-desenvolvimento-governado",
         "02-requisitos-seguranca:catalogo-de-requisitos-do-projeto-criacao-e-manutencao",
         "02-requisitos-seguranca:classificacao-do-tipo-de-controlo-na-matriz-de-rastreabilidade",
         "02-requisitos-seguranca:classificacao-e-registo-do-mandate-de-agente-ai",
         "02-requisitos-seguranca:definicao-de-criterios-de-validacao",
+        "02-requisitos-seguranca:excecao-a-requisito-rastreada-na-matriz-de-requisitos",
         "02-requisitos-seguranca:gates-automaticos-em-ci-cd-para-requisitos-de-seguranca",
-        "02-requisitos-seguranca:gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria",
         "02-requisitos-seguranca:intent-declaration-por-tool-call-destrutivo-de-agente-ai",
         "02-requisitos-seguranca:rastreabilidade-de-requisitos",
         "02-requisitos-seguranca:recolha-e-thresholds-dos-indicadores-rqs",
         "02-requisitos-seguranca:revisao-por-alteracao-relevante",
+        "02-requisitos-seguranca:revogacao-de-artefacto-comprometido",
         "02-requisitos-seguranca:selecao-de-requisitos-por-criticidade",
         "02-requisitos-seguranca:validacao-de-cobertura-de-testes",
         "02-requisitos-seguranca:validacao-de-tags-sec-lx-e-requisitos-no-pipeline",
         "02-requisitos-seguranca:validacao-e-aprovacao-final",
         "02-requisitos-seguranca:validacao-por-requisito-dominio-req-xxx-evidencia",
         "10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes",
+        "10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca",
         "10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca",
         "10-testes-seguranca:feedback-automatico-de-findings-as-equipas",
         "10-testes-seguranca:gestao-centralizada-de-findings-com-triagem-e-sla",
@@ -2958,6 +3006,7 @@
         "14-governanca-contratacao:consolidacao-de-kpis-de-governacao-e-maturidade",
         "14-governanca-contratacao:controlo-sistematico-e-periodico-por-capitulo-sbd-toe",
         "14-governanca-contratacao:designacao-formal-de-owners-de-seguranca-por-aplicacao",
+        "14-governanca-contratacao:divulgacao-coordenada-de-vulnerabilidades",
         "14-governanca-contratacao:formalizacao-de-modelo-de-governacao-por-nivel-de-risco",
         "14-governanca-contratacao:kpis-de-governacao",
         "14-governanca-contratacao:offboarding-seguro-de-contractors-e-rescisao-de-fornecedores",
@@ -2998,16 +3047,15 @@
         "01-classificacao-aplicacoes",
         "03-threat-modeling"
       ],
-      "description": "Risk Acceptance Record must be produced and retained as auditable evidence for practices such as Análise de risco residual, Aplicação LINDDUN quando existir tratamento de dados pessoais  *(novo)*, Aprovação formal do Threat Model (baseline e revisões).",
+      "description": "Risk Acceptance Record must be produced and retained as auditable evidence for practices such as Aceitação de risco residual proporcional à classificação, Análise de risco residual, Aplicação LINDDUN quando existir tratamento de dados pessoais  *(novo)*.",
       "evidence": [
         "control CTRL-governance-threat-modeling-e-gestao-de-risco-272c9a8ed0 references risk_acceptance_record",
+        "practice 01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao matched alias 'risco residual'",
         "practice 01-classificacao-aplicacoes:analise-de-risco-residual matched alias 'risco residual'",
         "corpus document 010-sbd-manual/00-fundamentos/macro-processos.md matched aliases ['risco residual']",
-        "corpus document 010-sbd-manual/00-fundamentos/roles-responsabilidades/appsec-engineer.md matched aliases ['risco residual']",
-        "corpus document 010-sbd-manual/00-fundamentos/roles-responsabilidades/gestao-executiva.md matched aliases ['risco residual']"
+        "corpus document 010-sbd-manual/00-fundamentos/roles-responsabilidades/appsec-engineer.md matched aliases ['risco residual']"
       ],
       "evidence_chapter_ids": [
-        "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
         "03-threat-modeling",
         "10-testes-seguranca",
@@ -3024,6 +3072,7 @@
         "CTRL-governance-threat-modeling-e-gestao-de-risco-272c9a8ed0"
       ],
       "source_practice_ids": [
+        "01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao",
         "01-classificacao-aplicacoes:analise-de-risco-residual",
         "03-threat-modeling:aplicacao-linddun-quando-existir-tratamento-de-dados-pessoais-novo",
         "03-threat-modeling:aprovacao-formal-do-threat-model-baseline-e-revisoes",
@@ -3062,7 +3111,7 @@
         "01-classificacao-aplicacoes",
         "02-requisitos-seguranca"
       ],
-      "description": "Risk Matrix must be produced and retained as auditable evidence for practices such as Adoção de modelo de classificação alternativo (DRP/BIA) mapeado para E/D/I, Análise de risco residual, Aplicação da matriz de controlo.",
+      "description": "Risk Matrix must be produced and retained as auditable evidence for practices such as Aceitação de risco residual proporcional à classificação, Adoção de modelo de classificação alternativo (DRP/BIA) mapeado para E/D/I, Análise de risco residual.",
       "evidence": [
         "control CTRL-governance-classificacao-e-governacao-por-risco-97aceecf29 references risk_matrix",
         "corpus document 010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md matched aliases ['matriz de risco']",
@@ -3070,7 +3119,6 @@
         "corpus document 010-sbd-manual/13-formacao-onboarding/aplicacao-lifecycle.md matched aliases ['matriz de riscos']"
       ],
       "evidence_chapter_ids": [
-        "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
         "10-testes-seguranca"
       ],
@@ -3085,26 +3133,33 @@
         "CTRL-governance-classificacao-e-governacao-por-risco-97aceecf29"
       ],
       "source_practice_ids": [
+        "01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao",
         "01-classificacao-aplicacoes:adocao-de-modelo-de-classificacao-alternativo-drp-bia-mapeado-para-e-d-i",
         "01-classificacao-aplicacoes:analise-de-risco-residual",
         "01-classificacao-aplicacoes:aplicacao-da-matriz-de-controlo",
+        "01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens",
         "01-classificacao-aplicacoes:classificacao-inicial-da-aplicacao",
         "01-classificacao-aplicacoes:interdicoes-de-aceitacao-de-risco-em-automacao-e-apoio-a-decisao",
+        "01-classificacao-aplicacoes:kpis-metricas-e-reporting-de-classificacao-e-conformidade",
         "01-classificacao-aplicacoes:mapeamento-de-ameacas-por-nivel-de-risco",
+        "01-classificacao-aplicacoes:politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade",
         "01-classificacao-aplicacoes:producao-e-manutencao-do-inventario-central-com-autoridade-de-aprovacao-proporcional",
         "01-classificacao-aplicacoes:reforco-de-controlos-por-atributos-do-risco",
+        "01-classificacao-aplicacoes:revisao-periodica-time-based-da-classificacao-cadencia-obrigatoria",
         "01-classificacao-aplicacoes:revisao-por-alteracao-relevante-event-based",
         "01-classificacao-aplicacoes:validacao-antes-do-go-live",
+        "02-requisitos-seguranca:ambiente-de-desenvolvimento-governado",
         "02-requisitos-seguranca:catalogo-de-requisitos-do-projeto-criacao-e-manutencao",
         "02-requisitos-seguranca:classificacao-do-tipo-de-controlo-na-matriz-de-rastreabilidade",
         "02-requisitos-seguranca:classificacao-e-registo-do-mandate-de-agente-ai",
         "02-requisitos-seguranca:definicao-de-criterios-de-validacao",
+        "02-requisitos-seguranca:excecao-a-requisito-rastreada-na-matriz-de-requisitos",
         "02-requisitos-seguranca:gates-automaticos-em-ci-cd-para-requisitos-de-seguranca",
-        "02-requisitos-seguranca:gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria",
         "02-requisitos-seguranca:intent-declaration-por-tool-call-destrutivo-de-agente-ai",
         "02-requisitos-seguranca:rastreabilidade-de-requisitos",
         "02-requisitos-seguranca:recolha-e-thresholds-dos-indicadores-rqs",
         "02-requisitos-seguranca:revisao-por-alteracao-relevante",
+        "02-requisitos-seguranca:revogacao-de-artefacto-comprometido",
         "02-requisitos-seguranca:selecao-de-requisitos-por-criticidade",
         "02-requisitos-seguranca:validacao-de-cobertura-de-testes",
         "02-requisitos-seguranca:validacao-de-tags-sec-lx-e-requisitos-no-pipeline",
@@ -3225,7 +3280,7 @@
         "06-desenvolvimento-seguro",
         "10-testes-seguranca"
       ],
-      "description": "Sast Report must be produced and retained as auditable evidence for practices such as Arquivo Central de Evidências de Validação, Automatização em CI/CD (Linters & SAST), Gate de Segurança Pré release.",
+      "description": "Sast Report must be produced and retained as auditable evidence for practices such as Arquivo Central de Evidências de Validação, Automatização em CI/CD (Linters & SAST), Critérios de segurança na Definition of Done da equipa.",
       "evidence": [
         "control CTRL-code-integrity-desenvolvimento-seguro-e-validacao-de-codigo-63dedd7460 references sast_report",
         "practice 06-desenvolvimento-seguro:automatizacao-em-ci-cd-linters-sast matched alias 'linters'",
@@ -3234,7 +3289,6 @@
         "corpus document 010-sbd-manual/00-fundamentos/baseline.md matched aliases ['sast']"
       ],
       "evidence_chapter_ids": [
-        "02-requisitos-seguranca",
         "08-iac-infraestrutura",
         "10-testes-seguranca",
         "13-formacao-onboarding"
@@ -3252,6 +3306,7 @@
       "source_practice_ids": [
         "06-desenvolvimento-seguro:arquivo-central-de-evidencias-de-validacao",
         "06-desenvolvimento-seguro:automatizacao-em-ci-cd-linters-sast",
+        "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
         "06-desenvolvimento-seguro:gate-de-seguranca-pre-release",
         "06-desenvolvimento-seguro:gestao-de-dependencias-no-codigo",
         "06-desenvolvimento-seguro:gestao-de-excecoes-tecnicas",
@@ -3380,6 +3435,7 @@
         "05-dependencias-sbom-sca:validacao-de-release-go-no-go",
         "06-desenvolvimento-seguro:arquivo-central-de-evidencias-de-validacao",
         "06-desenvolvimento-seguro:automatizacao-em-ci-cd-linters-sast",
+        "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
         "06-desenvolvimento-seguro:gate-de-seguranca-pre-release",
         "06-desenvolvimento-seguro:gestao-de-dependencias-no-codigo",
         "06-desenvolvimento-seguro:gestao-de-excecoes-tecnicas",
@@ -3461,6 +3517,7 @@
         "08-iac-infraestrutura",
         "09-containers-imagens",
         "10-testes-seguranca",
+        "11-deploy-seguro",
         "12-monitorizacao-operacoes",
         "13-formacao-onboarding",
         "14-governanca-contratacao"
@@ -3477,6 +3534,7 @@
         "08-iac-infraestrutura",
         "09-containers-imagens",
         "10-testes-seguranca",
+        "11-deploy-seguro",
         "12-monitorizacao-operacoes",
         "13-formacao-onboarding",
         "14-governanca-contratacao"
@@ -3561,6 +3619,7 @@
         "05-dependencias-sbom-sca:validacao-de-release-go-no-go",
         "06-desenvolvimento-seguro:arquivo-central-de-evidencias-de-validacao",
         "06-desenvolvimento-seguro:automatizacao-em-ci-cd-linters-sast",
+        "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
         "06-desenvolvimento-seguro:gate-de-seguranca-pre-release",
         "06-desenvolvimento-seguro:gestao-de-dependencias-no-codigo",
         "06-desenvolvimento-seguro:gestao-de-excecoes-tecnicas",
@@ -3670,15 +3729,16 @@
         "08-iac-infraestrutura",
         "09-containers-imagens",
         "11-deploy-seguro",
-        "12-monitorizacao-operacoes"
+        "12-monitorizacao-operacoes",
+        "14-governanca-contratacao"
       ],
       "description": "Secret Config must be produced and retained as auditable evidence for practices such as Agentes AI como *principals* na pipeline, Assinatura e proveniência, Cobertura ampliada (containers e SBOM).",
       "evidence": [
         "control CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2 references secret_config",
         "control CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411 references secret_config",
+        "control CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af references secret_config",
         "control CTRL-secrets-gestao-de-segredos-e-identidades-operacionais-e2c86cdfe9 references secret_config",
-        "practice 07-cicd-seguro:gestao-de-segredos matched alias 'segredos'",
-        "practice 08-iac-infraestrutura:gestao-de-segredos-e-identidades-para-iac matched alias 'segredos'"
+        "practice 07-cicd-seguro:gestao-de-segredos matched alias 'segredos'"
       ],
       "evidence_chapter_ids": [
         "02-requisitos-seguranca"
@@ -3693,6 +3753,7 @@
       "source_control_ids": [
         "CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2",
         "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+        "CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af",
         "CTRL-secrets-gestao-de-segredos-e-identidades-operacionais-e2c86cdfe9"
       ],
       "source_practice_ids": [
@@ -3720,10 +3781,16 @@
         "07-cicd-seguro:testes-de-seguranca-dinamicos-dast",
         "07-cicd-seguro:validacao-de-integridade-de-imagens-base",
         "08-iac-infraestrutura:gestao-de-segredos-e-identidades-para-iac",
+        "08-iac-infraestrutura:janela-de-mudanca-e-aprovacoes-por-papel",
+        "08-iac-infraestrutura:segregacao-de-ambientes-tagging-e-permissoes-minimas",
         "09-containers-imagens:gestao-de-segredos-fora-da-imagem-com-oidc-e-workload-identity",
+        "09-containers-imagens:rbac-minimo-e-serviceaccounts-dedicadas",
         "11-deploy-seguro:credenciais-de-deploy-isoladas-por-aplicacao-e-efemeras",
         "11-deploy-seguro:gestao-segura-de-segredos-no-deploy",
-        "12-monitorizacao-operacoes:nao-logging-de-secrets-e-gestao-de-excecoes-operacionais"
+        "11-deploy-seguro:separacao-entre-acao-automatica-e-autorizacao-irreversivel",
+        "12-monitorizacao-operacoes:nao-logging-de-secrets-e-gestao-de-excecoes-operacionais",
+        "14-governanca-contratacao:preparacao-tecnica-e-validacao-de-contractors-pre-acesso",
+        "14-governanca-contratacao:revisao-periodica-de-acesso-contractors-identidades-internas-e-contas-privilegiadas-least-privilege"
       ],
       "warnings": []
     },
@@ -3928,7 +3995,7 @@
         "07-cicd-seguro",
         "10-testes-seguranca"
       ],
-      "description": "Test Report must be produced and retained as auditable evidence for practices such as Adoção de modelo de classificação alternativo (DRP/BIA) mapeado para E/D/I, Análise de risco residual, Aplicação da matriz de controlo.",
+      "description": "Test Report must be produced and retained as auditable evidence for practices such as Aceitação de risco residual proporcional à classificação, Adoção de modelo de classificação alternativo (DRP/BIA) mapeado para E/D/I, Análise de risco residual.",
       "evidence": [
         "control CTRL-code-integrity-desenvolvimento-seguro-e-validacao-de-codigo-63dedd7460 references test_report",
         "control CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2 references test_report",
@@ -3962,26 +4029,33 @@
         "CTRL-testing-testes-de-seguranca-baseados-em-risco-55dcb62d34"
       ],
       "source_practice_ids": [
+        "01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao",
         "01-classificacao-aplicacoes:adocao-de-modelo-de-classificacao-alternativo-drp-bia-mapeado-para-e-d-i",
         "01-classificacao-aplicacoes:analise-de-risco-residual",
         "01-classificacao-aplicacoes:aplicacao-da-matriz-de-controlo",
+        "01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens",
         "01-classificacao-aplicacoes:classificacao-inicial-da-aplicacao",
         "01-classificacao-aplicacoes:interdicoes-de-aceitacao-de-risco-em-automacao-e-apoio-a-decisao",
+        "01-classificacao-aplicacoes:kpis-metricas-e-reporting-de-classificacao-e-conformidade",
         "01-classificacao-aplicacoes:mapeamento-de-ameacas-por-nivel-de-risco",
+        "01-classificacao-aplicacoes:politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade",
         "01-classificacao-aplicacoes:producao-e-manutencao-do-inventario-central-com-autoridade-de-aprovacao-proporcional",
         "01-classificacao-aplicacoes:reforco-de-controlos-por-atributos-do-risco",
+        "01-classificacao-aplicacoes:revisao-periodica-time-based-da-classificacao-cadencia-obrigatoria",
         "01-classificacao-aplicacoes:revisao-por-alteracao-relevante-event-based",
         "01-classificacao-aplicacoes:validacao-antes-do-go-live",
+        "02-requisitos-seguranca:ambiente-de-desenvolvimento-governado",
         "02-requisitos-seguranca:catalogo-de-requisitos-do-projeto-criacao-e-manutencao",
         "02-requisitos-seguranca:classificacao-do-tipo-de-controlo-na-matriz-de-rastreabilidade",
         "02-requisitos-seguranca:classificacao-e-registo-do-mandate-de-agente-ai",
         "02-requisitos-seguranca:definicao-de-criterios-de-validacao",
+        "02-requisitos-seguranca:excecao-a-requisito-rastreada-na-matriz-de-requisitos",
         "02-requisitos-seguranca:gates-automaticos-em-ci-cd-para-requisitos-de-seguranca",
-        "02-requisitos-seguranca:gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria",
         "02-requisitos-seguranca:intent-declaration-por-tool-call-destrutivo-de-agente-ai",
         "02-requisitos-seguranca:rastreabilidade-de-requisitos",
         "02-requisitos-seguranca:recolha-e-thresholds-dos-indicadores-rqs",
         "02-requisitos-seguranca:revisao-por-alteracao-relevante",
+        "02-requisitos-seguranca:revogacao-de-artefacto-comprometido",
         "02-requisitos-seguranca:selecao-de-requisitos-por-criticidade",
         "02-requisitos-seguranca:validacao-de-cobertura-de-testes",
         "02-requisitos-seguranca:validacao-de-tags-sec-lx-e-requisitos-no-pipeline",
@@ -3989,6 +4063,7 @@
         "02-requisitos-seguranca:validacao-por-requisito-dominio-req-xxx-evidencia",
         "06-desenvolvimento-seguro:arquivo-central-de-evidencias-de-validacao",
         "06-desenvolvimento-seguro:automatizacao-em-ci-cd-linters-sast",
+        "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
         "06-desenvolvimento-seguro:gate-de-seguranca-pre-release",
         "06-desenvolvimento-seguro:gestao-de-dependencias-no-codigo",
         "06-desenvolvimento-seguro:gestao-de-excecoes-tecnicas",
@@ -4024,6 +4099,7 @@
         "07-cicd-seguro:testes-de-seguranca-dinamicos-dast",
         "07-cicd-seguro:validacao-de-integridade-de-imagens-base",
         "10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes",
+        "10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca",
         "10-testes-seguranca:criterios-de-release-e-aceitacao-de-risco",
         "10-testes-seguranca:dast-autenticado-em-staging",
         "10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca",
@@ -4336,6 +4412,7 @@
         "02-requisitos-seguranca:uso-controlado-de-assistentes-automatizados-incluindo-ia-no-desenvolvimento",
         "06-desenvolvimento-seguro:arquivo-central-de-evidencias-de-validacao",
         "06-desenvolvimento-seguro:automatizacao-em-ci-cd-linters-sast",
+        "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
         "06-desenvolvimento-seguro:gate-de-seguranca-pre-release",
         "06-desenvolvimento-seguro:gestao-de-dependencias-no-codigo",
         "06-desenvolvimento-seguro:gestao-de-excecoes-tecnicas",

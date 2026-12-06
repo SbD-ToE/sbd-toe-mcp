@@ -1,9 +1,9 @@
 {
   "agent": "lifecycle_extractor",
-  "generated_at": "2026-09-28T13:40:47Z",
+  "generated_at": "2026-12-06T14:10:37Z",
   "items": [
     {
-      "L1": "Obrigatório - Classificação simplificada, apenas eixos principais",
+      "L1": "Obrigatório - Classificação simplificada, apenas eixos principais; validação por Tech Lead ou AppSec Engineer (Política 02 §6.2)",
       "L2": "Obrigatório - Classificação completa com validação formal por AppSec Engineer",
       "L3": "Obrigatório - Classificação formal, validada por AppSec Engineer + GRC/Compliance e aprovada pelo CISO ou equivalente",
       "confidence": 0.93,
@@ -33,7 +33,7 @@
     {
       "L1": "Sim (por alteração relevante)",
       "L2": "Obrigatório",
-      "L3": "Obrigatório",
+      "L3": "Sim + verificação no planeamento de cada iteração (Política 04 §7)",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-03"
@@ -45,7 +45,7 @@
       "warnings": []
     },
     {
-      "L1": "Opcional (se crítico)",
+      "L1": "Obrigatório, com registo simplificado, sempre que haja controlo não aplicado ou risco residual a aceitar",
       "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
@@ -87,6 +87,20 @@
       "warnings": []
     },
     {
+      "L1": "Sim (básico) - KPIs mínimos de conformidade; relatório anual para a Gestão Executiva/CISO e para a Auditoria (Política 35 §2 e §5)",
+      "L2": "Obrigatório - Conjunto de KPIs definido; relatório mensal para Tech Lead/AppSec e semestral para a Gestão Executiva/CISO; dashboard recomendado (Política 35 §2 e §5)",
+      "L3": "Obrigatório - KPIs completos; dashboard contínuo e alertas automáticos; relatório trimestral para a Gestão Executiva/CISO e semestral para a Auditoria (Política 35 §2 e §5)",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-10"
+      ],
+      "practice_id": "01-classificacao-aplicacoes:kpis-metricas-e-reporting-de-classificacao-e-conformidade",
+      "source_document_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-10-kpis-metricas-e-reporting-de-classificacao-e-conformidade",
+      "user_story_id": "01-classificacao-aplicacoes-us-10",
+      "warnings": []
+    },
+    {
       "L1": "Obrigatório avaliar; reforça para L2 quando atributo desencadeia",
       "L2": "Obrigatório avaliar; reforça para L3 quando atributo desencadeia",
       "L3": "Já no topo; atributos exigem controlos mais fortes a montante e evidência reforçada",
@@ -101,7 +115,7 @@
       "warnings": []
     },
     {
-      "L1": "Aplicar interdições; aceitação informal só fora das condições interditas",
+      "L1": "Aplicar interdições; aceitação com registo simplificado só fora das condições interditas",
       "L2": "Interdições obrigatórias; aceitação com validação formal e registo",
       "L3": "Interdições obrigatórias; recusa automática se dependente de mecanismo não-determinístico ou sem revisão humana",
       "confidence": 0.93,
@@ -126,6 +140,20 @@
       "source_document_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-14-adocao-de-modelo-de-classificacao-alternativo-drpbia-mapeado-para-edi",
       "user_story_id": "01-classificacao-aplicacoes-us-14",
+      "warnings": []
+    },
+    {
+      "L1": "Entrada no inventário; aprovação por Tech Lead ou AppSec Engineer",
+      "L2": "Inventário com audit trail; aprovação por AppSec Engineer",
+      "L3": "Inventário com rastreamento granular; aprovação por AppSec Engineer + CISO ou equivalente",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-15"
+      ],
+      "practice_id": "01-classificacao-aplicacoes:producao-e-manutencao-do-inventario-central-com-autoridade-de-aprovacao-proporcional",
+      "source_document_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-15-producao-e-manutencao-do-inventario-central-com-autoridade-de-aprovacao-proporcional",
+      "user_story_id": "01-classificacao-aplicacoes-us-15",
       "warnings": []
     },
     {
@@ -157,9 +185,9 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Para requisitos críticos",
-      "L2": "Obrigatório - Para todos os requisitos selecionados",
-      "L3": "Obrigatório - Para todos + validação reforçada",
+      "L1": "Obrigatório - Para todos os requisitos selecionados (Política 07 §7 e §10); validação dos critérios LOG- pelo SecOps recomendada",
+      "L2": "Obrigatório - Para todos os requisitos selecionados; critérios LOG- validados pelo SecOps",
+      "L3": "Obrigatório - Para todos + validação reforçada; critérios LOG- validados pelo SecOps",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-05"
@@ -227,8 +255,8 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - SAST e SCA com bloqueio de findings Critical/High",
-      "L2": "Obrigatório - SAST + SCA obrigatórios; limiares configurados",
+      "L1": "Obrigatório - SAST e SCA com bloqueio de findings Critical/High; SBOM básico por build (DST-004)",
+      "L2": "Obrigatório - SAST + SCA obrigatórios; limiares configurados; SBOM e assinatura (ou hash) obrigatórios (DST-003, DST-004)",
       "L3": "Obrigatório - SAST + SCA + DAST; gates rigorosos; SBOM + assinatura obrigatórios",
       "confidence": 0.93,
       "evidence": [
@@ -241,9 +269,51 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Revisão humana e gates de SAST/SCA",
-      "L2": "Obrigatório - Revisão + SAST/SCA obrigatórios",
-      "L3": "Obrigatório - Revisão + SAST/SCA + validações reforçadas e AppSec review",
+      "L1": "Obrigatório - SBOM básico gerado por build; assinatura do artefacto recomendada (Política 17 §4.2)",
+      "L2": "Obrigatório - SBOM completo; artefacto e SBOM assinados (Políticas 17 §4.2 e 11 §5.1); assinatura verificada antes da promoção",
+      "L3": "Obrigatório - SBOM completo e assinado; artefacto assinado; assinatura verificada antes da promoção",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-11"
+      ],
+      "practice_id": "02-requisitos-seguranca:geracao-de-sbom-e-assinatura-de-artefactos-de-build",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-11-geracao-de-sbom-e-assinatura-de-artefactos-de-build",
+      "user_story_id": "02-requisitos-seguranca-us-11",
+      "warnings": []
+    },
+    {
+      "L1": "Não - Validação automática não aplicável (Política 07 §10); as tags SEC-Lx- no backlog continuam obrigatórias (US-04)",
+      "L2": "Obrigatório - Job tag-check configurado no pipeline (Política 07 §6)",
+      "L3": "Obrigatório - Job tag-check configurado no pipeline (Política 07 §6 e §10)",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-12"
+      ],
+      "practice_id": "02-requisitos-seguranca:validacao-de-tags-sec-lx-e-requisitos-no-pipeline",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-12-validacao-de-tags-sec-lx-e-requisitos-no-pipeline",
+      "user_story_id": "02-requisitos-seguranca-us-12",
+      "warnings": []
+    },
+    {
+      "L1": "Sim (básico) - Política publicada; formação básica de onboarding e awareness; acesso a recursos formativos (Política 37 §2)",
+      "L2": "Obrigatório - Formação por perfil e onboarding estruturado; revisão anual dos conteúdos (Política 37 §2)",
+      "L3": "Obrigatório - Trilhos completos com exercícios práticos; KPIs de eficácia acompanhados (Política 37 §2)",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-13"
+      ],
+      "practice_id": "02-requisitos-seguranca:politica-formacao-e-procedimentos-operacionais",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-13-politica-formacao-e-procedimentos-operacionais",
+      "user_story_id": "02-requisitos-seguranca-us-13",
+      "warnings": []
+    },
+    {
+      "L1": "Obrigatório - Requisitos e tags SEC-Lx- referenciados no PR; revisão e gates pela 06-US-06",
+      "L2": "Obrigatório - Igual a L1",
+      "L3": "Obrigatório - Igual a L1 + gate final de segurança por AppSec Engineer antes do go-live",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-14"
@@ -257,7 +327,7 @@
     {
       "L1": "A1+ - Mandate simples; aprovação por Tech Lead; A2+ permitido apenas fora de produção",
       "L2": "A1+ - Mandate completo; kill-switch exercitado trimestralmente em A3",
-      "L3": "A1+ - Mandate completo + revisão organizacional trimestral; A4 exige assinatura formal do CISO",
+      "L3": "A1+ - Mandate completo + revisão trimestral do registo organizacional de mandates (Política 38 §6); A4 exige assinatura formal do CISO",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-15"
@@ -270,8 +340,8 @@
     },
     {
       "L1": "Tipo declarado nos controlos críticos",
-      "L2": "Tipo declarado em todos os requisitos selecionados",
-      "L3": "Tipo declarado + revisão formal do equilíbrio Prev/Det/Cor por release",
+      "L2": "Tipo declarado em todos os requisitos selecionados; SecOps participa na classificação dos controlos detetivos",
+      "L3": "Tipo declarado + revisão formal do equilíbrio Prev/Det/Cor por release; cada controlo detetivo com sinal e responsável de resposta",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-16"
@@ -297,7 +367,7 @@
       "warnings": []
     },
     {
-      "L1": "Não obrigatório (A2+ apenas fora de produção)",
+      "L1": "Recomendado (A2+ apenas fora de produção)",
       "L2": "Intent declaration obrigatória em A2+",
       "L3": "Intent declaration obrigatória + reconciliação auditada por release",
       "confidence": 0.93,
@@ -322,6 +392,34 @@
       "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-19-recolha-e-thresholds-dos-indicadores-rqs",
       "user_story_id": "02-requisitos-seguranca-us-19",
+      "warnings": []
+    },
+    {
+      "L1": "Obrigatório (DST-007)",
+      "L2": "Obrigatório (DST-007)",
+      "L3": "Obrigatório (DST-007)",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-20"
+      ],
+      "practice_id": "02-requisitos-seguranca:revogacao-de-artefacto-comprometido",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-20-revogacao-de-artefacto-comprometido",
+      "user_story_id": "02-requisitos-seguranca-us-20",
+      "warnings": []
+    },
+    {
+      "L1": "Obrigatório: IDE-001, IDE-002 e IDE-004; assistentes de IA generativa aprovados recomendados (Política 16 §4)",
+      "L2": "Obrigatório: IDE-001, IDE-002, IDE-004, IDE-005 e IDE-006, incluindo os assistentes de IA generativa",
+      "L3": "Obrigatório: IDE-001, IDE-002, IDE-004, IDE-005 e IDE-006, incluindo os assistentes de IA generativa",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-21"
+      ],
+      "practice_id": "02-requisitos-seguranca:ambiente-de-desenvolvimento-governado",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-21-ambiente-de-desenvolvimento-governado",
+      "user_story_id": "02-requisitos-seguranca-us-21",
       "warnings": []
     },
     {
@@ -438,7 +536,7 @@
     },
     {
       "L1": "Opcional - Aprovação leve (registo simples)",
-      "L2": "Obrigatório - Aprovação formal por Tech Lead + AppSec Engineer",
+      "L2": "Obrigatório - Aprovação formal por Tech Lead + AppSec Engineer, com revisão por AppSec Engineer antes do go-live (THR-007)",
       "L3": "Obrigatório - Aprovação formal + revisão independente (segregação)",
       "confidence": 0.93,
       "evidence": [
@@ -465,9 +563,9 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado para A1; obrigatório para A2+ - DFD simplificado + threat library curta (Top 3–5 threats)",
+      "L1": "Recomendado (Política 08 §11; THR-001 e THR-008 só a partir de L2) - DFD simplificado + threat library curta (Top 3–5 threats)",
       "L2": "Obrigatório para A1+ - DFD completo + threat library completa do playbook + mitigations ancoradas",
-      "L3": "Obrigatório para A1+ - DFD completo + threat library + revisão appsec independente + cruzamento com cross-check AI Act quando aplicável",
+      "L3": "Obrigatório para A1+ - DFD completo + threat library + revisão independente do AppSec Engineer + cruzamento com cross-check AI Act quando aplicável",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-11"
@@ -481,7 +579,7 @@
     {
       "L1": "Recomendado: triagem por OWASP LLM/ML Top 10",
       "L2": "Obrigatório: framing AI/ML completo + boundaries + mitigações ancoradas",
-      "L3": "Obrigatório: framing completo + adversary capabilities (NIST AI 100-2) + revisão appsec independente",
+      "L3": "Obrigatório: framing completo + adversary capabilities (NIST AI 100-2) + revisão independente do AppSec Engineer",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-12"
@@ -495,7 +593,7 @@
     {
       "L1": "Não aplicável",
       "L2": "Obrigatório: workshop em fluxos críticos + integração no backlog",
-      "L3": "Obrigatório: workshop sistemático + cobertura por fluxo + rastreabilidade a testes",
+      "L3": "Obrigatório: workshop sistemático + cobertura por fluxo + rastreabilidade a testes e a regras de deteção",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-13"
@@ -605,7 +703,7 @@
       "warnings": []
     },
     {
-      "L1": "Opcional - Apenas alterações estruturais relevantes",
+      "L1": "Sim (só o diagrama) - Obrigatório apenas o diagrama de arquitetura atualizado (ARC-010); o resto é recomendado, nas alterações estruturais relevantes",
       "L2": "Obrigatório - Todas as alterações significativas",
       "L3": "Obrigatório - Todas + revisão independente quando aplicável",
       "confidence": 0.93,
@@ -647,7 +745,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Modelo simplificado quando aplicável",
+      "L1": "Recomendado - Modelo simplificado quando aplicável (Políticas 08 §11 e 09 §2)",
       "L2": "Obrigatório - Modelo completo",
       "L3": "Obrigatório - Modelo detalhado + revisão independente quando aplicável",
       "confidence": 0.93,
@@ -747,7 +845,7 @@
     {
       "L1": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente",
       "L2": "Obrigatório para A2+ - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa; kill-switch exercitado trimestralmente (A3)",
-      "L3": "Obrigatório para A2+; A3/A4 com revisão appsec independente - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa + revisão independente; A4 com assinatura formal do CISO no mandate; kill-switch exercitado mensalmente (A4)",
+      "L3": "Obrigatório para A2+; A3/A4 com revisão independente do AppSec Engineer - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa + revisão independente; A4 com assinatura formal do CISO no mandate; kill-switch exercitado mensalmente (A4)",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-16"
@@ -773,7 +871,21 @@
       "warnings": []
     },
     {
-      "L1": "Opcional - Aprovação simplificada",
+      "L1": "Identificação simples do componente AI/ML e nota de impacto",
+      "L2": "Obrigatório: trust boundaries, controlos anti-prompt-injection e proveniência documentados (ARC-014)",
+      "L3": "Obrigatório + isolamento reforçado das chamadas ao modelo e revisão independente da arquitetura AI/ML",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-18"
+      ],
+      "practice_id": "04-arquitetura-segura:padroes-arquitetonicos-para-sistemas-ai-ml-nao-agentic",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-18-padroes-arquitetonicos-para-sistemas-aiml-nao-agentic",
+      "user_story_id": "04-arquitetura-segura-us-18",
+      "warnings": []
+    },
+    {
+      "L1": "Recomendado - Aprovação simplificada (Política 10 §3.3)",
       "L2": "Obrigatório - Validação formal + licença",
       "L3": "Obrigatório - Revisão AppSec + proveniência",
       "confidence": 0.93,
@@ -788,7 +900,7 @@
     },
     {
       "L1": "Obrigatório - SBOM básico",
-      "L2": "Obrigatório - SBOM completo, incluído na release",
+      "L2": "Obrigatório - SBOM completo, assinado (Política 11 §5.1), incluído na release",
       "L3": "Obrigatório - SBOM assinado + verificação de integridade",
       "confidence": 0.93,
       "evidence": [
@@ -802,7 +914,7 @@
     },
     {
       "L1": "Obrigatório - Registo formal com justificação, compensação, aprovador e prazo",
-      "L2": "Obrigatório - Revalidação na expiração (TTL da Política 05 §7: 60 dias Low/Medium, 30 dias High)",
+      "L2": "Obrigatório - Revalidação na expiração",
       "L3": "Obrigatório - Validação executiva + métricas de risco",
       "confidence": 0.93,
       "evidence": [
@@ -815,7 +927,7 @@
       "warnings": []
     },
     {
-      "L1": "Opcional - Decisão simples",
+      "L1": "Obrigatório - Decisão simples, registada pelo aprovador da Política 26 §4.1",
       "L2": "Obrigatório - Revisão formal",
       "L3": "Obrigatório - Revisão formal + AppSec envolvido",
       "confidence": 0.93,
@@ -858,7 +970,7 @@
     },
     {
       "L1": "Obrigatório - Política documentada; auditoria manual mensal",
-      "L2": "Obrigatório - Scanner automático quinzenal; alerta em pipeline",
+      "L2": "Obrigatório - Scanner automático quinzenal; bloqueio em CI/CD (Política 10 §5)",
       "L3": "Obrigatório - Scanner automático semanal; bloqueio em CI/CD",
       "confidence": 0.93,
       "evidence": [
@@ -872,7 +984,7 @@
     },
     {
       "L1": "Obrigatório - SBOM por build e associação básica por imagem.",
-      "L2": "Obrigatório - Attestations + labels por ambiente, deteção de drift básica.",
+      "L2": "Obrigatório - SBOM assinado (Política 11 §5.1); attestations + labels por ambiente, deteção de drift básica.",
       "L3": "Obrigatório - Drift contínuo + bloqueio de execuções não atestadas.",
       "confidence": 0.93,
       "evidence": [
@@ -927,9 +1039,9 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - AI BOM em formato simples; lista de providers conhecida",
-      "L2": "Obrigatório - AI BOM em formato standard; providers aprovados; gate de CI",
-      "L3": "Obrigatório - AI BOM standard + revisão GRC dos providers; cláusulas contratuais detalhadas (data retention, audit rights, localização); cross-link com cross-check AI Act",
+      "L1": "Recomendado; pinning obrigatório - AI BOM em formato simples; versão pinned explícita para modelos (DEP-013, Política 39 §8); lista de providers conhecida",
+      "L2": "Obrigatório - AI BOM em formato standard, assinado e retido como o SBOM; providers aprovados; gate de CI",
+      "L3": "Obrigatório - AI BOM standard, assinado e retido como o SBOM, + revisão GRC dos providers; cláusulas contratuais detalhadas (data retention, audit rights, localização); cross-link com cross-check AI Act",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-14"
@@ -952,6 +1064,20 @@
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-15-pinning-de-versoes-e-integridade-por-hash",
       "user_story_id": "05-dependencias-sbom-sca-us-15",
+      "warnings": []
+    },
+    {
+      "L1": "Política de severidade mínima documentada; registries recomendados; aprovação simples",
+      "L2": "Política versionada; allowlist enforced + fallback auditado; registo com campos obrigatórios",
+      "L3": "Idem + revisão AppSec/GRC do fallback e do registo; fallback requer aprovação formal por evento",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-16"
+      ],
+      "practice_id": "05-dependencias-sbom-sca:governacao-documentada-de-politica-de-severidade-registries-e-registo-de-aprovacao",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-16-governacao-documentada-de-politica-de-severidade-registries-e-registo-de-aprovacao",
+      "user_story_id": "05-dependencias-sbom-sca-us-16",
       "warnings": []
     },
     {
@@ -983,9 +1109,9 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Aprovação simplificada",
-      "L2": "Obrigatório - Aprovação formal + proveniência registada",
-      "L3": "Obrigatório - Política de pinning/lockfile obrigatório",
+      "L1": "Obrigatório - Justificação no PR; a aprovação formal é recomendada e o registo em dependencies-approval.md é opcional (Política 10 §3.3)",
+      "L2": "Obrigatório - Aprovação formal e registo em dependencies-approval.md (Política 10 §3.3) + proveniência registada",
+      "L3": "Obrigatório - Aprovação pelo AppSec Engineer (Política 10 §11)",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-03"
@@ -998,7 +1124,7 @@
     },
     {
       "L1": "Obrigatório - Linters de segurança + SAST com bloqueio de findings High/Critical",
-      "L2": "Obrigatório - SAST completo + gating de severidade",
+      "L2": "Obrigatório - SAST completo + gating de severidade (bloqueio High/Critical)",
       "L3": "Obrigatório - SAST + validações adicionais (IaC/DAST)",
       "confidence": 0.93,
       "evidence": [
@@ -1025,9 +1151,9 @@
       "warnings": []
     },
     {
-      "L1": "Opcional - Registo simples",
-      "L2": "Obrigatório - Registo + revisão técnica + constrangimentos obrigatórios",
-      "L3": "Obrigatório - Revisão formal + validações adicionais + evidência reforçada",
+      "L1": "Obrigatório - Revisão humana + gates de SAST/SCA; registo do uso opcional; licença e constrangimentos recomendados",
+      "L2": "Obrigatório - Igual a L1 + registo do uso, verificação de licença e constrangimentos obrigatórios",
+      "L3": "Obrigatório - Igual a L2 + revisão formal com AppSec Engineer + validações adicionais + evidência reforçada",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-06"
@@ -1039,9 +1165,9 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Regras upstream default, aprovadas e revistas dentro do período de validade",
-      "L2": "Obrigatório - Curadoria organizacional obrigatória",
-      "L3": "Obrigatório - Policy-as-code + distribuição controlada",
+      "L1": "Obrigatório - Regras upstream default, aprovadas e revistas dentro do período de validade; revisão anual ou por alteração major de stack (Política 14 §6)",
+      "L2": "Obrigatório - Curadoria organizacional obrigatória; revisão trimestral ou por alteração major de stack",
+      "L3": "Obrigatório - Policy-as-code + distribuição controlada; revisão contínua, com revisão formal trimestral e alertas automáticos para novas regras upstream",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-07"
@@ -1165,6 +1291,34 @@
       "warnings": []
     },
     {
+      "L1": "Proveniência sinalizada; SAST com baseline aprovada por AppSec e bloqueio High/Critical",
+      "L2": "Proveniência identificada + revisão humana para origem não interna; baseline aprovada por AppSec + thresholds por perfil",
+      "L3": "+ policy-as-code do gate, auditoria periódica da baseline e dos perfis, retenção auditável dos desvios",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-16"
+      ],
+      "practice_id": "06-desenvolvimento-seguro:proveniencia-e-quality-gate-com-baseline-aprovada",
+      "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-16-proveniencia-e-quality-gate-com-baseline-aprovada",
+      "user_story_id": "06-desenvolvimento-seguro-us-16",
+      "warnings": []
+    },
+    {
+      "L1": "Recomendado - Requisitos mínimos do nível (Cap. 02)",
+      "L2": "Recomendado - Requisitos mínimos do nível (Cap. 02)",
+      "L3": "Recomendado - Requisitos mínimos do nível (Cap. 02)",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-17"
+      ],
+      "practice_id": "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
+      "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-17-criterios-de-seguranca-na-definition-of-done-da-equipa",
+      "user_story_id": "06-desenvolvimento-seguro-us-17",
+      "warnings": []
+    },
+    {
       "L1": "Obrigatório - Revisão simples e build check obrigatório",
       "L2": "Obrigatório - Revisor técnico + validação de segurança ativa",
       "L3": "Obrigatório - Revisão dupla (code owner + AppSec) e bloqueio em falhas High",
@@ -1207,9 +1361,9 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Segredos em cofre ou variáveis protegidas da plataforma + masking",
-      "L2": "Obrigatório - OIDC implementado com TTL controlado",
-      "L3": "Obrigatório - Tokens efémeros automáticos e rotação frequente",
+      "L1": "Obrigatório - Segredos em cofre ou variáveis protegidas da plataforma + masking; OIDC/workload identity recomendado",
+      "L2": "Obrigatório - OIDC/workload identity obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); TTL controlado",
+      "L3": "Obrigatório - OIDC/workload identity obrigatório; tokens efémeros automáticos e rotação frequente",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-04"
@@ -1250,8 +1404,8 @@
     },
     {
       "L1": "Obrigatório - Bloqueio High/Critical",
-      "L2": "Obrigatório - Bloqueio High/Critical + aprovação AppSec para exceções",
-      "L3": "Obrigatório - Bloqueio automático + governança reforçada (incl. GRC em exceções)",
+      "L2": "Obrigatório - Bloqueio High/Critical + exceções pela alçada da Política 05 §6",
+      "L3": "Obrigatório - Bloqueio automático + governança reforçada (exceções pela alçada da Política 05 §6)",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-07"
@@ -1291,9 +1445,9 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Registo simples com aprovação única",
-      "L2": "Obrigatório - Aprovação dupla e prazo máximo (ex.: 60 dias)",
-      "L3": "Obrigatório - Revisão frequente + auditoria obrigatória",
+      "L1": "Obrigatório - Exceção assinalada no pipeline (label ou ficheiro)",
+      "L2": "Obrigatório - Exceção assinalada no pipeline + reversão automática na expiração",
+      "L3": "Obrigatório - Igual a L2 + revisão frequente + auditoria obrigatória",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-10"
@@ -1306,7 +1460,7 @@
     },
     {
       "L1": "Opcional - DAST manual periódico",
-      "L2": "Obrigatório - DAST em staging pré-release",
+      "L2": "Obrigatório - DAST em staging pré-release; High/Critical bloqueiam a promoção a produção (Política 19 §3)",
       "L3": "Obrigatório - DAST contínuo + bloqueio automático + revalidação pós-correção",
       "confidence": 0.93,
       "evidence": [
@@ -1419,7 +1573,7 @@
     {
       "L1": "Sim para A1+ - OIDC obrigatório; A2+ tipicamente fora de produção",
       "L2": "Sim para A1+ - OIDC + audit completo + intent events em A2+; kill-switch exercitado trimestralmente em A3",
-      "L3": "Sim para A1+ - OIDC + audit completo + intent events em A2+ + kill-switch exercitado mensalmente em A4; revisão appsec independente",
+      "L3": "Sim para A1+ - OIDC + audit completo + intent events em A2+ + kill-switch exercitado mensalmente em A4; revisão independente do AppSec Engineer",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-19"
@@ -1473,7 +1627,21 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Backend remoto + locking básico",
+      "L1": "Armazenamento controlado; exceção registada",
+      "L2": "Transporte seguro + deteção de manipulação + exceção sinalizada na execução",
+      "L3": "Custódia reforçada + verificação obrigatória downstream + integrações externas auditadas e contexto minimizado",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-23"
+      ],
+      "practice_id": "07-cicd-seguro:custodia-de-artefactos-visibilidade-de-excecao-e-integracoes-externas",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-23",
+      "user_story_id": "07-cicd-seguro-us-23",
+      "warnings": []
+    },
+    {
+      "L1": "Recomendado - Backend remoto + locking básico (Política 21 §5; IAC-001 a partir de L2)",
       "L2": "Obrigatório - Backend + locking + encriptação KMS",
       "L3": "Obrigatório - Backend + locking + encriptação + MFA + auditoria",
       "confidence": 0.93,
@@ -1515,7 +1683,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Whitelist simples + versionamento + pinning",
+      "L1": "Obrigatório - Versionamento + pinning + origem documentada (Política 21 §6.1; IAC-004); whitelist e repositório central recomendados",
       "L2": "Obrigatório - Whitelist + validação automática + SBOM + digest verificado",
       "L3": "Obrigatório - Whitelist + validação + SBOM + attestation e revisão AppSec; denylist ativa",
       "confidence": 0.93,
@@ -1543,9 +1711,9 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Plan anexado em PR",
-      "L2": "Obrigatório - Plan + aprovação simples",
-      "L3": "Obrigatório - Plan + dupla aprovação + janela de mudança",
+      "L1": "Sim (produção) - Plan anexado em PR; aprovação obrigatória em produção (um aprovador distinto do autor: Tech Lead ou DevOps / SRE) e recomendada em staging (Tech Lead)",
+      "L2": "Obrigatório - Plan + aprovação por DevOps / SRE (staging) ou DevOps / SRE + AppSec Engineer (produção)",
+      "L3": "Obrigatório - Plan + dupla aprovação (DevOps / SRE + AppSec Engineer) + janela de mudança em produção (Política 22 §4.2 e §7)",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-06"
@@ -1586,7 +1754,7 @@
     },
     {
       "L1": "Recomendado - Assinatura de plan",
-      "L2": "Obrigatório - Assinatura + verificação automática",
+      "L2": "Obrigatório - Assinatura + verificação automática antes de qualquer apply; plan não reutilizável entre ambientes",
       "L3": "Obrigatório - Assinatura + attestation e gate bloqueante",
       "confidence": 0.93,
       "evidence": [
@@ -1599,9 +1767,9 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Segredos cifrados e rotacionados",
-      "L2": "Obrigatório - OIDC obrigatório com TTL curto",
-      "L3": "Obrigatório - OIDC + Just-In-Time + break-glass auditado",
+      "L1": "Obrigatório - Sem hardcoding; segredos cifrados e rotacionados; scan de segredos no pipeline; OIDC/workload identity recomendado",
+      "L2": "Obrigatório - OIDC/workload identity obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); TTL curto",
+      "L3": "Obrigatório - OIDC/workload identity obrigatório + Just-In-Time + break-glass auditado",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-10"
@@ -1613,7 +1781,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Auditoria mensal",
+      "L1": "Recomendado - Auditoria mensal (Política 21 §8; IAC-012 a partir de L2)",
       "L2": "Obrigatório - Quinzenal + alertas",
       "L3": "Obrigatório - Semanal + gate para drift crítico",
       "confidence": 0.93,
@@ -1641,9 +1809,9 @@
       "warnings": []
     },
     {
-      "L1": "Opcional - Aprovação simples",
-      "L2": "Obrigatório - Aprov. PO + AppSec",
-      "L3": "Obrigatório - Aprov. PO + AppSec + GRC",
+      "L1": "Sim (produção) - Aprov. Tech Lead ou DevOps / SRE (um aprovador, distinto do autor)",
+      "L2": "Obrigatório - Aprov. DevOps / SRE + AppSec Engineer",
+      "L3": "Obrigatório - Dupla aprov. DevOps / SRE + AppSec Engineer + janela de mudança (Política 22 §4.2 e §7)",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-13"
@@ -1655,7 +1823,21 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Aprovação simples",
+      "L1": "Obrigatório - Exceção por regra e por recurso, nunca desativando a regra",
+      "L2": "Obrigatório - Igual a L1 + aprovação dupla (AppSec + Product Owner) de Low a High",
+      "L3": "Obrigatório - Igual a L1 + aprovação de AppSec + GRC no mínimo (em High, CISO) + review por sprint",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-14"
+      ],
+      "practice_id": "08-iac-infraestrutura:excecoes-formais-em-iac",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-14-excecoes-formais-em-iac",
+      "user_story_id": "08-iac-infraestrutura-us-14",
+      "warnings": []
+    },
+    {
+      "L1": "Recomendado - Separação de funções recomendada; a aprovação em produção é obrigatória pela US-06",
       "L2": "Obrigatório - Aprovação 2nd reviewer + RBAC",
       "L3": "Obrigatório - SoD + dupla aprovação + janela de mudança + auditoria reforçada",
       "confidence": 0.93,
@@ -1713,7 +1895,7 @@
     {
       "L1": "Revisão manual registada quando módulo/policy/template muda",
       "L2": "Gate no pipeline marca eventos de baseline + revisão obrigatória antes de apply",
-      "L3": "Revisão formal com owner + revisão periódica de templates/módulos + drift confirmado como falha de segurança bloqueante",
+      "L3": "Revisão formal com owner + revisão periódica de templates/módulos + retirada de módulos obsoletos ou vulneráveis + drift confirmado como falha de segurança bloqueante",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-19"
@@ -1768,7 +1950,7 @@
     },
     {
       "L1": "Obrigatório - Non-root com enforcement activo (containers como root rejeitados); restantes policies em modo audit",
-      "L2": "Obrigatório - Policies restritivas em modo enforce",
+      "L2": "Obrigatório - Policies restritivas em modo enforce; volumes graváveis declarados; hostPath e volumes sensíveis não autorizados rejeitados",
       "L3": "Obrigatório - Policies completas + auditoria detalhada + revisão periódica",
       "confidence": 0.93,
       "evidence": [
@@ -1809,8 +1991,8 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório - Allowlist de origens aprovadas para imagens base, com rejeição de origem não aprovada; aviso para restantes registries não confiáveis",
-      "L2": "Obrigatório - Allowlist com bloqueio por origem, digest recomendado",
+      "L1": "Obrigatório - Allowlist de origens aprovadas para imagens base, com rejeição de origem não aprovada; aviso para restantes registries não confiáveis; acesso ao registry autenticado e rastreado (CNT-011)",
+      "L2": "Obrigatório - Allowlist com bloqueio por origem; referência por digest obrigatória (Política 23 §3.1 para a imagem base; Política 25 §3 para o artefacto a implantar)",
       "L3": "Obrigatório - Allowlist restritivo + digest-only obrigatório + assinatura verificada",
       "confidence": 0.93,
       "evidence": [
@@ -1824,7 +2006,7 @@
     },
     {
       "L1": "Obrigatório - Secret scanning ativo no pipeline; credenciais não embebidas na imagem nem em env vars",
-      "L2": "Obrigatório - Secret scanning obrigatório, OIDC com TTL curto",
+      "L2": "Obrigatório - Secret scanning obrigatório; OIDC/workload identity obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); TTL curto",
       "L3": "Obrigatório - Secret scanning + OIDC + rotação automática + auditoria contínua",
       "confidence": 0.93,
       "evidence": [
@@ -1921,9 +2103,9 @@
       "warnings": []
     },
     {
-      "L1": "Encriptação e hash recomendados; acesso restrito básico",
+      "L1": "Encriptação e hash no startup recomendados; acesso restrito básico",
       "L2": "Encriptação at-rest + hash no startup obrigatórios; acesso por service account",
-      "L3": "Tudo de L2 + auditoria de download obrigatória + revogação rápida de acesso",
+      "L3": "Tudo de L2 + auditoria de download obrigatória + revogação rápida de acesso; assinatura ou proveniência dos pesos verificada (recomendado)",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-18"
@@ -1974,6 +2156,20 @@
       "source_document_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle--aplicacao-ao-ciclo-de-vida-containers-e-execucao-isolada--user-stories-reutilizaveis--us-21-perfis-seccompapparmor-e-verificacao-de-drift-de-hardening",
       "user_story_id": "09-containers-imagens-us-21",
+      "warnings": []
+    },
+    {
+      "L1": "Renovação periódica obrigatória (≤90 dias ou por trigger da base) com sinalização de imagens desatualizadas; limpeza ad-hoc",
+      "L2": "Renovação obrigatória + sinalização + retenção definida",
+      "L3": "Renovação ≤30 dias + limpeza automatizada + rastreabilidade preservada e auditada",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-22"
+      ],
+      "practice_id": "09-containers-imagens:retencao-e-limpeza-de-imagens-com-renovacao-periodica-por-sla",
+      "source_document_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle--aplicacao-ao-ciclo-de-vida-containers-e-execucao-isolada--user-stories-reutilizaveis--us-22-retencao-e-limpeza-de-imagens-com-renovacao-periodica-por-sla",
+      "user_story_id": "09-containers-imagens-us-22",
       "warnings": []
     },
     {
@@ -2033,7 +2229,21 @@
       "warnings": []
     },
     {
-      "L1": "Perfil versionado; baseline para CRITICAL",
+      "L1": "Recomendado - Scope real e limitações registados no sumário de validação (o TST-007 aplica-se a partir de L2)",
+      "L2": "Obrigatório - Critérios de cobertura mínima por nível de risco definidos; cobertura medida e reportada; desvios documentados e tratados (TST-007)",
+      "L3": "Obrigatório - Como em L2, com a cobertura DAST abaixo do threshold (80% de endpoints) a bloquear (Política 19 §3)",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-17"
+      ],
+      "practice_id": "10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes",
+      "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-17-avaliacao-critica-de-cobertura-real-e-limitacoes",
+      "user_story_id": "10-testes-seguranca-us-17",
+      "warnings": []
+    },
+    {
+      "L1": "Perfil versionado; baseline para CRITICAL; taxa de FP revista periodicamente (TST-002)",
       "L2": "+ baseline para CRITICAL/HIGH; revisão trimestral da taxa de FP",
       "L3": "+ revisão mensal; supressões com dupla validação e expiração",
       "confidence": 0.93,
@@ -2075,8 +2285,8 @@
       "warnings": []
     },
     {
-      "L1": "Política C1–C4; eval suite recomendada (A1)",
-      "L2": "C1–C4 obrigatórios; eval suite como gate obrigatório em cada promoção que altere modelo, skill files ou system prompts",
+      "L1": "Política C1–C4; eval suite recomendada (A1 ou componente AI/ML sem nível de autonomia)",
+      "L2": "C1–C4 obrigatórios; eval suite como gate obrigatório em cada promoção que altere modelo, skill files ou system prompts; num componente AI/ML sem nível de autonomia, na mudança de versão maior (Política 39 §8)",
       "L3": "+ red-team manual periódico, drift em janelas curtas e telemetria de produção (A4)",
       "confidence": 0.93,
       "evidence": [
@@ -2089,9 +2299,37 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório (assinatura ou hash verificado) + rejeição automática",
-      "L2": "Obrigatório + rejeição automática",
-      "L3": "Obrigatório + rejeição automática",
+      "L1": "N/A (fora de âmbito regulatório típico)",
+      "L2": "Readiness documental básica se houver exposição DORA",
+      "L3": "Readiness completa para entidades sujeitas a DORA — threat model, maturidade, IR e dossiê de attestation",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-22"
+      ],
+      "practice_id": "10-testes-seguranca:preparacao-de-readiness-para-tlpt-dora",
+      "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-22-preparacao-de-readiness-para-tlpt-dora",
+      "user_story_id": "10-testes-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "L1": "Recomendado, para os eventos P1",
+      "L2": "Recomendado em cada DAST",
+      "L3": "Igual a L2 + relatório de deteção recomendado em cada pentest, avaliado com os resultados do pentest",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-23"
+      ],
+      "practice_id": "10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca",
+      "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-23-confirmar-a-detecao-durante-os-testes-de-seguranca",
+      "user_story_id": "10-testes-seguranca-us-23",
+      "warnings": []
+    },
+    {
+      "L1": "Obrigatório (hash verificado; assinatura recomendada) + rejeição automática",
+      "L2": "Obrigatório (assinatura) + rejeição automática",
+      "L3": "Obrigatório (assinatura) + rejeição automática",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-01"
@@ -2117,7 +2355,7 @@
       "warnings": []
     },
     {
-      "L1": "Bloqueio Critical",
+      "L1": "Bloqueio pelos limiares dos gates que agrega (High/Critical em SAST, SCA e IaC; Critical em imagens)",
       "L2": "Bloqueio High/Critical",
       "L3": "Bloqueio Medium+",
       "confidence": 0.93,
@@ -2216,8 +2454,8 @@
     },
     {
       "L1": "Recomendado (manual por etapas)",
-      "L2": "Automatizado com métricas",
-      "L3": "Automatizado + rollback por threshold",
+      "L2": "Rollout gradual com health checks obrigatório (rolling update serve); canary/blue-green recomendado",
+      "L3": "Progressivo automatizado com métricas (canary/blue-green) + rollback por threshold",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-10"
@@ -2229,7 +2467,7 @@
       "warnings": []
     },
     {
-      "L1": "SAST + bloqueio Critical",
+      "L1": "SAST + bloqueio High/Critical",
       "L2": "SAST + DAST + bloqueio High/Critical",
       "L3": "SAST + DAST + bloqueio Medium+",
       "confidence": 0.93,
@@ -2257,22 +2495,92 @@
       "warnings": []
     },
     {
+      "L1": "Validação amostral (recomendada)",
+      "L2": "Validação obrigatória antes de fechar a release",
+      "L3": "Validação obrigatória + aprovação dupla",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-13"
+      ],
+      "practice_id": "11-deploy-seguro:validacao-humana-obrigatoria-apos-deploy-automatizado",
+      "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-13-validacao-humana-obrigatoria-apos-deploy-automatizado",
+      "user_story_id": "11-deploy-seguro-us-13",
+      "warnings": []
+    },
+    {
+      "L1": "Alerta",
+      "L2": "Validação obrigatória",
+      "L3": "Bloqueio até validação",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-14"
+      ],
+      "practice_id": "11-deploy-seguro:controlo-e-validacao-de-drift-operacional",
+      "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-14-controlo-e-validacao-de-drift-operacional",
+      "user_story_id": "11-deploy-seguro-us-14",
+      "warnings": []
+    },
+    {
+      "L1": "Reprodutibilidade básica (atributos LOG-002; trace.id recomendado)",
+      "L2": "Reprodutibilidade documentada (trace.id obrigatório)",
+      "L3": "Reprodutibilidade completa e auditável",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-15"
+      ],
+      "practice_id": "11-deploy-seguro:reprodutibilidade-de-incidentes-em-runtime",
+      "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-15-reprodutibilidade-de-incidentes-em-runtime",
+      "user_story_id": "11-deploy-seguro-us-15",
+      "warnings": []
+    },
+    {
+      "L1": "Autorização humana explícita registada",
+      "L2": "Autorização formal",
+      "L3": "Dupla aprovação",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-16"
+      ],
+      "practice_id": "11-deploy-seguro:separacao-entre-acao-automatica-e-autorizacao-irreversivel",
+      "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-16-separacao-entre-acao-automatica-e-autorizacao-irreversivel",
+      "user_story_id": "11-deploy-seguro-us-16",
+      "warnings": []
+    },
+    {
+      "L1": "Retenção mínima definida em política",
+      "L2": "Retenção definida",
+      "L3": "Retenção + revisão periódica",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-17"
+      ],
+      "practice_id": "11-deploy-seguro:evidencia-operacional-auditavel",
+      "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-17-evidencia-operacional-auditavel",
+      "user_story_id": "11-deploy-seguro-us-17",
+      "warnings": []
+    },
+    {
       "L1": "Recomendado - Eval gate simples; rollback de modelo pode partilhar pipeline com aplicação",
-      "L2": "Sim para A1+ - Eval gate completo; rollback de modelo independente documentado; canary recomendado",
-      "L3": "Sim para A1+ - Eval gate completo + canary obrigatório em mudança de versão maior + auditoria do eval_run_id",
+      "L2": "Sim para A1+ - Eval gate completo; rollback de modelo independente documentado e testado ([US-12](#us-12---rollback-estruturado-por-tipo-binário-configuração-bd-infra)); canary obrigatório em mudança de versão maior (DPL-011; [US-10](#us-10---deploy-progressivo-com-estratégias-canaryblue-green))",
+      "L3": "Sim para A1+ - Igual a L2 + gate de demoção automática de autonomia (DPL-011) + auditoria do eval_run_id",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-18"
       ],
       "practice_id": "11-deploy-seguro:release-gates-especificos-para-sistemas-com-agentes-ai",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-18",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-18",
       "user_story_id": "11-deploy-seguro-us-18",
       "warnings": []
     },
     {
       "L1": "Âmbito e duração mínimos documentados; sem partilha entre apps; logs de uso disponíveis",
-      "L2": "OIDC/workload identity (tokens efémeros); isolamento por app",
+      "L2": "OIDC/workload identity obrigatório onde a plataforma o suporta (caso contrário, segredo de vida curta com rotação); isolamento por app",
       "L3": "OIDC obrigatório + auditoria periódica de âmbito e logs de uso",
       "confidence": 0.93,
       "evidence": [
@@ -2280,8 +2588,22 @@
       ],
       "practice_id": "11-deploy-seguro:credenciais-de-deploy-isoladas-por-aplicacao-e-efemeras",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-19-credenciais-de-deploy-isoladas-por-aplicacao-e-efemeras",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-19-credenciais-de-deploy-isoladas-por-aplicacao-e-efemeras",
       "user_story_id": "11-deploy-seguro-us-19",
+      "warnings": []
+    },
+    {
+      "L1": "Backend para toggles sensíveis; fallback documentado",
+      "L2": "Backend para todos os toggles de lógica; ambos os caminhos testados",
+      "L3": "Backend + autorização independente + logs auditáveis de avaliação",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-20"
+      ],
+      "practice_id": "11-deploy-seguro:feature-flags-avaliadas-no-backend-como-fronteira-de-confianca",
+      "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-20-feature-flags-avaliadas-no-backend-como-fronteira-de-confianca",
+      "user_story_id": "11-deploy-seguro-us-20",
       "warnings": []
     },
     {
@@ -2299,8 +2621,8 @@
       "warnings": []
     },
     {
-      "L1": "Catálogo de eventos críticos definido, verificado e revisto por release",
-      "L2": "Catálogo definido e verificado, revisto por release",
+      "L1": "Catálogo de eventos críticos definido, verificado e revisto por release significativa",
+      "L2": "Catálogo definido e verificado, revisto por release significativa",
       "L3": "Definição completa + revisão trimestral",
       "confidence": 0.93,
       "evidence": [
@@ -2355,9 +2677,9 @@
       "warnings": []
     },
     {
-      "L1": "Técnica + segurança (eventos críticos)",
-      "L2": "Técnica + segurança",
-      "L3": "Completo (técnica, segurança, negócio, conformidade, CI/CD)",
+      "L1": "Técnica (health e erros básicos) + segurança (eventos críticos)",
+      "L2": "Técnica + segurança; sinal contínuo de saúde dos componentes críticos (OPS-015)",
+      "L3": "Completo (técnica, segurança, negócio, conformidade, CI/CD); sinal contínuo de saúde dos componentes críticos (OPS-015)",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-06"
@@ -2412,8 +2734,8 @@
     },
     {
       "L1": "Manual ocasional",
-      "L2": "Validação periódica",
-      "L3": "Validação contínua + automação",
+      "L2": "Validação periódica; recomendado: unit test da regra e simulação em staging antes da ativação",
+      "L3": "Validação contínua + automação; recomendado: unit test e simulação automáticos",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-10"
@@ -2523,6 +2845,62 @@
       "warnings": []
     },
     {
+      "L1": "Automação determinística simples; ações irreversíveis manuais",
+      "L2": "Guardrails documentados + kill-switch com RCA",
+      "L3": "Guardrails + kill-switch + auditoria de aprovações e revisão de limites",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-18"
+      ],
+      "practice_id": "12-monitorizacao-operacoes:governacao-de-automacao-soar-e-kill-switch-de-alertas",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-18-governacao-de-automacao-soar-e-kill-switch-de-alertas",
+      "user_story_id": "12-monitorizacao-operacoes-us-18",
+      "warnings": []
+    },
+    {
+      "L1": "Cópias com acesso controlado, fora do sistema de origem; restauro testado anualmente",
+      "L2": "Frequência derivada do RPO; cópia isolada ou imutável; integridade verificada; RTO, RPO e procedimento de recuperação; restauro testado semestralmente",
+      "L3": "Verificação automatizada; cópia num domínio de falha separado; restauro testado trimestralmente; recuperação exercitada pelo menos uma vez por ano, com o RTO medido",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-19"
+      ],
+      "practice_id": "12-monitorizacao-operacoes:copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-19-copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
+      "user_story_id": "12-monitorizacao-operacoes-us-19",
+      "warnings": []
+    },
+    {
+      "L1": "Recomendado (Política 32 §2); sob DORA ou NIS2, obrigatório nos incidentes que atingem o limiar de notificação (Política 32 §1)",
+      "L2": "Obrigatório, no prazo de 5 dias úteis",
+      "L3": "Obrigatório, no prazo de 5 dias úteis",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-20"
+      ],
+      "practice_id": "12-monitorizacao-operacoes:post-mortem-de-incidente",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-20-post-mortem-de-incidente",
+      "user_story_id": "12-monitorizacao-operacoes-us-20",
+      "warnings": []
+    },
+    {
+      "L1": "Não obrigatório (OPS-011 aplica-se a partir de L2)",
+      "L2": "Obrigatório: inputs e outputs com PII sanitizada, drift e precisão, alertas de prompt, versões de modelo e de dataset, integração no SIEM ou na observabilidade; registos de IA de risco elevado retidos 1 ano",
+      "L3": "Obrigatório: como L2, com deteção por baselines AI-aware (OPS-009); registos de IA de risco elevado retidos 2 anos",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-21"
+      ],
+      "practice_id": "12-monitorizacao-operacoes:observabilidade-de-componentes-ai-ml-nao-agentic",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-21-observabilidade-de-componentes-aiml-nao-agentic",
+      "user_story_id": "12-monitorizacao-operacoes-us-21",
+      "warnings": []
+    },
+    {
       "L1": "Obrigatório (conteúdo básico)",
       "L2": "Obrigatório",
       "L3": "Obrigatório + avaliação prática",
@@ -2580,7 +2958,7 @@
     },
     {
       "L1": "Básico",
-      "L2": "KPIs anuais",
+      "L2": "KPIs trimestrais",
       "L3": "KPIs trimestrais com metas",
       "confidence": 0.93,
       "evidence": [
@@ -2691,7 +3069,7 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório (trilho mínimo)",
+      "L1": "Recomendado (trilho mínimo, proporcional ao perfil de acesso) + termo de responsabilidade obrigatório",
       "L2": "Obrigatório",
       "L3": "Obrigatório + anual",
       "confidence": 0.93,
@@ -2789,7 +3167,21 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório (registo formal; aprovação pelo gestor da aplicação)",
+      "L1": "Sandbox simples opcional",
+      "L2": "Sandbox isolado por perfil + exercícios + quiz",
+      "L3": "Sandbox isolado + logging auditado + sign-off formal + destruição rastreável",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-20"
+      ],
+      "practice_id": "13-formacao-onboarding:sandbox-isolado-para-pratica-de-contractors",
+      "source_document_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle--aplicacao-de-formacao-e-capacitacao-no-ciclo-de-vida--user-stories-normalizadas--us-20-sandbox-isolado-para-pratica-de-contractors",
+      "user_story_id": "13-formacao-onboarding-us-20",
+      "warnings": []
+    },
+    {
+      "L1": "Obrigatório (registo formal)",
       "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
@@ -2804,8 +3196,8 @@
     },
     {
       "L1": "Obrigatório (cláusulas mínimas)",
-      "L2": "Obrigatório",
-      "L3": "Obrigatório + auditorias",
+      "L2": "Obrigatório; notificação prévia de alterações recomendada (SaaS e API)",
+      "L3": "Obrigatório + auditorias; notificação prévia de alterações recomendada (SaaS e API)",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-02"
@@ -2845,7 +3237,7 @@
       "warnings": []
     },
     {
-      "L1": "Básico",
+      "L1": "Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2)",
       "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
@@ -2861,7 +3253,7 @@
     {
       "L1": "Obrigatório (questionário ou checklist)",
       "L2": "Obrigatório",
-      "L3": "Obrigatório",
+      "L3": "Obrigatório + SBOM, SLA de notificação de incidentes e direito formal de auditoria",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-06"
@@ -2929,7 +3321,7 @@
       "warnings": []
     },
     {
-      "L1": "Básico",
+      "L1": "Obrigatório (básico: KPIs mínimos de conformidade e reporte anual, Política 35 §2)",
       "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
@@ -2943,8 +3335,8 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório (modelo aprovado pela direção)",
-      "L2": "Obrigatório (+ alçadas por nível)",
+      "L1": "Obrigatório (modelo aprovado pela direção, com as alçadas das Políticas 05 §6 e 03 §7)",
+      "L2": "Obrigatório",
       "L3": "Obrigatório",
       "confidence": 0.93,
       "evidence": [
@@ -2986,7 +3378,7 @@
     },
     {
       "L1": "Básico",
-      "L2": "Obrigatório",
+      "L2": "Obrigatório + quiz validado",
       "L3": "Obrigatório + quiz validado",
       "confidence": 0.93,
       "evidence": [
@@ -2999,8 +3391,8 @@
       "warnings": []
     },
     {
-      "L1": "Obrigatório (onboarding equivalente ao dos colaboradores, concluído antes do acesso)",
-      "L2": "Obrigatório",
+      "L1": "Recomendado (proporcional ao perfil de acesso) + termo de responsabilidade e confidencialidade obrigatório",
+      "L2": "Obrigatório + 80% score requerido",
       "L3": "Obrigatório + 80% score requerido",
       "confidence": 0.93,
       "evidence": [
@@ -3041,14 +3433,14 @@
       "warnings": []
     },
     {
-      "L1": "Semestral",
-      "L2": "Trimestral",
-      "L3": "Trimestral",
+      "L1": "Contractors semestral; internas anual; privilegiadas trimestral (contas dedicadas, MFA, registo das ações)",
+      "L2": "Contractors e privilegiadas trimestral; internas semestral; + just-in-time e break-glass registado",
+      "L3": "Todas trimestral; + PAM e registo das sessões privilegiadas",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-19"
       ],
-      "practice_id": "14-governanca-contratacao:revisao-trimestral-de-acesso-de-contractors-least-privilege",
+      "practice_id": "14-governanca-contratacao:revisao-periodica-de-acesso-contractors-identidades-internas-e-contas-privilegiadas-least-privilege",
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-19-revisao-trimestral-de-acesso-de-contractors-least-privilege",
       "user_story_id": "14-governanca-contratacao-us-19",
@@ -3069,7 +3461,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado - Cláusulas mínimas: localização + zero retention para dados sensíveis",
+      "L1": "Recomendado (cláusulas próprias de IA; Política 33 §10.7, Política 39 §8, DEP-014) - Localização + zero retention para dados sensíveis; as cláusulas universais da [US-02](#us-02---cláusulas-contratuais-de-segurança) (Política 33 §4.1) já são obrigatórias",
       "L2": "Obrigatório - Cláusulas detalhadas: retention, opt-out, localização, SLA, audit rights básico",
       "L3": "Obrigatório - Cláusulas detalhadas + audit rights operacionais + AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando GPAI; revisão Legal obrigatória",
       "confidence": 0.93,
@@ -3081,45 +3473,66 @@
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-21",
       "user_story_id": "14-governanca-contratacao-us-21",
       "warnings": []
+    },
+    {
+      "L1": "Políticas obrigatórias aprovadas; auditoria informal anual",
+      "L2": "Conjunto completo aprovado; auditoria formal anual com registo de desvios",
+      "L3": "Conjunto completo aprovado; auditoria formal ≤ anual + revisão por mudança organizacional; ações corretivas rastreadas até fecho",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-22"
+      ],
+      "practice_id": "14-governanca-contratacao:aprovacao-formal-e-auditoria-periodica-das-politicas-organizacionais",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-22",
+      "user_story_id": "14-governanca-contratacao-us-22",
+      "warnings": []
+    },
+    {
+      "L1": "Obrigatório",
+      "L2": "Obrigatório",
+      "L3": "Obrigatório",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-23"
+      ],
+      "practice_id": "14-governanca-contratacao:divulgacao-coordenada-de-vulnerabilidades",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-23-divulgacao-coordenada-de-vulnerabilidades",
+      "user_story_id": "14-governanca-contratacao-us-23",
+      "warnings": []
     }
   ],
-  "run_id": "20260928T134047Z",
+  "run_id": "20261206T141037Z",
   "source": {
     "branch": "HEAD",
-    "commit_sha": "27a181719aa321de8ff53c91f0e02d3e49049137",
+    "commit_sha": "63d4ba9607834e8c2f30b923027046d918db3652",
     "corpus_root": "manuals_src/docs/sbd-toe",
-    "repo_url": "https://github.com/SbD-ToE/sbd-toe-manual.git"
+    "repo_url": "git@github.com:SbD-ToE/sbd-toe-manual.git"
   },
   "stats": {
     "errors": 0,
     "processed_files": 253,
-    "processed_sections": 2543,
+    "processed_sections": 2551,
     "skipped": 0,
-    "warnings": 52
+    "warnings": 36
   },
   "summary": {
-    "proportionality_rows": 220
+    "proportionality_rows": 250
   },
   "version": "0.1.0",
   "warnings": [
-    "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md:US-15 missing proportionality table",
+    "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md:US-07 missing proportionality table",
+    "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md:US-08 missing proportionality table",
+    "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md:US-09 missing proportionality table",
+    "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md:US-11 missing proportionality table",
     "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md:US-02 missing proportionality table",
     "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md:US-03 missing proportionality table",
-    "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md:US-11 missing proportionality table",
-    "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md:US-12 missing proportionality table",
-    "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md:US-13 missing proportionality table",
-    "010-sbd-manual/04-arquitetura-segura/aplicacao-lifecycle.md:US-18 missing proportionality table",
     "010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md:US-03 missing proportionality table",
     "010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md:US-08 missing proportionality table",
-    "010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md:US-14 missing story role",
-    "010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md:US-16 missing proportionality table",
-    "010-sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle.md:US-16 missing proportionality table",
-    "010-sbd-manual/07-cicd-seguro/aplicacao-lifecycle.md:US-23 missing proportionality table",
-    "010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md:US-14 missing proportionality table",
     "010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md:US-10 missing proportionality table",
     "010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md:US-11 missing proportionality table",
     "010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md:US-12 missing proportionality table",
-    "010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md:US-22 missing proportionality table",
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-02 missing proportionality table",
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-03 missing proportionality table",
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-04 missing proportionality table",
@@ -3132,18 +3545,9 @@
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-14 missing proportionality table",
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-15 missing proportionality table",
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-16 missing proportionality table",
-    "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-17 missing proportionality table",
-    "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-22 missing proportionality table",
-    "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md:US-13 missing proportionality table",
-    "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md:US-14 missing proportionality table",
-    "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md:US-15 missing proportionality table",
-    "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md:US-16 missing proportionality table",
-    "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md:US-17 missing proportionality table",
-    "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md:US-20 missing proportionality table",
-    "010-sbd-manual/12-monitorizacao-operacoes/aplicacao-lifecycle.md:US-18 missing proportionality table",
-    "010-sbd-manual/13-formacao-onboarding/aplicacao-lifecycle.md:US-20 missing proportionality table",
-    "010-sbd-manual/14-governanca-contratacao/aplicacao-lifecycle.md:US-22 missing proportionality table",
+    "Ambiguous practice match for 'Aplicar critérios formais para aceitação de risco, quando necessário.' in 010-sbd-manual/01-classificacao-aplicacoes/intro.md: 01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao=0.33, 01-classificacao-aplicacoes:interdicoes-de-aceitacao-de-risco-em-automacao-e-apoio-a-decisao=0.31",
     "Ambiguous practice match for 'Usar o Modelo de Classificação;' in 010-sbd-manual/01-classificacao-aplicacoes/intro.md: 01-classificacao-aplicacoes:adocao-de-modelo-de-classificacao-alternativo-drp-bia-mapeado-para-e-d-i=0.33, 01-classificacao-aplicacoes:classificacao-inicial-da-aplicacao=0.33",
+    "Ambiguous practice match for 'Aplicar os Critérios para Aceitação de Risco;' in 010-sbd-manual/01-classificacao-aplicacoes/intro.md: 01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao=0.44, 01-classificacao-aplicacoes:interdicoes-de-aceitacao-de-risco-em-automacao-e-apoio-a-decisao=0.40",
     "Ambiguous practice match for 'e critérios de validação' in 010-sbd-manual/03-threat-modeling/intro.md: 03-threat-modeling:validacao-de-impacto-no-negocio=0.52, 03-threat-modeling:validacao-de-arquitetura-com-threat-modeling=0.45",
     "Ambiguous practice match for 'Validar o modelo de ameaças como parte da revisão de arquitetura' in 010-sbd-manual/03-threat-modeling/intro.md: 03-threat-modeling:criacao-do-modelo-de-ameaca=0.40, 03-threat-modeling:reutilizacao-controlada-e-revisao-de-modelos-anteriores=0.33",
     "Ambiguous practice match for 'SBOM' in 010-sbd-manual/05-dependencias-sbom-sca/intro.md: 05-dependencias-sbom-sca:inventario-e-sbom-por-build=0.82, 05-dependencias-sbom-sca:sbom-em-cada-build=0.82",

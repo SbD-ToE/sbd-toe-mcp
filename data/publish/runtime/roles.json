@@ -21,6 +21,7 @@
         "red-team",
         "responsavel-de-seguranca",
         "sec",
+        "security-team",
         "seguranca"
       ],
       "canonical": true,
@@ -45,6 +46,8 @@
     {
       "aliases": [
         "architect",
+        "architects",
+        "architecture",
         "arquitecto",
         "arquitecto-de-software",
         "arquitecto-tecnico",
@@ -83,7 +86,9 @@
         "auditoria",
         "auditoria-interna",
         "auditors",
+        "internal-audit",
         "internal-auditor",
+        "internal-auditors",
         "internal_auditor"
       ],
       "canonical": true,
@@ -392,7 +397,8 @@
         "test-engineer",
         "tester",
         "testers",
-        "testes"
+        "testes",
+        "testing"
       ],
       "canonical": true,
       "name": {
@@ -673,7 +679,7 @@
       {
         "anchors": [
           "020-assets/policies/22_policy-aprovacao-plan-iac.md:85",
-          "010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md:852"
+          "010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md:876"
         ],
         "evidence": "explícita",
         "id": "INC-02",
@@ -689,7 +695,7 @@
       {
         "anchors": [
           "010-sbd-manual/03-threat-modeling/addon/00-catalogo-requisitos.md:53",
-          "010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md:614"
+          "010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md:624"
         ],
         "evidence": "explícita",
         "id": "INC-03",
@@ -734,7 +740,7 @@
       },
       {
         "anchors": [
-          "010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md:374"
+          "010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md:378"
         ],
         "evidence": "fraca no Manual; forte na lei (RGPD art. 38.º)",
         "id": "INC-06",
@@ -799,7 +805,7 @@
       "pt": "Um papel é um conjunto de responsabilidades, não uma pessoa. Uma pessoa pode acumular papéis — o Tech Lead pode ser quem faz a arquitectura, ou até um júnior, se a organização o decidir. O Manual prescreve o que o papel tem de fazer, não quem o faz. As únicas restrições sobre quem são as incompatibilidades."
     },
     "schema": "sbdtoe-role-list/1",
-    "sha256": "7ad3cf1a41bd38da781a00f8e49d5fca3ed82a6e9b7e47555e8cfe9679799014",
+    "sha256": "e90da6d32a74762bee971edac1a63c79c0f795ac6f80222da75f01a6ee54541e",
     "source": "manual",
     "types": {
       "alias": {

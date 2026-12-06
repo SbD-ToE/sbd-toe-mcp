@@ -2874,6 +2874,11 @@
           },
           {
             "cap": "01",
+            "id": "CLA-007",
+            "origem": "base"
+          },
+          {
+            "cap": "01",
             "id": "CLA-008",
             "origem": "base"
           },
@@ -3142,6 +3147,10 @@
             "origem": "base"
           },
           {
+            "id": "DST-004",
+            "origem": "base"
+          },
+          {
             "id": "DST-007",
             "origem": "base"
           },
@@ -3221,6 +3230,11 @@
             "origem": "base"
           },
           {
+            "cap": "05",
+            "id": "DEP-013",
+            "origem": "base"
+          },
+          {
             "cap": "06",
             "id": "DEV-001",
             "origem": "base"
@@ -3277,7 +3291,17 @@
           },
           {
             "cap": "08",
+            "id": "IAC-004",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
             "id": "IAC-005",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
+            "id": "IAC-007",
             "origem": "base"
           },
           {
@@ -3401,11 +3425,6 @@
             "origem": "base"
           },
           {
-            "cap": "13",
-            "id": "TRN-007",
-            "origem": "base"
-          },
-          {
             "cap": "14",
             "id": "GOV-001",
             "origem": "base"
@@ -3413,6 +3432,11 @@
           {
             "cap": "14",
             "id": "GOV-002",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-003",
             "origem": "base"
           },
           {
@@ -3433,6 +3457,11 @@
           {
             "cap": "14",
             "id": "GOV-009",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-011",
             "origem": "base"
           },
           {
@@ -4503,6 +4532,11 @@
           {
             "cap": "11",
             "id": "DPL-010",
+            "origem": "base"
+          },
+          {
+            "cap": "11",
+            "id": "DPL-011",
             "origem": "base"
           },
           {
@@ -6076,6 +6110,11 @@
           },
           {
             "cap": "01",
+            "id": "CLA-007",
+            "origem": "base"
+          },
+          {
+            "cap": "01",
             "id": "CLA-008",
             "origem": "base"
           },
@@ -6344,6 +6383,10 @@
             "origem": "base"
           },
           {
+            "id": "DST-004",
+            "origem": "base"
+          },
+          {
             "id": "DST-007",
             "origem": "base"
           },
@@ -6423,6 +6466,11 @@
             "origem": "base"
           },
           {
+            "cap": "05",
+            "id": "DEP-013",
+            "origem": "base"
+          },
+          {
             "cap": "06",
             "id": "DEV-001",
             "origem": "base"
@@ -6479,7 +6527,17 @@
           },
           {
             "cap": "08",
+            "id": "IAC-004",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
             "id": "IAC-005",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
+            "id": "IAC-007",
             "origem": "base"
           },
           {
@@ -6603,11 +6661,6 @@
             "origem": "base"
           },
           {
-            "cap": "13",
-            "id": "TRN-007",
-            "origem": "base"
-          },
-          {
             "cap": "14",
             "id": "GOV-001",
             "origem": "base"
@@ -6615,6 +6668,11 @@
           {
             "cap": "14",
             "id": "GOV-002",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-003",
             "origem": "base"
           },
           {
@@ -6635,6 +6693,11 @@
           {
             "cap": "14",
             "id": "GOV-009",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-011",
             "origem": "base"
           },
           {
@@ -7792,6 +7855,11 @@
           {
             "cap": "11",
             "id": "DPL-010",
+            "origem": "base"
+          },
+          {
+            "cap": "11",
+            "id": "DPL-011",
             "origem": "base"
           },
           {
@@ -9424,6 +9492,11 @@
           },
           {
             "cap": "01",
+            "id": "CLA-007",
+            "origem": "base"
+          },
+          {
+            "cap": "01",
             "id": "CLA-008",
             "origem": "base"
           },
@@ -9692,6 +9765,10 @@
             "origem": "base"
           },
           {
+            "id": "DST-004",
+            "origem": "base"
+          },
+          {
             "id": "DST-007",
             "origem": "base"
           },
@@ -9777,6 +9854,11 @@
             "origem": "base"
           },
           {
+            "cap": "05",
+            "id": "DEP-013",
+            "origem": "base"
+          },
+          {
             "cap": "06",
             "id": "DEV-001",
             "origem": "base"
@@ -9833,7 +9915,17 @@
           },
           {
             "cap": "08",
+            "id": "IAC-004",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
             "id": "IAC-005",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
+            "id": "IAC-007",
             "origem": "base"
           },
           {
@@ -9957,11 +10049,6 @@
             "origem": "base"
           },
           {
-            "cap": "13",
-            "id": "TRN-007",
-            "origem": "base"
-          },
-          {
             "cap": "14",
             "id": "GOV-001",
             "origem": "base"
@@ -9969,6 +10056,11 @@
           {
             "cap": "14",
             "id": "GOV-002",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-003",
             "origem": "base"
           },
           {
@@ -9989,6 +10081,11 @@
           {
             "cap": "14",
             "id": "GOV-009",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-011",
             "origem": "base"
           },
           {
@@ -11073,6 +11170,11 @@
           {
             "cap": "11",
             "id": "DPL-010",
+            "origem": "base"
+          },
+          {
+            "cap": "11",
+            "id": "DPL-011",
             "origem": "base"
           },
           {
@@ -12716,6 +12818,11 @@
           },
           {
             "cap": "01",
+            "id": "CLA-007",
+            "origem": "base"
+          },
+          {
+            "cap": "01",
             "id": "CLA-008",
             "origem": "base"
           },
@@ -12992,6 +13099,10 @@
             "origem": "base"
           },
           {
+            "id": "DST-004",
+            "origem": "base"
+          },
+          {
             "id": "DST-007",
             "origem": "base"
           },
@@ -13078,6 +13189,11 @@
             "origem": "base"
           },
           {
+            "cap": "05",
+            "id": "DEP-013",
+            "origem": "base"
+          },
+          {
             "cap": "06",
             "id": "DEV-001",
             "origem": "base"
@@ -13134,7 +13250,17 @@
           },
           {
             "cap": "08",
+            "id": "IAC-004",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
             "id": "IAC-005",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
+            "id": "IAC-007",
             "origem": "base"
           },
           {
@@ -13268,11 +13394,6 @@
             "origem": "base"
           },
           {
-            "cap": "13",
-            "id": "TRN-007",
-            "origem": "base"
-          },
-          {
             "cap": "14",
             "id": "GOV-001",
             "origem": "base"
@@ -13280,6 +13401,11 @@
           {
             "cap": "14",
             "id": "GOV-002",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-003",
             "origem": "base"
           },
           {
@@ -13300,6 +13426,11 @@
           {
             "cap": "14",
             "id": "GOV-009",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-011",
             "origem": "base"
           },
           {
@@ -14493,6 +14624,11 @@
           {
             "cap": "11",
             "id": "DPL-010",
+            "origem": "base"
+          },
+          {
+            "cap": "11",
+            "id": "DPL-011",
             "origem": "base"
           },
           {
@@ -16217,6 +16353,11 @@
           },
           {
             "cap": "01",
+            "id": "CLA-007",
+            "origem": "base"
+          },
+          {
+            "cap": "01",
             "id": "CLA-008",
             "origem": "base"
           },
@@ -16491,6 +16632,10 @@
             "origem": "base"
           },
           {
+            "id": "DST-004",
+            "origem": "base"
+          },
+          {
             "id": "DST-007",
             "origem": "base"
           },
@@ -16570,6 +16715,11 @@
             "origem": "base"
           },
           {
+            "cap": "05",
+            "id": "DEP-013",
+            "origem": "base"
+          },
+          {
             "cap": "06",
             "id": "DEV-001",
             "origem": "base"
@@ -16626,7 +16776,17 @@
           },
           {
             "cap": "08",
+            "id": "IAC-004",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
             "id": "IAC-005",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
+            "id": "IAC-007",
             "origem": "base"
           },
           {
@@ -16760,11 +16920,6 @@
             "origem": "base"
           },
           {
-            "cap": "13",
-            "id": "TRN-007",
-            "origem": "base"
-          },
-          {
             "cap": "14",
             "id": "GOV-001",
             "origem": "base"
@@ -16772,6 +16927,11 @@
           {
             "cap": "14",
             "id": "GOV-002",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-003",
             "origem": "base"
           },
           {
@@ -16792,6 +16952,11 @@
           {
             "cap": "14",
             "id": "GOV-009",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-011",
             "origem": "base"
           },
           {
@@ -17945,6 +18110,11 @@
           {
             "cap": "11",
             "id": "DPL-010",
+            "origem": "base"
+          },
+          {
+            "cap": "11",
+            "id": "DPL-011",
             "origem": "base"
           },
           {
@@ -19629,6 +19799,11 @@
           },
           {
             "cap": "01",
+            "id": "CLA-007",
+            "origem": "base"
+          },
+          {
+            "cap": "01",
             "id": "CLA-008",
             "origem": "base"
           },
@@ -19911,6 +20086,10 @@
             "origem": "base"
           },
           {
+            "id": "DST-004",
+            "origem": "base"
+          },
+          {
             "id": "DST-007",
             "origem": "base"
           },
@@ -19990,6 +20169,11 @@
             "origem": "base"
           },
           {
+            "cap": "05",
+            "id": "DEP-013",
+            "origem": "base"
+          },
+          {
             "cap": "06",
             "id": "DEV-001",
             "origem": "base"
@@ -20046,8 +20230,25 @@
           },
           {
             "cap": "08",
+            "id": "IAC-004",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
             "id": "IAC-005",
             "origem": "base"
+          },
+          {
+            "cap": "08",
+            "grau": "PERTINENTE",
+            "id": "IAC-007",
+            "obrigacoes": [
+              "NIS2-IR2690-6.4.2"
+            ],
+            "origem": "elevado",
+            "pisos": [
+              "CTX-NIS2-P11"
+            ]
           },
           {
             "cap": "08",
@@ -20180,11 +20381,6 @@
             "origem": "base"
           },
           {
-            "cap": "13",
-            "id": "TRN-007",
-            "origem": "base"
-          },
-          {
             "cap": "14",
             "id": "GOV-001",
             "origem": "base"
@@ -20192,6 +20388,11 @@
           {
             "cap": "14",
             "id": "GOV-002",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-003",
             "origem": "base"
           },
           {
@@ -20226,6 +20427,11 @@
           {
             "cap": "14",
             "id": "GOV-009",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-011",
             "origem": "base"
           },
           {
@@ -20328,18 +20534,6 @@
             "origem": "elevado",
             "pisos": [
               "CTX-NIS2-P20"
-            ]
-          },
-          {
-            "cap": "08",
-            "grau": "PERTINENTE",
-            "id": "IAC-007",
-            "obrigacoes": [
-              "NIS2-IR2690-6.4.2"
-            ],
-            "origem": "elevado",
-            "pisos": [
-              "CTX-NIS2-P11"
             ]
           },
           {
@@ -21456,6 +21650,11 @@
           {
             "cap": "11",
             "id": "DPL-010",
+            "origem": "base"
+          },
+          {
+            "cap": "11",
+            "id": "DPL-011",
             "origem": "base"
           },
           {
@@ -23246,6 +23445,11 @@
           },
           {
             "cap": "01",
+            "id": "CLA-007",
+            "origem": "base"
+          },
+          {
+            "cap": "01",
             "id": "CLA-008",
             "origem": "base"
           },
@@ -23514,6 +23718,10 @@
             "origem": "base"
           },
           {
+            "id": "DST-004",
+            "origem": "base"
+          },
+          {
             "id": "DST-007",
             "origem": "base"
           },
@@ -23593,6 +23801,11 @@
             "origem": "base"
           },
           {
+            "cap": "05",
+            "id": "DEP-013",
+            "origem": "base"
+          },
+          {
             "cap": "06",
             "id": "DEV-001",
             "origem": "base"
@@ -23649,7 +23862,17 @@
           },
           {
             "cap": "08",
+            "id": "IAC-004",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
             "id": "IAC-005",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
+            "id": "IAC-007",
             "origem": "base"
           },
           {
@@ -23773,11 +23996,6 @@
             "origem": "base"
           },
           {
-            "cap": "13",
-            "id": "TRN-007",
-            "origem": "base"
-          },
-          {
             "cap": "14",
             "id": "GOV-001",
             "origem": "base"
@@ -23785,6 +24003,11 @@
           {
             "cap": "14",
             "id": "GOV-002",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-003",
             "origem": "base"
           },
           {
@@ -23805,6 +24028,11 @@
           {
             "cap": "14",
             "id": "GOV-009",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-011",
             "origem": "base"
           },
           {
@@ -24834,6 +25062,11 @@
           {
             "cap": "11",
             "id": "DPL-010",
+            "origem": "base"
+          },
+          {
+            "cap": "11",
+            "id": "DPL-011",
             "origem": "base"
           },
           {
@@ -26391,6 +26624,11 @@
           },
           {
             "cap": "01",
+            "id": "CLA-007",
+            "origem": "base"
+          },
+          {
+            "cap": "01",
             "id": "CLA-008",
             "origem": "base"
           },
@@ -26659,6 +26897,10 @@
             "origem": "base"
           },
           {
+            "id": "DST-004",
+            "origem": "base"
+          },
+          {
             "id": "DST-007",
             "origem": "base"
           },
@@ -26738,6 +26980,11 @@
             "origem": "base"
           },
           {
+            "cap": "05",
+            "id": "DEP-013",
+            "origem": "base"
+          },
+          {
             "cap": "06",
             "id": "DEV-001",
             "origem": "base"
@@ -26794,7 +27041,17 @@
           },
           {
             "cap": "08",
+            "id": "IAC-004",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
             "id": "IAC-005",
+            "origem": "base"
+          },
+          {
+            "cap": "08",
+            "id": "IAC-007",
             "origem": "base"
           },
           {
@@ -26924,11 +27181,6 @@
             "origem": "base"
           },
           {
-            "cap": "13",
-            "id": "TRN-007",
-            "origem": "base"
-          },
-          {
             "cap": "14",
             "id": "GOV-001",
             "origem": "base"
@@ -26936,6 +27188,11 @@
           {
             "cap": "14",
             "id": "GOV-002",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-003",
             "origem": "base"
           },
           {
@@ -26956,6 +27213,11 @@
           {
             "cap": "14",
             "id": "GOV-009",
+            "origem": "base"
+          },
+          {
+            "cap": "14",
+            "id": "GOV-011",
             "origem": "base"
           },
           {
@@ -28037,6 +28299,11 @@
           {
             "cap": "11",
             "id": "DPL-010",
+            "origem": "base"
+          },
+          {
+            "cap": "11",
+            "id": "DPL-011",
             "origem": "base"
           },
           {
@@ -29641,28 +29908,28 @@
   "ontology_dependency": "o operador «elevar» está declarado no vocabulário do overlay (dado do Manual); a ontologia v2.11 ainda regista requirement_selection_model.overlay_operators = gap — declaração do operador na ontologia é dependência do Archon (v2.12), não inventada aqui",
   "provenance": {
     "contexts_file": "002-cross-check-normativo/_contextos-regulatorios.yaml",
-    "contexts_sha256": "685f3049553420f5887affab63e4fa00d9eea08809d5c0f6d9ae55fbc4c9fdc7",
-    "manual_commit": "27a181719aa321de8ff53c91f0e02d3e49049137",
+    "contexts_sha256": "64518deb17199d441d9ef976a3bc46f2a27908688a7958eb2e43c4ea0d0aa748",
+    "manual_commit": "63d4ba9607834e8c2f30b923027046d918db3652",
     "matrices": {
       "aiact": {
         "file": "002-cross-check-normativo/_matriz/aiact.yaml",
-        "sha256": "cb849806451a699da4a236b40e767561333bed04ac2eae4b01a849dad330f4ab"
+        "sha256": "75ba368ad53dc8f2fe8a9c3839cf285baf009787eac25564dfb45352350d7e11"
       },
       "cra": {
         "file": "002-cross-check-normativo/_matriz/cra.yaml",
-        "sha256": "98c3a326d4c7e528b6bfb104414fbb5f48c1f1dafe53ea4f46ac29aac3418bb2"
+        "sha256": "8dd0b093ec048ecd4c988398854355ea7ef7c16c303bd5fa6fa095445bc3a01e"
       },
       "csa": {
         "file": "002-cross-check-normativo/_matriz/csa.yaml",
-        "sha256": "4ea5f3423c4036200a9fcc35c093dbc995f9b54a83870be7787d42390e5f6fa1"
+        "sha256": "157c0971be7d42a12ea8c069bac0291dd80d36cf06f4830a02aacee24294d7aa"
       },
       "dora": {
         "file": "002-cross-check-normativo/_matriz/dora.yaml",
-        "sha256": "9df71b03afaeb0f607446725d20209f5e99e36a6bce5c673c9356e253e5f1fd2"
+        "sha256": "38bf1fbf90d2abc87193643ca9974de2830643f5d565ac552ce3c81ed53a2048"
       },
       "nis2": {
         "file": "002-cross-check-normativo/_matriz/nis2.yaml",
-        "sha256": "e21a4bc92c8a6eeea65c5cbc130244c7744963b9feafc338e69b6cd73e482296"
+        "sha256": "ca120db56e7b09c95285a8ee7e1c2d95125be78e716a2bea41d608ca134d8b24"
       },
       "rgpd": {
         "file": "002-cross-check-normativo/_matriz/rgpd.yaml",

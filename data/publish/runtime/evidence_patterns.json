@@ -3015,30 +3015,31 @@
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "ci_cd",
+        "documentation"
       ],
-      "evidence_expectation": "Quando a classificação resulta em controlos parcialmente aplicados (desvio aceite), o risco residual é documentado com compensação explícita, owner da excepção, prazo de resolução e data de expiração; excepção expirada sem renovação é tratada como não conformidade activa e reportada ao owner de segurança.",
+      "evidence_expectation": "Quando a classificação resulta em controlos parcialmente aplicados (desvio aceite), o risco residual é documentado com compensação explícita, owner da excepção, prazo de resolução e data de expiração; excepção expirada sem renovação é tratada como não conformidade activa e reportada ao owner de segurança. Em L1, basta um registo simplificado, aprovado pela alçada da Política 03 §7.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
-        "ART-risk-acceptance-record-ebea5da638",
-        "ART-risk-matrix-6dafdd25fc"
+        "ART-approval-record-6fe32eb803",
+        "ART-release-gate-57ec988cdb"
       ],
       "expected_artifacts": [
         {
-          "artifact_type_id": "ART-risk-acceptance-record-ebea5da638",
-          "confidence": 0.56,
-          "name": "Risk Acceptance Record",
+          "artifact_type_id": "ART-approval-record-6fe32eb803",
+          "confidence": 0.7,
+          "name": "Approval Record",
           "shared_salient_tokens": [
-            "residual",
-            "risco"
+            "aprovacao",
+            "registo"
           ]
         },
         {
-          "artifact_type_id": "ART-risk-matrix-6dafdd25fc",
-          "confidence": 0.54,
-          "name": "Risk Matrix",
+          "artifact_type_id": "ART-release-gate-57ec988cdb",
+          "confidence": 0.68,
+          "name": "Release Gate",
           "shared_salient_tokens": [
-            "risco"
+            "aprovacao"
           ]
         }
       ],
@@ -3049,12 +3050,12 @@
       "requirement_category": "CLA",
       "requirement_name": "Risco residual com compensação formalizada, owner e TTL",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "01-classificacao-aplicacoes",
       "source_document": "010-sbd-manual/01-classificacao-aplicacoes/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Quando a classificação resulta em controlos parcialmente aplicados (desvio aceite), o risco residual é documentado com compensação explícita, owner da excepção, prazo de resolução e data de expiração; excepção expirada sem renovação é tratada como não conformidade activa e reportada ao owner de segurança.",
+      "verification_logic": "Quando a classificação resulta em controlos parcialmente aplicados (desvio aceite), o risco residual é documentado com compensação explícita, owner da excepção, prazo de resolução e data de expiração; excepção expirada sem renovação é tratada como não conformidade activa e reportada ao owner de segurança. Em L1, basta um registo simplificado, aprovado pela alçada da Política 03 §7.",
       "verification_when": null
     },
     {
@@ -4180,7 +4181,7 @@
       "requirement_category": "DEP",
       "requirement_name": "Versão pinned explícita para modelos AI e providers",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "05-dependencias-sbom-sca",
       "source_document": "010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
@@ -5098,7 +5099,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Aplicável a sistemas com agentes AI. Mudança de versão maior de modelo (provider, novo *fine-tune* ou *system prompt* com impacto material) é promovida via canary — fracção controlada de tráfego durante janela observável, com critérios objetivos de promoção e de rollback automático (taxa de erro, *off-policy events*, latência); um gate automático desce o autonomy_level do agente (ex.: A3 → A2) quando a *eval suite* não confirma o nível pretendido, até resolução.",
+      "evidence_expectation": "Aplicável a sistemas com agentes AI: em L2, canary de modelo; em L3, também gate de demoção automática de autonomia. Mudança de versão maior de modelo (provider, novo *fine-tune* ou *system prompt* com impacto material) é promovida via canary — fracção controlada de tráfego durante janela observável, com critérios objetivos de promoção e de rollback automático (taxa de erro, *off-policy events*, latência); um gate automático desce o autonomy_level do agente (ex.: A3 → A2) quando a *eval suite* não confirma o nível pretendido, até resolução.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-release-gate-57ec988cdb",
@@ -5130,12 +5131,12 @@
       "requirement_category": "DPL",
       "requirement_name": "Canary e demoção de autonomia no release de modelos",
       "responsible_roles": [],
-      "risk_level_hint": "L3",
+      "risk_level_hint": "L2+",
       "source_bundle": "11-deploy-seguro",
       "source_document": "010-sbd-manual/11-deploy-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Aplicável a sistemas com agentes AI. Mudança de versão maior de modelo (provider, novo *fine-tune* ou *system prompt* com impacto material) é promovida via canary — fracção controlada de tráfego durante janela observável, com critérios objetivos de promoção e de rollback automático (taxa de erro, *off-policy events*, latência); um gate automático desce o autonomy_level do agente (ex.: A3 → A2) quando a *eval suite* não confirma o nível pretendido, até resolução.",
+      "verification_logic": "Aplicável a sistemas com agentes AI: em L2, canary de modelo; em L3, também gate de demoção automática de autonomia. Mudança de versão maior de modelo (provider, novo *fine-tune* ou *system prompt* com impacto material) é promovida via canary — fracção controlada de tráfego durante janela observável, com critérios objetivos de promoção e de rollback automático (taxa de erro, *off-policy events*, latência); um gate automático desce o autonomy_level do agente (ex.: A3 → A2) quando a *eval suite* não confirma o nível pretendido, até resolução.",
       "verification_when": null
     },
     {
@@ -5271,25 +5272,26 @@
       "confidence_model": "deterministic",
       "detectable_in": [],
       "evidence_expectation": "SBOM disponível e rastreável por versão.",
-      "evidence_type": "artifact",
+      "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-sbom-ec0b691fce",
-        "ART-container-image-51e2624252"
+        "ART-pipeline-config-f8f2ba893d"
       ],
       "expected_artifacts": [
         {
           "artifact_type_id": "ART-sbom-ec0b691fce",
-          "confidence": 0.88,
+          "confidence": 0.92,
           "name": "Sbom",
           "shared_salient_tokens": [
             "sbom"
           ]
         },
         {
-          "artifact_type_id": "ART-container-image-51e2624252",
-          "confidence": 0.54,
-          "name": "Container Image",
+          "artifact_type_id": "ART-pipeline-config-f8f2ba893d",
+          "confidence": 0.64,
+          "name": "Pipeline Config",
           "shared_salient_tokens": [
+            "build",
             "release"
           ]
         }
@@ -5301,12 +5303,12 @@
       "requirement_category": "DST",
       "requirement_name": "Inclusão de SBOM nos artefactos",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "02-requisitos-seguranca",
       "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Confirmar geração e anexação de SBOM por release.",
+      "verification_logic": "Confirmar geração e anexação de SBOM por release (em L1, SBOM básico por build).",
       "verification_when": null
     },
     {
@@ -5954,22 +5956,23 @@
       "evidence_expectation": "Cobertura de testes de erro. Relatório de execução.",
       "evidence_type": "test",
       "expected_artifact_type_ids": [
-        "ART-policy-report-7e52280504",
-        "ART-sast-report-0358e14566"
+        "ART-test-report-b11c5dfb8a",
+        "ART-policy-report-7e52280504"
       ],
       "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-test-report-b11c5dfb8a",
+          "confidence": 0.56,
+          "name": "Test Report",
+          "shared_salient_tokens": [
+            "relatorio",
+            "teste"
+          ]
+        },
         {
           "artifact_type_id": "ART-policy-report-7e52280504",
           "confidence": 0.54,
           "name": "Policy Report",
-          "shared_salient_tokens": [
-            "relatorio"
-          ]
-        },
-        {
-          "artifact_type_id": "ART-sast-report-0358e14566",
-          "confidence": 0.54,
-          "name": "Sast Report",
           "shared_salient_tokens": [
             "relatorio"
           ]
@@ -6410,7 +6413,7 @@
       "requirement_category": "GOV",
       "requirement_name": "Alçadas de aprovação definidas e conhecidas por nível de risco",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "14-governanca-contratacao",
       "source_document": "010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
@@ -6742,12 +6745,21 @@
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [],
-      "evidence_expectation": "KPIs de governação estão definidos, são recolhidos periodicamente e reportados à gestão; desvios face a thresholds definidos geram acção correctiva; KPIs incluem pelo menos: excepções activas por domínio, % aplicações com owner atribuído, % contratos com cláusulas de segurança.",
+      "evidence_expectation": "KPIs de governação estão definidos, são recolhidos periodicamente e reportados à gestão; desvios face a thresholds definidos geram acção correctiva; KPIs incluem pelo menos: excepções activas por domínio, % aplicações com owner atribuído, % contratos com cláusulas de segurança. Em L1, nível básico: KPIs mínimos de conformidade e reporte anual à gestão (Política 35 §2).",
       "evidence_type": "artifact",
       "expected_artifact_type_ids": [
+        "ART-policy-report-7e52280504",
         "ART-governance-kpi-a03cc67a9e"
       ],
       "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-policy-report-7e52280504",
+          "confidence": 0.64,
+          "name": "Policy Report",
+          "shared_salient_tokens": [
+            "politica"
+          ]
+        },
         {
           "artifact_type_id": "ART-governance-kpi-a03cc67a9e",
           "confidence": 0.54,
@@ -6764,12 +6776,12 @@
       "requirement_category": "GOV",
       "requirement_name": "KPIs de governação definidos, recolhidos e reportados",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "14-governanca-contratacao",
       "source_document": "010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "KPIs de governação estão definidos, são recolhidos periodicamente e reportados à gestão; desvios face a thresholds definidos geram acção correctiva; KPIs incluem pelo menos: excepções activas por domínio, % aplicações com owner atribuído, % contratos com cláusulas de segurança.",
+      "verification_logic": "KPIs de governação estão definidos, são recolhidos periodicamente e reportados à gestão; desvios face a thresholds definidos geram acção correctiva; KPIs incluem pelo menos: excepções activas por domínio, % aplicações com owner atribuído, % contratos com cláusulas de segurança. Em L1, nível básico: KPIs mínimos de conformidade e reporte anual à gestão (Política 35 §2).",
       "verification_when": null
     },
     {
@@ -6821,10 +6833,11 @@
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
+        "ci_cd",
         "documentation"
       ],
-      "evidence_expectation": "Contractors e terceiros completam preparação técnica estruturada antes de acesso real a sistemas: formação de segurança por perfil (Dev, DevOps, QA, Arquitetura), quiz de compreensão com score mínimo (tipicamente 80%), ambiente sandbox para prática e NDA/confidentiality agreement assinados; o acesso só é concedido após *sign-off* de conclusão validado (Security Champion/AppSec + Tech Lead); o registo é rastreável (GRC/LMS) com datas, scores e validador, e mantido conforme retenção regulatória aplicável (DORA, NIS2). Em L1 é recomendado; em L2/L3 é obrigatório, com quiz validado em L3.",
-      "evidence_type": "document",
+      "evidence_expectation": "Contractors e terceiros completam preparação técnica estruturada antes de acesso real a sistemas: formação de segurança por perfil (Dev, DevOps, QA, Arquitetura), quiz de compreensão com score mínimo (tipicamente 80%), ambiente sandbox para prática e NDA/confidentiality agreement assinados; o acesso só é concedido após *sign-off* de conclusão validado (Security Champion/AppSec + Tech Lead); o registo é rastreável (GRC/LMS) com datas, scores e validador, e mantido conforme retenção regulatória aplicável (DORA, NIS2). Em L1 a preparação técnica é recomendada; em L2/L3 é obrigatória, com quiz validado em L2 e L3. O termo de responsabilidade e confidencialidade é obrigatório em todos os níveis (TRN-007).",
+      "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-artifact-signature-1d67811ec5",
         "ART-signature-attestation-67e300d959"
@@ -6859,7 +6872,7 @@
       "source_document": "010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Contractors e terceiros completam preparação técnica estruturada antes de acesso real a sistemas: formação de segurança por perfil (Dev, DevOps, QA, Arquitetura), quiz de compreensão com score mínimo (tipicamente 80%), ambiente sandbox para prática e NDA/confidentiality agreement assinados; o acesso só é concedido após *sign-off* de conclusão validado (Security Champion/AppSec + Tech Lead); o registo é rastreável (GRC/LMS) com datas, scores e validador, e mantido conforme retenção regulatória aplicável (DORA, NIS2). Em L1 é recomendado; em L2/L3 é obrigatório, com quiz validado em L3.",
+      "verification_logic": "Contractors e terceiros completam preparação técnica estruturada antes de acesso real a sistemas: formação de segurança por perfil (Dev, DevOps, QA, Arquitetura), quiz de compreensão com score mínimo (tipicamente 80%), ambiente sandbox para prática e NDA/confidentiality agreement assinados; o acesso só é concedido após *sign-off* de conclusão validado (Security Champion/AppSec + Tech Lead); o registo é rastreável (GRC/LMS) com datas, scores e validador, e mantido conforme retenção regulatória aplicável (DORA, NIS2). Em L1 a preparação técnica é recomendada; em L2/L3 é obrigatória, com quiz validado em L2 e L3. O termo de responsabilidade e confidencialidade é obrigatório em todos os níveis (TRN-007).",
       "verification_when": null
     },
     {
@@ -6894,8 +6907,8 @@
         }
       ],
       "id": "EP-GOV-014",
-      "maps_to_control_id": "CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
-      "maps_to_control_name": "Governação de fornecedores e exceções",
+      "maps_to_control_id": "CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af",
+      "maps_to_control_name": "Gestão de identidades, acessos e ownership",
       "maps_to_requirement_id": "GOV-014",
       "requirement_category": "GOV",
       "requirement_name": "Revisão periódica de acesso aos sistemas de suporte (least privilege)",
@@ -7189,7 +7202,7 @@
       "requirement_category": "IAC",
       "requirement_name": "Módulos reutilizados com origem confiável e versão imutável",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "08-iac-infraestrutura",
       "source_document": "08-iac-infraestrutura/addon/08-matriz-requisitos-iac.md",
       "source_mode": "catalog_criterion",
@@ -7291,7 +7304,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "PR com output de plan anexado e revisível; aprovação registada antes de apply; evidência de que o apply ocorreu após aprovação e sobre o mesmo plan.",
+      "evidence_expectation": "PR com output de plan anexado e revisível; aprovação registada antes de apply; evidência de que o apply ocorreu após aprovação e sobre o mesmo plan; em L1, só para produção, com os aprovadores da Política 22 §4.2.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
@@ -7322,7 +7335,7 @@
       "requirement_category": "IAC",
       "requirement_name": "Plan rastreável e aprovado antes de qualquer apply",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "08-iac-infraestrutura",
       "source_document": "08-iac-infraestrutura/addon/08-matriz-requisitos-iac.md",
       "source_mode": "catalog_criterion",
@@ -11131,25 +11144,25 @@
         "ci_cd",
         "documentation"
       ],
-      "evidence_expectation": "Terceiros, contratados e parceiros com acesso a código, pipelines ou dados sensíveis completam um onboarding de segurança equivalente ao dos colaboradores internos, proporcional ao seu perfil de acesso; o processo de validação e registo é o mesmo; ausência de onboarding válido bloqueia o acesso.",
+      "evidence_expectation": "Terceiros, contratados e parceiros com acesso a código, pipelines ou dados sensíveis completam um onboarding de segurança equivalente ao dos colaboradores internos, proporcional ao seu perfil de acesso; o processo de validação e registo é o mesmo; ausência das etapas obrigatórias do nível bloqueia o acesso. Em L1 o trilho formativo é recomendado; em L2/L3 é obrigatório. O termo de responsabilidade e confidencialidade é obrigatório em todos os níveis (Política 33 §5.1).",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
-        "ART-artifact-provenance-8b1bffca3c",
-        "ART-pipeline-config-f8f2ba893d"
+        "ART-policy-report-7e52280504",
+        "ART-artifact-provenance-8b1bffca3c"
       ],
       "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-policy-report-7e52280504",
+          "confidence": 0.64,
+          "name": "Policy Report",
+          "shared_salient_tokens": [
+            "politica"
+          ]
+        },
         {
           "artifact_type_id": "ART-artifact-provenance-8b1bffca3c",
           "confidence": 0.62,
           "name": "Artifact Provenance",
-          "shared_salient_tokens": [
-            "pipeline"
-          ]
-        },
-        {
-          "artifact_type_id": "ART-pipeline-config-f8f2ba893d",
-          "confidence": 0.62,
-          "name": "Pipeline Config",
           "shared_salient_tokens": [
             "pipeline"
           ]
@@ -11162,12 +11175,12 @@
       "requirement_category": "TRN",
       "requirement_name": "Onboarding de segurança equivalente para terceiros e contratados",
       "responsible_roles": [],
-      "risk_level_hint": "L1+",
+      "risk_level_hint": "L2+",
       "source_bundle": "13-formacao-onboarding",
       "source_document": "010-sbd-manual/13-formacao-onboarding/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Terceiros, contratados e parceiros com acesso a código, pipelines ou dados sensíveis completam um onboarding de segurança equivalente ao dos colaboradores internos, proporcional ao seu perfil de acesso; o processo de validação e registo é o mesmo; ausência de onboarding válido bloqueia o acesso.",
+      "verification_logic": "Terceiros, contratados e parceiros com acesso a código, pipelines ou dados sensíveis completam um onboarding de segurança equivalente ao dos colaboradores internos, proporcional ao seu perfil de acesso; o processo de validação e registo é o mesmo; ausência das etapas obrigatórias do nível bloqueia o acesso. Em L1 o trilho formativo é recomendado; em L2/L3 é obrigatório. O termo de responsabilidade e confidencialidade é obrigatório em todos os níveis (Política 33 §5.1).",
       "verification_when": null
     },
     {
@@ -11852,7 +11865,7 @@
           "name": "Test Report",
           "shared_salient_tokens": [
             "relatorio",
-            "scan"
+            "teste"
           ]
         }
       ],
@@ -11964,22 +11977,23 @@
       "evidence_expectation": "Relatórios de execução. Cobertura de casos documentada.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
-        "ART-policy-report-7e52280504",
-        "ART-sast-report-0358e14566"
+        "ART-test-report-b11c5dfb8a",
+        "ART-policy-report-7e52280504"
       ],
       "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-test-report-b11c5dfb8a",
+          "confidence": 0.56,
+          "name": "Test Report",
+          "shared_salient_tokens": [
+            "relatorio",
+            "teste"
+          ]
+        },
         {
           "artifact_type_id": "ART-policy-report-7e52280504",
           "confidence": 0.54,
           "name": "Policy Report",
-          "shared_salient_tokens": [
-            "relatorio"
-          ]
-        },
-        {
-          "artifact_type_id": "ART-sast-report-0358e14566",
-          "confidence": 0.54,
-          "name": "Sast Report",
           "shared_salient_tokens": [
             "relatorio"
           ]

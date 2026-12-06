@@ -26,7 +26,7 @@
       "source_artifact": "data/entities/canonical_controls.json"
     },
     {
-      "count": 260,
+      "count": 273,
       "entity_type": "Practice",
       "file": "practices.json",
       "name": "practices",
@@ -36,7 +36,7 @@
       "source_artifact": "data/entities/practices.json"
     },
     {
-      "count": 1521,
+      "count": 1746,
       "entity_type": "PracticeAssignment",
       "file": "assignments.json",
       "name": "assignments",
@@ -46,7 +46,7 @@
       "source_artifact": "data/entities/practice_assignments.json"
     },
     {
-      "count": 260,
+      "count": 273,
       "entity_type": "UserStory",
       "file": "user_stories.json",
       "name": "user_stories",
@@ -76,7 +76,7 @@
       "source_artifact": "data/entities/sdlc_phases_canonical_s6.json"
     },
     {
-      "chapter_relation_count": 470,
+      "chapter_relation_count": 472,
       "count": 45,
       "distinct_count": 45,
       "entity_type": "Artifact",
@@ -109,7 +109,7 @@
       "source_artifact": "data/entities/evidence_patterns.json"
     },
     {
-      "chapter_relation_count": 470,
+      "chapter_relation_count": 472,
       "count": 45,
       "distinct_count": 45,
       "entity_type": "ArtifactRequirement",
@@ -122,7 +122,7 @@
       "source_artifact": "data/entities/artifact_requirements.json"
     },
     {
-      "count": 210,
+      "count": 251,
       "entity_type": "DecisionInvolvement",
       "file": "decision_involvements.json",
       "name": "decision_involvements",
@@ -266,5 +266,5 @@
       ]
     }
   },
-  "version": "manual-v1.17.1+sbdtoe-ontology-v2.11"
+  "version": "manual-v1.18.0+sbdtoe-ontology-v2.11"
 }

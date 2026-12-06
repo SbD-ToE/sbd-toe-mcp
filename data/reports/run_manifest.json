@@ -1,29 +1,29 @@
 {
   "branch": "HEAD",
-  "commit_sha": "27a181719aa321de8ff53c91f0e02d3e49049137",
+  "commit_sha": "63d4ba9607834e8c2f30b923027046d918db3652",
   "corpus_root": "manuals_src/docs/sbd-toe",
-  "generated_at": "2026-09-28T13:40:47Z",
+  "generated_at": "2026-12-06T14:10:37Z",
   "llm_backend": "mock",
   "llm_model": "mock-heuristic",
   "manual": {
     "branch": "HEAD",
-    "commit": "27a181719aa321de8ff53c91f0e02d3e49049137",
-    "generated_at": "2026-09-28T13:40:47Z",
+    "commit": "63d4ba9607834e8c2f30b923027046d918db3652",
+    "generated_at": "2026-12-06T14:10:37Z",
     "provenance": "derived-from-git",
     "repo": "SbD-ToE/sbd-toe-manual",
-    "repo_url": "https://github.com/SbD-ToE/sbd-toe-manual.git",
-    "tag": "v1.17.1",
-    "version": "1.17.1"
+    "repo_url": "git@github.com:SbD-ToE/sbd-toe-manual.git",
+    "tag": "v1.18.0",
+    "version": "1.18.0"
   },
   "project_root": ".",
-  "repo_url": "https://github.com/SbD-ToE/sbd-toe-manual.git",
-  "run_id": "20260928T134047Z",
+  "repo_url": "git@github.com:SbD-ToE/sbd-toe-manual.git",
+  "run_id": "20261206T141037Z",
   "source_repo_dir": "data/source/SbD-ToE-Manual",
   "sync_mode": "reuse",
   "tool_version": "0.1.0",
   "version": "0.1.0",
   "release": {
     "channel": "stable",
-    "version": "v2.1.0"
+    "version": "v3.0.0"
   }
 }

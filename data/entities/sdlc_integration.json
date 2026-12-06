@@ -1,6 +1,6 @@
 {
   "agent": "lifecycle_extractor",
-  "generated_at": "2026-09-28T13:40:47Z",
+  "generated_at": "2026-12-06T14:10:37Z",
   "items": [
     {
       "confidence": 0.91,
@@ -94,6 +94,27 @@
     {
       "confidence": 0.91,
       "evidence": [
+        "sdlc integration extracted for US-03"
+      ],
+      "id": "01-classificacao-aplicacoes-us-03-plan-2",
+      "phase": "Planeamento",
+      "phase_normalized": "plan",
+      "practice_id": "01-classificacao-aplicacoes:revisao-por-alteracao-relevante-event-based",
+      "responsible": "**Developer + AppSec Engineer**",
+      "responsible_normalized": [
+        "developer",
+        "appsec-engineer"
+      ],
+      "sla": "Antes de fechar o planeamento; trigger encontrado abre a revisão (Política 04 §7)",
+      "source_document_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-03-revisao-por-alteracao-relevante-event-based",
+      "trigger": "Planeamento de cada iteração (Sprint Planning, em Scrum), em L3: confirmar se ocorreu algum trigger na iteração anterior",
+      "user_story_id": "01-classificacao-aplicacoes-us-03",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
         "sdlc integration extracted for US-04"
       ],
       "id": "01-classificacao-aplicacoes-us-04-test-1",
@@ -119,7 +140,7 @@
         "sdlc integration extracted for US-05"
       ],
       "id": "01-classificacao-aplicacoes-us-05-test-1",
-      "phase": "Pré-Release",
+      "phase": "Pré-release",
       "phase_normalized": "test",
       "practice_id": "01-classificacao-aplicacoes:validacao-antes-do-go-live",
       "responsible": "**QA + AppSec Engineer + Gestão Executiva (L3)**",
@@ -175,6 +196,139 @@
       "source_section_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-06-mapeamento-de-ameacas-por-nivel-de-risco",
       "trigger": "Pré-release (L2/L3)",
       "user_story_id": "01-classificacao-aplicacoes-us-06",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-07"
+      ],
+      "id": "01-classificacao-aplicacoes-us-07-operate-1",
+      "phase": "Operações + Governação",
+      "phase_normalized": "operate",
+      "practice_id": "01-classificacao-aplicacoes:revisao-periodica-time-based-da-classificacao-cadencia-obrigatoria",
+      "responsible": "**AppSec Engineer + GRC/Compliance + Product Owner**",
+      "responsible_normalized": [
+        "appsec-engineer",
+        "grc-compliance",
+        "product-owner"
+      ],
+      "sla": "Conclusão em 5 dias úteis da data de revisão",
+      "source_document_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-07-revisao-periodica-time-based-da-classificacao-cadencia-obrigatoria",
+      "trigger": "Calendário time-based + Eventos críticos",
+      "user_story_id": "01-classificacao-aplicacoes-us-07",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-08"
+      ],
+      "id": "01-classificacao-aplicacoes-us-08-govern-1",
+      "phase": "Governação + Segurança",
+      "phase_normalized": "govern",
+      "practice_id": "01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao",
+      "responsible": "**GRC/Compliance (cria, registra) + AppSec Engineer (revalida, aprova) + Gestão Executiva/CISO (aprova L3) + Product Owner (notificado se impacto negócio)**",
+      "responsible_normalized": [
+        "grc-compliance",
+        "appsec-engineer",
+        "gestao-executiva",
+        "product-owner"
+      ],
+      "sla": "Criação: 2 dias úteis; Re-aprovação: 5 dias úteis antes da expiração",
+      "source_document_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-08-aceitacao-de-risco-com-ttl-e-revalidacao-obrigatoria",
+      "trigger": "Decisão de aceitar risco; alerta 15d antes expiração",
+      "user_story_id": "01-classificacao-aplicacoes-us-08",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-08"
+      ],
+      "id": "01-classificacao-aplicacoes-us-08-test-2",
+      "phase": "Sprint review",
+      "phase_normalized": "test",
+      "practice_id": "01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao",
+      "responsible": "**AppSec Engineer + Product Owner**",
+      "responsible_normalized": [
+        "appsec-engineer",
+        "product-owner"
+      ],
+      "sla": "Estado revisto em cada iteração, em todos os níveis (Política 03 §9)",
+      "source_document_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-08-aceitacao-de-risco-com-ttl-e-revalidacao-obrigatoria",
+      "trigger": "Revisão de fim de iteração (Sprint Review, em Scrum) com riscos aceites ativos que tenham findings associados",
+      "user_story_id": "01-classificacao-aplicacoes-us-08",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-09"
+      ],
+      "id": "01-classificacao-aplicacoes-us-09-unassigned-1",
+      "phase": "Construção + Entrega",
+      "phase_normalized": "unassigned",
+      "practice_id": "01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens",
+      "responsible": "**DevOps/SRE (proprietário, implementa controlos) + Arquitetos (valida alinhamento) + AppSec Engineer (aprova)**",
+      "responsible_normalized": [
+        "devops-sre",
+        "arquitetos-software",
+        "appsec-engineer"
+      ],
+      "sla": "Approval antes de deploy: 2 dias úteis",
+      "source_document_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-09-classificacao-de-artefactos-tecnicos-pipeline-iac-imagens",
+      "trigger": "Criação/atualização de artefacto",
+      "user_story_id": "01-classificacao-aplicacoes-us-09",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-10"
+      ],
+      "id": "01-classificacao-aplicacoes-us-10-govern-1",
+      "phase": "Governação + Reporting",
+      "phase_normalized": "govern",
+      "practice_id": "01-classificacao-aplicacoes:kpis-metricas-e-reporting-de-classificacao-e-conformidade",
+      "responsible": "**GRC/Compliance (coleta dados, consolida, redige) + AppSec Engineer (valida métricas técnicas) + Gestão Executiva/CISO (aprova distribuição)**",
+      "responsible_normalized": [
+        "grc-compliance",
+        "appsec-engineer",
+        "gestao-executiva"
+      ],
+      "sla": "Reporte: 10 dias úteis após fim do período; Distribuição: 1 dia após aprovação",
+      "source_document_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-10-kpis-metricas-e-reporting-de-classificacao-e-conformidade",
+      "trigger": "Fim de período (mensal/trimestral)",
+      "user_story_id": "01-classificacao-aplicacoes-us-10",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-11"
+      ],
+      "id": "01-classificacao-aplicacoes-us-11-govern-1",
+      "phase": "Governação + Conformidade",
+      "phase_normalized": "govern",
+      "practice_id": "01-classificacao-aplicacoes:politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade",
+      "responsible": "**Gestão Executiva/CISO (assina, aprova) + GRC/Compliance (redige, distribui, treina) + AppSec Engineer (input técnico) + Auditores Internos (valida conformidade) + Todas as equipas (treino + attestation)**",
+      "responsible_normalized": [
+        "gestao-executiva",
+        "grc-compliance",
+        "appsec-engineer",
+        "auditores"
+      ],
+      "sla": "Redação: 30 dias; Assinatura: 5 dias; Distribuição: 1 dia; Treinamento inicial: 10 dias; Revisão anual: 15 dias",
+      "source_document_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-11-politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade",
+      "trigger": "Kick-off (criação políticas), anualmente (revisão)",
+      "user_story_id": "01-classificacao-aplicacoes-us-11",
       "warnings": []
     },
     {
@@ -249,9 +403,12 @@
       "phase": "Governação",
       "phase_normalized": "govern",
       "practice_id": "01-classificacao-aplicacoes:producao-e-manutencao-do-inventario-central-com-autoridade-de-aprovacao-proporcional",
-      "responsible": "GRC/Compliance (mantém) + autoridade de aprovação por nível",
+      "responsible": "GRC/Compliance (mantém) + Tech Lead ou AppSec Engineer (aprova em L1) + AppSec Engineer (aprova em L2 e L3) + Gestão Executiva / CISO (aprova em L3; Política 02 §6.2)",
       "responsible_normalized": [
-        "grc-compliance"
+        "grc-compliance",
+        "tech-lead",
+        "appsec-engineer",
+        "gestao-executiva"
       ],
       "sla": "Atualização ≤ 5 dias úteis após o evento",
       "source_document_id": "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
@@ -309,7 +466,7 @@
       "id": "02-requisitos-seguranca-us-03-plan-1",
       "phase": "Planeamento/Release",
       "phase_normalized": "plan",
-      "practice_id": "02-requisitos-seguranca:gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria",
+      "practice_id": "02-requisitos-seguranca:excecao-a-requisito-rastreada-na-matriz-de-requisitos",
       "responsible": "Developer + AppSec Engineer + GRC / Compliance",
       "responsible_normalized": [
         "developer",
@@ -352,10 +509,11 @@
       "phase": "Planeamento",
       "phase_normalized": "plan",
       "practice_id": "02-requisitos-seguranca:definicao-de-criterios-de-validacao",
-      "responsible": "Product Owner + QA",
+      "responsible": "Product Owner + QA + SecOps (L2/L3, requisitos LOG-*)",
       "responsible_normalized": [
         "product-owner",
-        "qa"
+        "qa",
+        "operacoes"
       ],
       "sla": "Antes da sprint",
       "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
@@ -517,7 +675,7 @@
         "sdlc integration extracted for US-13"
       ],
       "id": "02-requisitos-seguranca-us-13-govern-1",
-      "phase": "Governança",
+      "phase": "Governação",
       "phase_normalized": "govern",
       "practice_id": "02-requisitos-seguranca:politica-formacao-e-procedimentos-operacionais",
       "responsible": "CISO + GRC / Compliance",
@@ -598,9 +756,9 @@
       "evidence": [
         "sdlc integration extracted for US-15"
       ],
-      "id": "02-requisitos-seguranca-us-15-test-2",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "02-requisitos-seguranca-us-15-govern-2",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
       "practice_id": "02-requisitos-seguranca:classificacao-e-registo-do-mandate-de-agente-ai",
       "responsible": "*Owner* + AppSec Engineer",
       "responsible_normalized": [
@@ -609,7 +767,7 @@
       "sla": "Conforme cadência declarada",
       "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-15",
-      "trigger": "`review_cadence` ou alteração material",
+      "trigger": "`review_cadence` do *mandate*",
       "user_story_id": "02-requisitos-seguranca-us-15",
       "warnings": []
     },
@@ -618,7 +776,27 @@
       "evidence": [
         "sdlc integration extracted for US-15"
       ],
-      "id": "02-requisitos-seguranca-us-15-operate-3",
+      "id": "02-requisitos-seguranca-us-15-govern-3",
+      "phase": "Revisão por alteração",
+      "phase_normalized": "govern",
+      "practice_id": "02-requisitos-seguranca:classificacao-e-registo-do-mandate-de-agente-ai",
+      "responsible": "*Owner* + AppSec Engineer",
+      "responsible_normalized": [
+        "appsec-engineer"
+      ],
+      "sla": "Antes de a alteração entrar em vigor, com novo ciclo Proposta → Aprovação (Política 38 §5.5)",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-15",
+      "trigger": "Alteração material do *mandate* (*scope*, *tools_allowlist* ou *autonomy_level*)",
+      "user_story_id": "02-requisitos-seguranca-us-15",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-15"
+      ],
+      "id": "02-requisitos-seguranca-us-15-operate-4",
       "phase": "Revogação",
       "phase_normalized": "operate",
       "practice_id": "02-requisitos-seguranca:classificacao-e-registo-do-mandate-de-agente-ai",
@@ -642,10 +820,11 @@
       "phase": "Design/Grooming",
       "phase_normalized": "design",
       "practice_id": "02-requisitos-seguranca:classificacao-do-tipo-de-controlo-na-matriz-de-rastreabilidade",
-      "responsible": "Arquitetos de Software / DevOps / SRE",
+      "responsible": "Arquitetos de Software / DevOps / SRE + SecOps (L2/L3)",
       "responsible_normalized": [
         "arquitetos-software",
-        "devops-sre"
+        "devops-sre",
+        "operacoes"
       ],
       "sla": "Antes da validação do requisito",
       "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
@@ -719,6 +898,68 @@
     {
       "confidence": 0.91,
       "evidence": [
+        "sdlc integration extracted for US-20"
+      ],
+      "id": "02-requisitos-seguranca-us-20-operate-1",
+      "phase": "Incidente",
+      "phase_normalized": "operate",
+      "practice_id": "02-requisitos-seguranca:revogacao-de-artefacto-comprometido",
+      "responsible": "DevOps / SRE + AppSec Engineer",
+      "responsible_normalized": [
+        "devops-sre",
+        "appsec-engineer"
+      ],
+      "sla": "Remoção logo após a confirmação; notificação a seguir à remoção",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-20-revogacao-de-artefacto-comprometido",
+      "trigger": "Versão de artefacto publicada confirmada como comprometida",
+      "user_story_id": "02-requisitos-seguranca-us-20",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-21"
+      ],
+      "id": "02-requisitos-seguranca-us-21-plan-1",
+      "phase": "Planeamento",
+      "phase_normalized": "plan",
+      "practice_id": "02-requisitos-seguranca:ambiente-de-desenvolvimento-governado",
+      "responsible": "Tech Lead + AppSec Engineer",
+      "responsible_normalized": [
+        "tech-lead",
+        "appsec-engineer"
+      ],
+      "sla": "Antes do início do desenvolvimento",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-21-ambiente-de-desenvolvimento-governado",
+      "trigger": "Início do projeto ou entrada de um membro na equipa",
+      "user_story_id": "02-requisitos-seguranca-us-21",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-21"
+      ],
+      "id": "02-requisitos-seguranca-us-21-develop-2",
+      "phase": "Desenvolvimento",
+      "phase_normalized": "develop",
+      "practice_id": "02-requisitos-seguranca:ambiente-de-desenvolvimento-governado",
+      "responsible": "AppSec Engineer",
+      "responsible_normalized": [
+        "appsec-engineer"
+      ],
+      "sla": "Antes do primeiro uso no projeto",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-21-ambiente-de-desenvolvimento-governado",
+      "trigger": "Pedido de ferramenta, IDE ou extensão fora da lista",
+      "user_story_id": "02-requisitos-seguranca-us-21",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
         "sdlc integration extracted for US-01"
       ],
       "id": "03-threat-modeling-us-01-plan-1",
@@ -772,10 +1013,10 @@
         "arquitetos-software",
         "scrum-master"
       ],
-      "sla": "Antes da release",
+      "sla": "Antes da promoção a produção (Política 08 §7); em L2/L3, no máximo 30 dias após o trigger (THR-006)",
       "source_document_id": "010-sbd-manual-03-threat-modeling-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-03-threat-modeling-aplicacao-lifecycle--aplicacao-de-threat-modeling-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-03-atualizacao-do-modelo-apos-alteracao-tecnica",
-      "trigger": "Alteração significativa",
+      "trigger": "Alteração significativa, incidente com origem em ameaça não modelada ou nova ameaça com impacto relevante (Política 08 §4.1; THR-006)",
       "user_story_id": "03-threat-modeling-us-03",
       "warnings": []
     },
@@ -788,7 +1029,7 @@
       "phase": "Planeamento/Release",
       "phase_normalized": "plan",
       "practice_id": "03-threat-modeling:justificacao-formal-de-risco-aceite",
-      "responsible": "AppSec Engineer",
+      "responsible": "AppSec Engineer + aprovador da alçada da Política 03 §7",
       "responsible_normalized": [
         "appsec-engineer"
       ],
@@ -871,10 +1112,11 @@
       "phase": "Design / Revisão",
       "phase_normalized": "design",
       "practice_id": "03-threat-modeling:aplicacao-linddun-quando-existir-tratamento-de-dados-pessoais-novo",
-      "responsible": "Arquitetos de Software + GRC / Compliance",
+      "responsible": "Arquitetos de Software + GRC / Compliance + Jurídico (DPO) (L3)",
       "responsible_normalized": [
         "arquitetos-software",
-        "grc-compliance"
+        "grc-compliance",
+        "legal"
       ],
       "sla": "Antes da aprovação de design",
       "source_document_id": "010-sbd-manual-03-threat-modeling-aplicacao-lifecycle",
@@ -897,7 +1139,7 @@
         "scrum-master",
         "appsec-engineer"
       ],
-      "sla": "Aprovação leve por registo simples (L1); formal (L2); formal + revisão independente (L3)",
+      "sla": "Aprovação leve por registo simples (L1); formal, com revisão por AppSec Engineer antes do go-live (L2); formal + revisão independente (L3)",
       "source_document_id": "010-sbd-manual-03-threat-modeling-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-03-threat-modeling-aplicacao-lifecycle--aplicacao-de-threat-modeling-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-09-aprovacao-formal-do-threat-model-baseline-e-revisoes",
       "trigger": "Conclusão da revisão de um Threat Model atualizado",
@@ -955,7 +1197,7 @@
       "phase": "Subida de nível",
       "phase_normalized": "operate",
       "practice_id": "03-threat-modeling:threat-modeling-para-sistema-com-agente-ai-tool-use",
-      "responsible": "`appsec`",
+      "responsible": "AppSec Engineer",
       "responsible_normalized": [
         "appsec-engineer"
       ],
@@ -975,7 +1217,7 @@
       "phase": "Alteração de *tools*",
       "phase_normalized": "operate",
       "practice_id": "03-threat-modeling:threat-modeling-para-sistema-com-agente-ai-tool-use",
-      "responsible": "`appsec`",
+      "responsible": "AppSec Engineer",
       "responsible_normalized": [
         "appsec-engineer"
       ],
@@ -995,7 +1237,7 @@
       "phase": "Mudança de modelo",
       "phase_normalized": "operate",
       "practice_id": "03-threat-modeling:threat-modeling-para-sistema-com-agente-ai-tool-use",
-      "responsible": "`appsec`",
+      "responsible": "AppSec Engineer",
       "responsible_normalized": [
         "appsec-engineer"
       ],
@@ -1036,7 +1278,7 @@
       "phase": "Alteração",
       "phase_normalized": "unassigned",
       "practice_id": "03-threat-modeling:threat-modeling-estendido-para-componentes-ai-ml-nao-agentic",
-      "responsible": "`appsec`",
+      "responsible": "AppSec Engineer",
       "responsible_normalized": [
         "appsec-engineer"
       ],
@@ -1056,10 +1298,11 @@
       "phase": "Requisitos / Threat Modeling",
       "phase_normalized": "design",
       "practice_id": "03-threat-modeling:derivacao-de-abuse-misuse-cases-para-o-backlog",
-      "responsible": "AppSec Engineer + Product Owner",
+      "responsible": "AppSec Engineer + Product Owner + SecOps",
       "responsible_normalized": [
         "appsec-engineer",
-        "product-owner"
+        "product-owner",
+        "operacoes"
       ],
       "sla": "Antes da derivação de requisitos",
       "source_document_id": "010-sbd-manual-03-threat-modeling-aplicacao-lifecycle",
@@ -1077,7 +1320,7 @@
       "phase": "Pré go-live",
       "phase_normalized": "deploy",
       "practice_id": "03-threat-modeling:revisao-independente-em-l2-e-pasta-em-alto-risco",
-      "responsible": "`appsec` (independente)",
+      "responsible": "AppSec Engineer (independente)",
       "responsible_normalized": [
         "appsec-engineer"
       ],
@@ -1235,6 +1478,27 @@
     {
       "confidence": 0.91,
       "evidence": [
+        "sdlc integration extracted for US-05"
+      ],
+      "id": "04-arquitetura-segura-us-05-operate-2",
+      "phase": "Contínuo",
+      "phase_normalized": "operate",
+      "practice_id": "04-arquitetura-segura:revisao-de-fronteiras-de-confianca-e-integracoes",
+      "responsible": "DevOps/SRE + Arquitetos de Software",
+      "responsible_normalized": [
+        "devops-sre",
+        "arquitetos-software"
+      ],
+      "sla": "Anual (L1, L2); semestral (L3) (ARC-006)",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-05-revisao-de-fronteiras-de-confianca-e-integracoes",
+      "trigger": "Revisão periódica das regras de filtragem de rede",
+      "user_story_id": "04-arquitetura-segura-us-05",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
         "sdlc integration extracted for US-06"
       ],
       "id": "04-arquitetura-segura-us-06-develop-1",
@@ -1324,7 +1588,7 @@
       "phase": "Design / Release",
       "phase_normalized": "design",
       "practice_id": "04-arquitetura-segura:gestao-de-excecoes-arquiteturais-com-controlos-compensatorios",
-      "responsible": "Product Owner + AppSec Engineer",
+      "responsible": "Product Owner + AppSec Engineer (pedido e avaliação); aprovação pela alçada da Política 05 §6",
       "responsible_normalized": [
         "product-owner",
         "appsec-engineer"
@@ -1471,7 +1735,7 @@
       "phase": "Subida de nível",
       "phase_normalized": "operate",
       "practice_id": "04-arquitetura-segura:revisao-de-arquitectura-para-agente-ai-em-a2",
-      "responsible": "`appsec` (+ `grc` em A3; + `CISO` em A4)",
+      "responsible": "AppSec Engineer (+ GRC / Compliance em A3; + CISO em A4)",
       "responsible_normalized": [
         "appsec-engineer",
         "grc-compliance",
@@ -1493,7 +1757,7 @@
       "phase": "Revisão periódica",
       "phase_normalized": "govern",
       "practice_id": "04-arquitetura-segura:revisao-de-arquitectura-para-agente-ai-em-a2",
-      "responsible": "`appsec`",
+      "responsible": "AppSec Engineer",
       "responsible_normalized": [
         "appsec-engineer"
       ],
@@ -1635,14 +1899,12 @@
         "sdlc integration extracted for US-05"
       ],
       "id": "05-dependencias-sbom-sca-us-05-test-1",
-      "phase": "Pré‑release",
+      "phase": "Pré-release",
       "phase_normalized": "test",
       "practice_id": "05-dependencias-sbom-sca:validacao-de-release-go-no-go",
-      "responsible": "Product Owner + QA + AppSec",
+      "responsible": "Tech Lead + aprovadores do nível (Política 26 §4.1)",
       "responsible_normalized": [
-        "product-owner",
-        "qa",
-        "appsec-engineer"
+        "tech-lead"
       ],
       "sla": "Antes do deploy a produção",
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
@@ -1677,7 +1939,7 @@
         "sdlc integration extracted for US-07"
       ],
       "id": "05-dependencias-sbom-sca-us-07-develop-1",
-      "phase": "Dev",
+      "phase": "Desenvolvimento",
       "phase_normalized": "develop",
       "practice_id": "05-dependencias-sbom-sca:proibir-bibliotecas-copiadas-manualmente",
       "responsible": "Developer + AppSec",
@@ -1843,12 +2105,13 @@
       "phase": "Triagem",
       "phase_normalized": "operate",
       "practice_id": "05-dependencias-sbom-sca:alertas-sobre-vulnerabilidades-em-componentes-usados",
-      "responsible": "AppSec + DevOps",
+      "responsible": "AppSec + SecOps (acionamento do patch) + DevOps",
       "responsible_normalized": [
         "appsec-engineer",
+        "operacoes",
         "devops-sre"
       ],
-      "sla": "L1: 5d, L2: 2d, L3: 1d",
+      "sla": "Por severidade, igual em L1–L3: Crítico ≤ 24 h, Alto ≤ 48 h, Médio 5 dias úteis, Baixo 10 dias úteis (Política 19 §4.3)",
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-11-alertas-sobre-vulnerabilidades-em-componentes-usados",
       "trigger": "CVE correlacionada com versão implantada",
@@ -1864,12 +2127,12 @@
       "phase": "Mitigação",
       "phase_normalized": "operate",
       "practice_id": "05-dependencias-sbom-sca:alertas-sobre-vulnerabilidades-em-componentes-usados",
-      "responsible": "DevOps + AppSec",
+      "responsible": "DevOps (execução do patch) + AppSec",
       "responsible_normalized": [
         "devops-sre",
         "appsec-engineer"
       ],
-      "sla": "Crítico: L1 30d, L2 7d, L3 3d (Política 19 §4.3)",
+      "sla": "Crítico: L1 30d, L2 7d, L3 3d; Alto: L1 90d, L2 30d, L3 15d (Política 19 §4.3)",
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-11-alertas-sobre-vulnerabilidades-em-componentes-usados",
       "trigger": "Plano de correção ou exceção",
@@ -1885,14 +2148,16 @@
       "phase": "Design/Dev",
       "phase_normalized": "design",
       "practice_id": "05-dependencias-sbom-sca:validacao-automatica-de-compatibilidade-de-licencas",
-      "responsible": "Developer",
+      "responsible": "Developer + AppSec Engineer + Jurídico (se necessário)",
       "responsible_normalized": [
-        "developer"
+        "developer",
+        "appsec-engineer",
+        "legal"
       ],
       "sla": "Na aprovação da dependência",
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-12-validacao-automatica-de-compatibilidade-de-licencas",
-      "trigger": "Inclusão de dependência",
+      "trigger": "Inclusão de dependência ou de componente do AI BOM (modelo, dataset)",
       "user_story_id": "05-dependencias-sbom-sca-us-12",
       "warnings": []
     },
@@ -1923,7 +2188,7 @@
       "phase": "Exceção",
       "phase_normalized": "govern",
       "practice_id": "05-dependencias-sbom-sca:validacao-automatica-de-compatibilidade-de-licencas",
-      "responsible": "AppSec + Legal (se necessário)",
+      "responsible": "AppSec Engineer + Jurídico (se necessário)",
       "responsible_normalized": [
         "appsec-engineer",
         "legal"
@@ -2025,7 +2290,7 @@
         "sdlc integration extracted for US-15"
       ],
       "id": "05-dependencias-sbom-sca-us-15-develop-1",
-      "phase": "Dev",
+      "phase": "Desenvolvimento",
       "phase_normalized": "develop",
       "practice_id": "05-dependencias-sbom-sca:pinning-de-versoes-e-integridade-por-hash",
       "responsible": "Developer/Lead",
@@ -2066,7 +2331,7 @@
         "sdlc integration extracted for US-16"
       ],
       "id": "05-dependencias-sbom-sca-us-16-plan-1",
-      "phase": "Início de projeto",
+      "phase": "Início",
       "phase_normalized": "plan",
       "practice_id": "05-dependencias-sbom-sca:governacao-documentada-de-politica-de-severidade-registries-e-registo-de-aprovacao",
       "responsible": "AppSec + GRC",
@@ -2108,7 +2373,7 @@
         "sdlc integration extracted for US-16"
       ],
       "id": "05-dependencias-sbom-sca-us-16-develop-3",
-      "phase": "Dev",
+      "phase": "Desenvolvimento",
       "phase_normalized": "develop",
       "practice_id": "05-dependencias-sbom-sca:governacao-documentada-de-politica-de-severidade-registries-e-registo-de-aprovacao",
       "responsible": "AppSec + Developer",
@@ -2150,7 +2415,7 @@
         "sdlc integration extracted for US-02"
       ],
       "id": "06-desenvolvimento-seguro-us-02-develop-1",
-      "phase": "Revisão de Código",
+      "phase": "Revisão de código",
       "phase_normalized": "develop",
       "practice_id": "06-desenvolvimento-seguro:revisao-de-codigo-segura",
       "responsible": "**Developer** / **Quality Assurance (QA)** + **Scrum Master / Team Lead**",
@@ -2175,9 +2440,10 @@
       "phase": "Desenvolvimento",
       "phase_normalized": "develop",
       "practice_id": "06-desenvolvimento-seguro:gestao-de-dependencias-no-codigo",
-      "responsible": "**Developer** + **AppSec Engineer**",
+      "responsible": "**Developer** + **Tech Lead** / **AppSec Engineer** (L3)",
       "responsible_normalized": [
         "developer",
+        "tech-lead",
         "appsec-engineer"
       ],
       "sla": "Antes do merge",
@@ -2237,10 +2503,10 @@
       "phase": "Desenvolvimento",
       "phase_normalized": "develop",
       "practice_id": "06-desenvolvimento-seguro:uso-validado-de-genia",
-      "responsible": "**Developer** + **Quality Assurance (QA)**",
+      "responsible": "**Developer** + **Tech Lead**",
       "responsible_normalized": [
         "developer",
-        "qa"
+        "tech-lead"
       ],
       "sla": "Antes do merge",
       "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
@@ -2346,7 +2612,7 @@
         "qa",
         "devops-sre"
       ],
-      "sla": "Export por *build*/*release*; retenção de 1 ano (L1), 2 anos (L2), 3 anos (L3); ≥ 10 anos em produtos no âmbito do CRA",
+      "sla": "Export por *build*/*release*; pacote de evidências por *release* retido 1 ano (L1), 2 anos (L2), 3 anos (L3), ≥ 10 anos (ou o período de apoio, se mais longo) em produtos no âmbito do CRA (Política 06 §10)",
       "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-11-arquivo-central-de-evidencias-de-validacao",
       "trigger": "Conclusão da execução de validações no pipeline",
@@ -2422,7 +2688,7 @@
         "sdlc integration extracted for US-15"
       ],
       "id": "06-desenvolvimento-seguro-us-15-develop-1",
-      "phase": "Revisão de Código",
+      "phase": "Revisão de código",
       "phase_normalized": "develop",
       "practice_id": "06-desenvolvimento-seguro:prompts-e-outputs-de-genai-sob-disciplina-de-codigo",
       "responsible": "**AppSec Engineer** + **Developer**",
@@ -2461,6 +2727,48 @@
     {
       "confidence": 0.91,
       "evidence": [
+        "sdlc integration extracted for US-17"
+      ],
+      "id": "06-desenvolvimento-seguro-us-17-plan-1",
+      "phase": "Planeamento",
+      "phase_normalized": "plan",
+      "practice_id": "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
+      "responsible": "**Scrum Master / Team Lead** + **AppSec Engineer**",
+      "responsible_normalized": [
+        "scrum-master",
+        "appsec-engineer"
+      ],
+      "sla": "Antes da primeira iteração",
+      "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-17-criterios-de-seguranca-na-definition-of-done-da-equipa",
+      "trigger": "Início do projeto ou alteração do nível de risco",
+      "user_story_id": "06-desenvolvimento-seguro-us-17",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-17"
+      ],
+      "id": "06-desenvolvimento-seguro-us-17-plan-2",
+      "phase": "Planeamento",
+      "phase_normalized": "plan",
+      "practice_id": "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
+      "responsible": "**Scrum Master / Team Lead** + **Developer**",
+      "responsible_normalized": [
+        "scrum-master",
+        "developer"
+      ],
+      "sla": "Critérios de segurança aplicados aos itens escolhidos",
+      "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-17-criterios-de-seguranca-na-definition-of-done-da-equipa",
+      "trigger": "Planeamento de cada iteração",
+      "user_story_id": "06-desenvolvimento-seguro-us-17",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
         "sdlc integration extracted for US-01"
       ],
       "id": "07-cicd-seguro-us-01-build-1",
@@ -2483,9 +2791,9 @@
       "evidence": [
         "sdlc integration extracted for US-01"
       ],
-      "id": "07-cicd-seguro-us-01-test-2",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "07-cicd-seguro-us-01-govern-2",
+      "phase": "Revisão por alteração",
+      "phase_normalized": "govern",
       "practice_id": "07-cicd-seguro:gestao-segura-de-codigo-fonte",
       "responsible": "Developers",
       "responsible_normalized": [
@@ -2523,9 +2831,9 @@
       "evidence": [
         "sdlc integration extracted for US-02"
       ],
-      "id": "07-cicd-seguro-us-02-unassigned-2",
-      "phase": "Execução",
-      "phase_normalized": "unassigned",
+      "id": "07-cicd-seguro-us-02-build-2",
+      "phase": "CI/CD",
+      "phase_normalized": "build",
       "practice_id": "07-cicd-seguro:design-seguro-dos-pipelines-versionamento-determinismo-e-revisao",
       "responsible": "DevOps / SRE",
       "responsible_normalized": [
@@ -2543,9 +2851,9 @@
       "evidence": [
         "sdlc integration extracted for US-02"
       ],
-      "id": "07-cicd-seguro-us-02-test-3",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "07-cicd-seguro-us-02-govern-3",
+      "phase": "Revisão por alteração",
+      "phase_normalized": "govern",
       "practice_id": "07-cicd-seguro:design-seguro-dos-pipelines-versionamento-determinismo-e-revisao",
       "responsible": "DevOps / SRE",
       "responsible_normalized": [
@@ -2603,9 +2911,9 @@
       "evidence": [
         "sdlc integration extracted for US-03"
       ],
-      "id": "07-cicd-seguro-us-03-test-3",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "07-cicd-seguro-us-03-govern-3",
+      "phase": "Revisão por alteração",
+      "phase_normalized": "govern",
       "practice_id": "07-cicd-seguro:scanners-integrados-validacao-empirica-obrigatoria",
       "responsible": "AppSec",
       "responsible_normalized": [
@@ -2827,9 +3135,11 @@
       "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "07-cicd-seguro:cobertura-ampliada-containers-e-sbom",
-      "responsible": "AppSec Engineers",
+      "responsible": "AppSec Engineers + SecOps (acionamento do patch) + DevOps / SRE (execução)",
       "responsible_normalized": [
-        "appsec-engineer"
+        "appsec-engineer",
+        "operacoes",
+        "devops-sre"
       ],
       "sla": "Na deteção, com rastreio ao *release* afetado",
       "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
@@ -2891,7 +3201,7 @@
       "responsible_normalized": [
         "grc-compliance"
       ],
-      "sla": "Aprovação só com prazo, *owner* e compensações; prazo máximo definido em L2 (ex.: 60 dias)",
+      "sla": "Aprovação só com prazo, *owner* e compensações, pela alçada e no TTL da Política 05",
       "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-normalizadas--us-10-gestao-de-excecoes-bypass-controlado",
       "trigger": "Pedido de exceção submetido a análise",
@@ -2954,7 +3264,7 @@
       "sla": "Bloqueio da promoção a produção até correção validada",
       "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-normalizadas--us-11-testes-de-seguranca-dinamicos-dast",
-      "trigger": "Falha High reportada pelo DAST",
+      "trigger": "Falha High/Critical reportada pelo DAST (L2/L3)",
       "user_story_id": "07-cicd-seguro-us-11",
       "warnings": []
     },
@@ -3027,8 +3337,10 @@
       "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "07-cicd-seguro:validacao-de-integridade-de-imagens-base",
-      "responsible": "DevOps / SRE",
+      "responsible": "AppSec Engineer (triagem) + SecOps (acionamento do patch) + DevOps / SRE (execução)",
       "responsible_normalized": [
+        "appsec-engineer",
+        "operacoes",
         "devops-sre"
       ],
       "sla": "Alerta e ação de mitigação na deteção",
@@ -3043,9 +3355,9 @@
       "evidence": [
         "sdlc integration extracted for US-14"
       ],
-      "id": "07-cicd-seguro-us-14-unassigned-1",
-      "phase": "Execução",
-      "phase_normalized": "unassigned",
+      "id": "07-cicd-seguro-us-14-build-1",
+      "phase": "CI/CD",
+      "phase_normalized": "build",
       "practice_id": "07-cicd-seguro:reprodutibilidade-e-determinismo-do-pipeline",
       "responsible": "DevOps / SRE",
       "responsible_normalized": [
@@ -3063,9 +3375,9 @@
       "evidence": [
         "sdlc integration extracted for US-14"
       ],
-      "id": "07-cicd-seguro-us-14-unassigned-2",
-      "phase": "Execução",
-      "phase_normalized": "unassigned",
+      "id": "07-cicd-seguro-us-14-build-2",
+      "phase": "CI/CD",
+      "phase_normalized": "build",
       "practice_id": "07-cicd-seguro:reprodutibilidade-e-determinismo-do-pipeline",
       "responsible": "DevOps / SRE",
       "responsible_normalized": [
@@ -3247,7 +3559,7 @@
       "phase": "Onboarding do agente",
       "phase_normalized": "govern",
       "practice_id": "07-cicd-seguro:agentes-ai-como-principals-na-pipeline",
-      "responsible": "`devops` + `appsec`",
+      "responsible": "DevOps / SRE + AppSec Engineer",
       "responsible_normalized": [
         "devops-sre",
         "appsec-engineer"
@@ -3282,11 +3594,11 @@
       "evidence": [
         "sdlc integration extracted for US-19"
       ],
-      "id": "07-cicd-seguro-us-19-test-3",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "07-cicd-seguro-us-19-govern-3",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
       "practice_id": "07-cicd-seguro:agentes-ai-como-principals-na-pipeline",
-      "responsible": "`appsec`",
+      "responsible": "AppSec Engineer",
       "responsible_normalized": [
         "appsec-engineer"
       ],
@@ -3306,7 +3618,7 @@
       "phase": "Onboarding/offboarding",
       "phase_normalized": "govern",
       "practice_id": "07-cicd-seguro:identidade-empresarial-no-scm-e-assinatura-de-commits-tags",
-      "responsible": "`devops` + `appsec`",
+      "responsible": "DevOps / SRE + AppSec Engineer",
       "responsible_normalized": [
         "devops-sre",
         "appsec-engineer"
@@ -3341,11 +3653,11 @@
       "evidence": [
         "sdlc integration extracted for US-20"
       ],
-      "id": "07-cicd-seguro-us-20-test-3",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "07-cicd-seguro-us-20-govern-3",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
       "practice_id": "07-cicd-seguro:identidade-empresarial-no-scm-e-assinatura-de-commits-tags",
-      "responsible": "`grc`",
+      "responsible": "GRC / Compliance",
       "responsible_normalized": [
         "grc-compliance"
       ],
@@ -3365,7 +3677,7 @@
       "phase": "Criação/refactor",
       "phase_normalized": "develop",
       "practice_id": "07-cicd-seguro:separacao-ci-cd-build-test-deploy-e-templates-versionados",
-      "responsible": "`devops`",
+      "responsible": "DevOps / SRE",
       "responsible_normalized": [
         "devops-sre"
       ],
@@ -3381,11 +3693,11 @@
       "evidence": [
         "sdlc integration extracted for US-21"
       ],
-      "id": "07-cicd-seguro-us-21-test-2",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "07-cicd-seguro-us-21-govern-2",
+      "phase": "Revisão por alteração",
+      "phase_normalized": "govern",
       "practice_id": "07-cicd-seguro:separacao-ci-cd-build-test-deploy-e-templates-versionados",
-      "responsible": "`appsec` + `devops`",
+      "responsible": "AppSec Engineer + DevOps / SRE",
       "responsible_normalized": [
         "appsec-engineer",
         "devops-sre"
@@ -3406,7 +3718,7 @@
       "phase": "Auditoria",
       "phase_normalized": "govern",
       "practice_id": "07-cicd-seguro:separacao-ci-cd-build-test-deploy-e-templates-versionados",
-      "responsible": "`grc`",
+      "responsible": "GRC / Compliance",
       "responsible_normalized": [
         "grc-compliance"
       ],
@@ -3426,7 +3738,7 @@
       "phase": "Provisionamento",
       "phase_normalized": "deploy",
       "practice_id": "07-cicd-seguro:protecao-contra-escalonamento-de-privilegios-em-runners",
-      "responsible": "`devops`",
+      "responsible": "DevOps / SRE",
       "responsible_normalized": [
         "devops-sre"
       ],
@@ -3460,11 +3772,11 @@
       "evidence": [
         "sdlc integration extracted for US-22"
       ],
-      "id": "07-cicd-seguro-us-22-test-3",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "07-cicd-seguro-us-22-govern-3",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
       "practice_id": "07-cicd-seguro:protecao-contra-escalonamento-de-privilegios-em-runners",
-      "responsible": "`appsec`",
+      "responsible": "AppSec Engineer",
       "responsible_normalized": [
         "appsec-engineer"
       ],
@@ -3484,7 +3796,7 @@
       "phase": "Build/Promoção",
       "phase_normalized": "unassigned",
       "practice_id": "07-cicd-seguro:custodia-de-artefactos-visibilidade-de-excecao-e-integracoes-externas",
-      "responsible": "`devops`",
+      "responsible": "DevOps / SRE",
       "responsible_normalized": [
         "devops-sre"
       ],
@@ -3504,7 +3816,7 @@
       "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "07-cicd-seguro:custodia-de-artefactos-visibilidade-de-excecao-e-integracoes-externas",
-      "responsible": "`appsec` + `grc`",
+      "responsible": "AppSec Engineer + GRC / Compliance",
       "responsible_normalized": [
         "appsec-engineer",
         "grc-compliance"
@@ -3525,7 +3837,7 @@
       "phase": "Integração",
       "phase_normalized": "unassigned",
       "practice_id": "07-cicd-seguro:custodia-de-artefactos-visibilidade-de-excecao-e-integracoes-externas",
-      "responsible": "`devops` + `appsec`",
+      "responsible": "DevOps / SRE + AppSec Engineer",
       "responsible_normalized": [
         "devops-sre",
         "appsec-engineer"
@@ -3543,14 +3855,14 @@
         "sdlc integration extracted for US-01"
       ],
       "id": "08-iac-infraestrutura-us-01-plan-1",
-      "phase": "Início de projeto",
+      "phase": "Início",
       "phase_normalized": "plan",
       "practice_id": "08-iac-infraestrutura:backend-remoto-locking-e-rastreabilidade",
       "responsible": "DevOps / SRE",
       "responsible_normalized": [
         "devops-sre"
       ],
-      "sla": "Backend remoto, locking e encriptação KMS na inicialização",
+      "sla": "Backend remoto, locking e encriptação KMS na inicialização; obrigatórios a partir de L2, recomendados em L1",
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-01-backend-remoto-locking-e-rastreabilidade",
       "trigger": "Inicialização de um projeto IaC novo",
@@ -3603,7 +3915,7 @@
         "sdlc integration extracted for US-02"
       ],
       "id": "08-iac-infraestrutura-us-02-plan-1",
-      "phase": "Início de projeto",
+      "phase": "Início",
       "phase_normalized": "plan",
       "practice_id": "08-iac-infraestrutura:segregacao-de-ambientes-tagging-e-permissoes-minimas",
       "responsible": "DevOps / SRE + Arquitetos de Software",
@@ -3738,7 +4050,7 @@
         "arquitetos-software",
         "devops-sre"
       ],
-      "sla": "Em allowlist e pinned a versão exata, sem `main` nem `latest`",
+      "sla": "Pinned a versão exata, sem `main` nem `latest`; em L2/L3, também em allowlist",
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-04-governanca-e-origem-confiavel-de-modulos",
       "trigger": "Referência a módulo externo novo",
@@ -3760,7 +4072,7 @@
         "arquitetos-software",
         "devops-sre"
       ],
-      "sla": "Testes automatizados, linting e revisão explícita antes da publicação",
+      "sla": "Testes automatizados e linting antes da publicação; em L2/L3, também revisão explícita",
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-04-governanca-e-origem-confiavel-de-modulos",
       "trigger": "Publicação de módulo interno",
@@ -3804,7 +4116,7 @@
         "arquitetos-software",
         "devops-sre"
       ],
-      "sla": "Em allowlist, versionado sem ranges e com digest verificado",
+      "sla": "Em L2/L3: em allowlist, versionado sem ranges e com digest verificado",
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-04-governanca-e-origem-confiavel-de-modulos",
       "trigger": "Referência a módulo novo no repositório",
@@ -3826,7 +4138,7 @@
         "arquitetos-software",
         "devops-sre"
       ],
-      "sla": "Validação de attestation; recusa se a origem não cumprir a política",
+      "sla": "Em L3: validação de attestation; recusa se a origem não cumprir a política",
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-04-governanca-e-origem-confiavel-de-modulos",
       "trigger": "Execução do pipeline sobre atualização de módulo",
@@ -3848,7 +4160,7 @@
         "arquitetos-software",
         "devops-sre"
       ],
-      "sla": "Assinatura do produtor interno e revisão por AppSec",
+      "sla": "Em L3: assinatura do produtor interno e revisão por AppSec",
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-04-governanca-e-origem-confiavel-de-modulos",
       "trigger": "Consumo de módulo private",
@@ -3953,7 +4265,7 @@
         "devops-sre",
         "appsec-engineer"
       ],
-      "sla": "Aprovação explícita com co-sign de pelo menos dois papéis",
+      "sla": "Aprovação explícita pelos reviewers da Política 22 §4.2 para o ambiente e o nível",
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-06-revisao-formal-de-plan-antes-de-apply",
       "trigger": "`plan` revisto sem alterações inesperadas",
@@ -3974,7 +4286,7 @@
         "devops-sre",
         "appsec-engineer"
       ],
-      "sla": "Dupla aprovação e janela de mudança antes do `apply`",
+      "sla": "Em L3: dupla aprovação e, em produção, janela de mudança antes do `apply`",
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-06-revisao-formal-de-plan-antes-de-apply",
       "trigger": "`apply` agendado para ambiente crítico (staging/prod)",
@@ -4152,6 +4464,27 @@
     {
       "confidence": 0.91,
       "evidence": [
+        "sdlc integration extracted for US-09"
+      ],
+      "id": "08-iac-infraestrutura-us-09-deploy-3",
+      "phase": "Deploy / Operação",
+      "phase_normalized": "deploy",
+      "practice_id": "08-iac-infraestrutura:assinatura-e-proveniencia-de-artefactos-iac",
+      "responsible": "DevOps / SRE + AppSec Engineers",
+      "responsible_normalized": [
+        "devops-sre",
+        "appsec-engineer"
+      ],
+      "sla": "Em L2/L3: rejeição pelo gate antes do `apply`",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-09-assinatura-e-proveniencia-de-artefactos-iac",
+      "trigger": "`apply` de um `plan` gerado para outro ambiente, ou sem integridade confirmada",
+      "user_story_id": "08-iac-infraestrutura-us-09",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
         "sdlc integration extracted for US-10"
       ],
       "id": "08-iac-infraestrutura-us-10-build-1",
@@ -4163,7 +4496,28 @@
         "devops-sre",
         "appsec-engineer"
       ],
-      "sla": "Token efémero via OIDC com scope mínimo e TTL ≤ 1h",
+      "sla": "Scan de segredos a cada execução; um finding bloqueia o merge",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-10-gestao-de-segredos-e-identidades-para-iac",
+      "trigger": "Commit ou execução de pipeline de IaC",
+      "user_story_id": "08-iac-infraestrutura-us-10",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-10"
+      ],
+      "id": "08-iac-infraestrutura-us-10-build-2",
+      "phase": "CI/CD",
+      "phase_normalized": "build",
+      "practice_id": "08-iac-infraestrutura:gestao-de-segredos-e-identidades-para-iac",
+      "responsible": "DevOps / SRE + AppSec Engineers",
+      "responsible_normalized": [
+        "devops-sre",
+        "appsec-engineer"
+      ],
+      "sla": "Em L2/L3: token efémero via OIDC com scope mínimo e TTL ≤ 1h (em L2, onde a plataforma não suporta OIDC/workload identity, segredo de vida curta com rotação)",
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-10-gestao-de-segredos-e-identidades-para-iac",
       "trigger": "Pipeline de IaC que necessita aceder ao provider",
@@ -4175,7 +4529,7 @@
       "evidence": [
         "sdlc integration extracted for US-10"
       ],
-      "id": "08-iac-infraestrutura-us-10-operate-2",
+      "id": "08-iac-infraestrutura-us-10-operate-3",
       "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "08-iac-infraestrutura:gestao-de-segredos-e-identidades-para-iac",
@@ -4184,7 +4538,7 @@
         "devops-sre",
         "appsec-engineer"
       ],
-      "sla": "Sem reutilização nem escalada após a expiração",
+      "sla": "Em L2/L3: sem reutilização nem escalada após a expiração",
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-10-gestao-de-segredos-e-identidades-para-iac",
       "trigger": "Expiração do token",
@@ -4205,7 +4559,7 @@
         "appsec-engineer",
         "devops-sre"
       ],
-      "sla": "Mensal (L1), quinzenal (L2), semanal (L3)",
+      "sla": "Mensal (L1, recomendado), quinzenal (L2), semanal (L3)",
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-11-detecao-e-correcao-de-drift",
       "trigger": "Ciclo agendado de `terraform plan -refresh-only`",
@@ -4282,13 +4636,13 @@
       "phase": "Deploy / Operação",
       "phase_normalized": "deploy",
       "practice_id": "08-iac-infraestrutura:janela-de-mudanca-e-aprovacoes-por-papel",
-      "responsible": "GRC / Compliance + AppSec Engineers + Auditores Internos",
+      "responsible": "Tech Lead ou DevOps / SRE (L1); DevOps / SRE + AppSec Engineer (L2/L3), conforme a Política 22 §4.2",
       "responsible_normalized": [
-        "grc-compliance",
-        "appsec-engineer",
-        "auditores"
+        "tech-lead",
+        "devops-sre",
+        "appsec-engineer"
       ],
-      "sla": "`apply` só na janela autorizada, com aprovações PO/AppSec/GRC",
+      "sla": "`apply` só com as aprovações da Política 22 §4.2; em L3, só na janela autorizada",
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-13-janela-de-mudanca-e-aprovacoes-por-papel",
       "trigger": "`plan` aprovado para uma alteração em `prod`",
@@ -4629,6 +4983,26 @@
     {
       "confidence": 0.91,
       "evidence": [
+        "sdlc integration extracted for US-19"
+      ],
+      "id": "08-iac-infraestrutura-us-19-govern-4",
+      "phase": "Governação",
+      "phase_normalized": "govern",
+      "practice_id": "08-iac-infraestrutura:reabertura-da-revisao-de-hardening-por-integridade-do-baseline",
+      "responsible": "AppSec Engineers",
+      "responsible_normalized": [
+        "appsec-engineer"
+      ],
+      "sla": "Em L3: retirada de serviço, com registo",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-19-reabertura-da-revisao-de-hardening-por-integridade-do-baseline",
+      "trigger": "Módulo obsoleto ou com vulnerabilidade conhecida identificado na revisão",
+      "user_story_id": "08-iac-infraestrutura-us-19",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
         "sdlc integration extracted for US-01"
       ],
       "id": "09-containers-imagens-us-01-develop-1",
@@ -4716,15 +5090,55 @@
       "phase": "Produção",
       "phase_normalized": "operate",
       "practice_id": "09-containers-imagens:monitorizacao-e-resposta-a-incidentes-em-runtime",
-      "responsible": "AppSec Engineer + GRC / Compliance",
+      "responsible": "SecOps + AppSec Engineer",
       "responsible_normalized": [
-        "appsec-engineer",
-        "grc-compliance"
+        "operacoes",
+        "appsec-engineer"
       ],
       "sla": "Contínuo, resposta em minutos",
       "source_document_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle--aplicacao-ao-ciclo-de-vida-containers-e-execucao-isolada--user-stories-reutilizaveis--us-05-monitorizacao-e-resposta-a-incidentes-em-runtime",
       "trigger": "Execução de containers",
+      "user_story_id": "09-containers-imagens-us-05",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-05"
+      ],
+      "id": "09-containers-imagens-us-05-operate-2",
+      "phase": "Operação",
+      "phase_normalized": "operate",
+      "practice_id": "09-containers-imagens:monitorizacao-e-resposta-a-incidentes-em-runtime",
+      "responsible": "GRC / Compliance",
+      "responsible_normalized": [
+        "grc-compliance"
+      ],
+      "sla": "Conforme as Políticas 29 e 23 §11",
+      "source_document_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle--aplicacao-ao-ciclo-de-vida-containers-e-execucao-isolada--user-stories-reutilizaveis--us-05-monitorizacao-e-resposta-a-incidentes-em-runtime",
+      "trigger": "Retenção de logs e conformidade das runtime policies",
+      "user_story_id": "09-containers-imagens-us-05",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-05"
+      ],
+      "id": "09-containers-imagens-us-05-operate-3",
+      "phase": "Incidente",
+      "phase_normalized": "operate",
+      "practice_id": "09-containers-imagens:monitorizacao-e-resposta-a-incidentes-em-runtime",
+      "responsible": "GRC / Compliance",
+      "responsible_normalized": [
+        "grc-compliance"
+      ],
+      "sla": "Escalonamento ≤ 1 h (Política 31 §5); notificação conforme a Política 32 §9",
+      "source_document_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle--aplicacao-ao-ciclo-de-vida-containers-e-execucao-isolada--user-stories-reutilizaveis--us-05-monitorizacao-e-resposta-a-incidentes-em-runtime",
+      "trigger": "Indício de trilho regulatório",
       "user_story_id": "09-containers-imagens-us-05",
       "warnings": []
     },
@@ -4798,7 +5212,7 @@
       "phase": "Deploy",
       "phase_normalized": "deploy",
       "practice_id": "09-containers-imagens:rbac-minimo-e-serviceaccounts-dedicadas",
-      "responsible": "Arquitetos de Software aprovam; DevOps / SRE executa",
+      "responsible": "Arquitetos de Software (aprovação) + DevOps / SRE (execução)",
       "responsible_normalized": [
         "arquitetos-software",
         "devops-sre"
@@ -4856,7 +5270,7 @@
         "sdlc integration extracted for US-10"
       ],
       "id": "09-containers-imagens-us-10-operate-3",
-      "phase": "Ops",
+      "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "09-containers-imagens:segmentacao-de-rede-e-networkpolicy",
       "responsible": "DevOps / SRE + AppSec Engineer",
@@ -5015,9 +5429,9 @@
       "evidence": [
         "sdlc integration extracted for US-12"
       ],
-      "id": "09-containers-imagens-us-12-unassigned-3",
-      "phase": "Execução",
-      "phase_normalized": "unassigned",
+      "id": "09-containers-imagens-us-12-build-3",
+      "phase": "CI/CD",
+      "phase_normalized": "build",
       "practice_id": "09-containers-imagens:builders-e-runners-ephemerais-assinados-e-com-auditoria",
       "responsible": "Runner (automático)",
       "responsible_normalized": [],
@@ -5101,11 +5515,10 @@
       "phase": "Design/Plataforma",
       "phase_normalized": "design",
       "practice_id": "09-containers-imagens:aprovacao-depreciacao-e-revogacao-de-golden-base-images-catalogo-organizacional",
-      "responsible": "Arquitetos de Software aprovam; DevOps / SRE + AppSec Engineer executam",
+      "responsible": "AppSec Engineer + DevOps / SRE (aprovação, Política 24 §4) + DevOps / SRE (execução)",
       "responsible_normalized": [
-        "arquitetos-software",
-        "devops-sre",
-        "appsec-engineer"
+        "appsec-engineer",
+        "devops-sre"
       ],
       "sla": "5 dias úteis",
       "source_document_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle",
@@ -5211,7 +5624,7 @@
       "practice_id": "09-containers-imagens:pesos-de-modelo-ai-self-hosted-tratados-como-ativo-critico",
       "responsible": "Runtime (automático)",
       "responsible_normalized": [],
-      "sla": "Bloqueante se hash divergir",
+      "sla": "Em L2/L3: bloqueante se o hash divergir; em L3, verificação de assinatura ou proveniência recomendada (não bloqueante)",
       "source_document_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle--aplicacao-ao-ciclo-de-vida-containers-e-execucao-isolada--user-stories-reutilizaveis--us-18-pesos-de-modelo-ai-self-hosted-tratados-como-ativo-critico",
       "trigger": "*Startup* do runtime",
@@ -5227,7 +5640,7 @@
       "phase": "Design/Plataforma",
       "phase_normalized": "design",
       "practice_id": "09-containers-imagens:isolamento-de-gpu-e-separacao-de-workloads-de-inferencia-sensiveis",
-      "responsible": "Arquitetos de Software aprovam; DevOps / SRE + AppSec Engineer executam",
+      "responsible": "Arquitetos de Software (aprovação) + DevOps / SRE + AppSec Engineer (execução)",
       "responsible_normalized": [
         "arquitetos-software",
         "devops-sre",
@@ -5325,7 +5738,7 @@
         "sdlc integration extracted for US-21"
       ],
       "id": "09-containers-imagens-us-21-operate-2",
-      "phase": "Ops",
+      "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "09-containers-imagens:perfis-seccomp-apparmor-e-verificacao-de-drift-de-hardening",
       "responsible": "AppSec Engineer + DevOps / SRE",
@@ -5346,7 +5759,7 @@
         "sdlc integration extracted for US-22"
       ],
       "id": "09-containers-imagens-us-22-operate-1",
-      "phase": "Ops",
+      "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "09-containers-imagens:retencao-e-limpeza-de-imagens-com-renovacao-periodica-por-sla",
       "responsible": "DevOps / SRE",
@@ -5397,6 +5810,46 @@
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-01-estrategia-formal-de-testes-por-aplicacao",
       "trigger": "Classificação Lx / kick-off",
+      "user_story_id": "10-testes-seguranca-us-01",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-01"
+      ],
+      "id": "10-testes-seguranca-us-01-plan-2",
+      "phase": "Planeamento",
+      "phase_normalized": "plan",
+      "practice_id": "10-testes-seguranca:estrategia-formal-de-testes-por-aplicacao",
+      "responsible": "AppSec Engineer",
+      "responsible_normalized": [
+        "appsec-engineer"
+      ],
+      "sla": "Revisão da estratégia, com data registada",
+      "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-01-estrategia-formal-de-testes-por-aplicacao",
+      "trigger": "Alteração significativa de risco ou arquitetura",
+      "user_story_id": "10-testes-seguranca-us-01",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-01"
+      ],
+      "id": "10-testes-seguranca-us-01-govern-3",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
+      "practice_id": "10-testes-seguranca:estrategia-formal-de-testes-por-aplicacao",
+      "responsible": "AppSec Engineer",
+      "responsible_normalized": [
+        "appsec-engineer"
+      ],
+      "sla": "Pelo menos anual",
+      "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-01-estrategia-formal-de-testes-por-aplicacao",
+      "trigger": "Um ano desde a última revisão",
       "user_story_id": "10-testes-seguranca-us-01",
       "warnings": []
     },
@@ -5511,10 +5964,9 @@
       "phase": "Pré-release",
       "phase_normalized": "test",
       "practice_id": "10-testes-seguranca:criterios-de-release-e-aceitacao-de-risco",
-      "responsible": "Gestão Executiva + AppSec Engineer",
+      "responsible": "Tech Lead + aprovadores do nível (Política 26 §4.1)",
       "responsible_normalized": [
-        "gestao-executiva",
-        "appsec-engineer"
+        "tech-lead"
       ],
       "sla": "Até D-1 do go-live",
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
@@ -5532,7 +5984,7 @@
       "phase": "Auditoria / Pré-produção",
       "phase_normalized": "govern",
       "practice_id": "10-testes-seguranca:pentesting-ofensivo-baseado-em-risco",
-      "responsible": "AppSec Engineer",
+      "responsible": "AppSec Engineer + AppSec Engineer (Pentest)",
       "responsible_normalized": [
         "appsec-engineer"
       ],
@@ -5570,7 +6022,7 @@
         "sdlc integration extracted for US-10"
       ],
       "id": "10-testes-seguranca-us-10-operate-1",
-      "phase": "Contínua",
+      "phase": "Contínuo",
       "phase_normalized": "operate",
       "practice_id": "10-testes-seguranca:gestao-centralizada-de-findings-com-triagem-e-sla",
       "responsible": "AppSec Engineer + DevOps / SRE",
@@ -5591,7 +6043,7 @@
         "sdlc integration extracted for US-11"
       ],
       "id": "10-testes-seguranca-us-11-operate-1",
-      "phase": "Contínua",
+      "phase": "Contínuo",
       "phase_normalized": "operate",
       "practice_id": "10-testes-seguranca:feedback-automatico-de-findings-as-equipas",
       "responsible": "AppSec Engineer + DevOps / SRE",
@@ -5652,9 +6104,9 @@
       "evidence": [
         "sdlc integration extracted for US-12"
       ],
-      "id": "10-testes-seguranca-us-12-test-3",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "10-testes-seguranca-us-12-govern-3",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
       "practice_id": "10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca",
       "responsible": "GRC / Compliance + AppSec Engineer",
       "responsible_normalized": [
@@ -5714,9 +6166,9 @@
       "evidence": [
         "sdlc integration extracted for US-13"
       ],
-      "id": "10-testes-seguranca-us-13-test-3",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "10-testes-seguranca-us-13-govern-3",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
       "practice_id": "10-testes-seguranca:validacao-empirica-de-exploitabilidade-de-findings",
       "responsible": "AppSec Engineer + GRC / Compliance",
       "responsible_normalized": [
@@ -5790,6 +6242,26 @@
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-15-reprodutibilidade-de-resultados-criticos-de-testes-de-seguranca",
       "trigger": "Finding ≥ threshold",
+      "user_story_id": "10-testes-seguranca-us-15",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-15"
+      ],
+      "id": "10-testes-seguranca-us-15-build-2",
+      "phase": "CI/CD",
+      "phase_normalized": "build",
+      "practice_id": "10-testes-seguranca:reprodutibilidade-de-resultados-criticos-de-testes-de-seguranca",
+      "responsible": "DevOps / SRE",
+      "responsible_normalized": [
+        "devops-sre"
+      ],
+      "sla": "Relatório arquivado e ligado ao build/commit, retido pelos prazos da Política 06 §10",
+      "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-15-reprodutibilidade-de-resultados-criticos-de-testes-de-seguranca",
+      "trigger": "Execução de teste de segurança no pipeline",
       "user_story_id": "10-testes-seguranca-us-15",
       "warnings": []
     },
@@ -5880,15 +6352,15 @@
       "evidence": [
         "sdlc integration extracted for US-18"
       ],
-      "id": "10-testes-seguranca-us-18-test-2",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "10-testes-seguranca-us-18-govern-2",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
       "practice_id": "10-testes-seguranca:perfil-de-regras-sast-versionado-com-baseline-de-falsos-positivos",
       "responsible": "AppSec Engineer",
       "responsible_normalized": [
         "appsec-engineer"
       ],
-      "sla": "Trimestral (L2) / mensal (L3)",
+      "sla": "Periódica (L1) / trimestral (L2) / mensal (L3)",
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-18-perfil-de-regras-sast-versionado-com-baseline-de-falsos-positivos",
       "trigger": "Periódica (taxa de FP)",
@@ -5922,7 +6394,7 @@
         "sdlc integration extracted for US-19"
       ],
       "id": "10-testes-seguranca-us-19-operate-2",
-      "phase": "Contínua",
+      "phase": "Contínuo",
       "phase_normalized": "operate",
       "practice_id": "10-testes-seguranca:protecao-dos-ativos-do-processo-de-teste",
       "responsible": "DevOps / SRE",
@@ -5942,7 +6414,7 @@
         "sdlc integration extracted for US-20"
       ],
       "id": "10-testes-seguranca-us-20-operate-1",
-      "phase": "Contínua",
+      "phase": "Contínuo",
       "phase_normalized": "operate",
       "practice_id": "10-testes-seguranca:kpis-de-eficacia-do-programa-de-testes",
       "responsible": "AppSec Engineer + DevOps / SRE",
@@ -5962,9 +6434,9 @@
       "evidence": [
         "sdlc integration extracted for US-20"
       ],
-      "id": "10-testes-seguranca-us-20-test-2",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "10-testes-seguranca-us-20-govern-2",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
       "practice_id": "10-testes-seguranca:kpis-de-eficacia-do-programa-de-testes",
       "responsible": "AppSec Engineer + GRC / Compliance",
       "responsible_normalized": [
@@ -6004,9 +6476,9 @@
       "evidence": [
         "sdlc integration extracted for US-21"
       ],
-      "id": "10-testes-seguranca-us-21-test-2",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "10-testes-seguranca-us-21-govern-2",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
       "practice_id": "10-testes-seguranca:governacao-do-uso-de-ia-em-testes-e-eval-suites-para-agentes",
       "responsible": "AppSec Engineer",
       "responsible_normalized": [
@@ -6045,9 +6517,9 @@
       "evidence": [
         "sdlc integration extracted for US-22"
       ],
-      "id": "10-testes-seguranca-us-22-test-2",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "10-testes-seguranca-us-22-govern-2",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
       "practice_id": "10-testes-seguranca:preparacao-de-readiness-para-tlpt-dora",
       "responsible": "AppSec Engineer + CISO",
       "responsible_normalized": [
@@ -6059,6 +6531,48 @@
       "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-22-preparacao-de-readiness-para-tlpt-dora",
       "trigger": "Periódica",
       "user_story_id": "10-testes-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-23"
+      ],
+      "id": "10-testes-seguranca-us-23-build-1",
+      "phase": "CI",
+      "phase_normalized": "build",
+      "practice_id": "10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca",
+      "responsible": "SecOps + AppSec Engineer",
+      "responsible_normalized": [
+        "operacoes",
+        "appsec-engineer"
+      ],
+      "sla": "Em cada build (teste de emissão de eventos)",
+      "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-23-confirmar-a-detecao-durante-os-testes-de-seguranca",
+      "trigger": "Execução do pipeline",
+      "user_story_id": "10-testes-seguranca-us-23",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-23"
+      ],
+      "id": "10-testes-seguranca-us-23-deploy-2",
+      "phase": "Release",
+      "phase_normalized": "deploy",
+      "practice_id": "10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca",
+      "responsible": "SecOps (SOC) + AppSec Engineer",
+      "responsible_normalized": [
+        "operacoes",
+        "appsec-engineer"
+      ],
+      "sla": "Relatório de deteção anexado antes da release (recomendado)",
+      "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-23-confirmar-a-detecao-durante-os-testes-de-seguranca",
+      "trigger": "DAST, fuzzing ou pentest concluído",
+      "user_story_id": "10-testes-seguranca-us-23",
       "warnings": []
     },
     {
@@ -6110,15 +6624,14 @@
       "phase": "Release",
       "phase_normalized": "deploy",
       "practice_id": "11-deploy-seguro:gates-de-aprovacao-no-deploy",
-      "responsible": "AppSec + DevOps",
+      "responsible": "Tech Lead + aprovadores do nível (Políticas 26 §4.1 e 25 §4)",
       "responsible_normalized": [
-        "appsec-engineer",
-        "devops-sre"
+        "tech-lead"
       ],
-      "sla": "Cada release",
+      "sla": "Antes do *deploy*",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-03-gates-de-aprovacao-no-deploy",
-      "trigger": "Promoção a produção",
+      "trigger": "Pedido de promoção a produção",
       "user_story_id": "11-deploy-seguro-us-03",
       "warnings": []
     },
@@ -6135,7 +6648,7 @@
       "responsible_normalized": [
         "devops-sre"
       ],
-      "sla": "RTO de rollback conforme a Política 27 §6 (≤ 30 min em L2, ≤ 15 min em L3)",
+      "sla": "RTO de rollback conforme a Política 27 §6 (≤ 30 min em L2, ≤ 15 min em L3; em L1, tempo máximo definido pela equipa e verificado no teste anual)",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-04-rollback-rapido-e-testado",
       "trigger": "Incidente ou falha",
@@ -6301,7 +6814,7 @@
       "responsible_normalized": [
         "devops-sre"
       ],
-      "sla": "RTO de rollback conforme a Política 27 §6 (≤ 30 min em L2, ≤ 15 min em L3)",
+      "sla": "RTO de rollback conforme a Política 27 §6 (≤ 30 min em L2, ≤ 15 min em L3; em L1, tempo máximo definido pela equipa e verificado no teste anual)",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-12-rollback-estruturado-por-tipo-binario-configuracao-bd-infra",
       "trigger": "Falha em produção",
@@ -6317,9 +6830,9 @@
       "phase": "Produção",
       "phase_normalized": "operate",
       "practice_id": "11-deploy-seguro:validacao-humana-obrigatoria-apos-deploy-automatizado",
-      "responsible": "Ops/AppSec",
+      "responsible": "DevOps / SRE + AppSec Engineer",
       "responsible_normalized": [
-        "operacoes",
+        "devops-sre",
         "appsec-engineer"
       ],
       "sla": "`<`24h",
@@ -6338,8 +6851,9 @@
       "phase": "Operação contínua",
       "phase_normalized": "operate",
       "practice_id": "11-deploy-seguro:controlo-e-validacao-de-drift-operacional",
-      "responsible": "Ops",
+      "responsible": "DevOps / SRE + SecOps (consultado quando o drift tem impacto de segurança)",
       "responsible_normalized": [
+        "devops-sre",
         "operacoes"
       ],
       "sla": "`<48h`",
@@ -6354,7 +6868,28 @@
       "evidence": [
         "sdlc integration extracted for US-15"
       ],
-      "id": "11-deploy-seguro-us-15-operate-1",
+      "id": "11-deploy-seguro-us-15-develop-1",
+      "phase": "Desenvolvimento",
+      "phase_normalized": "develop",
+      "practice_id": "11-deploy-seguro:reprodutibilidade-de-incidentes-em-runtime",
+      "responsible": "Developer + DevOps / SRE",
+      "responsible_normalized": [
+        "developer",
+        "devops-sre"
+      ],
+      "sla": "Atributos mínimos nos logs antes do *merge*; IDs de correlação em L2/L3",
+      "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-15-reprodutibilidade-de-incidentes-em-runtime",
+      "trigger": "Novo fluxo crítico",
+      "user_story_id": "11-deploy-seguro-us-15",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-15"
+      ],
+      "id": "11-deploy-seguro-us-15-operate-2",
       "phase": "Produção",
       "phase_normalized": "operate",
       "practice_id": "11-deploy-seguro:reprodutibilidade-de-incidentes-em-runtime",
@@ -6385,7 +6920,7 @@
       ],
       "sla": "Antes da execução",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-16-separacao-entre-acao-automatica-e-autorizacao-irreversivel",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-16-separacao-entre-acao-automatica-e-autorizacao-irreversivel",
       "trigger": "Ação crítica",
       "user_story_id": "11-deploy-seguro-us-16",
       "warnings": []
@@ -6406,7 +6941,7 @@
       ],
       "sla": "Imediato",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-17-evidencia-operacional-auditavel",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-17-evidencia-operacional-auditavel",
       "trigger": "Evento",
       "user_story_id": "11-deploy-seguro-us-17",
       "warnings": []
@@ -6427,7 +6962,7 @@
       ],
       "sla": "Bloqueio imediato",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-18",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-18",
       "trigger": "*Eval gate* falha",
       "user_story_id": "11-deploy-seguro-us-18",
       "warnings": []
@@ -6448,7 +6983,7 @@
       ],
       "sla": "Janela *canary* declarada",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-18",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-18",
       "trigger": "Mudança de versão maior de modelo / prompt",
       "user_story_id": "11-deploy-seguro-us-18",
       "warnings": []
@@ -6469,7 +7004,7 @@
       ],
       "sla": "*Rollback* conforme nível de severidade",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-18",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-18",
       "trigger": "`OPS-011/013/014` dispara",
       "user_story_id": "11-deploy-seguro-us-18",
       "warnings": []
@@ -6489,7 +7024,7 @@
       ],
       "sla": "Conforme cadência",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-18",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-18",
       "trigger": "`review_cadence` do *mandate*",
       "user_story_id": "11-deploy-seguro-us-18",
       "warnings": []
@@ -6509,7 +7044,7 @@
       ],
       "sla": "Cada deploy",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-19-credenciais-de-deploy-isoladas-por-aplicacao-e-efemeras",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-19-credenciais-de-deploy-isoladas-por-aplicacao-e-efemeras",
       "trigger": "Autenticação do pipeline",
       "user_story_id": "11-deploy-seguro-us-19",
       "warnings": []
@@ -6530,7 +7065,7 @@
       ],
       "sla": "Cada PR de *toggle*",
       "source_document_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-20-feature-flags-avaliadas-no-backend-como-fronteira-de-confianca",
+      "source_section_id": "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-20-feature-flags-avaliadas-no-backend-como-fronteira-de-confianca",
       "trigger": "Introdução ou alteração de *toggle* sensível",
       "user_story_id": "11-deploy-seguro-us-20",
       "warnings": []
@@ -6561,18 +7096,40 @@
       "evidence": [
         "sdlc integration extracted for US-02"
       ],
-      "id": "12-monitorizacao-operacoes-us-02-plan-1",
-      "phase": "Planeamento/Operações",
-      "phase_normalized": "plan",
+      "id": "12-monitorizacao-operacoes-us-02-design-1",
+      "phase": "Design",
+      "phase_normalized": "design",
       "practice_id": "12-monitorizacao-operacoes:definicao-de-eventos-e-metricas-criticas",
-      "responsible": "AppSec",
+      "responsible": "AppSec Engineer (aprova) + SecOps + DevOps / SRE",
+      "responsible_normalized": [
+        "appsec-engineer",
+        "operacoes",
+        "devops-sre"
+      ],
+      "sla": "Antes da implementação (recomendado)",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-02-definicao-de-eventos-e-metricas-criticas",
+      "trigger": "Ficha de solução ou threat model aprovado, antes da implementação",
+      "user_story_id": "12-monitorizacao-operacoes-us-02",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-02"
+      ],
+      "id": "12-monitorizacao-operacoes-us-02-operate-2",
+      "phase": "Operação",
+      "phase_normalized": "operate",
+      "practice_id": "12-monitorizacao-operacoes:definicao-de-eventos-e-metricas-criticas",
+      "responsible": "AppSec Engineer",
       "responsible_normalized": [
         "appsec-engineer"
       ],
-      "sla": "Trimestral",
+      "sla": "Por release significativa (L1 e L2); por release significativa e trimestral (L3)",
       "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-02-definicao-de-eventos-e-metricas-criticas",
-      "trigger": "Entrada em produção",
+      "trigger": "Release significativa",
       "user_story_id": "12-monitorizacao-operacoes-us-02",
       "warnings": []
     },
@@ -6581,7 +7138,28 @@
       "evidence": [
         "sdlc integration extracted for US-03"
       ],
-      "id": "12-monitorizacao-operacoes-us-03-operate-1",
+      "id": "12-monitorizacao-operacoes-us-03-deploy-1",
+      "phase": "Release",
+      "phase_normalized": "deploy",
+      "practice_id": "12-monitorizacao-operacoes:alertas-com-slas-definidos",
+      "responsible": "SecOps + DevOps / SRE",
+      "responsible_normalized": [
+        "operacoes",
+        "devops-sre"
+      ],
+      "sla": "Antes do go-live (obrigatório em L2 e L3; recomendado em L1; Política 28 §2 e §5)",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-03-alertas-com-slas-definidos",
+      "trigger": "Pré go-live: alertas críticos configurados e escalonamento testado",
+      "user_story_id": "12-monitorizacao-operacoes-us-03",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-03"
+      ],
+      "id": "12-monitorizacao-operacoes-us-03-operate-2",
       "phase": "Produção",
       "phase_normalized": "operate",
       "practice_id": "12-monitorizacao-operacoes:alertas-com-slas-definidos",
@@ -6602,8 +7180,28 @@
       "evidence": [
         "sdlc integration extracted for US-04"
       ],
-      "id": "12-monitorizacao-operacoes-us-04-operate-1",
-      "phase": "Operações",
+      "id": "12-monitorizacao-operacoes-us-04-deploy-1",
+      "phase": "Release",
+      "phase_normalized": "deploy",
+      "practice_id": "12-monitorizacao-operacoes:integracao-com-processos-de-resposta-a-incidentes",
+      "responsible": "SecOps",
+      "responsible_normalized": [
+        "operacoes"
+      ],
+      "sla": "Runbook ligado antes de ativar o alerta (obrigatório em L2/L3; recomendado em L1; Política 31 §4)",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-04-integracao-com-processos-de-resposta-a-incidentes",
+      "trigger": "Pré go-live: alerta novo",
+      "user_story_id": "12-monitorizacao-operacoes-us-04",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-04"
+      ],
+      "id": "12-monitorizacao-operacoes-us-04-operate-2",
+      "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "12-monitorizacao-operacoes:integracao-com-processos-de-resposta-a-incidentes",
       "responsible": "Operações (Ops)",
@@ -6663,9 +7261,9 @@
       "evidence": [
         "sdlc integration extracted for US-07"
       ],
-      "id": "12-monitorizacao-operacoes-us-07-operate-1",
-      "phase": "Deploy/Operações",
-      "phase_normalized": "operate",
+      "id": "12-monitorizacao-operacoes-us-07-deploy-1",
+      "phase": "Deploy/Operação",
+      "phase_normalized": "deploy",
       "practice_id": "12-monitorizacao-operacoes:seguranca-e-integridade-de-logs",
       "responsible": "DevOps + GRC",
       "responsible_normalized": [
@@ -6684,9 +7282,9 @@
       "evidence": [
         "sdlc integration extracted for US-08"
       ],
-      "id": "12-monitorizacao-operacoes-us-08-operate-1",
-      "phase": "Deploy/Operações",
-      "phase_normalized": "operate",
+      "id": "12-monitorizacao-operacoes-us-08-deploy-1",
+      "phase": "Deploy/Operação",
+      "phase_normalized": "deploy",
       "practice_id": "12-monitorizacao-operacoes:integracao-com-siem-e-normalizacao-de-eventos",
       "responsible": "DevOps + AppSec",
       "responsible_normalized": [
@@ -6706,7 +7304,7 @@
         "sdlc integration extracted for US-09"
       ],
       "id": "12-monitorizacao-operacoes-us-09-operate-1",
-      "phase": "Operações",
+      "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "12-monitorizacao-operacoes:correlacao-de-eventos-e-detecao-comportamental",
       "responsible": "AppSec + Operações (Ops)",
@@ -6726,8 +7324,51 @@
       "evidence": [
         "sdlc integration extracted for US-10"
       ],
-      "id": "12-monitorizacao-operacoes-us-10-operate-1",
-      "phase": "Operações",
+      "id": "12-monitorizacao-operacoes-us-10-build-1",
+      "phase": "CI",
+      "phase_normalized": "build",
+      "practice_id": "12-monitorizacao-operacoes:validacao-e-tuning-de-alertas",
+      "responsible": "SecOps + DevOps / SRE + AppSec Engineer",
+      "responsible_normalized": [
+        "operacoes",
+        "devops-sre",
+        "appsec-engineer"
+      ],
+      "sla": "Recomendado a partir de L2: unit test da regra no PR, antes do merge (L1: manual ocasional)",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-10-validacao-e-tuning-de-alertas",
+      "trigger": "PR com regra de alerta nova ou alterada",
+      "user_story_id": "12-monitorizacao-operacoes-us-10",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-10"
+      ],
+      "id": "12-monitorizacao-operacoes-us-10-deploy-2",
+      "phase": "Release",
+      "phase_normalized": "deploy",
+      "practice_id": "12-monitorizacao-operacoes:validacao-e-tuning-de-alertas",
+      "responsible": "SecOps + AppSec Engineer",
+      "responsible_normalized": [
+        "operacoes",
+        "appsec-engineer"
+      ],
+      "sla": "Recomendado a partir de L2: simulação em staging antes da ativação (L1: manual ocasional)",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-10-validacao-e-tuning-de-alertas",
+      "trigger": "Regra pronta a ativar em produção",
+      "user_story_id": "12-monitorizacao-operacoes-us-10",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-10"
+      ],
+      "id": "12-monitorizacao-operacoes-us-10-operate-3",
+      "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "12-monitorizacao-operacoes:validacao-e-tuning-de-alertas",
       "responsible": "AppSec + Operações (Ops)",
@@ -6751,10 +7392,12 @@
       "phase": "Design/Risco",
       "phase_normalized": "design",
       "practice_id": "12-monitorizacao-operacoes:proporcionalidade-de-controlos-por-risco-l1l3-e-dominios",
-      "responsible": "AppSec + GRC",
+      "responsible": "AppSec Engineer + GRC / Compliance + DevOps / SRE + SecOps (a partir de L2)",
       "responsible_normalized": [
         "appsec-engineer",
-        "grc-compliance"
+        "grc-compliance",
+        "devops-sre",
+        "operacoes"
       ],
       "sla": "Antes do design",
       "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
@@ -6793,7 +7436,7 @@
       "phase": "Onboarding do agente",
       "phase_normalized": "govern",
       "practice_id": "12-monitorizacao-operacoes:telemetria-de-agentes-ai-em-producao",
-      "responsible": "`devops` + `appsec`",
+      "responsible": "DevOps / SRE + AppSec Engineer",
       "responsible_normalized": [
         "devops-sre",
         "appsec-engineer"
@@ -6814,7 +7457,7 @@
       "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "12-monitorizacao-operacoes:telemetria-de-agentes-ai-em-producao",
-      "responsible": "Agente (audit automático) + `appsec` (revisão de sinais)",
+      "responsible": "Agente (audit automático) + AppSec Engineer (revisão de sinais)",
       "responsible_normalized": [
         "appsec-engineer"
       ],
@@ -6834,7 +7477,7 @@
       "phase": "Incidente",
       "phase_normalized": "operate",
       "practice_id": "12-monitorizacao-operacoes:telemetria-de-agentes-ai-em-producao",
-      "responsible": "`appsec` + `ops`",
+      "responsible": "AppSec Engineer + SecOps",
       "responsible_normalized": [
         "appsec-engineer",
         "operacoes"
@@ -6851,11 +7494,11 @@
       "evidence": [
         "sdlc integration extracted for US-13"
       ],
-      "id": "12-monitorizacao-operacoes-us-13-test-4",
-      "phase": "Revisão",
-      "phase_normalized": "test",
+      "id": "12-monitorizacao-operacoes-us-13-govern-4",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
       "practice_id": "12-monitorizacao-operacoes:telemetria-de-agentes-ai-em-producao",
-      "responsible": "`appsec` + *owner*",
+      "responsible": "AppSec Engineer + *owner*",
       "responsible_normalized": [
         "appsec-engineer"
       ],
@@ -6892,9 +7535,9 @@
       "evidence": [
         "sdlc integration extracted for US-15"
       ],
-      "id": "12-monitorizacao-operacoes-us-15-operate-1",
-      "phase": "Deploy/Operações",
-      "phase_normalized": "operate",
+      "id": "12-monitorizacao-operacoes-us-15-deploy-1",
+      "phase": "Deploy/Operação",
+      "phase_normalized": "deploy",
       "practice_id": "12-monitorizacao-operacoes:detecao-de-falha-de-ingestao-e-dashboards-operacionais",
       "responsible": "DevOps + SRE",
       "responsible_normalized": [
@@ -6912,8 +7555,29 @@
       "evidence": [
         "sdlc integration extracted for US-16"
       ],
-      "id": "12-monitorizacao-operacoes-us-16-operate-1",
-      "phase": "Operações",
+      "id": "12-monitorizacao-operacoes-us-16-design-1",
+      "phase": "Threat Modeling",
+      "phase_normalized": "design",
+      "practice_id": "12-monitorizacao-operacoes:cobertura-att-ck-e-priorizacao-epss-kev",
+      "responsible": "SecOps (SOC) + AppSec Engineer",
+      "responsible_normalized": [
+        "operacoes",
+        "appsec-engineer"
+      ],
+      "sla": "Antes da aprovação do baseline; o mapeamento para ATT&CK faz-se do lado da deteção, e a aprovação continua com o AppSec Engineer (Política 08 §12)",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-16-cobertura-attck-e-priorizacao-epsskev",
+      "trigger": "Ameaça priorizada no threat model (Cap. 03) sem deteção, em L2 e L3",
+      "user_story_id": "12-monitorizacao-operacoes-us-16",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-16"
+      ],
+      "id": "12-monitorizacao-operacoes-us-16-operate-2",
+      "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "12-monitorizacao-operacoes:cobertura-att-ck-e-priorizacao-epss-kev",
       "responsible": "AppSec + Operações (Ops)",
@@ -6934,7 +7598,7 @@
         "sdlc integration extracted for US-17"
       ],
       "id": "12-monitorizacao-operacoes-us-17-operate-1",
-      "phase": "Operações",
+      "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "12-monitorizacao-operacoes:exercicios-de-resposta-a-incidentes-end-to-end",
       "responsible": "Operações (Ops) + AppSec",
@@ -6955,7 +7619,7 @@
         "sdlc integration extracted for US-18"
       ],
       "id": "12-monitorizacao-operacoes-us-18-operate-1",
-      "phase": "Operações",
+      "phase": "Operação",
       "phase_normalized": "operate",
       "practice_id": "12-monitorizacao-operacoes:governacao-de-automacao-soar-e-kill-switch-de-alertas",
       "responsible": "Operações (Ops) + AppSec",
@@ -6968,6 +7632,170 @@
       "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-18-governacao-de-automacao-soar-e-kill-switch-de-alertas",
       "trigger": "Ação SOAR de alto impacto / alert storm",
       "user_story_id": "12-monitorizacao-operacoes-us-18",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-19"
+      ],
+      "id": "12-monitorizacao-operacoes-us-19-design-1",
+      "phase": "Design",
+      "phase_normalized": "design",
+      "practice_id": "12-monitorizacao-operacoes:copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
+      "responsible": "DevOps / SRE",
+      "responsible_normalized": [
+        "devops-sre"
+      ],
+      "sla": "RTO, RPO e procedimento na definição da solução; revistos após alterações significativas",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-19-copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
+      "trigger": "Classificação da aplicação (L2+)",
+      "user_story_id": "12-monitorizacao-operacoes-us-19",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-19"
+      ],
+      "id": "12-monitorizacao-operacoes-us-19-operate-2",
+      "phase": "Operação",
+      "phase_normalized": "operate",
+      "practice_id": "12-monitorizacao-operacoes:copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
+      "responsible": "DevOps / SRE",
+      "responsible_normalized": [
+        "devops-sre"
+      ],
+      "sla": "Conforme o RPO",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-19-copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
+      "trigger": "Ciclo de cópias",
+      "user_story_id": "12-monitorizacao-operacoes-us-19",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-19"
+      ],
+      "id": "12-monitorizacao-operacoes-us-19-govern-3",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
+      "practice_id": "12-monitorizacao-operacoes:copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
+      "responsible": "DevOps / SRE",
+      "responsible_normalized": [
+        "devops-sre"
+      ],
+      "sla": "Anual (L1), semestral (L2), trimestral (L3)",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-19-copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
+      "trigger": "Calendário de testes de restauro",
+      "user_story_id": "12-monitorizacao-operacoes-us-19",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-19"
+      ],
+      "id": "12-monitorizacao-operacoes-us-19-operate-4",
+      "phase": "Incidente",
+      "phase_normalized": "operate",
+      "practice_id": "12-monitorizacao-operacoes:copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
+      "responsible": "SecOps (IR) + DevOps / SRE",
+      "responsible_normalized": [
+        "operacoes",
+        "devops-sre"
+      ],
+      "sla": "Recuperação dentro do RTO",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-19-copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
+      "trigger": "Perda, corrupção ou cifra de dados",
+      "user_story_id": "12-monitorizacao-operacoes-us-19",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-20"
+      ],
+      "id": "12-monitorizacao-operacoes-us-20-operate-1",
+      "phase": "Incidente",
+      "phase_normalized": "operate",
+      "practice_id": "12-monitorizacao-operacoes:post-mortem-de-incidente",
+      "responsible": "GRC / Compliance + AppSec Engineer + SecOps (IR)",
+      "responsible_normalized": [
+        "grc-compliance",
+        "appsec-engineer",
+        "operacoes"
+      ],
+      "sla": "≤ 5 dias úteis após a resolução; o post-mortem é gerido pelo GRC / Compliance (Política 32 §9)",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-20-post-mortem-de-incidente",
+      "trigger": "Incidente resolvido",
+      "user_story_id": "12-monitorizacao-operacoes-us-20",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-21"
+      ],
+      "id": "12-monitorizacao-operacoes-us-21-operate-1",
+      "phase": "Operação",
+      "phase_normalized": "operate",
+      "practice_id": "12-monitorizacao-operacoes:observabilidade-de-componentes-ai-ml-nao-agentic",
+      "responsible": "SecOps + AppSec Engineer",
+      "responsible_normalized": [
+        "operacoes",
+        "appsec-engineer"
+      ],
+      "sla": "Contínuo",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-21-observabilidade-de-componentes-aiml-nao-agentic",
+      "trigger": "Cada inferência de componente AI/ML não-agentic em produção",
+      "user_story_id": "12-monitorizacao-operacoes-us-21",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-21"
+      ],
+      "id": "12-monitorizacao-operacoes-us-21-operate-2",
+      "phase": "Operação",
+      "phase_normalized": "operate",
+      "practice_id": "12-monitorizacao-operacoes:observabilidade-de-componentes-ai-ml-nao-agentic",
+      "responsible": "SecOps",
+      "responsible_normalized": [
+        "operacoes"
+      ],
+      "sla": "Conforme severidade (US-03 e US-04 deste capítulo)",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-21-observabilidade-de-componentes-aiml-nao-agentic",
+      "trigger": "Alerta de anomalia de *prompt input*",
+      "user_story_id": "12-monitorizacao-operacoes-us-21",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-21"
+      ],
+      "id": "12-monitorizacao-operacoes-us-21-operate-3",
+      "phase": "Operação",
+      "phase_normalized": "operate",
+      "practice_id": "12-monitorizacao-operacoes:observabilidade-de-componentes-ai-ml-nao-agentic",
+      "responsible": "DevOps / SRE",
+      "responsible_normalized": [
+        "devops-sre"
+      ],
+      "sla": "Prazo da Política 29 §7 para o nível",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-21-observabilidade-de-componentes-aiml-nao-agentic",
+      "trigger": "Retenção dos registos de IA",
+      "user_story_id": "12-monitorizacao-operacoes-us-21",
       "warnings": []
     },
     {
@@ -7008,7 +7836,7 @@
       "sla": "Deadline comunicado com 2 semanas",
       "source_document_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle--aplicacao-de-formacao-e-capacitacao-no-ciclo-de-vida--user-stories-normalizadas--us-02-formacao-continua-por-perfil",
-      "trigger": "Trimestral (L3) / Semestral (L2) / Anual (L1)",
+      "trigger": "Trimestral (L3) / Semestral (L2) / Anual, recomendado (L1)",
       "user_story_id": "13-formacao-onboarding-us-02",
       "warnings": []
     },
@@ -7017,7 +7845,27 @@
       "evidence": [
         "sdlc integration extracted for US-03"
       ],
-      "id": "13-formacao-onboarding-us-03-operate-1",
+      "id": "13-formacao-onboarding-us-03-plan-1",
+      "phase": "Planeamento",
+      "phase_normalized": "plan",
+      "practice_id": "13-formacao-onboarding:programa-de-security-champions",
+      "responsible": "Security Champion",
+      "responsible_normalized": [
+        "security-champion"
+      ],
+      "sla": "Recomendado: histórias de segurança do backlog consideradas antes de fechar o planeamento",
+      "source_document_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle--aplicacao-de-formacao-e-capacitacao-no-ciclo-de-vida--user-stories-normalizadas--us-03-programa-de-security-champions",
+      "trigger": "Planeamento de cada iteração (Sprint Planning, em Scrum), quando há Champion designado",
+      "user_story_id": "13-formacao-onboarding-us-03",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-03"
+      ],
+      "id": "13-formacao-onboarding-us-03-operate-2",
       "phase": "Ciclo contínuo",
       "phase_normalized": "operate",
       "practice_id": "13-formacao-onboarding:programa-de-security-champions",
@@ -7067,7 +7915,7 @@
       "responsible_normalized": [
         "grc-compliance"
       ],
-      "sla": "KPIs anuais (L2); KPIs trimestrais com metas (L3)",
+      "sla": "KPIs trimestrais (L2); KPIs trimestrais com metas (L3); Política 37 §8",
       "source_document_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle--aplicacao-de-formacao-e-capacitacao-no-ciclo-de-vida--user-stories-normalizadas--us-05-medicao-de-eficacia-da-formacao",
       "trigger": "Recolha de métricas no ciclo de formação",
@@ -7125,10 +7973,11 @@
       "phase": "Operações/Auditoria",
       "phase_normalized": "govern",
       "practice_id": "13-formacao-onboarding:war-room-e-simulacoes-de-incidentes",
-      "responsible": "Gestão Executiva + GRC",
+      "responsible": "Gestão Executiva / CISO + GRC / Compliance + SecOps (Comandante de Incidente)",
       "responsible_normalized": [
         "gestao-executiva",
-        "grc-compliance"
+        "grc-compliance",
+        "operacoes"
       ],
       "sla": "Planeado anualmente",
       "source_document_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle",
@@ -7155,7 +8004,7 @@
       "sla": "Antes do ciclo de formação novo",
       "source_document_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle--aplicacao-de-formacao-e-capacitacao-no-ciclo-de-vida--user-stories-normalizadas--us-09-manutencao-e-atualizacao-de-trilhos-formativos",
-      "trigger": "Anual (Q1) ou novo risco",
+      "trigger": "Anual (Q1) ou novo risco; em L2/L3, também alteração de política ou nova classe de vulnerabilidades",
       "user_story_id": "13-formacao-onboarding-us-09",
       "warnings": []
     },
@@ -7258,7 +8107,7 @@
         "grc-compliance",
         "appsec-engineer"
       ],
-      "sla": "Report trimestral",
+      "sla": "Report anual (L1); trimestral (L2/L3)",
       "source_document_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle--aplicacao-de-formacao-e-capacitacao-no-ciclo-de-vida--user-stories-normalizadas--us-14-kpis-de-capacitacao-e-reporte-grc",
       "trigger": "Monthly/Quarterly",
@@ -7386,7 +8235,7 @@
         "appsec-engineer",
         "rh-peopleops"
       ],
-      "sla": "Provisão T-5 dias; sign-off antes de acesso real (T+7)",
+      "sla": "Provisão T-5 dias; sign-off antes de acesso real, no prazo da [US-15 do Cap. 14](/sbd-toe/sbd-manual/governanca-contratacao/aplicacao-lifecycle#us-15---preparação-técnica-e-validação-de-contractors-pré-acesso)",
       "source_document_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle--aplicacao-de-formacao-e-capacitacao-no-ciclo-de-vida--user-stories-normalizadas--us-20-sandbox-isolado-para-pratica-de-contractors",
       "trigger": "Onboarding técnico de contractor",
@@ -7398,20 +8247,40 @@
       "evidence": [
         "sdlc integration extracted for US-01"
       ],
-      "id": "14-governanca-contratacao-us-01-unassigned-1",
-      "phase": "Execução",
-      "phase_normalized": "unassigned",
+      "id": "14-governanca-contratacao-us-01-govern-1",
+      "phase": "Governação",
+      "phase_normalized": "govern",
       "practice_id": "14-governanca-contratacao:processo-formal-de-excecoes-com-alcadas-por-nivel-de-risco",
-      "responsible": "Developer (submissão) + AppSec Engineer (validação) + Gestão Executiva / CISO (aprovação conforme nível)",
+      "responsible": "Developer (submissão) + AppSec Engineer (avaliação) + aprovador da alçada da Política 05 §6",
       "responsible_normalized": [
         "developer",
-        "appsec-engineer",
-        "gestao-executiva"
+        "appsec-engineer"
       ],
-      "sla": "Aprovação em 5 dias (L1–L2), 3 dias (L3); Notificação de revalidação 30 dias antes do vencimento",
+      "sla": "Aprovação em 5 dias (L1–L2), 3 dias (L3); alerta de revalidação 15 dias antes do vencimento, ou a meio do TTL se este for inferior a 30 dias",
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-01-processo-formal-de-excecoes-com-alcadas-por-nivel-de-risco",
       "trigger": "Sempre que há desvio",
+      "user_story_id": "14-governanca-contratacao-us-01",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-01"
+      ],
+      "id": "14-governanca-contratacao-us-01-test-2",
+      "phase": "Sprint review",
+      "phase_normalized": "test",
+      "practice_id": "14-governanca-contratacao:processo-formal-de-excecoes-com-alcadas-por-nivel-de-risco",
+      "responsible": "AppSec Engineer + Product Owner",
+      "responsible_normalized": [
+        "appsec-engineer",
+        "product-owner"
+      ],
+      "sla": "Estado revisto em cada iteração (Política 05 §9); a reavaliação periódica é a da [US-07](#us-07---ciclo-contínuo-de-revisão-e-reavaliação-de-exceções)",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-01-processo-formal-de-excecoes-com-alcadas-por-nivel-de-risco",
+      "trigger": "Revisão de fim de iteração (Sprint Review, em Scrum), em L3: estado das exceções ativas da aplicação",
       "user_story_id": "14-governanca-contratacao-us-01",
       "warnings": []
     },
@@ -7439,6 +8308,27 @@
     {
       "confidence": 0.91,
       "evidence": [
+        "sdlc integration extracted for US-02"
+      ],
+      "id": "14-governanca-contratacao-us-02-plan-2",
+      "phase": "Planeamento",
+      "phase_normalized": "plan",
+      "practice_id": "14-governanca-contratacao:clausulas-contratuais-de-seguranca",
+      "responsible": "Jurídico + Procurement",
+      "responsible_normalized": [
+        "legal",
+        "procurement"
+      ],
+      "sla": "Cláusulas revistas antes da renovação",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-02-clausulas-contratuais-de-seguranca",
+      "trigger": "Renovação de contrato",
+      "user_story_id": "14-governanca-contratacao-us-02",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
         "sdlc integration extracted for US-03"
       ],
       "id": "14-governanca-contratacao-us-03-test-1",
@@ -7449,7 +8339,7 @@
       "responsible_normalized": [
         "grc-compliance"
       ],
-      "sla": "Auditoria anual",
+      "sla": "Auditoria anual (L2), semestral (L3) e por evento crítico",
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-03-validacao-continua-de-fornecedores",
       "trigger": "Auditoria de fornecedor ativo",
@@ -7491,10 +8381,10 @@
         "gestao-executiva",
         "grc-compliance"
       ],
-      "sla": "Conforme ciclo da US",
+      "sla": "Conforme a Política 35 §5: anual (L1), semestral (L2), trimestral (L3)",
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-05-kpis-de-governacao",
-      "trigger": "Ciclo trimestral de medição de KPIs",
+      "trigger": "Ciclo de reporte de KPIs",
       "user_story_id": "14-governanca-contratacao-us-05",
       "warnings": []
     },
@@ -7579,7 +8469,7 @@
       "sla": "Atualização por release ou 5 dias após evento crítico",
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-08-repositorio-de-conformidade-por-aplicacao-controlo-sistematico",
-      "trigger": "Criação ou atualização do repositório; release relevante ou evento crítico",
+      "trigger": "Criação ou atualização do repositório; release relevante, evento crítico ou mudança de risco",
       "user_story_id": "14-governanca-contratacao-us-08",
       "warnings": []
     },
@@ -7588,9 +8478,9 @@
       "evidence": [
         "sdlc integration extracted for US-08"
       ],
-      "id": "14-governanca-contratacao-us-08-unassigned-2",
-      "phase": "Execução",
-      "phase_normalized": "unassigned",
+      "id": "14-governanca-contratacao-us-08-govern-2",
+      "phase": "Governação",
+      "phase_normalized": "govern",
       "practice_id": "14-governanca-contratacao:repositorio-de-conformidade-por-aplicacao-controlo-sistematico",
       "responsible": "AppSec Engineer + Scrum Master / Team Lead + GRC / Compliance",
       "responsible_normalized": [
@@ -7601,7 +8491,7 @@
       "sla": "Atualização por release ou 5 dias após evento crítico",
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-08-repositorio-de-conformidade-por-aplicacao-controlo-sistematico",
-      "trigger": "Criação ou atualização do repositório; release relevante ou evento crítico",
+      "trigger": "Criação ou atualização do repositório; release relevante, evento crítico ou mudança de risco",
       "user_story_id": "14-governanca-contratacao-us-08",
       "warnings": []
     },
@@ -7623,7 +8513,7 @@
       "sla": "Atualização por release ou 5 dias após evento crítico",
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-08-repositorio-de-conformidade-por-aplicacao-controlo-sistematico",
-      "trigger": "Criação ou atualização do repositório; release relevante ou evento crítico",
+      "trigger": "Criação ou atualização do repositório; release relevante, evento crítico ou mudança de risco",
       "user_story_id": "14-governanca-contratacao-us-08",
       "warnings": []
     },
@@ -7740,6 +8630,28 @@
     {
       "confidence": 0.91,
       "evidence": [
+        "sdlc integration extracted for US-11"
+      ],
+      "id": "14-governanca-contratacao-us-11-govern-3",
+      "phase": "Auditoria",
+      "phase_normalized": "govern",
+      "practice_id": "14-governanca-contratacao:consolidacao-de-kpis-de-governacao-e-maturidade",
+      "responsible": "GRC / Compliance + AppSec Engineer + CISO",
+      "responsible_normalized": [
+        "grc-compliance",
+        "appsec-engineer",
+        "gestao-executiva"
+      ],
+      "sla": "Pelo menos anual; resultado no relatório anual à Gestão Executiva (Política 35 §7)",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-11-consolidacao-de-kpis-de-governacao-e-maturidade",
+      "trigger": "Avaliação de maturidade, em L3",
+      "user_story_id": "14-governanca-contratacao-us-11",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
         "sdlc integration extracted for US-12"
       ],
       "id": "14-governanca-contratacao-us-12-plan-1",
@@ -7765,9 +8677,9 @@
       "evidence": [
         "sdlc integration extracted for US-12"
       ],
-      "id": "14-governanca-contratacao-us-12-unassigned-2",
-      "phase": "Execução",
-      "phase_normalized": "unassigned",
+      "id": "14-governanca-contratacao-us-12-govern-2",
+      "phase": "Governação",
+      "phase_normalized": "govern",
       "practice_id": "14-governanca-contratacao:formalizacao-de-modelo-de-governacao-por-nivel-de-risco",
       "responsible": "CISO + AppSec Engineer + GRC / Compliance + Jurídico",
       "responsible_normalized": [
@@ -7810,9 +8722,9 @@
       "evidence": [
         "sdlc integration extracted for US-13"
       ],
-      "id": "14-governanca-contratacao-us-13-unassigned-2",
-      "phase": "Execução",
-      "phase_normalized": "unassigned",
+      "id": "14-governanca-contratacao-us-13-govern-2",
+      "phase": "Governação",
+      "phase_normalized": "govern",
       "practice_id": "14-governanca-contratacao:controlo-sistematico-e-periodico-por-capitulo-sbd-toe",
       "responsible": "AppSec Engineer (validação) + Scrum Master / Team Lead (preenchimento) + GRC / Compliance (consolidação)",
       "responsible_normalized": [
@@ -7951,7 +8863,7 @@
         "appsec-engineer",
         "rh-peopleops"
       ],
-      "sla": "Formação completa antes de acesso real; Notificação: Semanais se em risco, daily se `<`3 dias",
+      "sla": "Em L2/L3, formação completa antes de acesso real; em L1, termo assinado antes do acesso; Notificação: Semanais se em risco, daily se `<`3 dias",
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-16-trilho-de-formacao-obrigatoria-pre-acesso-contractors",
       "trigger": "Contractor aprovado (fim US-06/US-15)",
@@ -7963,16 +8875,16 @@
       "evidence": [
         "sdlc integration extracted for US-16"
       ],
-      "id": "14-governanca-contratacao-us-16-unassigned-2",
-      "phase": "Execução",
-      "phase_normalized": "unassigned",
+      "id": "14-governanca-contratacao-us-16-govern-2",
+      "phase": "Governação",
+      "phase_normalized": "govern",
       "practice_id": "14-governanca-contratacao:trilho-de-formacao-obrigatoria-pre-acesso-contractors",
       "responsible": "AppSec Engineer (validação de conclusão) + Training Manager (coordenação do trilho; rastreabilidade RH)",
       "responsible_normalized": [
         "appsec-engineer",
         "rh-peopleops"
       ],
-      "sla": "Formação completa antes de acesso real; Notificação: Semanais se em risco, daily se `<`3 dias",
+      "sla": "Em L2/L3, formação completa antes de acesso real; em L1, termo assinado antes do acesso; Notificação: Semanais se em risco, daily se `<`3 dias",
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-16-trilho-de-formacao-obrigatoria-pre-acesso-contractors",
       "trigger": "Contractor aprovado (fim US-06/US-15)",
@@ -8052,7 +8964,7 @@
       "id": "14-governanca-contratacao-us-19-test-1",
       "phase": "Validação",
       "phase_normalized": "test",
-      "practice_id": "14-governanca-contratacao:revisao-trimestral-de-acesso-de-contractors-least-privilege",
+      "practice_id": "14-governanca-contratacao:revisao-periodica-de-acesso-contractors-identidades-internas-e-contas-privilegiadas-least-privilege",
       "responsible": "Security Champion (coordenação) + Tech Lead (validação de necessidade) + DevOps / SRE (mudanças técnicas)",
       "responsible_normalized": [
         "security-champion",
@@ -8062,7 +8974,7 @@
       "sla": "Revisão iniciada e completada em **1 semana**",
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-19-revisao-trimestral-de-acesso-de-contractors-least-privilege",
-      "trigger": "Calendário (trimestral), Mudança de projeto, Incidente",
+      "trigger": "Calendário por tipo de identidade (contractors: semestral L1, trimestral L2/L3; internas: anual L1, semestral L2, trimestral L3; privilegiadas: trimestral), Mudança de projeto, Incidente",
       "user_story_id": "14-governanca-contratacao-us-19",
       "warnings": []
     },
@@ -8144,7 +9056,7 @@
       "responsible_normalized": [
         "grc-compliance"
       ],
-      "sla": "L1 anual / L2 semestral / L3 trimestral",
+      "sla": "L1 anual / L2 semestral / L3 trimestral; é a revisão das cláusulas do provedor, distinta da reavaliação geral de fornecedores (Política 33 §10.7)",
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-21",
       "trigger": "Cadência por nível de risco",
@@ -8213,45 +9125,99 @@
       "trigger": "Ciclo periódico (≤ anual) ou mudança organizacional",
       "user_story_id": "14-governanca-contratacao-us-22",
       "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-23"
+      ],
+      "id": "14-governanca-contratacao-us-23-deploy-1",
+      "phase": "Release",
+      "phase_normalized": "deploy",
+      "practice_id": "14-governanca-contratacao:divulgacao-coordenada-de-vulnerabilidades",
+      "responsible": "AppSec Engineer + GRC / Compliance",
+      "responsible_normalized": [
+        "appsec-engineer",
+        "grc-compliance"
+      ],
+      "sla": "Canal e política publicados antes do go-live",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-23-divulgacao-coordenada-de-vulnerabilidades",
+      "trigger": "Preparação do go-live",
+      "user_story_id": "14-governanca-contratacao-us-23",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-23"
+      ],
+      "id": "14-governanca-contratacao-us-23-operate-2",
+      "phase": "Operação",
+      "phase_normalized": "operate",
+      "practice_id": "14-governanca-contratacao:divulgacao-coordenada-de-vulnerabilidades",
+      "responsible": "AppSec Engineer",
+      "responsible_normalized": [
+        "appsec-engineer"
+      ],
+      "sla": "Acusação em 5 dias úteis; avaliação inicial em 15 dias; correção pelos SLA da Política 19 §4.3",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-23-divulgacao-coordenada-de-vulnerabilidades",
+      "trigger": "Relato externo recebido",
+      "user_story_id": "14-governanca-contratacao-us-23",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-23"
+      ],
+      "id": "14-governanca-contratacao-us-23-operate-3",
+      "phase": "Operação",
+      "phase_normalized": "operate",
+      "practice_id": "14-governanca-contratacao:divulgacao-coordenada-de-vulnerabilidades",
+      "responsible": "GRC / Compliance",
+      "responsible_normalized": [
+        "grc-compliance"
+      ],
+      "sla": "Conforme a Política 32 §6",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-23-divulgacao-coordenada-de-vulnerabilidades",
+      "trigger": "Vulnerabilidade relatada ativamente explorada",
+      "user_story_id": "14-governanca-contratacao-us-23",
+      "warnings": []
     }
   ],
-  "run_id": "20260928T134047Z",
+  "run_id": "20261206T141037Z",
   "source": {
     "branch": "HEAD",
-    "commit_sha": "27a181719aa321de8ff53c91f0e02d3e49049137",
+    "commit_sha": "63d4ba9607834e8c2f30b923027046d918db3652",
     "corpus_root": "manuals_src/docs/sbd-toe",
-    "repo_url": "https://github.com/SbD-ToE/sbd-toe-manual.git"
+    "repo_url": "git@github.com:SbD-ToE/sbd-toe-manual.git"
   },
   "stats": {
     "errors": 0,
     "processed_files": 253,
-    "processed_sections": 2543,
+    "processed_sections": 2551,
     "skipped": 0,
-    "warnings": 52
+    "warnings": 36
   },
   "summary": {
-    "sdlc_integration_rows": 396
+    "sdlc_integration_rows": 442
   },
   "version": "0.1.0",
   "warnings": [
-    "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md:US-15 missing proportionality table",
+    "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md:US-07 missing proportionality table",
+    "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md:US-08 missing proportionality table",
+    "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md:US-09 missing proportionality table",
+    "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md:US-11 missing proportionality table",
     "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md:US-02 missing proportionality table",
     "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md:US-03 missing proportionality table",
-    "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md:US-11 missing proportionality table",
-    "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md:US-12 missing proportionality table",
-    "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md:US-13 missing proportionality table",
-    "010-sbd-manual/04-arquitetura-segura/aplicacao-lifecycle.md:US-18 missing proportionality table",
     "010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md:US-03 missing proportionality table",
     "010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md:US-08 missing proportionality table",
-    "010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md:US-14 missing story role",
-    "010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md:US-16 missing proportionality table",
-    "010-sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle.md:US-16 missing proportionality table",
-    "010-sbd-manual/07-cicd-seguro/aplicacao-lifecycle.md:US-23 missing proportionality table",
-    "010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md:US-14 missing proportionality table",
     "010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md:US-10 missing proportionality table",
     "010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md:US-11 missing proportionality table",
     "010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md:US-12 missing proportionality table",
-    "010-sbd-manual/09-containers-imagens/aplicacao-lifecycle.md:US-22 missing proportionality table",
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-02 missing proportionality table",
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-03 missing proportionality table",
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-04 missing proportionality table",
@@ -8264,18 +9230,9 @@
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-14 missing proportionality table",
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-15 missing proportionality table",
     "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-16 missing proportionality table",
-    "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-17 missing proportionality table",
-    "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md:US-22 missing proportionality table",
-    "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md:US-13 missing proportionality table",
-    "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md:US-14 missing proportionality table",
-    "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md:US-15 missing proportionality table",
-    "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md:US-16 missing proportionality table",
-    "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md:US-17 missing proportionality table",
-    "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md:US-20 missing proportionality table",
-    "010-sbd-manual/12-monitorizacao-operacoes/aplicacao-lifecycle.md:US-18 missing proportionality table",
-    "010-sbd-manual/13-formacao-onboarding/aplicacao-lifecycle.md:US-20 missing proportionality table",
-    "010-sbd-manual/14-governanca-contratacao/aplicacao-lifecycle.md:US-22 missing proportionality table",
+    "Ambiguous practice match for 'Aplicar critérios formais para aceitação de risco, quando necessário.' in 010-sbd-manual/01-classificacao-aplicacoes/intro.md: 01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao=0.33, 01-classificacao-aplicacoes:interdicoes-de-aceitacao-de-risco-em-automacao-e-apoio-a-decisao=0.31",
     "Ambiguous practice match for 'Usar o Modelo de Classificação;' in 010-sbd-manual/01-classificacao-aplicacoes/intro.md: 01-classificacao-aplicacoes:adocao-de-modelo-de-classificacao-alternativo-drp-bia-mapeado-para-e-d-i=0.33, 01-classificacao-aplicacoes:classificacao-inicial-da-aplicacao=0.33",
+    "Ambiguous practice match for 'Aplicar os Critérios para Aceitação de Risco;' in 010-sbd-manual/01-classificacao-aplicacoes/intro.md: 01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao=0.44, 01-classificacao-aplicacoes:interdicoes-de-aceitacao-de-risco-em-automacao-e-apoio-a-decisao=0.40",
     "Ambiguous practice match for 'e critérios de validação' in 010-sbd-manual/03-threat-modeling/intro.md: 03-threat-modeling:validacao-de-impacto-no-negocio=0.52, 03-threat-modeling:validacao-de-arquitetura-com-threat-modeling=0.45",
     "Ambiguous practice match for 'Validar o modelo de ameaças como parte da revisão de arquitetura' in 010-sbd-manual/03-threat-modeling/intro.md: 03-threat-modeling:criacao-do-modelo-de-ameaca=0.40, 03-threat-modeling:reutilizacao-controlada-e-revisao-de-modelos-anteriores=0.33",
     "Ambiguous practice match for 'SBOM' in 010-sbd-manual/05-dependencias-sbom-sca/intro.md: 05-dependencias-sbom-sca:inventario-e-sbom-por-build=0.82, 05-dependencias-sbom-sca:sbom-em-cada-build=0.82",

@@ -2591,7 +2591,7 @@
           "classificacao",
           "risco"
         ],
-        "token_similarity": 0.0625
+        "token_similarity": 0.0465
       },
       "source_id": "CLA-007",
       "source_label": "Risco residual com compensação formalizada, owner e TTL",
@@ -4170,7 +4170,7 @@
         "shared_salient_tokens": [
           "canary"
         ],
-        "token_similarity": 0.0169
+        "token_similarity": 0.0159
       },
       "source_id": "DPL-011",
       "source_label": "Canary e demoção de autonomia no release de modelos",
@@ -5874,29 +5874,26 @@
       "bundle_ids": [
         "14-governanca-contratacao"
       ],
-      "confidence": 0.901,
+      "confidence": 0.87,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
         "chapter_grounding",
-        "domain_mapping",
-        "lexical_alignment"
+        "domain_mapping"
       ],
       "link_id": "GOV-011|maps_to_control|CTRL-governance-governacao-organizacional-ownership-e-conformidade-761d416ead",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "KPIs de Domínio - Governação e Contratação",
+      "matched_control_text": "Aprovação formal e auditoria periódica das políticas organizacionais",
       "score_components": {
         "chapter_overlap": [
           "14-governanca-contratacao"
         ],
-        "runner_up_margin": 0.031,
+        "runner_up_margin": 0.0,
         "shared_salient_tokens": [
-          "dominio",
-          "governacao",
-          "kpis"
+          "politica"
         ],
-        "token_similarity": 0.1034
+        "token_similarity": 0.0238
       },
       "source_id": "GOV-011",
       "source_label": "KPIs de governação definidos, recolhidos e reportados",
@@ -5960,7 +5957,7 @@
         "shared_salient_tokens": [
           "contractor"
         ],
-        "token_similarity": 0.0161
+        "token_similarity": 0.0145
       },
       "source_id": "GOV-013",
       "source_label": "Onboarding técnico e formação obrigatória pré-acesso de terceiros",
@@ -6012,32 +6009,42 @@
       "bundle_ids": [
         "14-governanca-contratacao"
       ],
-      "confidence": 0.87,
+      "confidence": 0.9155,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
         "chapter_grounding",
-        "domain_mapping"
+        "domain_mapping",
+        "lexical_alignment"
       ],
-      "link_id": "GOV-014|maps_to_control|CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
+      "link_id": "GOV-014|maps_to_control|CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Ciclo contínuo de revisão e reavaliação de exceções",
+      "matched_control_text": "Revisão Periódica de Acesso: Contractors, Identidades Internas e Contas Privilegiadas (Least Privilege)",
       "score_components": {
         "chapter_overlap": [
           "14-governanca-contratacao"
         ],
-        "runner_up_margin": 0.0,
+        "runner_up_margin": 0.0455,
         "shared_salient_tokens": [
+          "acesso",
+          "conta",
+          "contractor",
+          "identidade",
+          "interna",
+          "least",
+          "periodica",
+          "privilege",
+          "privilegiada",
           "revisao"
         ],
-        "token_similarity": 0.0143
+        "token_similarity": 0.1515
       },
       "source_id": "GOV-014",
       "source_label": "Revisão periódica de acesso aos sistemas de suporte (least privilege)",
       "source_type": "Requirement",
-      "target_id": "CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
-      "target_label": "Governação de fornecedores e exceções",
+      "target_id": "CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af",
+      "target_label": "Gestão de identidades, acessos e ownership",
       "target_type": "Control"
     },
     {
@@ -6342,7 +6349,7 @@
       "bundle_ids": [
         "08-iac-infraestrutura"
       ],
-      "confidence": 0.915,
+      "confidence": 0.9087,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
@@ -6353,18 +6360,19 @@
       "link_id": "IAC-007|maps_to_control|CTRL-infrastructure-infraestrutura-como-codigo-governada-5228bca905",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Revisão formal de plan antes de apply",
+      "matched_control_text": "Validações automáticas e bloqueantes (lint, segurança, policies) antes de qualquer apply",
       "score_components": {
         "chapter_overlap": [
           "08-iac-infraestrutura"
         ],
-        "runner_up_margin": 0.075,
+        "runner_up_margin": 0.0687,
         "shared_salient_tokens": [
           "ante",
           "apply",
-          "plan"
+          "politica",
+          "qualquer"
         ],
-        "token_similarity": 0.15
+        "token_similarity": 0.129
       },
       "source_id": "IAC-007",
       "source_label": "Plan rastreável e aprovado antes de qualquer apply",
@@ -8747,17 +8755,16 @@
       "link_id": "REQ-AGN-001|maps_to_control|CTRL-governance-classificacao-e-governacao-por-risco-97aceecf29",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Classificação e registo do *mandate* de agente AI",
+      "matched_control_text": "Ambiente de desenvolvimento governado",
       "score_components": {
         "chapter_overlap": [
           "02-requisitos-seguranca"
         ],
         "runner_up_margin": 0.3,
         "shared_salient_tokens": [
-          "agente",
-          "mandate"
+          "ambiente"
         ],
-        "token_similarity": 0.0811
+        "token_similarity": 0.027
       },
       "source_id": "REQ-AGN-001",
       "source_label": "Mandate registado e versionado",
@@ -8780,17 +8787,16 @@
       "link_id": "REQ-AGN-002|maps_to_control|CTRL-governance-classificacao-e-governacao-por-risco-97aceecf29",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Classificação e registo do *mandate* de agente AI",
+      "matched_control_text": "Ambiente de desenvolvimento governado",
       "score_components": {
         "chapter_overlap": [
           "02-requisitos-seguranca"
         ],
         "runner_up_margin": 0.3,
         "shared_salient_tokens": [
-          "agente",
-          "mandate"
+          "ambiente"
         ],
-        "token_similarity": 0.0741
+        "token_similarity": 0.0385
       },
       "source_id": "REQ-AGN-002",
       "source_label": "Nível de autonomia classificado por contexto",
@@ -9632,7 +9638,7 @@
         "shared_salient_tokens": [
           "onboarding"
         ],
-        "token_similarity": 0.0769
+        "token_similarity": 0.0465
       },
       "source_id": "TRN-007",
       "source_label": "Onboarding de segurança equivalente para terceiros e contratados",

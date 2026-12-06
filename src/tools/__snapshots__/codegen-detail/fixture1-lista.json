@@ -594,7 +594,7 @@
   },
   "manual_grounding": {
     "total_entries": 51,
-    "manual_commit_sha": "27a181719aa321de8ff53c91f0e02d3e49049137",
+    "manual_commit_sha": "63d4ba9607834e8c2f30b923027046d918db3652",
     "groups": [
       {
         "rastreabilidade_role": "substrate_landing",
@@ -721,7 +721,7 @@
         "note_id": "prepare.verification.by_ref"
       },
       "related_by_control_outside_scope": {
-        "count": 133,
+        "count": 134,
         "ref": {
           "tool": "resolve_entities",
           "with": "record_type=\"evidence_pattern\", filters={\"maps_to_control_id\":{\"in\":[activated_scope.controls[].control_id]}}",
@@ -769,7 +769,7 @@
     "note_id": "prepare.repeat_call_hint"
   },
   "provenance": {
-    "kg": "v2.1.0",
+    "kg": "v3.0.0",
     "server": "<pkg>",
     "runtime_v0": "data/publish/runtime/*.json + data/publish/ontology/*",
     "runtime_v1": "data/publish/runtime/v1/*",
