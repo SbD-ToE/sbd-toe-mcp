@@ -142,7 +142,7 @@ select_sbd_toe_requirements      ← MP1 selection: which requirements apply to 
                                     data_sensitivity?, technologies?, changed_files?,
                                     task_context? (recorded, inert), mode? (declarative|baseline|
                                     discover)
-                                    returns FOUR bands, all always listed:
+                                    returns FIVE bands, all always listed:
                                       selected[]           — the answer to what you declared (each
                                                              item carries its selection_trace:
                                                              layer/source/trigger/score, incl.
@@ -150,7 +150,12 @@ select_sbd_toe_requirements      ← MP1 selection: which requirements apply to 
                                                              and declared_category)
                                       narrowed_out[]       — what was ELIGIBLE and why it left
                                                              (grouped by category, with reason)
-                                      excluded_by_level[]  — what exists at ANOTHER level (0.15.0)
+                                      excluded_by_level[]  — NOT APPLICABLE at this level; it
+                                                             exists at another (0.15.0)
+                                      recommended_at_level[] — RECOMMENDED (not required) at this
+                                                             level by the Manual's catalogue: not
+                                                             in selected, not "not applicable";
+                                                             adopting it is your call (0.23.0)
                                       out_of_scope_chapters — what NO declaration activated, per
                                                              chapter, with a copyable activate_with
                                                              (0.20.0-beta.24)
@@ -173,7 +178,7 @@ resolve_entities                 ← low-level ontology filter engine
 
 **Choosing between the three requirement surfaces:** *(DECLARA os activadores do vocabulário fechado — `concerns` + `exposure` + `data_sensitivity` + `technologies` (+ `changed_files`): lês o pedido, o código e a conversa e mapeias para valores publicados. O `task_context` NÃO refina nada no modo declarativo — fica registado para auditoria. Porquê: a mesma feature escrita de cinco maneiras dava de 0 a 58 requisitos quando a prosa decidia; declarada, dá um conjunto, sempre o mesmo.)*
 - `select_sbd_toe_requirements` — *"which requirements apply to THIS task / this change?"*
-  Task-scoped recommendation with declared narrowing (the four bands, above). Start here for
+  Task-scoped recommendation with declared narrowing (the five bands, above). Start here for
   any concrete piece of work.
 - `consult_security_requirements` — *"what does the catalogue hold at this level?"*
   Level-wide, deterministic. `mode: "index"` (opt-in) returns a compact per-category id

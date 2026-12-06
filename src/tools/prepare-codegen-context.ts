@@ -443,6 +443,8 @@ export interface CompletenessReport {
      * select e em todos os níveis (0.21: lista/standard/full); recuperação via narrowed_out_ref. */
     excluded_by_level_categories?: number;
     excluded_by_level_requirements?: number;
+    /** 0.23.0 (contrato v3.0): recomendados ao nível, fora do obrigatório. Só presente quando > 0. */
+    recommended_at_level_requirements?: number;
     /** 0.19.0 (dieta por forma — tectos vigiam): fracção só-lexical da selecção; o
      * sumário completo + aviso + candidatos vivem no select_sbd_toe_requirements. */
     lexical_share?: number;
@@ -4338,6 +4340,9 @@ function prepareCodegenContextCore(
       narrowed_out_requirements: selection.narrowed_out.reduce((n, g) => n + g.count, 0),
       excluded_by_level_categories: selection.excluded_by_level.length,
       excluded_by_level_requirements: selection.excluded_by_level.reduce((n, g) => n + g.count, 0),
+      ...(selection.recommended_at_level.length > 0
+        ? { recommended_at_level_requirements: selection.recommended_at_level.reduce((n, g) => n + g.count, 0) }
+        : {}),
       lexical_share: selection.basis_summary.lexical_share,
       narrowed_out_ref: {
         tool: "select_sbd_toe_requirements",

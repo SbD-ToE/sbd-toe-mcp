@@ -1363,7 +1363,7 @@ class McpRuntime {
           name: "select_sbd_toe_requirements",
           title: "Select SbD-ToE Requirements (MP1)",
           description:
-            "START HERE. DECLARATIVE FIRST: DECLARE what you read — risk_level, concerns, exposure, data_sensitivity, technologies, changed_files, or structure (chapters, categories); the server never interprets prose (vocabulary: sbd://toe/activation-vocabulary). `task` is recorded, not selecting; no declaration ⇒ needs_input. Bands: selected, narrowed_out, excluded_by_level, out_of_scope_chapters. " + SELECT_PAGINATION,
+            "START HERE. DECLARATIVE FIRST: DECLARE what you read — risk_level, concerns, exposure, data_sensitivity, technologies, changed_files, or structure (chapters, categories); the server never reads prose (vocabulary: sbd://toe/activation-vocabulary). `task` is recorded only; no declaration ⇒ needs_input. Bands: selected, narrowed_out, excluded_by_level, recommended_at_level, out_of_scope_chapters. " + SELECT_PAGINATION,
           inputSchema: {
             type: "object",
             properties: {

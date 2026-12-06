@@ -25,6 +25,8 @@ function bandedIds(r: SelectionResult): Set<string> {
   for (const s of r.selected) ids.add(s.requirement_id);
   for (const g of r.narrowed_out) for (const id of g.requirement_ids) ids.add(id);
   for (const g of r.excluded_by_level) for (const id of g.requirement_ids) ids.add(id);
+  // 0.23.0 (contrato v3.0): o recomendado saiu de excluded_by_level para banda própria.
+  for (const g of r.recommended_at_level) for (const id of g.requirement_ids) ids.add(id);
   return ids;
 }
 

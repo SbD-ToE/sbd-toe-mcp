@@ -724,6 +724,98 @@ export function handleGetGuideByRole(
       : call;
   };
 
+  /*
+   * 0.23.0 (contrato de consumo v3.0, KG v3.0.0) — AS LINHAS QUE DELEGAM.
+   *
+   * Uma linha que remete a aprovação para a alçada de uma política não gera `approves`: o
+   * aprovador é essa alçada, e só é afirmado o papel que a linha nomeia COM NÍVEL. Os outros
+   * papéis nomeados aparecem no texto mas o Manual não diz que aprovam — é assim que o Product
+   * Owner deixou de ser dado como aprovador do *go/no-go* (caps. 05 e 10). Servir estas linhas
+   * é o que impede o vazio de parecer «ninguém aprova»: aprova a alçada citada.
+   */
+  const delegatedBand = (role: string | undefined) => {
+    const dl = getOntologyData().decisionDelegatedLines;
+    if (dl === undefined || dl.items.length === 0) return undefined;
+    const scoped =
+      role === undefined
+        ? dl.items
+        : dl.items.filter((x) => x.roles_asserted_by_level.includes(role) || x.roles_not_asserted.includes(role));
+    const cites = (text: string): string[] =>
+      [...new Set((text.match(/Política\s+\d+(?:\s*§\s*\d+(?:\.\d+)*)?|\b(?:\d{2}-)?US-\d+\b/g) ?? []).map((c) => c.replace(/\s+/g, " ")))];
+    return {
+      total: scoped.length,
+      published_total: dl.items.length,
+      ...(dl.rule ? { rule: dl.rule } : {}),
+      note:
+        (role === undefined
+          ? `${dl.items.length} linhas do Manual remetem a aprovação para a alçada de uma política (ou para outra história). `
+          : `${scoped.length} das ${dl.items.length} linhas que delegam a aprovação nomeiam \`${role}\`. `) +
+        "Nestas linhas **o aprovador é a alçada citada** — não é «ninguém aprova». Só o papel em `roles_asserted_by_level` " +
+        "é afirmado como aprovador (está também em `values`, como `approves`, nesses níveis); um papel em `roles_not_asserted` " +
+        "é nomeado pela linha mas **o Manual não diz que aprova** — não o apresentes como aprovador. `cited_authority` é " +
+        "extraído do texto da âncora, verbatim; a alçada em si está na política citada.",
+      values: scoped.slice(0, 25).map((x) => ({
+        anchor: x.anchor,
+        anchor_text: x.anchor_text,
+        chapter: x.bundle_id,
+        cited_authority: cites(x.anchor_text),
+        roles_asserted_by_level: x.roles_asserted_by_level,
+        roles_not_asserted: x.roles_not_asserted,
+        ...(role !== undefined
+          ? { this_role: x.roles_asserted_by_level.includes(role) ? "asserted_by_level" : "named_not_asserted" }
+          : {})
+      })),
+      ...(scoped.length > 25 ? { truncated: { returned: 25, total: scoped.length } } : {})
+    };
+  };
+
+  /*
+   * 0.23.0 (contrato de consumo v3.0, KG v3.0.0) — HISTÓRIAS SEM ATRIBUIÇÕES.
+   *
+   * Esta superfície junta histórias por atribuição (practice_id): uma história de que o
+   * extractor não tirou atribuições não aparecia em lado nenhum, com ou sem filtro de papel.
+   * Com o KG v3.0.0 são 23, e a razão está declarada na fonte (`story_without_assignments`).
+   * Não são histórias «sem papel» — nomeiam papéis; o que lhes falta é a atribuição extraída.
+   * A lista é derivada do que é servido (história sem nenhuma atribuição) e confrontada com a
+   * contagem que o envelope declara.
+   */
+  const storiesWithoutAssignmentsBand = (role: string | undefined) => {
+    const o = getOntologyData();
+    const withAssignment = new Set(o.assignments.map((a) => a.user_story_id).filter((x): x is string => typeof x === "string"));
+    const orphans = (o.userStories ?? []).filter((u) => u.id !== undefined && !withAssignment.has(u.id));
+    if (orphans.length === 0) return undefined;
+    const scoped = role === undefined ? orphans : orphans.filter((u) => (u.roles_normalized ?? []).includes(role));
+    if (role !== undefined && scoped.length === 0) return undefined;
+    const declared = o.assignmentExtractionDeclarations?.summary["story_without_assignments"];
+    return {
+      total: scoped.length,
+      published_total: orphans.length,
+      ...(declared !== undefined ? { declared_by_source: declared } : {}),
+      reason: "story_without_assignments",
+      note:
+        (role === undefined
+          ? `${orphans.length} histórias publicadas não têm atribuições de prática, e por isso não entram em \`assignments\`. `
+          : `${scoped.length} histórias que nomeiam \`${role}\` não têm atribuições de prática, e por isso não entram em \`assignments\`. `) +
+        "**Não são histórias «sem papel»**: nomeiam os papéis em `roles_named`; a fonte declara que não extraiu delas " +
+        "atribuições (`story_without_assignments`, em `extraction_declarations` do envelope de assignments.json). " +
+        "Não concluas que o papel não tem nada a fazer nelas — lê a história: " +
+        "`resolve_entities(record_type=\"user_story\", filters={\"id\":\"<story_id>\"})`." +
+        (declared !== undefined && declared !== orphans.length
+          ? ` ATENÇÃO: a fonte declara ${declared} e o servido tem ${orphans.length} — discordância a reportar ao KG.`
+          : ""),
+      values: scoped.slice(0, 25).map((u) => ({
+        story_id: u.id,
+        title: u.title,
+        chapter: u.chapter_id,
+        roles_named: u.roles_normalized ?? []
+      })),
+      ...(scoped.length > 25 ? { truncated: { returned: 25, total: scoped.length } } : {})
+    };
+  };
+  const storiesWithoutAssignments = storiesWithoutAssignmentsBand(
+    typeof full.canonicalRole === "string" ? full.canonicalRole : undefined
+  );
+
   const decisionBand = (() => {
     const all = getOntologyData().decisionInvolvements ?? [];
     if (all.length === 0) return undefined;
@@ -782,6 +874,10 @@ export function handleGetGuideByRole(
             "verbatim de cada um — contrapõe o texto à leitura em vez de confiares nela. Espécie PARALELA " +
             "às atribuições de prática: estas dizem quem EXECUTA, esta diz quem DECIDE, e as contagens de " +
             "execução não mudam.",
+      ...(() => {
+        const delegated = delegatedBand(role);
+        return delegated !== undefined ? { delegated_lines: delegated } : {};
+      })(),
       values: scoped.slice(0, 25).map((d) => ({
         involvement_id: d.involvement_id,
         kind: d.kind,
@@ -906,6 +1002,7 @@ export function handleGetGuideByRole(
     ...(full.unknown_role && !referencedRole ? { unknown_role: full.unknown_role } : {}),
     ...(full.role_scope_split ? { role_scope_split: full.role_scope_split } : {}),
     ...(decisionBand ? { decision_involvements: decisionBand } : {}),
+    ...(storiesWithoutAssignments ? { stories_without_assignments: storiesWithoutAssignments } : {}),
     ...(decisionGap
       ? {
           decision_involvement_unavailable: {

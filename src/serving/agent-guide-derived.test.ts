@@ -143,7 +143,7 @@ describe("invariante beta.24 — agent-guide derivado", () => {
 
   it("o guia não descreve bandas a menos do que a resposta traz", () => {
     expect(guide, "«TWO bands» — são quatro desde 0.15.0/beta.24").not.toMatch(/TWO bands|two-band/i);
-    for (const band of ["selected[]", "narrowed_out[]", "excluded_by_level", "out_of_scope_chapters"])
+    for (const band of ["selected[]", "narrowed_out[]", "excluded_by_level", "recommended_at_level", "out_of_scope_chapters"])
       expect(guide, `banda ausente do guia: ${band}`).toContain(band);
   });
 

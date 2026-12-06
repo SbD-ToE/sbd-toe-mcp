@@ -23,7 +23,7 @@ import { estimateSize } from "../serving/response-shaping.js";
 import { servedKgReleaseTag, servingServerVersion } from "../version-info.js";
 import { categoriesForConcerns, type Concern } from "./prepare-codegen-context.js";
 import { buildActivationVocabulary } from "../serving/activation-vocabulary.js";
-import { getOntologyData } from "./ontology-loader.js";
+import { getOntologyData, levelStatusOf } from "./ontology-loader.js";
 import type { Affordance } from "../serving/protocol-envelope.js";
 import { consultAffordances } from "../serving/affordances.js";
 
@@ -134,6 +134,17 @@ export interface ConsultSecurityRequirementsResult {
     note: string;
   };
   /**
+   * 0.23.0 (contrato de consumo v3.0): requisitos das categorias pedidas que o Manual marca
+   * como RECOMENDADOS a este nível. Não estão em `requirements` (não são exigíveis aqui) e
+   * não são «não aplicáveis». Presente só quando há algum — nunca um corte em silêncio.
+   */
+  recommended_at_level?: {
+    level: string;
+    count: number;
+    requirement_ids: string[];
+    note: string;
+  };
+  /**
    * 0.20.0-beta.27 — o concern RESOLVE mas o NÍVEL não tem nada dessas categorias.
    * `privacy`@L1 dava 0 sem uma palavra: não é ausência de obrigação, é o nível. O
    * `select` já o dizia desde a beta.22 (needs_input explicando o nível); o `consult` não —
@@ -202,6 +213,17 @@ export interface ConsultSecurityRequirementsOutput {
     would_activate_concerns: string[];
     requirements_at_stake: number;
     honoured_by: string;
+    note: string;
+  };
+  /**
+   * 0.23.0 (contrato de consumo v3.0): requisitos das categorias pedidas que o Manual marca
+   * como RECOMENDADOS a este nível. Não estão em `requirements` (não são exigíveis aqui) e
+   * não são «não aplicáveis». Presente só quando há algum — nunca um corte em silêncio.
+   */
+  recommended_at_level?: {
+    level: string;
+    count: number;
+    requirement_ids: string[];
     note: string;
   };
   /** 0.20.0-beta.27: resolvido, mas o NÍVEL não tem requisitos destas categorias. */
@@ -436,6 +458,30 @@ export function _resolveConsultResult(
 
   const active_categories = [...new Set(filteredRequirements.map((requirement) => requirement.category))].sort();
 
+  // 0.23.0 (contrato v3.0): o filtro de nível corta o obrigatório; o RECOMENDADO fica fora
+  // de `requirements`, mas declara-se — com o mesmo filtro de concerns.
+  const recommendedCategories =
+    concernsApplied && concernsApplied.length > 0
+      ? new Set(concernsApplied.flatMap((c) => [...categoriesForConcerns([c as Concern])]))
+      : undefined;
+  const recommendedIds = allRequirements
+    .filter((r) => levelStatusOf(r, riskLevel) === "recomendado")
+    .filter((r) => recommendedCategories === undefined || recommendedCategories.has(r.category))
+    .map((r) => r.requirement_id)
+    .sort();
+  const recommendedAtLevel: ConsultSecurityRequirementsResult["recommended_at_level"] =
+    recommendedIds.length > 0
+      ? {
+          level: riskLevel,
+          count: recommendedIds.length,
+          requirement_ids: recommendedIds,
+          note:
+            `${recommendedIds.length} requisito(s) RECOMENDADOS a ${riskLevel} pelo catálogo do Manual (level_status = recomendado). ` +
+            "Não estão em `requirements` porque não são exigíveis a este nível; também não são «não aplicáveis». " +
+            "O juízo de os adoptar é de quem chama — corpo via resolve_entities."
+        }
+      : undefined;
+
   const activeDomainsSet = new Set<string>();
   for (const category of active_categories) {
     const domains = domainMapping[category] ?? [];
@@ -608,6 +654,7 @@ export function _resolveConsultResult(
     rule_trace,
     ...(ignoredActivators ? { ignored_activators: ignoredActivators } : {}),
     ...(emptyAtLevel ? { empty_at_level: emptyAtLevel } : {}),
+    ...(recommendedAtLevel ? { recommended_at_level: recommendedAtLevel } : {}),
     ...(unresolvedConcerns.length > 0
       ? {
           unsupported_concerns: {
@@ -675,6 +722,7 @@ export function handleConsultSecurityRequirements(
       rule_trace: [...full.rule_trace, "MODE_INDEX: requirement bodies elided — per-category index returned (declared, not silent)"],
       ...(full.ignored_activators ? { ignored_activators: full.ignored_activators } : {}),
       ...(full.empty_at_level ? { empty_at_level: full.empty_at_level } : {}),
+      ...(full.recommended_at_level ? { recommended_at_level: full.recommended_at_level } : {}),
       ...(full.unsupported_concerns ? { unsupported_concerns: full.unsupported_concerns } : {}),
       coverage_gaps: full.coverage_gaps,
       index: [...byCategory.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([category, ids]) => ({ category, count: ids.length, requirement_ids: ids.sort() })),
@@ -725,6 +773,7 @@ export function handleConsultSecurityRequirements(
     rule_trace: full.rule_trace,
     ...(full.ignored_activators ? { ignored_activators: full.ignored_activators } : {}),
     ...(full.empty_at_level ? { empty_at_level: full.empty_at_level } : {}),
+    ...(full.recommended_at_level ? { recommended_at_level: full.recommended_at_level } : {}),
     ...(full.unsupported_concerns ? { unsupported_concerns: full.unsupported_concerns } : {}),
     coverage_gaps: full.coverage_gaps,
     meta: full.meta,
