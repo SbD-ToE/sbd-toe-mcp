@@ -111,6 +111,8 @@ export interface SelectRequirementsOutput {
     selected: SelectionResult["selected"] | unknown[];
     narrowed_out: SelectionResult["narrowed_out"];
     excluded_by_level: SelectionResult["excluded_by_level"];
+    /** 0.23.0 (contrato v3.0): recomendados a este nível — nem exigíveis, nem «não aplicáveis». */
+    recommended_at_level: SelectionResult["recommended_at_level"];
   };
   /**
    * 0.20.0-beta.24 — ÂMBITO DA PROMESSA. `narrowed_out` cobria a baseline; os capítulos
@@ -176,6 +178,7 @@ export interface SelectRequirementsOutput {
     hasMore: boolean;
     narrowed_out_requirements: number;
     excluded_by_level_requirements: number;
+    recommended_at_level_requirements: number;
   };
   meta: { eligible: number; eligible_denominator: string; note: string; notes: string[] };
   /**
@@ -399,7 +402,7 @@ export function handleSelectRequirements(args: Record<string, unknown>): SelectR
       : {}),
     detail,
     ...(dieted.legend ? { selection_trace_legend: dieted.legend } : {}),
-    selection: { selected: dieted.rows, narrowed_out: result.narrowed_out, excluded_by_level: result.excluded_by_level },
+    selection: { selected: dieted.rows, narrowed_out: result.narrowed_out, excluded_by_level: result.excluded_by_level, recommended_at_level: result.recommended_at_level },
     ...(result.out_of_scope_chapters ? { out_of_scope_chapters: result.out_of_scope_chapters } : {}),
     context: { activated_chapters: result.activated_chapters, activated_categories: result.activated_categories },
     activation_trace: result.activation.trace,
@@ -414,6 +417,7 @@ export function handleSelectRequirements(args: Record<string, unknown>): SelectR
       nextOffset,
       hasMore: nextOffset !== null,
       excluded_by_level_requirements: result.excluded_by_level.reduce((n, g) => n + g.count, 0),
+      recommended_at_level_requirements: result.recommended_at_level.reduce((n, g) => n + g.count, 0),
       narrowed_out_requirements: result.narrowed_out.reduce((n, g) => n + g.count, 0)
     },
     ...(crossSurfaceCheck ? { cross_surface_check: crossSurfaceCheck } : {}),

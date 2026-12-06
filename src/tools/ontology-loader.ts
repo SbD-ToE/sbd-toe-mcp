@@ -24,11 +24,33 @@ export interface Requirement {
   name: string;
   description?: string;
   applicable_levels: { L1: boolean; L2: boolean; L3: boolean };
+  /**
+   * 0.23.0 (contrato de consumo v3.0, KG v3.0.0) — o estado do requisito em cada nível,
+   * como o catálogo do Manual o publica. `applicable_levels` continua a ser `true` só para
+   * `obrigatorio`; mas `false` deixou de querer dizer «não aplicável»: pode ser
+   * `recomendado`. Quem precisa de distinguir lê isto, nunca o booleano.
+   * Ausente num bundle anterior à v3.0 — aí `false` é «não aplicável», como era.
+   */
+  level_status?: Partial<Record<"L1" | "L2" | "L3", LevelStatus>>;
   source_chapter: number;
   source_file?: string;
   source_bundle?: string;
   domain?: string | null;
   evidence_types?: string[];
+}
+
+/** Estado de um requisito num nível (contrato v3.0). Só `obrigatorio` conta como aplicável. */
+export type LevelStatus = "obrigatorio" | "recomendado" | "nao_aplicavel";
+const LEVEL_STATUSES: readonly LevelStatus[] = ["obrigatorio", "recomendado", "nao_aplicavel"];
+
+/**
+ * Estado do requisito no nível: lê `level_status`; sem ele (bundle pré-v3.0), deriva-o do
+ * booleano, que nesse contrato só distinguia obrigatório de não aplicável.
+ */
+export function levelStatusOf(r: Requirement, level: "L1" | "L2" | "L3"): LevelStatus {
+  const declared = r.level_status?.[level];
+  if (declared !== undefined) return declared;
+  return r.applicable_levels?.[level] === true ? "obrigatorio" : "nao_aplicavel";
 }
 
 export interface Control {
@@ -190,6 +212,38 @@ export interface DecisionInvolvement {
   applicable_levels: Record<string, boolean>;
   source_mode: string;
   refs: string[];
+  /** 0.23.0 (contrato v3.0): `us` quando a linha está dentro de uma história, `cap` quando é do capítulo. */
+  story_context?: string;
+}
+
+/**
+ * 0.23.0 (contrato de consumo v3.0, KG v3.0.0) — LINHAS QUE DELEGAM A APROVAÇÃO.
+ *
+ * Uma linha que remete a aprovação para a alçada de uma política (ou para outra história)
+ * não gera `approves` — o KG só afirma aprovador quando a linha o nomeia COM NÍVEL
+ * (`roles_asserted_by_level`). Os outros papéis que a linha nomeia ficam em
+ * `roles_not_asserted`: aparecem no texto, mas o Manual não diz que aprovam. É assim que o
+ * Product Owner deixou de ser dado como aprovador do *go/no-go* (caps. 05 e 10).
+ */
+export interface DelegatedLine {
+  anchor: string;
+  anchor_text: string;
+  bundle_id: string;
+  reason: string;
+  roles_asserted_by_level: string[];
+  roles_not_asserted: string[];
+}
+
+export interface DelegatedLines {
+  rule?: string;
+  items: DelegatedLine[];
+}
+
+/** 0.23.0: o que o extractor de atribuições declara não ter extraído, por razão (envelope de assignments.json). */
+export interface ExtractionDeclarationsSummary {
+  count: number;
+  summary: Record<string, number>;
+  source_artifact?: string;
 }
 
 export interface EvidencePattern {
@@ -253,6 +307,10 @@ export interface OntologyData {
   artifactRequirements?: ArtifactRequirement[];
   evidencePatterns?: EvidencePattern[];
   decisionInvolvements?: DecisionInvolvement[];
+  /** 0.23.0 (contrato v3.0): envelope `delegated_lines` de decision_involvements.json. */
+  decisionDelegatedLines?: DelegatedLines;
+  /** 0.23.0 (contrato v3.0): envelope `extraction_declarations` de assignments.json. */
+  assignmentExtractionDeclarations?: ExtractionDeclarationsSummary;
   requirementControlLinks?: RequirementControlLink[];
   signals?: Signal[];
   signalEvidenceLinks?: SignalEvidenceLink[];
@@ -292,6 +350,14 @@ export function runtimeCountSemantics(relativePath: string): string | undefined 
   return typeof envelope.count_semantics === "string" && envelope.count_semantics.length > 0
     ? envelope.count_semantics
     : undefined;
+}
+
+/** O envelope inteiro de um artefacto do runtime, ou undefined se o ficheiro não existir. */
+function loadRuntimeEnvelopeOptional(relativePath: string): Record<string, unknown> | undefined {
+  const path = resolveAppPath(relativePath);
+  if (!existsSync(path)) return undefined;
+  const envelope = JSON.parse(readFileSync(path, "utf-8")) as unknown;
+  return isRecord(envelope) ? envelope : undefined;
 }
 
 /** Like loadRuntimeItems but returns [] when the file is absent (optional side-files). */
@@ -407,6 +473,14 @@ export function getOntologyData(): OntologyData {
     .filter(isRecord)
     .map((item) => {
       const levels = isRecord(item.applicable_levels) ? item.applicable_levels : {};
+      const statusRaw = isRecord(item.level_status) ? item.level_status : undefined;
+      const level_status: Partial<Record<"L1" | "L2" | "L3", LevelStatus>> = {};
+      if (statusRaw) {
+        for (const l of ["L1", "L2", "L3"] as const) {
+          const v = statusRaw[l];
+          if (typeof v === "string" && (LEVEL_STATUSES as readonly string[]).includes(v)) level_status[l] = v as LevelStatus;
+        }
+      }
       return {
         requirement_id: strOf(item, "requirement_id"),
         type: strOf(item, "type"),
@@ -418,6 +492,7 @@ export function getOntologyData(): OntologyData {
           L2: boolOf(levels, "L2"),
           L3: boolOf(levels, "L3"),
         },
+        ...(Object.keys(level_status).length > 0 ? { level_status } : {}),
         source_chapter: numOf(item, "source_chapter"),
         ...(strOf(item, "source_file") ? { source_file: strOf(item, "source_file") } : {}),
         ...(strOf(item, "source_bundle") ? { source_bundle: strOf(item, "source_bundle") } : {}),
@@ -701,9 +776,47 @@ export function getOntologyData(): OntologyData {
         ? Object.fromEntries(Object.entries(item["applicable_levels"] as Record<string, unknown>).map(([k, v]) => [k, v === true]))
         : {},
       source_mode: strOf(item, "source_mode"),
-      refs: arrStr(item, "refs")
+      refs: arrStr(item, "refs"),
+      ...(strOf(item, "story_context") ? { story_context: strOf(item, "story_context") } : {})
     }))
     .filter((item) => item.involvement_id.length > 0);
+
+  const decisionEnvelope = loadRuntimeEnvelopeOptional("data/publish/runtime/decision_involvements.json");
+  const delegatedRaw = decisionEnvelope && isRecord(decisionEnvelope["delegated_lines"]) ? decisionEnvelope["delegated_lines"] : undefined;
+  const decisionDelegatedLines: DelegatedLines | undefined = delegatedRaw
+    ? {
+        ...(strOf(delegatedRaw, "rule") ? { rule: strOf(delegatedRaw, "rule") } : {}),
+        items: (Array.isArray(delegatedRaw["items"]) ? delegatedRaw["items"] : [])
+          .filter(isRecord)
+          .map((item) => ({
+            anchor: strOf(item, "anchor"),
+            anchor_text: strOf(item, "anchor_text"),
+            bundle_id: strOf(item, "bundle_id"),
+            reason: strOf(item, "reason"),
+            roles_asserted_by_level: arrStr(item, "roles_asserted_by_level"),
+            roles_not_asserted: arrStr(item, "roles_not_asserted")
+          }))
+          .filter((item) => item.anchor.length > 0)
+      }
+    : undefined;
+
+  const assignmentsEnvelope = loadRuntimeEnvelopeOptional("data/publish/runtime/assignments.json");
+  const declRaw = assignmentsEnvelope && isRecord(assignmentsEnvelope["extraction_declarations"])
+    ? assignmentsEnvelope["extraction_declarations"]
+    : undefined;
+  const assignmentExtractionDeclarations: ExtractionDeclarationsSummary | undefined = declRaw
+    ? {
+        count: numOf(declRaw, "count"),
+        summary: isRecord(declRaw["summary"])
+          ? Object.fromEntries(
+              Object.entries(declRaw["summary"] as Record<string, unknown>).filter(
+                (e): e is [string, number] => typeof e[1] === "number"
+              )
+            )
+          : {},
+        ...(strOf(declRaw, "source_artifact") ? { source_artifact: strOf(declRaw, "source_artifact") } : {})
+      }
+    : undefined;
 
   const requirementControlLinks: RequirementControlLink[] = loadRuntimeItems("data/publish/runtime/requirement_control_links.json")
     .filter(isRecord)
@@ -779,6 +892,8 @@ export function getOntologyData(): OntologyData {
     artifactRequirements,
     evidencePatterns,
     decisionInvolvements,
+    ...(decisionDelegatedLines ? { decisionDelegatedLines } : {}),
+    ...(assignmentExtractionDeclarations ? { assignmentExtractionDeclarations } : {}),
     requirementControlLinks,
     signals,
     signalEvidenceLinks,

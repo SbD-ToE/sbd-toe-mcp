@@ -30,7 +30,7 @@ type RiskLevel = (typeof VALID_RISK_LEVELS)[number];
  * which its chapter carries an applicable requirement; a chapter with no
  * requirements at all stays floor-present at every level (baseline, not sharpened).
  */
-function activeLevelsByChapter(requirements: readonly Requirement[]): Map<number, Set<RiskLevel>> {
+export function activeLevelsByChapter(requirements: readonly Requirement[]): Map<number, Set<RiskLevel>> {
   const byChapter = new Map<number, Set<RiskLevel>>();
   for (const req of requirements) {
     if (Number.isNaN(req.source_chapter)) continue;

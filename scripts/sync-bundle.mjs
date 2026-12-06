@@ -203,7 +203,16 @@ try {
   const pinPath = path.join(repoRoot, "consumed-bundle.json");
   const pin = JSON.parse(readFileSync(pinPath, "utf-8"));
   pin.consumer_contract_version = contractVersion;
-  if (majorAcceptance) pin.contract_major_acceptance = majorAcceptance;
+  if (majorAcceptance) {
+    pin.contract_major_acceptance = majorAcceptance;
+  } else if (pin.contract_major_acceptance && majorOf(pin.contract_major_acceptance.to) === toMajor) {
+    // Additive minor/patch within the already-accepted major: the acceptance record's `.to`
+    // must keep tracking the currently pinned contract version (verify-consumed-bundle.mjs
+    // enforces acc.to === consumer_contract_version) while `.from`/`.accepted_on`/`.reason`
+    // stay as the original major-bump decision — the audit trail of WHY the major was
+    // accepted is not a per-minor event and is not rewritten.
+    pin.contract_major_acceptance = { ...pin.contract_major_acceptance, to: contractVersion };
+  }
   pin.substrate_version = pub.substrate_version ?? pin.substrate_version;
   const ontologySrc = det?.ontology_source ?? pub.ontology_source ?? {};
   pin.kg_bundle = {

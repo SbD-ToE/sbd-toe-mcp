@@ -1363,7 +1363,7 @@ class McpRuntime {
           name: "select_sbd_toe_requirements",
           title: "Select SbD-ToE Requirements (MP1)",
           description:
-            "START HERE. DECLARATIVE FIRST: DECLARE what you read — risk_level, concerns, exposure, data_sensitivity, technologies, changed_files, or structure (chapters, categories); the server never interprets prose (vocabulary: sbd://toe/activation-vocabulary). `task` is recorded, not selecting; no declaration ⇒ needs_input. Bands: selected, narrowed_out, excluded_by_level, out_of_scope_chapters. " + SELECT_PAGINATION,
+            "START HERE. DECLARATIVE FIRST: DECLARE what you read — risk_level, concerns, exposure, data_sensitivity, technologies, changed_files, or structure (chapters, categories); the server never reads prose (vocabulary: sbd://toe/activation-vocabulary). `task` is recorded only; no declaration ⇒ needs_input. Bands: selected, narrowed_out, excluded_by_level, recommended_at_level, out_of_scope_chapters. " + SELECT_PAGINATION,
           inputSchema: {
             type: "object",
             properties: {
@@ -1527,14 +1527,14 @@ class McpRuntime {
           name: "resolve_entities",
           title: "Resolve SbD-ToE Entities",
           description:
-            "Low-level entity resolver over the published artefacts, routed by record_type: runtime v0 (requirement, control, threat, artifact, evidence_pattern, links), AppSec Core v1 (appsec_slice, control_objective, mechanism, appsec_practice, appsec_artifact, appsec_relation) and the regulatory overlay (regulatory_framework/_obligation/_mapping/_playbook). Filters: dot-notation ('applicable_levels.L2'), {gte, lte}, {in: [...]}, array membership. Unpublished overlay ⇒ total 0 with a declared reason. Use when the high-level tools do not cover the query. Nothing invented.",
+            "Low-level entity resolver over the published artefacts, routed by record_type: runtime v0 (requirement, control, threat, artifact, evidence_pattern, decision_involvement, links), AppSec Core v1 (appsec_slice, control_objective, mechanism, appsec_practice, appsec_artifact, appsec_relation) and the regulatory overlay (regulatory_framework/_obligation/_mapping/_playbook). Filters: dot-notation ('applicable_levels.L2'), {gte, lte}, {in: [...]}, array membership. Unpublished overlay ⇒ total 0 with a declared reason. Use when the high-level tools do not cover the query. Nothing invented.",
           inputSchema: {
             type: "object",
             properties: {
               record_type: {
                 type: "string",
                 description:
-                  "Record type to resolve. Runtime v0: requirement, control, threat, artifact, evidence_pattern, requirement_control_link (and related links). AppSec Core v1: appsec_slice, control_objective, mechanism, appsec_practice, appsec_artifact, appsec_relation. Regulatory overlay: regulatory_framework, regulatory_obligation, regulatory_mapping, regulatory_playbook. An unknown value returns a declared error listing the valid record types."
+                  "Record type to resolve. Runtime v0: requirement, control, threat, artifact, evidence_pattern, decision_involvement (filters: role_id, bundle_id, kind), requirement_control_link (and related links). AppSec Core v1: appsec_slice, control_objective, mechanism, appsec_practice, appsec_artifact, appsec_relation. Regulatory overlay: regulatory_framework, regulatory_obligation, regulatory_mapping, regulatory_playbook. An unknown value returns a declared error listing the valid record types."
               },
               filters: {
                 type: "object",
@@ -1548,6 +1548,10 @@ class McpRuntime {
               limit: {
                 type: "number",
                 description: "Max results to return. Default: 50, max: 200."
+              },
+              offset: {
+                type: "number",
+                description: "0-based index of the first record to return. Follow `coverage.nextOffset` until it is null to read the whole set; `total` is always the full count."
               }
             },
             required: ["record_type"],

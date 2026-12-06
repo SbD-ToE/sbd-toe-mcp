@@ -120,6 +120,30 @@
       "path": "data/publish/semantic/antipattern_authored_links.jsonl",
       "since": "KG v1.12.0 — 50 ligações AUTORADAS (viola/materializa) + 9 ausências autoradas",
       "optional": true
+    },
+    {
+      "kind": "file",
+      "path": "data/publish/overlay/regulatory_contexts.json",
+      "since": "KG v2.1.0 (contract v2.1) — decisão 0008: contextos, graus, pisos, effective_parameters, lista_ids",
+      "optional": true
+    },
+    {
+      "kind": "file",
+      "path": "data/publish/overlay/regulatory_requirements.json",
+      "since": "KG v2.1.0 (contract v2.1) — decisão 0008: acrescentados CTX-<regime>-Rnn",
+      "optional": true
+    },
+    {
+      "kind": "file",
+      "path": "data/publish/overlay/regulatory_obligations.json",
+      "since": "KG v2.1.0 (contract v2.1) — decisão 0008: obrigações, força, pendentes AISVS-SAIF, evidence_maps",
+      "optional": true
+    },
+    {
+      "kind": "file",
+      "path": "data/publish/overlay/regulatory_coverage.jsonl",
+      "since": "KG v2.1.0 (contract v2.1) — decisão 0008: respostas por regime, âncora resolvida, citable",
+      "optional": true
     }
   ]
 }

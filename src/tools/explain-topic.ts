@@ -19,7 +19,7 @@
  * de CAPACIDADE. Aí a pergunta é «o que se aplica ao MEU caso», e sem nível não há resposta
  * honesta. Aqui a pergunta é «o que diz o Manual», e o nível é uma anotação.
  */
-import { getOntologyData } from "./ontology-loader.js";
+import { getOntologyData, levelStatusOf } from "./ontology-loader.js";
 import { categoriesForConcerns, VALID_CONCERNS, type Concern } from "./prepare-codegen-context.js";
 import { servedKgReleaseTag, servingServerVersion } from "../version-info.js";
 import { paginate } from "../serving/response-shaping.js";
@@ -146,7 +146,9 @@ export function handleExplainTopic(args: Record<string, unknown>): ExplainTopicR
     ...(annotateLevel !== undefined ? { your_level: { value: annotateLevel, note: "ANOTAÇÃO: destaca o que se aplica a este nível. NÃO filtrou nada — a resposta é a mesma sem ele." } } : {}),
     requirements: {
       note:
-        "REQUISITO — o que o Manual EXIGE. `applies_at` diz em que níveis se aplica: é anotação, não filtro. " +
+        "REQUISITO — o que o Manual EXIGE. `applies_at` diz em que níveis é OBRIGATÓRIO; `recommended_at` (quando existe) " +
+        "diz em que níveis é só RECOMENDADO — recomendado não é exigível, mas também não é «não aplicável». " +
+        "Ambos são anotação, não filtro. " +
         "Distingue-se da ORIENTAÇÃO (práticas), que descreve COMO fazer e não é exigível por si.",
       total: requirements.length,
       values: page.items.map((r) => ({
@@ -155,8 +157,16 @@ export function handleExplainTopic(args: Record<string, unknown>): ExplainTopicR
         category: r.category,
         chapter: r.source_bundle,
         kind: "requirement" as const,
-        applies_at: LEVELS.filter((l) => r.applicable_levels?.[l] === true),
-        ...(annotateLevel !== undefined ? { applies_to_your_level: r.applicable_levels?.[annotateLevel as (typeof LEVELS)[number]] === true } : {})
+        applies_at: LEVELS.filter((l) => levelStatusOf(r, l) === "obrigatorio"),
+        ...(LEVELS.some((l) => levelStatusOf(r, l) === "recomendado")
+          ? { recommended_at: LEVELS.filter((l) => levelStatusOf(r, l) === "recomendado") }
+          : {}),
+        ...(annotateLevel !== undefined
+          ? {
+              applies_to_your_level: levelStatusOf(r, annotateLevel as (typeof LEVELS)[number]) === "obrigatorio",
+              status_at_your_level: levelStatusOf(r, annotateLevel as (typeof LEVELS)[number])
+            }
+          : {})
       })),
       coverage: { ...page.coverage, total: requirements.length }
     },

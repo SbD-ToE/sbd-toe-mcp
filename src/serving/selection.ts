@@ -19,7 +19,7 @@
  * data_sensitivity and explicit concerns) and the path→chapter knowledge of
  * map_sbd_toe_review_scope. It never invents requirements and never consults a model.
  */
-import { getOntologyData, type Requirement } from "../tools/ontology-loader.js";
+import { getOntologyData, levelStatusOf, type Requirement } from "../tools/ontology-loader.js";
 import {
   VALID_CONCERNS,
   activate,
@@ -221,6 +221,13 @@ export interface SelectionResult {
    * aplicáveis a este nível (applicable_levels) — declarados com a mesma dignidade
    * do narrowed_out; nunca invisíveis. */
   excluded_by_level: NarrowedOutGroup[];
+  /**
+   * 0.23.0 (contrato de consumo v3.0): requisitos DENTRO do âmbito que o Manual marca como
+   * RECOMENDADOS a este nível (`level_status`). Não são exigíveis — por isso não entram em
+   * `selected` nem contam no obrigatório — mas também não são «não aplicáveis», e por isso
+   * saíram de `excluded_by_level`. Banda própria, declarada, nunca em silêncio.
+   */
+  recommended_at_level: NarrowedOutGroup[];
   /** 0.19.0: quantos selected têm ≥1 base declarada vs só-lexical; share e aviso. */
   basis_summary: { declared: number; lexical_only: number; lexical_share: number };
   lexical_dominance_warning: { lexical_share: number; threshold: number; note: string; candidate_concerns: string[] } | null;
@@ -711,6 +718,7 @@ export function runSelectionWithActivation(
       selected: [],
       narrowed_out: [],
       excluded_by_level: [],
+      recommended_at_level: [],
       basis_summary: { declared: 0, lexical_only: 0, lexical_share: 0 },
       lexical_dominance_warning: null,
       empty_selection_warning: null,
@@ -1011,7 +1019,12 @@ export function runSelectionWithActivation(
   selected.sort((a, b) => a.requirement_id.localeCompare(b.requirement_id));
 
   // 0.15.0 (P0-3): banda excluded_by_level — o filtro de nível deixa de ser silencioso.
+  // 0.23.0 (contrato v3.0): o que está fora do obrigatório parte-se em dois — RECOMENDADO
+  // (banda recommended_at_level) e NÃO APLICÁVEL (excluded_by_level). Antes da v3.0 o
+  // booleano não distinguia; agora `false` pode ser recomendado e dizê-lo «não aplicável»
+  // seria afirmar o que o Manual não diz.
   const excludedByCategory = new Map<string, string[]>();
+  const recommendedByCategory = new Map<string, string[]>();
   const selectedIds = new Set(selected.map((s) => s.requirement_id));
   for (const r of ontology.requirements) {
     if (atLevel(r) || selectedIds.has(r.requirement_id)) continue;
@@ -1021,9 +1034,10 @@ export function runSelectionWithActivation(
       // beta.23: categoria declarada mas requisito fora do nível — banda, não silêncio.
       (declarative && activatedCategories.has(r.category));
     if (!inScope) continue;
-    const list = excludedByCategory.get(r.category) ?? [];
+    const target = levelStatusOf(r, level) === "recomendado" ? recommendedByCategory : excludedByCategory;
+    const list = target.get(r.category) ?? [];
     list.push(r.requirement_id);
-    excludedByCategory.set(r.category, list);
+    target.set(r.category, list);
   }
   const excluded_by_level: NarrowedOutGroup[] = [...excludedByCategory.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
@@ -1032,7 +1046,16 @@ export function runSelectionWithActivation(
       count: ids.length,
       requirement_ids: ids.sort(),
       basis: "declared" as SelectionBasis,
-      reason: `no âmbito (base/capítulo activado) mas não aplicável a ${level} por applicable_levels (regra de DADOS, estável à redacção) — declarado, nunca em silêncio`,
+      reason: `no âmbito (base/capítulo activado) mas não aplicável a ${level} (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio`,
+    }));
+  const recommended_at_level: NarrowedOutGroup[] = [...recommendedByCategory.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([category, ids]) => ({
+      category,
+      count: ids.length,
+      requirement_ids: ids.sort(),
+      basis: "declared" as SelectionBasis,
+      reason: `no âmbito (base/capítulo activado) e RECOMENDADO a ${level} pelo catálogo do Manual (level_status = recomendado): não é exigível a este nível — por isso não está em selected nem conta no obrigatório — mas também não é «não aplicável». O juízo de o adoptar é de quem chama.`,
     }));
 
   const narrowed_out: NarrowedOutGroup[] = [...narrowedByCategory.entries()]
@@ -1069,6 +1092,7 @@ export function runSelectionWithActivation(
       selected: [],
       narrowed_out: [],
       excluded_by_level,
+      recommended_at_level,
       basis_summary: { declared: 0, lexical_only: 0, lexical_share: 0 },
       lexical_dominance_warning: null,
       empty_selection_warning: null,
@@ -1077,7 +1101,7 @@ export function runSelectionWithActivation(
       activation,
       input,
       notes: [
-        `needs_input: as declarações ACTIVARAM ${activatedCategories.size} categoria(s) e ${activatedChapters.length} capítulo(s), mas nenhum requisito dessas categorias se aplica a ${level} — a banda excluded_by_level mostra o que existe (e onde).`
+        `needs_input: as declarações ACTIVARAM ${activatedCategories.size} categoria(s) e ${activatedChapters.length} capítulo(s), mas nenhum requisito dessas categorias é obrigatório a ${level} — as bandas excluded_by_level e recommended_at_level mostram o que existe (e onde).`
       ],
       mode,
       needs_input: {
@@ -1088,10 +1112,15 @@ export function runSelectionWithActivation(
             ? `: os requisitos dessas categorias existem em ${otherLevels.join("/")}. Declara o nível certo para o contexto, ou declara também outras categorias — a exigência escala com o nível, o capítulo nunca se exclui.`
             : ". Nenhum requisito publicado dessas categorias está activo em nenhum nível — vê excluded_by_level e o vocabulário.") +
           " Zero requisitos não é uma resposta.",
-        ...(excluded_by_level.length > 0
+        ...(excluded_by_level.length > 0 || recommended_at_level.length > 0
           ? {
               inert_declarations: [
-                `nível ${level}: ${excluded_by_level.reduce((n, g) => n + g.count, 0)} requisito(s) das categorias declaradas ficam fora por applicable_levels`
+                ...(excluded_by_level.length > 0
+                  ? [`nível ${level}: ${excluded_by_level.reduce((n, g) => n + g.count, 0)} requisito(s) das categorias declaradas não se aplicam a este nível (level_status = nao_aplicavel)`]
+                  : []),
+                ...(recommended_at_level.length > 0
+                  ? [`nível ${level}: ${recommended_at_level.reduce((n, g) => n + g.count, 0)} requisito(s) das categorias declaradas são RECOMENDADOS, não obrigatórios, a este nível (level_status = recomendado) — vê recommended_at_level`]
+                  : [])
               ]
             }
           : {})
@@ -1146,6 +1175,7 @@ export function runSelectionWithActivation(
     selected,
     narrowed_out,
     excluded_by_level,
+    recommended_at_level,
     basis_summary: { declared: declaredCount, lexical_only: lexicalOnlyCount, lexical_share: Math.round(lexicalShare * 100) / 100 },
     lexical_dominance_warning: empty_selection_warning ? null : lexical_dominance_warning,
     empty_selection_warning,

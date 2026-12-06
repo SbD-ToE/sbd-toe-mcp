@@ -1,8 +1,8 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "chapter_relation_count": 469,
+  "chapter_relation_count": 472,
   "count": 45,
-  "count_semantics": "`count` = distinct Artifact records (45); `chapter_occurrences` rows form the chapter<->artifact relation (469 rows) — sum them for relation edges, never for totals.",
+  "count_semantics": "`count` = distinct Artifact records (45); `chapter_occurrences` rows form the chapter<->artifact relation (472 rows) — sum them for relation edges, never for totals.",
   "distinct_count": 45,
   "entity_type": "Artifact",
   "items": [
@@ -559,6 +559,7 @@
         "00-fundamentos",
         "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
+        "03-threat-modeling",
         "04-arquitetura-segura",
         "05-dependencias-sbom-sca",
         "07-cicd-seguro",
@@ -574,10 +575,10 @@
       "description": "Release Artifact artifact used as auditable evidence.",
       "evidence": [
         "control CTRL-supply-chain-supply-chain-segura-de-imagens-e-containers-8a8af25a4d references container_image",
+        "practice 01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens matched alias 'imagens'",
         "practice 07-cicd-seguro:validacao-de-integridade-de-imagens-base matched alias 'imagens'",
         "practice 09-containers-imagens:aplicacao-de-politicas-formais-de-seguranca-no-runtime-com-opa-kyverno matched alias 'imagens'",
-        "practice 09-containers-imagens:aprovacao-depreciacao-e-revogacao-de-golden-base-images-catalogo-organizacional matched alias 'imagens'",
-        "practice 09-containers-imagens:assinatura-e-verificacao-de-proveniencia-de-imagens-com-cosign-e-rekor matched alias 'imagens'"
+        "practice 09-containers-imagens:aprovacao-depreciacao-e-revogacao-de-golden-base-images-catalogo-organizacional matched alias 'imagens'"
       ],
       "lifecycle_phases": [
         "build",
@@ -842,7 +843,7 @@
       "description": "Governance Record artifact used as auditable evidence.",
       "evidence": [
         "control CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628 references exception_record",
-        "practice 02-requisitos-seguranca:gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria matched alias 'excecoes'",
+        "practice 02-requisitos-seguranca:excecao-a-requisito-rastreada-na-matriz-de-requisitos matched alias 'excecoes'",
         "practice 04-arquitetura-segura:gestao-de-excecoes-arquiteturais-com-controlos-compensatorios matched alias 'excecoes'",
         "practice 05-dependencias-sbom-sca:excecoes-a-cves-formais-e-temporarias matched alias 'excecoes'",
         "practice 06-desenvolvimento-seguro:gestao-de-excecoes-tecnicas matched alias 'excecoes'"
@@ -882,6 +883,7 @@
       "category": "evidence",
       "chapter_occurrences": [
         "00-fundamentos",
+        "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
         "03-threat-modeling",
         "05-dependencias-sbom-sca",
@@ -962,9 +964,9 @@
       "evidence": [
         "control CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628 references governance_kpi",
         "control CTRL-governance-governacao-organizacional-ownership-e-conformidade-761d416ead references governance_kpi",
+        "practice 01-classificacao-aplicacoes:kpis-metricas-e-reporting-de-classificacao-e-conformidade matched alias 'metricas'",
         "practice 02-requisitos-seguranca:recolha-e-thresholds-dos-indicadores-rqs matched alias 'indicadores'",
-        "practice 03-threat-modeling:validacao-de-arquitetura-com-threat-modeling matched alias 'metricas'",
-        "practice 06-desenvolvimento-seguro:guidelines-de-desenvolvimento-seguro matched alias 'metricas'"
+        "practice 03-threat-modeling:validacao-de-arquitetura-com-threat-modeling matched alias 'metricas'"
       ],
       "lifecycle_phases": [
         "operate"
@@ -1071,10 +1073,10 @@
       "description": "Configuration artifact used as auditable evidence.",
       "evidence": [
         "control CTRL-infrastructure-infraestrutura-como-codigo-governada-5228bca905 references iac_plan",
+        "practice 01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens matched alias 'iac'",
         "practice 08-iac-infraestrutura:assinatura-e-proveniencia-de-artefactos-iac matched alias 'iac'",
         "practice 08-iac-infraestrutura:backend-remoto-locking-e-rastreabilidade matched alias 'iac'",
-        "practice 08-iac-infraestrutura:detecao-e-correcao-de-drift matched alias 'iac'",
-        "practice 08-iac-infraestrutura:determinismo-e-reprodutibilidade-do-plan matched alias 'iac'"
+        "practice 08-iac-infraestrutura:detecao-e-correcao-de-drift matched alias 'iac'"
       ],
       "lifecycle_phases": [
         "design",
@@ -1355,9 +1357,9 @@
       "evidence": [
         "control CTRL-governance-capacitacao-e-onboarding-de-seguranca-f84db7abdf references onboarding_checklist",
         "practice 10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes matched alias 'checklist'",
+        "practice 10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca matched alias 'checklist'",
         "practice 10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca matched alias 'checklist'",
-        "practice 10-testes-seguranca:feedback-automatico-de-findings-as-equipas matched alias 'checklist'",
-        "practice 10-testes-seguranca:gestao-centralizada-de-findings-com-triagem-e-sla matched alias 'checklist'"
+        "practice 10-testes-seguranca:feedback-automatico-de-findings-as-equipas matched alias 'checklist'"
       ],
       "lifecycle_phases": [
         "test",
@@ -1537,10 +1539,10 @@
       "description": "Evidence artifact used as auditable evidence.",
       "evidence": [
         "control CTRL-infrastructure-infraestrutura-como-codigo-governada-5228bca905 references policy_report",
+        "practice 01-classificacao-aplicacoes:politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade matched alias 'politicas'",
         "practice 02-requisitos-seguranca:politica-formacao-e-procedimentos-operacionais matched alias 'politica'",
         "practice 05-dependencias-sbom-sca:governacao-documentada-de-politica-de-severidade-registries-e-registo-de-aprovacao matched alias 'politica'",
-        "practice 07-cicd-seguro:evidencia-empirica-obrigatoria-anti-relatorios-sem-execucao matched alias 'relatorios'",
-        "practice 08-iac-infraestrutura:enforcement-automatico-de-politicas matched alias 'politicas'"
+        "practice 07-cicd-seguro:evidencia-empirica-obrigatoria-anti-relatorios-sem-execucao matched alias 'relatorios'"
       ],
       "lifecycle_phases": [
         "test",
@@ -1712,8 +1714,8 @@
         "control CTRL-governance-classificacao-e-governacao-por-risco-97aceecf29 references review_checklist",
         "control CTRL-governance-governacao-organizacional-ownership-e-conformidade-761d416ead references review_checklist",
         "practice 10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes matched alias 'checklist'",
-        "practice 10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca matched alias 'checklist'",
-        "practice 10-testes-seguranca:feedback-automatico-de-findings-as-equipas matched alias 'checklist'"
+        "practice 10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca matched alias 'checklist'",
+        "practice 10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca matched alias 'checklist'"
       ],
       "lifecycle_phases": [
         "test",
@@ -1730,7 +1732,7 @@
     },
     {
       "applicable_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },
@@ -1764,10 +1766,10 @@
       "description": "Governance Record artifact used as auditable evidence.",
       "evidence": [
         "control CTRL-governance-threat-modeling-e-gestao-de-risco-272c9a8ed0 references risk_acceptance_record",
+        "practice 01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao matched alias 'risco residual'",
         "practice 01-classificacao-aplicacoes:analise-de-risco-residual matched alias 'risco residual'",
         "corpus document 010-sbd-manual/00-fundamentos/macro-processos.md matched aliases ['risco residual']",
-        "corpus document 010-sbd-manual/00-fundamentos/roles-responsabilidades/appsec-engineer.md matched aliases ['risco residual']",
-        "corpus document 010-sbd-manual/00-fundamentos/roles-responsabilidades/gestao-executiva.md matched aliases ['risco residual']"
+        "corpus document 010-sbd-manual/00-fundamentos/roles-responsabilidades/appsec-engineer.md matched aliases ['risco residual']"
       ],
       "lifecycle_phases": [
         "design",
@@ -2050,6 +2052,7 @@
         "08-iac-infraestrutura",
         "09-containers-imagens",
         "10-testes-seguranca",
+        "11-deploy-seguro",
         "12-monitorizacao-operacoes",
         "13-formacao-onboarding",
         "14-governanca-contratacao"
@@ -2089,10 +2092,11 @@
       },
       "applicable_levels_provenance": {
         "mode": "derived",
-        "n_controls": 3,
+        "n_controls": 4,
         "source_control_ids": [
           "CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2",
           "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+          "CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af",
           "CTRL-secrets-gestao-de-segredos-e-identidades-operacionais-e2c86cdfe9"
         ],
         "via": "produced_by_controls|validated_by_controls"
@@ -2130,9 +2134,9 @@
       "evidence": [
         "control CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2 references secret_config",
         "control CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411 references secret_config",
+        "control CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af references secret_config",
         "control CTRL-secrets-gestao-de-segredos-e-identidades-operacionais-e2c86cdfe9 references secret_config",
-        "practice 07-cicd-seguro:gestao-de-segredos matched alias 'segredos'",
-        "practice 08-iac-infraestrutura:gestao-de-segredos-e-identidades-para-iac matched alias 'segredos'"
+        "practice 07-cicd-seguro:gestao-de-segredos matched alias 'segredos'"
       ],
       "lifecycle_phases": [
         "design",
@@ -2143,6 +2147,7 @@
       "produced_by_controls": [
         "CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2",
         "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+        "CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af",
         "CTRL-secrets-gestao-de-segredos-e-identidades-operacionais-e2c86cdfe9"
       ],
       "validated_by_controls": [],
@@ -2279,6 +2284,7 @@
       },
       "artifact_type_id": "ART-test-report-b11c5dfb8a",
       "canonical_aliases": [
+        "relatorio de teste",
         "scan report",
         "testes"
       ],
@@ -2329,7 +2335,7 @@
     },
     {
       "applicable_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },

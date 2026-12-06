@@ -9,7 +9,8 @@
  * casos, incluindo os cinco da medição do §5, as duas fixtures do EPIC e os modos
  * review/test-plan. Muda a forma; o conjunto não.
  *
- * 0.22.0: o oráculo em vigor passa a `citable-ids-0.22.0.json` (append-only; ver abaixo).
+ * 0.22.0: o oráculo passou a `citable-ids-0.22.0.json` (append-only; ver abaixo).
+ * 0.23.0: o oráculo EM VIGOR é `citable-ids-0.23.0.json` (append-only sobre a 0.22.0).
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -22,29 +23,36 @@ interface GoldenCase {
   citable_ids?: string[];
 }
 /**
- * 0.22.0 — o oráculo em vigor é `citable-ids-0.22.0.json`: o de 0.20.0 com o caso «API pública/L3 +
- * activadores» RE-BASELINADO pela decisão 0006 (135 → 278 ids, +143, −0, mesmos 89 requisitos), ratificado
- * pelo programme lead a 2026-09-28 contra o KG v2.0.0. Append-only: o de 0.20.0 fica, e a linhagem entre os
- * dois prova-se abaixo (só o caso ratificado muda, e só cresce).
- * Mecanismo mantido: um caso só entra em REBASELINE_PENDING_RATIFICATION enquanto espera o lead.
+ * 0.22.0 — `citable-ids-0.22.0.json`: o de 0.20.0 com o caso «API pública/L3 + activadores»
+ * RE-BASELINADO pela decisão 0006 (135 → 278 ids, +143, −0, mesmos 89 requisitos), ratificado
+ * pelo programme lead a 2026-09-28 contra o KG v2.0.0.
+ *
+ * 0.23.0 — `citable-ids-0.23.0.json`: o de 0.22.0 com os 9 casos crescidos por 10 requisitos
+ * novos no catálogo base do KG v2.1.0 (Manual v1.17.1): AUT-011/012/013, PRI-006/007,
+ * OPS-016/017, GOV-015/016/017 (+3 a +5 ids citáveis por caso, −0 em todos). Ao contrário do
+ * caso 0006 (fatias trazidas pela cadeia do dado), este crescimento é activação NORMAL de
+ * requisitos novos do catálogo. Ratificado pelo programme lead a 2026-09-30 contra o KG v2.1.0,
+ * com a lista COMPLETA de ids (não só deltas) em
+ * docs/acceptance-runs/2026-09-30-v0.23.0-oracle-rebaseline-9-casos.json — ver também
+ * docs/acceptance-runs/2026-09-30-v0.23.0-rebaseline-para-ratificacao.md.
+ * Append-only: os oráculos de 0.20.0 e 0.22.0 ficam; as duas linhagens provam-se abaixo.
  */
-const REBASELINE_PENDING_RATIFICATION: Record<string, string> = {};
-
 type Oracle = {
   generated_from: string;
   rebaselined?: { version: string; ratified_by: string; ratified_on: string; cases: Record<string, { removed: number }> };
   cases: Record<string, GoldenCase>;
 };
-const golden = JSON.parse(readFileSync(new URL("./__snapshots__/citable-ids-0.22.0.json", import.meta.url), "utf-8")) as Oracle;
+const golden = JSON.parse(readFileSync(new URL("./__snapshots__/citable-ids-0.23.0.json", import.meta.url), "utf-8")) as Oracle;
+const golden022 = JSON.parse(readFileSync(new URL("./__snapshots__/citable-ids-0.22.0.json", import.meta.url), "utf-8")) as Oracle;
 const golden020 = JSON.parse(readFileSync(new URL("./__snapshots__/citable-ids-0.20.0.json", import.meta.url), "utf-8")) as Oracle;
 
 describe("linhagem do oráculo — 0.22.0 sobre 0.20.0 (append-only, re-baselinagem ratificada)", () => {
   it("mesmos casos; só os casos ratificados mudam, e só crescem (−0); os restantes são idênticos", () => {
-    expect(Object.keys(golden.cases).sort()).toEqual(Object.keys(golden020.cases).sort());
-    expect(golden.rebaselined?.ratified_by).toBe("programme lead");
-    const ratified = new Set(Object.keys(golden.rebaselined?.cases ?? {}));
+    expect(Object.keys(golden022.cases).sort()).toEqual(Object.keys(golden020.cases).sort());
+    expect(golden022.rebaselined?.ratified_by).toBe("programme lead");
+    const ratified = new Set(Object.keys(golden022.rebaselined?.cases ?? {}));
     expect([...ratified]).toEqual(["API pública/L3 + activadores"]);
-    for (const [name, c] of Object.entries(golden.cases)) {
+    for (const [name, c] of Object.entries(golden022.cases)) {
       const before = golden020.cases[name]!;
       const now = new Set(c.citable_ids ?? []);
       if (ratified.has(name)) {
@@ -54,6 +62,28 @@ describe("linhagem do oráculo — 0.22.0 sobre 0.20.0 (append-only, re-baselina
       } else {
         expect([...now].sort(), name).toEqual([...(before.citable_ids ?? [])].sort());
       }
+    }
+  });
+});
+
+describe("linhagem do oráculo — 0.23.0 sobre 0.22.0 (append-only, re-baselinagem ratificada)", () => {
+  it("mesmos 9 casos; todos crescem (−0 em todos); nada de fora do catálogo novo verificado", () => {
+    expect(Object.keys(golden.cases).sort()).toEqual(Object.keys(golden022.cases).sort());
+    expect(golden.rebaselined?.ratified_by).toBe("programme lead");
+    expect(golden.rebaselined?.kg).toBe("v2.1.0");
+    const ratified = new Set(Object.keys(golden.rebaselined?.cases ?? {}));
+    expect([...ratified].sort()).toEqual(Object.keys(golden022.cases).sort());
+    const knownNewIds = new Set([
+      "AUT-011", "AUT-012", "AUT-013", "PRI-006", "PRI-007", "OPS-016", "OPS-017", "GOV-015", "GOV-016", "GOV-017"
+    ]);
+    for (const [name, c] of Object.entries(golden.cases)) {
+      const before = golden022.cases[name]!;
+      const beforeIds = new Set(before.citable_ids ?? []);
+      const now = new Set(c.citable_ids ?? []);
+      expect([...beforeIds].filter((id) => !now.has(id)), `${name}: nada removido`).toEqual([]);
+      expect(now.size, name).toBeGreaterThan(beforeIds.size);
+      const extras = [...now].filter((id) => !beforeIds.has(id));
+      expect(extras.filter((id) => !knownNewIds.has(id)), `${name}: só requisitos novos verificados do catálogo (KG v2.1.0)`).toEqual([]);
     }
   });
 });
@@ -76,7 +106,7 @@ function citableIds(payload: unknown): string[] {
   return Object.values(p.citations ?? {}).flatMap((g) => g.ids ?? (g.ids_from ?? []).flatMap(at));
 }
 
-describe("invariante 3 — conjunto de ids citáveis idêntico ao oráculo em vigor (0.22.0 = 0.20.0 + re-baselinagem ratificada)", () => {
+describe("invariante 3 — conjunto de ids citáveis idêntico ao oráculo em vigor (0.23.0 = 0.22.0 + re-baselinagem ratificada)", () => {
   expect(golden.generated_from).toBe("cb36422");
   const cases = Object.entries(golden.cases).filter(([, c]) => c.status === "ready_for_codegen");
   expect(cases.length).toBeGreaterThanOrEqual(9);
@@ -98,26 +128,7 @@ describe("invariante 3 — conjunto de ids citáveis idêntico ao oráculo em vi
       expect(r.status, detail).toBe("ready_for_codegen");
       readyLevels += 1;
       const ids = [...new Set(citableIds(r))].sort();
-      if (REBASELINE_PENDING_RATIFICATION[_name] !== undefined) {
-        const extras = ids.filter((id) => !expected.includes(id));
-        expect(expected.filter((id) => !ids.includes(id)), `detail=${detail}: nada do oráculo se perde`).toEqual([]);
-        const full = handlePrepareCodegenContext({ ...c.input, detail: "full", debug: true }) as unknown as {
-          activation_trace: Array<{ source: string; produced: string }>;
-          g2_context: Record<string, Array<{ entity_id: string; slice_family?: string; slice_id?: string }>>;
-          activated_scope: { slices: Array<{ slice_id: string; objective_family: string }> };
-        };
-        const chainFamilies = new Set(full.activation_trace.filter((t) => t.source === "context_slice_chain").map((t) => t.produced));
-        const chainSlices = new Set(full.activated_scope.slices.filter((sl) => chainFamilies.has(sl.objective_family)).map((sl) => sl.slice_id));
-        const chainEntityIds = new Set(
-          ["control_objectives", "mechanisms", "practices", "artifacts"].flatMap((k) =>
-            (full.g2_context[k] ?? []).filter((e) => e.slice_id !== undefined && chainSlices.has(e.slice_id)).map((e) => e.entity_id)
-          )
-        );
-        expect(extras.length, `detail=${detail}: o conjunto cresce`).toBeGreaterThan(0);
-        expect(extras.filter((id) => !chainEntityIds.has(id) && !chainSlices.has(id)), `detail=${detail}: só fatias da cadeia e as suas entidades`).toEqual([]);
-      } else {
-        expect(ids, `detail=${detail}`).toEqual(expected);
-      }
+      expect(ids, `detail=${detail}`).toEqual(expected);
       expect((r as { activated_scope: { requirements: unknown[] } }).activated_scope.requirements.length).toBe(c.requirements);
     }
     expect(readyLevels).toBeGreaterThanOrEqual(1); // o full nunca bloqueia por tecto

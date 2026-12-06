@@ -1,8 +1,39 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "count": 260,
+  "count": 273,
   "entity_type": "Practice",
   "items": [
+    {
+      "chapter_id": "01-classificacao-aplicacoes",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '01-classificacao-aplicacoes'",
+        "summary occurrence linked from 010-sbd-manual/01-classificacao-aplicacoes/intro.md",
+        "technical_detail occurrence linked from 010-sbd-manual/01-classificacao-aplicacoes/addon/03-criterios-aceitacao-risco.md",
+        "token overlap: ['aceitacao', 'risco']",
+        "token overlap: ['classificacao', 'risco']",
+        "user story title normalized to 'aceitacao-de-risco-residual-proporcional-a-classificacao'"
+      ],
+      "id": "01-classificacao-aplicacoes:aceitacao-de-risco-residual-proporcional-a-classificacao",
+      "label": "Aceitação de risco residual proporcional à classificação",
+      "normalized_label": "aceitacao-de-risco-residual-proporcional-a-classificacao",
+      "source_document_ids": [
+        "010-sbd-manual-01-classificacao-aplicacoes-addon-03-criterios-aceitacao-risco",
+        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
+        "010-sbd-manual-01-classificacao-aplicacoes-intro"
+      ],
+      "source_layers": [
+        "operational",
+        "summary",
+        "technical_detail"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-01-classificacao-aplicacoes-addon-03-criterios-aceitacao-risco--criterios-para-aceitacao-de-risco",
+        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-08-aceitacao-de-risco-com-ttl-e-revalidacao-obrigatoria",
+        "010-sbd-manual-01-classificacao-aplicacoes-intro--classificacao-da-criticidade-aplicacional--prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--como-deve-ser-feito"
+      ],
+      "warnings": []
+    },
     {
       "chapter_id": "01-classificacao-aplicacoes",
       "confidence": 0.95,
@@ -92,6 +123,27 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '01-classificacao-aplicacoes'",
+        "user story title normalized to 'classificacao-de-artefactos-tecnicos-pipeline-iac-imagens'"
+      ],
+      "id": "01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens",
+      "label": "Classificação de Artefactos Técnicos (Pipeline, IaC, Imagens)",
+      "normalized_label": "classificacao-de-artefactos-tecnicos-pipeline-iac-imagens",
+      "source_document_ids": [
+        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-09-classificacao-de-artefactos-tecnicos-pipeline-iac-imagens"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "01-classificacao-aplicacoes",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '01-classificacao-aplicacoes'",
         "user story title normalized to 'classificacao-inicial-da-aplicacao'"
       ],
       "id": "01-classificacao-aplicacoes:classificacao-inicial-da-aplicacao",
@@ -114,7 +166,6 @@
       "evidence": [
         "practice_id derived deterministically from chapter '01-classificacao-aplicacoes'",
         "summary occurrence linked from 010-sbd-manual/01-classificacao-aplicacoes/intro.md",
-        "token overlap: ['aceitacao', 'risco']",
         "token overlap: ['apoio', 'automacao', 'decisao', 'risco']",
         "token overlap: ['apoio', 'automacao', 'decisao']",
         "user story title normalized to 'interdicoes-de-aceitacao-de-risco-em-automacao-e-apoio-a-decisao'"
@@ -132,8 +183,33 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-13-interdicoes-de-aceitacao-de-risco-em-automacao-e-apoio-a-decisao",
-        "010-sbd-manual-01-classificacao-aplicacoes-intro--classificacao-da-criticidade-aplicacional--prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--como-deve-ser-feito",
         "010-sbd-manual-01-classificacao-aplicacoes-intro--classificacao-da-criticidade-aplicacional--prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--o-que-deve-ser-feito"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "01-classificacao-aplicacoes",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '01-classificacao-aplicacoes'",
+        "technical_detail occurrence linked from 010-sbd-manual/01-classificacao-aplicacoes/addon/12-kpis-metricas.md",
+        "token overlap: ['classificacao', 'kpis', 'metrica']",
+        "user story title normalized to 'kpis-metricas-e-reporting-de-classificacao-e-conformidade'"
+      ],
+      "id": "01-classificacao-aplicacoes:kpis-metricas-e-reporting-de-classificacao-e-conformidade",
+      "label": "KPIs, Métricas e Reporting de Classificação e Conformidade",
+      "normalized_label": "kpis-metricas-e-reporting-de-classificacao-e-conformidade",
+      "source_document_ids": [
+        "010-sbd-manual-01-classificacao-aplicacoes-addon-12-kpis-metricas",
+        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational",
+        "technical_detail"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-01-classificacao-aplicacoes-addon-12-kpis-metricas--kpis-e-metricas-classificacao-de-aplicacoes",
+        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-10-kpis-metricas-e-reporting-de-classificacao-e-conformidade"
       ],
       "warnings": []
     },
@@ -167,6 +243,27 @@
         "010-sbd-manual-01-classificacao-aplicacoes-addon-06-mapeamento-ameacas-risco--mapeamento-de-ameacas-para-validacao-do-risco",
         "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-06-mapeamento-de-ameacas-por-nivel-de-risco",
         "010-sbd-manual-01-classificacao-aplicacoes-intro--classificacao-da-criticidade-aplicacional--prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--como-deve-ser-feito"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "01-classificacao-aplicacoes",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '01-classificacao-aplicacoes'",
+        "user story title normalized to 'politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade'"
+      ],
+      "id": "01-classificacao-aplicacoes:politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade",
+      "label": "Políticas Organizacionais Formais (Classificação, Risco, Revisão Periódica, Rastreabilidade)",
+      "normalized_label": "politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade",
+      "source_document_ids": [
+        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-11-politicas-organizacionais-formais-classificacao-risco-revisao-periodica-rastreabilidade"
       ],
       "warnings": []
     },
@@ -224,6 +321,27 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '01-classificacao-aplicacoes'",
+        "user story title normalized to 'revisao-periodica-time-based-da-classificacao-cadencia-obrigatoria'"
+      ],
+      "id": "01-classificacao-aplicacoes:revisao-periodica-time-based-da-classificacao-cadencia-obrigatoria",
+      "label": "Revisão Periódica Time-Based da Classificação (Cadência Obrigatória)",
+      "normalized_label": "revisao-periodica-time-based-da-classificacao-cadencia-obrigatoria",
+      "source_document_ids": [
+        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-07-revisao-periodica-time-based-da-classificacao-cadencia-obrigatoria"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "01-classificacao-aplicacoes",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '01-classificacao-aplicacoes'",
         "user story title normalized to 'revisao-por-alteracao-relevante-event-based'"
       ],
       "id": "01-classificacao-aplicacoes:revisao-por-alteracao-relevante-event-based",
@@ -258,6 +376,27 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-05-validacao-antes-do-go-live"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '02-requisitos-seguranca'",
+        "user story title normalized to 'ambiente-de-desenvolvimento-governado'"
+      ],
+      "id": "02-requisitos-seguranca:ambiente-de-desenvolvimento-governado",
+      "label": "Ambiente de desenvolvimento governado",
+      "normalized_label": "ambiente-de-desenvolvimento-governado",
+      "source_document_ids": [
+        "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-21-ambiente-de-desenvolvimento-governado"
       ],
       "warnings": []
     },
@@ -362,6 +501,27 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '02-requisitos-seguranca'",
+        "user story title normalized to 'excecao-a-requisito-rastreada-na-matriz-de-requisitos'"
+      ],
+      "id": "02-requisitos-seguranca:excecao-a-requisito-rastreada-na-matriz-de-requisitos",
+      "label": "Exceção a requisito, rastreada na matriz de requisitos",
+      "normalized_label": "excecao-a-requisito-rastreada-na-matriz-de-requisitos",
+      "source_document_ids": [
+        "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-03-gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '02-requisitos-seguranca'",
         "summary occurrence linked from 010-sbd-manual/02-requisitos-seguranca/intro.md",
         "token overlap: ['requisito', 'seguranca']",
         "user story title normalized to 'gates-automaticos-em-ci-cd-para-requisitos-de-seguranca'"
@@ -401,27 +561,6 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-11-geracao-de-sbom-e-assinatura-de-artefactos-de-build"
-      ],
-      "warnings": []
-    },
-    {
-      "chapter_id": "02-requisitos-seguranca",
-      "confidence": 0.95,
-      "evidence": [
-        "practice_id derived deterministically from chapter '02-requisitos-seguranca'",
-        "user story title normalized to 'gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria'"
-      ],
-      "id": "02-requisitos-seguranca:gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria",
-      "label": "Gestão de Exceções com TTL e Revalidação Obrigatória",
-      "normalized_label": "gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria",
-      "source_document_ids": [
-        "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle"
-      ],
-      "source_layers": [
-        "operational"
-      ],
-      "source_section_ids": [
-        "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-03-gestao-de-excecoes-com-ttl-e-revalidacao-obrigatoria"
       ],
       "warnings": []
     },
@@ -564,6 +703,27 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-02-revisao-por-alteracao-relevante"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '02-requisitos-seguranca'",
+        "user story title normalized to 'revogacao-de-artefacto-comprometido'"
+      ],
+      "id": "02-requisitos-seguranca:revogacao-de-artefacto-comprometido",
+      "label": "Revogação de artefacto comprometido",
+      "normalized_label": "revogacao-de-artefacto-comprometido",
+      "source_document_ids": [
+        "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-20-revogacao-de-artefacto-comprometido"
       ],
       "warnings": []
     },
@@ -1890,6 +2050,27 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-04-automatizacao-em-cicd-linters-sast"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "06-desenvolvimento-seguro",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '06-desenvolvimento-seguro'",
+        "user story title normalized to 'criterios-de-seguranca-na-definition-of-done-da-equipa'"
+      ],
+      "id": "06-desenvolvimento-seguro:criterios-de-seguranca-na-definition-of-done-da-equipa",
+      "label": "Critérios de segurança na Definition of Done da equipa",
+      "normalized_label": "criterios-de-seguranca-na-definition-of-done-da-equipa",
+      "source_document_ids": [
+        "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-17-criterios-de-seguranca-na-definition-of-done-da-equipa"
       ],
       "warnings": []
     },
@@ -3718,6 +3899,27 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '10-testes-seguranca'",
+        "user story title normalized to 'confirmar-a-detecao-durante-os-testes-de-seguranca'"
+      ],
+      "id": "10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca",
+      "label": "Confirmar a deteção durante os testes de segurança",
+      "normalized_label": "confirmar-a-detecao-durante-os-testes-de-seguranca",
+      "source_document_ids": [
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-23-confirmar-a-detecao-durante-os-testes-de-seguranca"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "10-testes-seguranca",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '10-testes-seguranca'",
         "user story title normalized to 'criterios-de-release-e-aceitacao-de-risco'"
       ],
       "id": "10-testes-seguranca:criterios-de-release-e-aceitacao-de-risco",
@@ -4253,7 +4455,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-19-credenciais-de-deploy-isoladas-por-aplicacao-e-efemeras"
+        "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-19-credenciais-de-deploy-isoladas-por-aplicacao-e-efemeras"
       ],
       "warnings": []
     },
@@ -4316,7 +4518,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-17-evidencia-operacional-auditavel"
+        "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-17-evidencia-operacional-auditavel"
       ],
       "warnings": []
     },
@@ -4337,7 +4539,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-20-feature-flags-avaliadas-no-backend-como-fronteira-de-confianca"
+        "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-20-feature-flags-avaliadas-no-backend-como-fronteira-de-confianca"
       ],
       "warnings": []
     },
@@ -4442,7 +4644,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-18"
+        "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-18"
       ],
       "warnings": []
     },
@@ -4531,7 +4733,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--artefactos-esperados--us-16-separacao-entre-acao-automatica-e-autorizacao-irreversivel"
+        "010-sbd-manual-11-deploy-seguro-aplicacao-lifecycle--aplicacao-de-deploy-seguro-no-ciclo-de-vida--user-stories-reutilizaveis--us-16-separacao-entre-acao-automatica-e-autorizacao-irreversivel"
       ],
       "warnings": []
     },
@@ -4694,6 +4896,27 @@
       "source_section_ids": [
         "010-sbd-manual-12-monitorizacao-operacoes-addon-12-epss-kev-priorizacao--priorizacao-de-vulnerabilidades-com-epss-e-kev",
         "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-16-cobertura-attck-e-priorizacao-epsskev"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '12-monitorizacao-operacoes'",
+        "user story title normalized to 'copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao'"
+      ],
+      "id": "12-monitorizacao-operacoes:copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
+      "label": "Cópias de segurança com restauro testado e objetivos de recuperação",
+      "normalized_label": "copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao",
+      "source_document_ids": [
+        "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-19-copias-de-seguranca-com-restauro-testado-e-objetivos-de-recuperacao"
       ],
       "warnings": []
     },
@@ -4929,6 +5152,48 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '12-monitorizacao-operacoes'",
+        "user story title normalized to 'observabilidade-de-componentes-ai-ml-nao-agentic'"
+      ],
+      "id": "12-monitorizacao-operacoes:observabilidade-de-componentes-ai-ml-nao-agentic",
+      "label": "Observabilidade de componentes AI/ML não-agentic",
+      "normalized_label": "observabilidade-de-componentes-ai-ml-nao-agentic",
+      "source_document_ids": [
+        "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-21-observabilidade-de-componentes-aiml-nao-agentic"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '12-monitorizacao-operacoes'",
+        "user story title normalized to 'post-mortem-de-incidente'"
+      ],
+      "id": "12-monitorizacao-operacoes:post-mortem-de-incidente",
+      "label": "Post-mortem de incidente",
+      "normalized_label": "post-mortem-de-incidente",
+      "source_document_ids": [
+        "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-20-post-mortem-de-incidente"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '12-monitorizacao-operacoes'",
         "user story title normalized to 'proporcionalidade-de-controlos-por-risco-l1l3-e-dominios'"
       ],
       "id": "12-monitorizacao-operacoes:proporcionalidade-de-controlos-por-risco-l1l3-e-dominios",
@@ -5118,7 +5383,7 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '13-formacao-onboarding'",
-        "technical_detail occurrence linked from 010-sbd-manual/13-formacao-onboarding/addon/06-manual-formação-por-capitulo.md",
+        "technical_detail occurrence linked from 010-sbd-manual/13-formacao-onboarding/addon/06-manual-formação-por-capitulo.md",
         "token overlap: ['formacao', 'perfil']",
         "user story title normalized to 'formacao-continua-por-perfil'"
       ],
@@ -5658,6 +5923,27 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '14-governanca-contratacao'",
+        "user story title normalized to 'divulgacao-coordenada-de-vulnerabilidades'"
+      ],
+      "id": "14-governanca-contratacao:divulgacao-coordenada-de-vulnerabilidades",
+      "label": "Divulgação coordenada de vulnerabilidades",
+      "normalized_label": "divulgacao-coordenada-de-vulnerabilidades",
+      "source_document_ids": [
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-23-divulgacao-coordenada-de-vulnerabilidades"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "14-governanca-contratacao",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '14-governanca-contratacao'",
         "user story title normalized to 'execucao-de-fluxo-formal-de-validacao-de-fornecedores'"
       ],
       "id": "14-governanca-contratacao:execucao-de-fluxo-formal-de-validacao-de-fornecedores",
@@ -5907,11 +6193,11 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '14-governanca-contratacao'",
-        "user story title normalized to 'revisao-trimestral-de-acesso-de-contractors-least-privilege'"
+        "user story title normalized to 'revisao-periodica-de-acesso-contractors-identidades-internas-e-contas-privilegiadas-least-privilege'"
       ],
-      "id": "14-governanca-contratacao:revisao-trimestral-de-acesso-de-contractors-least-privilege",
-      "label": "Revisão Trimestral de Acesso de Contractors (Least Privilege)",
-      "normalized_label": "revisao-trimestral-de-acesso-de-contractors-least-privilege",
+      "id": "14-governanca-contratacao:revisao-periodica-de-acesso-contractors-identidades-internas-e-contas-privilegiadas-least-privilege",
+      "label": "Revisão Periódica de Acesso: Contractors, Identidades Internas e Contas Privilegiadas (Least Privilege)",
+      "normalized_label": "revisao-periodica-de-acesso-contractors-identidades-internas-e-contas-privilegiadas-least-privilege",
       "source_document_ids": [
         "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle"
       ],

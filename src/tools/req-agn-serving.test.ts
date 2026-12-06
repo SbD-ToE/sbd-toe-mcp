@@ -86,7 +86,7 @@ describe("resolve_entities — REQ-AGN-001…004 and OPS-015 resolve from the pi
 describe("consult_security_requirements — full catalogue served, curated control layer (0 gaps)", () => {
   it("L3 serves 274 requirements across 29 categories, AGN and OPS-015 included", () => {
     const r = handleConsultSecurityRequirements({ risk_level: "L3" });
-    expect(r.meta.requirementCount).toBe(274); // KG v1.12.0: +CIC-011 (aditivo autorado)
+    expect(r.meta.requirementCount).toBe(284); // KG v2.1.0 (Manual v1.17.1): +10 (AUT-011..013, PRI-006/007, OPS-016/017, GOV-015..017), 0 removidos
     expect(r.active_categories).toHaveLength(29);
     expect(r.active_categories).toContain("AGN");
     const ids = r.requirements.map((x) => x.requirement_id);
@@ -176,10 +176,10 @@ describe("guide profile — 00-fundamentos/macro-processos is served in guide (n
   });
 });
 
-describe("verification matrix — EvidencePattern coverage complete (274/274, KG v1.12.0: +CIC-011)", () => {
-  it("L3 has 0 requirements without an EvidencePattern and 256 patterns", () => {
+describe("verification matrix — EvidencePattern coverage complete (284/284, KG v2.1.0)", () => {
+  it("L3 has 0 requirements without an EvidencePattern and 284 patterns", () => {
     const r = handleGetVerificationMatrix({ risk_level: "L3" });
     expect(r.data.coverage_gaps.requirements_without_evidence_pattern).toBe(0);
-    expect(r.data.totals.evidence_patterns).toBe(274); // KG v1.12.0: +CIC-011 e o seu padrão de evidência
+    expect(r.data.totals.evidence_patterns).toBe(284); // KG v2.1.0 (Manual v1.17.1): +10 requisitos, cobertura 1:1 mantida
   });
 });

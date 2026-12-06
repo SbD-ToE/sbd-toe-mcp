@@ -443,6 +443,8 @@ export interface CompletenessReport {
      * select e em todos os níveis (0.21: lista/standard/full); recuperação via narrowed_out_ref. */
     excluded_by_level_categories?: number;
     excluded_by_level_requirements?: number;
+    /** 0.23.0 (contrato v3.0): recomendados ao nível, fora do obrigatório. Só presente quando > 0. */
+    recommended_at_level_requirements?: number;
     /** 0.19.0 (dieta por forma — tectos vigiam): fracção só-lexical da selecção; o
      * sumário completo + aviso + candidatos vivem no select_sbd_toe_requirements. */
     lexical_share?: number;
@@ -3604,8 +3606,14 @@ function applyCostCeiling(
     if (r.status !== "ready_for_codegen" || o.ctx === undefined) {
       throw new Error(`cost ceiling: batch categories=[${categories.join(",")}] did not render ready (${r.status}).`);
     }
+    // 0.23.0: uma categoria que sozinha não cabe é servida pelo ramo irredutível, que declara
+    // `irreducible_note_id` no size_estimate — e essa declaração pesa. Mede-se com ela, para o
+    // `measured_tk` do lote ser o número que a chamada do lote devolve (era ~0,16% abaixo).
+    const plain = (r as { size_estimate: DeclaredSize }).size_estimate.approx_tokens;
+    const { size_estimate: _plain, ...payload } = r as PrepareCodegenContextResult & { size_estimate: DeclaredSize };
+    void _plain;
     return {
-      tk: (r as { size_estimate: DeclaredSize }).size_estimate.approx_tokens,
+      tk: categories.length === 1 && plain > envelope ? withSizeEstimate(payload, detail, { irreducible: true }).size_estimate.approx_tokens : plain,
       ids: o.ctx.selection.selected.map((x) => x.requirement_id)
     };
   };
@@ -3662,6 +3670,11 @@ function applyCostCeiling(
   const concernsForCategory = (category: string): string[] =>
     [...new Set([...input.concerns, ...activation.concerns])].filter((c) => categoriesForConcerns([c as Concern]).has(category)).sort();
   const union = new Set<string>();
+  // 0.23.0 (handover 2026-11-01, Curator): quando o pedido tem famílias de fatia em jogo, TODOS os
+  // lotes declaram as suas `slice_families` — incluindo `[]`. Um lote sem a chave era lido como
+  // «mantém as do pedido», e o lote medido a 7 924 tk voltava a exceder (9 443) quando o consumidor
+  // lhe juntava as famílias originais. O custo medido vale para o `with` exacto, e a proposta di-lo.
+  const familiesInPlay = activation.sliceFamilies.length > 0 || bins.some((bin) => familiesFor(bin.categories).length > 0);
   const batches: DecompositionBatch[] = bins.map((bin) => {
     const m = measure(bin.categories);
     for (const id of m.ids) union.add(id);
@@ -3671,7 +3684,7 @@ function applyCostCeiling(
       with: {
         categories: [...categories],
         ...(carried.mode !== undefined ? { mode: carried.mode } : {}),
-        ...(familiesFor(categories).length > 0 ? { slice_families: familiesFor(categories) } : {}),
+        ...(familiesInPlay ? { slice_families: familiesFor(categories) } : {}),
         ...carried
       },
       requirements: m.ids.length,
@@ -3692,7 +3705,7 @@ function applyCostCeiling(
     ...(carried.changed_files ? ["changed_files"] : []),
     ...(carried.regulatory_frameworks || carried.include_regulatory_overlay ? ["overlay"] : [])
   ];
-  const anyFamilies = batches.some((bt) => (bt.with.slice_families?.length ?? 0) > 0);
+  const anyFamilies = familiesInPlay;
   const b = blocked(
     input,
     raw,
@@ -3706,8 +3719,10 @@ function applyCostCeiling(
         "repete com task + risk_level + detail + `categories` do lote" +
         (preserved.length > 0 || anyFamilies ? ` + o \`with\` do lote tal e qual (${[...preserved, ...(anyFamilies ? ["slice_families"] : [])].join("/")})` : "") +
         ". Cada lote é o teu pedido restrito às suas categorias: os mesmos requisitos e o mesmo contexto (fatias AppSec Core e manual_grounding) para elas" +
-        ". Cada lote é a partição EXACTA das categorias que a tua declaração activou — exposure/data_sensitivity estão lá pelo seu efeito (re-declará-los somaria as suas categorias a todos os lotes). Cada lote foi medido e cabe no envelope, salvo irredutível declarado. Lotes: " +
-        batches.map((bt, i) => `${i + 1}) categories=[${bt.with.categories.map((c) => `"${c}"`).join(", ")}] (${bt.requirements} reqs, ${bt.measured_tk} tk${bt.irreducible ? ", IRREDUTÍVEL: sai pronto e declarado fora do envelope" : ""}; de ${bt.derived_from.concerns.map((c) => `"${c}"`).join(", ") || "activadores"}${bt.derived_from.exposure ? `, exposure=${bt.derived_from.exposure}` : ""}${bt.derived_from.data_sensitivity ? `, data_sensitivity=${bt.derived_from.data_sensitivity}` : ""})`).join("; ") +
+        ". Cada lote é a partição EXACTA das categorias que a tua declaração activou — exposure/data_sensitivity estão lá pelo seu efeito (re-declará-los somaria as suas categorias a todos os lotes). Cada lote foi medido e cabe no envelope, salvo irredutível declarado." +
+        (anyFamilies ? " O custo de cada lote foi medido com as `slice_families` DESSE lote: usa-as tal e qual, e `[]` quer dizer nenhuma — juntar as do pedido original a um lote muda o custo e pode voltar a exceder o envelope." : "") +
+        " Lotes: " +
+        batches.map((bt, i) => `${i + 1}) categories=[${bt.with.categories.map((c) => `"${c}"`).join(", ")}] (${bt.requirements} reqs, ${bt.measured_tk} tk${anyFamilies ? `, slice_families=[${(bt.with.slice_families ?? []).map((f) => `"${f}"`).join(", ")}]` : ""}${bt.irreducible ? ", IRREDUTÍVEL: sai pronto e declarado fora do envelope" : ""}; de ${bt.derived_from.concerns.map((c) => `"${c}"`).join(", ") || "activadores"}${bt.derived_from.exposure ? `, exposure=${bt.derived_from.exposure}` : ""}${bt.derived_from.data_sensitivity ? `, data_sensitivity=${bt.derived_from.data_sensitivity}` : ""})`).join("; ") +
         ".",
       `Em alternativa usa detail="full" (sem envelope — preço declarado em size_estimate) ou reduz o âmbito da task.`
     ],
@@ -4325,6 +4340,9 @@ function prepareCodegenContextCore(
       narrowed_out_requirements: selection.narrowed_out.reduce((n, g) => n + g.count, 0),
       excluded_by_level_categories: selection.excluded_by_level.length,
       excluded_by_level_requirements: selection.excluded_by_level.reduce((n, g) => n + g.count, 0),
+      ...(selection.recommended_at_level.length > 0
+        ? { recommended_at_level_requirements: selection.recommended_at_level.reduce((n, g) => n + g.count, 0) }
+        : {}),
       lexical_share: selection.basis_summary.lexical_share,
       narrowed_out_ref: {
         tool: "select_sbd_toe_requirements",

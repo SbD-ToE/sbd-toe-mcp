@@ -12,17 +12,21 @@ import { projectBundleToTriples, toNTriples, predicateManifest } from "./project
 // (contract v1.13, curated link layer v3, pre-G-b verification) → 281. Formal
 // v1.7.0 (contract v1.14, D2 close, 0.20.0-beta.5) → 282 (curated 12+4).
 // Dev-build v1.8.0 (contract v1.15, FIL/PRI wave, beta.6) → 305; KG v1.12.0 → 306 (+CIC-011)
-// (141 rule + 148 recalc + 16 curated). relations.v1 unchanged throughout.
+// (141 rule + 148 recalc + 16 curated). KG v2.1.0 (Manual v1.17.1, 2026-09-30) → 316: net +10,
+// from 12 added / 2 removed — the 10 new requirements (AUT-011..013, PRI-006/007, OPS-016/017,
+// GOV-015..017) each gained a curated control link, and ARC-006/GOV-014 were RE-TARGETED to a
+// more specific control (not dropped: each keeps exactly one link, just to a different control_id).
+// relations.v1 unchanged throughout.
 describe("rdf projection (v2 / s1)", () => {
   it("loads every source with expected counts (no silent skip)", () => {
     const { counts } = projectBundleToTriples();
     expect(counts["relations.v1"]).toBe(529);
-    expect(counts["requirement_control_links"]).toBe(306); // KG v1.12.0: +CIC-011
+    expect(counts["requirement_control_links"]).toBe(316); // KG v2.1.0: +10 requisitos novos
     expect(counts["antipattern_requirement_links"]).toBe(2);
     expect(counts["antipattern_threat_links"]).toBe(5);
     expect(counts["signal_evidence_links"]).toBe(11);
 
-    const sum = 529 + 306 + 2 + 5 + 11; // KG v1.12.0: +CIC-011
+    const sum = 529 + 316 + 2 + 5 + 11; // KG v2.1.0: +10 requisitos novos
     expect(counts["__total__"]).toBe(sum);
 
     // every declared source contributed at least one edge

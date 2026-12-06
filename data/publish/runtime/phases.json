@@ -20,10 +20,10 @@
         "02-requisitos-seguranca",
         "03-threat-modeling",
         "04-arquitetura-segura",
+        "05-dependencias-sbom-sca",
         "06-desenvolvimento-seguro",
         "08-iac-infraestrutura",
         "10-testes-seguranca",
-        "12-monitorizacao-operacoes",
         "13-formacao-onboarding",
         "14-governanca-contratacao"
       ],
@@ -65,6 +65,7 @@
         "coding"
       ],
       "bundle_ids": [
+        "02-requisitos-seguranca",
         "03-threat-modeling",
         "04-arquitetura-segura",
         "05-dependencias-sbom-sca",
@@ -72,6 +73,7 @@
         "07-cicd-seguro",
         "08-iac-infraestrutura",
         "09-containers-imagens",
+        "11-deploy-seguro",
         "12-monitorizacao-operacoes",
         "13-formacao-onboarding"
       ],
@@ -99,7 +101,8 @@
         "07-cicd-seguro",
         "08-iac-infraestrutura",
         "09-containers-imagens",
-        "10-testes-seguranca"
+        "10-testes-seguranca",
+        "12-monitorizacao-operacoes"
       ],
       "canonical": true,
       "description": "CI/CD pipelines, IaC, containerization",
@@ -124,7 +127,6 @@
         "07-cicd-seguro",
         "10-testes-seguranca",
         "11-deploy-seguro",
-        "12-monitorizacao-operacoes",
         "14-governanca-contratacao"
       ],
       "canonical": true,
@@ -152,7 +154,9 @@
         "08-iac-infraestrutura",
         "09-containers-imagens",
         "10-testes-seguranca",
-        "11-deploy-seguro"
+        "11-deploy-seguro",
+        "12-monitorizacao-operacoes",
+        "14-governanca-contratacao"
       ],
       "canonical": true,
       "description": "Release management, deployment to production",
@@ -208,6 +212,8 @@
         "06-desenvolvimento-seguro",
         "07-cicd-seguro",
         "08-iac-infraestrutura",
+        "09-containers-imagens",
+        "10-testes-seguranca",
         "11-deploy-seguro",
         "12-monitorizacao-operacoes",
         "13-formacao-onboarding",
@@ -223,13 +229,12 @@
     }
   ],
   "phases_unassigned": {
-    "assignment_count": 57,
-    "chapter_count": 4,
+    "assignment_count": 27,
+    "chapter_count": 3,
     "chapters": [
       "02-requisitos-seguranca",
       "03-threat-modeling",
-      "07-cicd-seguro",
-      "14-governanca-contratacao"
+      "07-cicd-seguro"
     ],
     "note": "fase `unassigned` dos assignments autorados — declarada, nunca absorvida numa fase real nem filtrada em silêncio (paridade com phases_unassigned da beta.39)"
   },
@@ -249,10 +254,10 @@
     "CI/CD / Pré-release": 1,
     "CI/CD / Staging": 1,
     "Catalogação": 1,
+    "Construção + Entrega": 1,
     "Definição": 1,
     "Design/Refactor": 1,
     "Dev/CI": 2,
-    "Execução": 9,
     "Implementação": 1,
     "Integração": 1,
     "Início/Revisão": 1,

@@ -285,11 +285,11 @@ export const scenarios = [
       if (!d.coverage) return fail("no coverage envelope (G1)"); const act = d.data?.activated ?? []; if (act.length === 0) return fail("nothing activated"); if (act.length > 3) return fail("page > limit");
       const u = await c.tool("map_sbd_toe_regulatory_activation", { framework: "PCI" }); const honest = !u.ok || (u.data?.data?.activated?.length ?? 0) === 0;
       return ok(`DORA: ${act.length}/${d.coverage.chapters ?? d.coverage.total} chapters, mappings ${d.coverage.mappings}, obligations ${d.coverage.obligations}; unknown framework → ${honest ? "honest empty/error" : "activated?!"}`); } },
-  { id: "TC-F-08", axis: "F", title: "curated requirement→control layer v3 (KG v1.12.0): 306 links (KG v1.12.0: +CIC-011), 0 unlinked, curated 16, catalogue rules tolerated", tool: "resolve_entities",
+  { id: "TC-F-08", axis: "F", title: "curated requirement→control layer v3 (KG v2.1.0): 316 links (+10 requisitos novos, net +10/12 added/2 re-targeted), 0 unlinked, curated 16, catalogue rules tolerated", tool: "resolve_entities",
     run: async (c, ctx) => { const links = await c.tool("resolve_entities", { record_type: "requirement_control_link", limit: 1 }); if (!links.ok) return fail(links.error);
       const gaps = []; for (const L of ["L1", "L2", "L3"]) { const r = await c.tool("consult_security_requirements", { risk_level: L }); gaps.push(r.data?.coverage_gaps?.requirements_without_control_link?.count); }
-      if (links.data.total !== 306) return fail(`links total ${links.data.total} (expected 306 = 141 catalogue-rule + 149 recalculated + 16 curated; KG v1.12.0 (+CIC-011))`, "graph");
-      if (ctx.links.total !== 306) return fail(`published file carries ${ctx.links.total} links`, "graph");
+      if (links.data.total !== 316) return fail(`links total ${links.data.total} (expected 316 = 306 + 10 net; KG v2.1.0, Manual v1.17.1, 2026-09-30)`, "graph");
+      if (ctx.links.total !== 316) return fail(`published file carries ${ctx.links.total} links`, "graph");
       if (gaps.some((g) => g !== 0)) return fail(`coverage_gaps ${gaps}`);
       const cur = ctx.links.curationByCurator; if ((cur["archon-2026-08-29"] ?? 0) !== 12 || (cur["archon-2026-08-30"] ?? 0) !== 4) return fail(`curated on surface ${JSON.stringify(cur)} (expected 12 + 4, incl. GOV-013 CAP secondary)`, "graph");
       const unknownJust = ctx.links.justifications.filter((j) => !["bundle_grounding", "catalogue_rule", "catalogue_rule_secondary", "chapter_grounding", "curated_semantic_review", "domain_mapping", "lexical_alignment", "requirement_domain_hint", "single_control_bundle", "domain_owner_fallback", "foundational_domain_unique", "preferred_domain_unique", "preferred_domain_strong", "preferred_domain_disambiguated", "baseline_domain_lexical"].includes(j));
@@ -553,8 +553,11 @@ export const scenarios = [
       if (names < 90) return fail(`control_names em ${names}/${t.data.threats.length} (esperado ~todos, 233/233 no bundle)`);
       const p = await c.tool("plan_sbd_toe_repo_governance", { riskLevel: "L2", limit: 3 }); if (!p.ok) return fail(p.error);
       const at = p.data.artefact_totals;
-      if (!at || at.distinct_count !== 45 || at.chapter_relation_count !== 469 || !at.count_semantics) return fail(`artefact_totals=${JSON.stringify(at)}`);
-      return ok(`artifacts ${withArts}/${total} no guide; control_names ${names}/${t.data.threats.length}; totais 45 distinct / 469 relações com semântica declarada`); } },
+      // 470 desde o KG v2.1.0 (Manual v1.17.1, 2026-09-30): era 469 (+1, GOV-015..017 em ch.14).
+      // 472 desde o KG v3.0.0 (Manual v1.18.0, 2026-12-06): +2 relações capítulo↔artefacto
+      // (finding-register passa a ocorrer no cap. 01; sca-report no cap. 11). Dado, não oráculo ratificado.
+      if (!at || at.distinct_count !== 45 || at.chapter_relation_count !== 472 || !at.count_semantics) return fail(`artefact_totals=${JSON.stringify(at)}`);
+      return ok(`artifacts ${withArts}/${total} no guide; control_names ${names}/${t.data.threats.length}; totais 45 distinct / 472 relações com semântica declarada`); } },
   { id: "TC-F-26", axis: "F", title: "0.17.0: resolve_entities valida chaves de filtro (caso do lead ACC-001/ACC-003)", tool: "resolve_entities",
     run: async (c) => {
       const bad = await c.tool("resolve_entities", { record_type: "requirement", filters: { id: { in: ["ACC-001", "ACC-003"] } } }); if (!bad.ok) return fail(bad.error);
@@ -856,13 +859,31 @@ export const scenarios = [
       if (!i.needs_input) return fail("declarações inertes deram selecção vazia SEM needs_input (ponto cego P1-A vivo)");
       const inertNames = (i.needs_input.inert_declarations ?? []).join(" ");
       if (!/exposure="local"/.test(inertNames) || !/data_sensitivity="low"/.test(inertNames)) return fail(`needs_input não nomeia as declarações inertes: ${inertNames}`);
-      // 2ª instância da mesma família: activou categorias mas o NÍVEL esvazia
-      const lvl = await c.tool("select_sbd_toe_requirements", { risk_level: "L1", concerns: ["privacy"] });
-      if (!lvl.ok) return fail(lvl.error);
-      if ((lvl.data.selection?.selected?.length ?? 0) !== 0) return fail("fixture do nível mudou");
-      if (!lvl.data.needs_input) return fail("nível esvaziou a selecção SEM needs_input");
-      if (!/N[ÍI]VEL/i.test(lvl.data.needs_input.reason)) return fail("needs_input não explica que o problema é o nível");
-      if ((lvl.data.selection.excluded_by_level ?? []).length === 0) return fail("sem excluded_by_level a provar o que existe noutro nível");
+      // 2ª instância da mesma família: activou categorias mas o NÍVEL esvazia — sonda GENÉRICA
+      // (2026-09-30, KG v2.1.0: privacy@L1 deixou de ser exemplo — PRI-006/007 ganharam L1; um
+      // varrimento confirmou 0 combinações concern×nível vazias hoje. Em vez de fixar um exemplo
+      // que o dado pode voltar a apagar, varre TODOS os concerns publicados × 3 níveis: se algum
+      // vier vazio, tem de vir com needs_input a nomear o NÍVEL + excluded_by_level — mesma forma
+      // do achado genérico já provado em src/serving/cross-surface-invariant.test.ts).
+      const vocabForLevel = await c.tool("read_sbd_toe_resource", { uri: "sbd://toe/activation-vocabulary" });
+      if (!vocabForLevel.ok) return fail(vocabForLevel.error);
+      const vocabForLevelText = typeof vocabForLevel.data?.content === "string" ? vocabForLevel.data.content : JSON.stringify(vocabForLevel.data);
+      const concernValues = (JSON.parse(vocabForLevelText.slice(vocabForLevelText.indexOf("{"))).concerns?.values ?? []).map((e) => String(e.value));
+      if (concernValues.length < 20) return fail("vocabulário demasiado pequeno — fixture mudou");
+      const levelOffenders = [];
+      for (const concern of concernValues) {
+        for (const level of ["L1", "L2", "L3"]) {
+          const r = await c.tool("select_sbd_toe_requirements", { risk_level: level, concerns: [concern] });
+          if (!r.ok) return fail(r.error);
+          if ((r.data.selection?.selected?.length ?? 0) !== 0) continue;
+          if (!r.data.needs_input) { levelOffenders.push(`${concern}@${level}: 0 sem needs_input`); continue; }
+          if (!/N[ÍI]VEL/i.test(r.data.needs_input.reason ?? "")) levelOffenders.push(`${concern}@${level}: needs_input não nomeia o nível`);
+          // 0.23.0 (contrato v3.0): o que fica fora do obrigatório parte-se em não aplicável e recomendado — qualquer das duas bandas prova o nível.
+          if ((r.data.selection?.excluded_by_level ?? []).length === 0 && (r.data.selection?.recommended_at_level ?? []).length === 0)
+            levelOffenders.push(`${concern}@${level}: sem excluded_by_level nem recommended_at_level`);
+        }
+      }
+      if (levelOffenders.length > 0) return fail(`vazio por nível sem prova completa: ${levelOffenders.join("; ")}`);
       // P1-B — gralha no conjunto fechado: declarada, nunca silenciosa
       const typo = await c.tool("select_sbd_toe_requirements", { risk_level: "L2", concerns: ["authz", "auth"] });
       if (!typo.ok) return fail(typo.error);
@@ -874,7 +895,7 @@ export const scenarios = [
       const base = await c.tool("select_sbd_toe_requirements", { risk_level: "L2", exposure: "local", mode: "baseline" });
       if (!base.ok) return fail(base.error);
       if ((base.data.selection.selected ?? []).length < 100) return fail("mode=baseline deixou de devolver a baseline");
-      return ok(`inertes → needs_input nomeando ${(i.needs_input.inert_declarations ?? []).length}; nível L1 → needs_input c/ ${lvl.data.selection.excluded_by_level.length} grupos excluded_by_level; gralha 'authz' declarada c/ ${uc.valid_values.length} valores válidos; baseline explícita ${base.data.selection.selected.length}`); } },
+      return ok(`inertes → needs_input nomeando ${(i.needs_input.inert_declarations ?? []).length}; varrimento ${concernValues.length} concerns × 3 níveis sem ofensor (0 vazios mudos); gralha 'authz' declarada c/ ${uc.valid_values.length} valores válidos; baseline explícita ${base.data.selection.selected.length}`); } },
 
   { id: "TC-F-38", axis: "F", title: "0.20.0-beta.22: nada acontece sem traço — stack_token, named_rule, concern_slice_mapping e enum gerado", tool: "select_sbd_toe_requirements",
     run: async (c) => {
@@ -941,7 +962,8 @@ export const scenarios = [
         const banded = new Set([
           ...sel.map((x) => x.requirement_id),
           ...(r.data.selection?.narrowed_out ?? []).flatMap((g) => g.requirement_ids ?? []),
-          ...(r.data.selection?.excluded_by_level ?? []).flatMap((g) => g.requirement_ids ?? [])
+          ...(r.data.selection?.excluded_by_level ?? []).flatMap((g) => g.requirement_ids ?? []),
+          ...(r.data.selection?.recommended_at_level ?? []).flatMap((g) => g.requirement_ids ?? [])
         ]);
         if (sel.length + narrowed !== (r.data.meta?.eligible ?? -1))
           return fail(`${concern}@${level}: selected+narrowed_out (${sel.length}+${narrowed}) ≠ eligible (${r.data.meta?.eligible})`);
@@ -1320,12 +1342,26 @@ export const scenarios = [
       if (!typo.ok) return fail(typo.error);
       if (!typo.data.unsupported_concerns?.values?.includes("authz")) return fail("valor por resolver descartado em silêncio");
       if (!/N[ÃA]O são zero requisitos|manual-grounded/i.test(typo.data.unsupported_concerns?.note ?? "")) return fail("a nota não proíbe a conclusão falsa");
-      // nível vazio: resolvido, mas o nível não tem
-      const l1 = await c.tool("consult_security_requirements", { risk_level: "L1", concerns: ["privacy"] });
-      if (!l1.ok) return fail(l1.error);
-      if (!l1.data.empty_at_level) return fail("privacy@L1 dá 0 sem declarar que o problema é o NÍVEL");
-      if (!(l1.data.empty_at_level.present_at_levels ?? []).includes("L2")) return fail("empty_at_level não diz onde existem");
-      return ok(`${values.length} concerns resolvidos e concordantes com o vocabulário; rule_trace verdadeiro; gralha declarada; privacy@L1 com empty_at_level (existem em ${l1.data.empty_at_level.present_at_levels.join("/")})`); } },
+      // nível vazio: resolvido, mas o nível não tem — sonda GENÉRICA (2026-09-30, KG v2.1.0:
+      // privacy@L1 deixou de ser exemplo — PRI-006/007 ganharam L1; um varrimento a
+      // select_sbd_toe_requirements/consult_security_requirements confirmou 0 combinações
+      // concern×nível vazias no substrato actual). Varre L1 e L3 (L2 já vai no varrimento
+      // acima) — se algum concern vier vazio nalgum nível, tem de vir com empty_at_level a
+      // dizer onde existe.
+      const emptyLevelOffenders = [];
+      for (const entry of values) {
+        const name = String(entry.value);
+        for (const level of ["L1", "L3"]) {
+          const r = await c.tool("consult_security_requirements", { risk_level: level, concerns: [name] });
+          if (!r.ok) return fail(r.error);
+          if ((r.data.meta?.requirementCount ?? 0) !== 0) continue;
+          if (r.data.unsupported_concerns) continue; // já coberto pelo varrimento de zeros acima
+          if (!r.data.empty_at_level) { emptyLevelOffenders.push(`${name}@${level}: 0 sem empty_at_level`); continue; }
+          if ((r.data.empty_at_level.present_at_levels ?? []).length === 0) emptyLevelOffenders.push(`${name}@${level}: empty_at_level não diz onde existem`);
+        }
+      }
+      if (emptyLevelOffenders.length > 0) return fail(`vazio por nível sem prova completa: ${emptyLevelOffenders.join("; ")}`);
+      return ok(`${values.length} concerns resolvidos e concordantes com o vocabulário; rule_trace verdadeiro; gralha declarada; varrimento L1/L3 sem ofensor (0 vazios mudos)`); } },
 
   { id: "TC-F-51", axis: "F", title: "0.20.0-beta.27 (B+C): guia manda CONTRAPROVAR e as superfícies concordam sobre o mesmo bundle", tool: "read_sbd_toe_resource",
     run: async (c) => {
@@ -2193,7 +2229,11 @@ export const scenarios = [
       const swp = rd.assignments_without_phase;
       if (!swp) return fail("as atribuições sem fase deixaram de ser declaradas");
       if (!swp.unmapped_phase_labels?.values) return fail("os rótulos que não mapeiam não são servidos");
-      if (!(swp.unmapped_phase_labels.values["Execução"] > 0)) return fail("o rótulo `Execução` do cap. 14 não é declarado");
+      // KG v3.0.0 (emenda 2, 2026-12-06): o `Execução` do cap. 14 passou a mapear para uma fase
+      // (cap. 14 saiu de phases_unassigned: 57→27 sem fase). A asserção que fica é a da classe:
+      // os rótulos que NÃO mapeiam continuam declarados, com contagem.
+      const labels = Object.entries(swp.unmapped_phase_labels.values);
+      if (!(labels.length > 0 && labels.every(([, n]) => n > 0))) return fail("os rótulos que não mapeiam não vêm declarados com contagem");
       if (!/VISIBILIDADE|visibilidade/.test(swp.reading ?? "")) return fail("a redacção deixa ler a subida como dívida");
       if (!/afirmar o que a fonte não diz/.test(swp.unmapped_phase_labels.note ?? "")) return fail("não diz porque não se força uma fase");
       // (4) o cap. 14 entrou em mais fases — e o roteiro continua a cobrir os 15
@@ -2201,7 +2241,7 @@ export const scenarios = [
       if (fases14.length < 2) return fail(`o cap. 14 continua concentrado em ${fases14.length} fase(s): ${fases14.join(",")}`);
       if (rd.totals?.chapters_covered_including_floor !== rd.totals?.chapters_in_manual) return fail("o roteiro deixou de cobrir os 15");
       if (rd.chapters_not_in_roadmap?.count !== 0) return fail("voltou a haver capítulos fora");
-      return ok(`ABS-001 aberta como fronteira e as fechadas com \`status\`; cap. 14 em ${fases14.length} fases (${fases14.join(", ")}); ${swp.assignment_count} sem fase com ${Object.keys(swp.unmapped_phase_labels.values).length} rótulos declarados (Execução ×${swp.unmapped_phase_labels.values["Execução"]}), lidas como visibilidade; cobertura ${rd.totals.chapters_covered_including_floor}/${rd.totals.chapters_in_manual}`); } },
+      return ok(`ABS-001 aberta como fronteira e as fechadas com \`status\`; cap. 14 em ${fases14.length} fases (${fases14.join(", ")}); ${swp.assignment_count} sem fase com ${Object.keys(swp.unmapped_phase_labels.values).length} rótulos declarados (p.ex. ${labels[0][0]} ×${labels[0][1]}), lidas como visibilidade; cobertura ${rd.totals.chapters_covered_including_floor}/${rd.totals.chapters_in_manual}`); } },
 
   { id: "TC-F-71", axis: "F", title: "0.20.0-beta.46 (auditoria 3): verbo não se herda da base vizinha, o nível não filtra e diz-se, e o estatuto é de CONSULTA", tool: "get_sbd_toe_chapter_capability",
     run: async (c) => {
@@ -2327,6 +2367,104 @@ export const scenarios = [
       const one2 = await c.tool("generate_sbd_toe_skill", { role: "qa", format: "skill" });
       const fora2 = one2.data.meta?.coverage?.chapters_outside ?? [];
       return ok(`artefacto datado nos dois sabores e no ramo sem role; meta.provenance com Manual ${mp.manual.tag}; cobertura nomeia ${fora2.length} capítulos fora da fatia (qa) e ${(one.data.meta?.coverage?.chapters_outside ?? []).length} (developer)`); } },
+  { id: "TC-F-74", axis: "F", title: "0.23.0 (handover 2026-11-15, achado 1): o reach_with da banda de decisão EXECUTA-SE — decision_involvement resolve e devolve o todo do papel", tool: "get_guide_by_role",
+    run: async (c) => {
+      const g = await c.tool("get_guide_by_role", { risk_level: "L2", role: "appsec" }); if (!g.ok) return fail(g.error);
+      const band = g.data.decision_involvements;
+      if (!band?.truncated) return fail("fixture mudou: a banda de decisão do appsec deixou de truncar");
+      const m = /^resolve_entities\(record_type="([a-z_]+)"(?:, filters=(\{.*?\}))?, limit=(\d+)\)/.exec(band.truncated.reach_with);
+      if (!m) return fail(`reach_with não é uma chamada executável: ${band.truncated.reach_with}`);
+      const r = await c.tool("resolve_entities", { record_type: m[1], ...(m[2] ? { filters: JSON.parse(m[2]) } : {}), limit: Number(m[3]) }); if (!r.ok) return fail(r.error);
+      const d = r.data.data ?? r.data;
+      if (d.meta?.unknown_record_type) return fail(`o caminho anunciado é recusado: record_type "${d.meta.unknown_record_type}" desconhecido`);
+      if (d.total !== band.total || (d.entities ?? []).length !== band.total) return fail(`o caminho devolve ${(d.entities ?? []).length}/${d.total}, a banda anuncia ${band.total}`);
+      const reached = new Set(d.entities.map((e) => e.involvement_id));
+      if (!band.values.every((v) => reached.has(v.involvement_id))) return fail("os 25 da banda não estão todos no conjunto alcançado");
+      if (!d.entities.every((e) => typeof e.anchor === "string" && e.anchor.length > 0)) return fail("envolvimento sem âncora no resolvedor");
+      return ok(`appsec: banda ${band.truncated.returned}/${band.total}; ${band.truncated.reach_with} → ${d.entities.length}/${d.total}, todos com âncora`); } },
+  { id: "TC-F-75", axis: "F", title: "0.23.0 (handover 2026-11-01, caso T06 do RR): com slice_families em jogo cada lote declara as suas ([] incluído) e o `with` literal sai pronto pelo custo medido", tool: "prepare_sbd_toe_codegen_context",
+    run: async (c) => {
+      const base = { task: "T06", task_role: "recorded_context", risk_level: "L2", detail: "lista" };
+      const families = ["ACO-SCBI", "ACO-RPR"];
+      const top = await c.tool("prepare_sbd_toe_codegen_context", { ...base, categories: ["CIC", "CNT", "DEP", "DPL", "DST"], slice_families: families }); if (!top.ok) return fail(top.error);
+      if (top.data.status !== "needs_decomposition") return fail(`fixture mudou: o pedido T06 saiu ${top.data.status}`);
+      const rc = top.data.requirement_ceiling;
+      if (!/medido com as `slice_families` DESSE lote/.test(top.data.suggestions?.[0] ?? "")) return fail("a proposta não diz que o custo vale para as slice_families do lote");
+      const declared = new Set(); const costs = [];
+      for (const b of rc.batches) {
+        if (!Array.isArray(b.with.slice_families)) return fail(`lote [${b.with.categories}] sem slice_families explícito`);
+        for (const f of b.with.slice_families) declared.add(f);
+        const r = await c.tool("prepare_sbd_toe_codegen_context", { ...base, ...b.with }); if (!r.ok) return fail(r.error);
+        if (r.data.status !== "ready_for_codegen") return fail(`lote [${b.with.categories}] pedido sozinho saiu ${r.data.status}`);
+        if (r.data.size_estimate.approx_tokens !== b.measured_tk) return fail(`lote [${b.with.categories}]: declarado ${b.measured_tk} tk, recebido ${r.data.size_estimate.approx_tokens}`);
+        if (!b.irreducible && b.measured_tk > rc.promise_tk) return fail(`lote [${b.with.categories}] acima do envelope sem ser irredutível`);
+        costs.push(`[${b.with.categories}]+[${b.with.slice_families}]=${b.measured_tk}`);
+      }
+      if (families.some((f) => !declared.has(f))) return fail(`a união dos lotes perdeu famílias: ${families.filter((f) => !declared.has(f))}`);
+      return ok(`${rc.batches.length} lotes servidos sozinhos pelo custo declarado (envelope ${rc.promise_tk}): ${costs.join("; ")}`); } },
+  { id: "TC-F-76", axis: "F", title: "0.23.0: resolve_entities tem segunda página — seguir coverage.nextOffset lê inteiro um conjunto acima do tecto de 200", tool: "resolve_entities",
+    run: async (c) => {
+      const ids = new Set(); let offset = 0; let pages = 0; let total = -1;
+      while (offset !== null) {
+        const r = await c.tool("resolve_entities", { record_type: "decision_involvement", limit: 200, offset }); if (!r.ok) return fail(r.error);
+        const d = r.data.data ?? r.data;
+        if (total === -1) total = d.total; else if (d.total !== total) return fail(`o total mudou entre páginas: ${total} → ${d.total}`);
+        if (d.coverage?.pagination !== "offset") return fail(`coverage.pagination = ${d.coverage?.pagination}`);
+        for (const e of d.entities) ids.add(e.involvement_id);
+        offset = d.coverage.nextOffset; if (++pages > 20) return fail("o cursor não termina");
+      }
+      if (total <= 200) return fail(`fixture mudou: decision_involvement tem ${total} registos (≤ tecto), o caso não prova a segunda página`);
+      if (ids.size !== total) return fail(`lidos ${ids.size} de ${total}`);
+      const beyond = await c.tool("resolve_entities", { record_type: "decision_involvement", offset: 100000 });
+      const bd = beyond.data.data ?? beyond.data;
+      if (bd.entities.length !== 0 || bd.total !== total || bd.coverage.nextOffset !== null) return fail("offset fora do intervalo não dá página vazia com o total inteiro");
+      return ok(`${total} envolvimentos lidos em ${pages} páginas pelo cursor; offset fora do intervalo → página vazia, total ${bd.total}`); } },
+  { id: "TC-F-77", axis: "F", title: "0.23.0 (handover 2026-11-15, achado 3): cada excerto de search_sbd_toe_manual nomeia o seu documento e os do mesmo documento saem agrupados", tool: "search_sbd_toe_manual",
+    run: async (c) => {
+      const r = await c.tool("search_sbd_toe_manual", { question: "Política de gestão de exceções de segurança alçadas por nível e severidade", topK: 5 }); if (!r.ok) return fail(r.error);
+      const t = r.text;
+      const doc = "020-assets-policies-05-policy-gestao-excecoes";
+      const named = t.split("\n").filter((l) => l.startsWith(`Documento: ${doc} — «`));
+      if (named.length < 2) return fail(`título e secção da política não saem ligados pelo document_id (${named.length} excertos com a linha Documento)`);
+      const group = t.split("\n").find((l) => l.startsWith(`- ${doc}: `));
+      if (!group || (group.match(/\[M\d+\]/g) ?? []).length < 2) return fail("os excertos do mesmo documento não saem agrupados");
+      const blocks = t.split("\n\n").filter((b) => /^\[M\d+\]/.test(b) && b.includes("Fonte: mcp_chunks"));
+      const orphan = blocks.filter((b) => !/^Documento: \S+ — /m.test(b));
+      if (orphan.length > 0) return fail(`${orphan.length} excertos de mcp_chunks sem linha Documento`);
+      return ok(`${blocks.length} excertos, todos com documento; ${named.length} da política de excepções ligados: ${group.trim()}`); } },
+  { id: "TC-F-78", axis: "F", title: "0.23.0 (KG v3.0.0, contrato v3.0): recomendado não é «não aplicável»; o PO não aprova o go/no-go; histórias sem atribuições declaradas", tool: "select_sbd_toe_requirements + explain_sbd_toe_topic + get_guide_by_role",
+    run: async (c) => {
+      // (1) os 7 recomendados de L1 têm banda própria e saem de excluded_by_level
+      const rec = ["DEP-011", "DEP-012", "DEP-014", "GOV-013", "REQ-AGN-003", "REQ-AGN-004", "TRN-007"];
+      const s = await c.tool("select_sbd_toe_requirements", { risk_level: "L1", categories: ["DEP", "GOV", "TRN", "AGN"], limit: 500 }); if (!s.ok) return fail(s.error);
+      const recIds = (s.data.selection?.recommended_at_level ?? []).flatMap((g) => g.requirement_ids ?? []).sort();
+      if (JSON.stringify(recIds) !== JSON.stringify(rec)) return fail(`recommended_at_level @L1 = ${recIds.join(",") || "—"}`);
+      const exIds = new Set((s.data.selection?.excluded_by_level ?? []).flatMap((g) => g.requirement_ids ?? []));
+      const leaked = rec.filter((id) => exIds.has(id));
+      if (leaked.length > 0) return fail(`recomendados ditos «não aplicáveis»: ${leaked.join(",")}`);
+      if (s.data.coverage?.recommended_at_level_requirements !== rec.length) return fail("coverage sem o total da banda de recomendados");
+      const selIds = new Set((s.data.selection?.selected ?? []).map((x) => x.requirement_id));
+      if (rec.some((id) => selIds.has(id))) return fail("um recomendado entrou no obrigatório (selected)");
+      // (2) explain anota recomendado ao lado de obrigatório
+      const e = await c.tool("explain_sbd_toe_topic", { category: "DEP", risk_level: "L1", limit: 200 }); if (!e.ok) return fail(e.error);
+      const dep011 = (e.data.requirements?.values ?? []).find((v) => v.requirement_id === "DEP-011");
+      if (!dep011 || JSON.stringify(dep011.recommended_at) !== '["L1"]' || dep011.status_at_your_level !== "recomendado") return fail(`explain DEP-011: ${JSON.stringify(dep011)}`);
+      // (3) PO: go/no-go dos caps. 05 e 10 é linha delegada, não aprovação afirmada
+      const g = await c.tool("get_guide_by_role", { risk_level: "L2", role: "product-owner" }); if (!g.ok) return fail(g.error);
+      const di = g.data.decision_involvements;
+      const goNoGo = ["05-dependencias-sbom-sca/aplicacao-lifecycle.md:37", "10-testes-seguranca/aplicacao-lifecycle.md:40"];
+      if ((di?.values ?? []).some((v) => v.kind === "approves" && goNoGo.includes(v.anchor))) return fail("o PO continua a ser dado como aprovador do go/no-go");
+      const dl = di?.delegated_lines?.values ?? [];
+      for (const a of goNoGo) {
+        const line = dl.find((v) => v.anchor === a);
+        if (!line || line.this_role !== "named_not_asserted" || (line.cited_authority ?? []).length === 0) return fail(`linha delegada ${a} não servida como «nomeado, não afirmado» com alçada citada`);
+      }
+      // (4) histórias sem atribuições: declaradas, com papéis nomeados, e a contagem bate com a da fonte
+      const all = await c.tool("get_guide_by_role", { risk_level: "L2" }); if (!all.ok) return fail(all.error);
+      const sw = all.data.stories_without_assignments;
+      if (!sw || sw.reason !== "story_without_assignments" || sw.declared_by_source !== sw.published_total) return fail(`stories_without_assignments=${JSON.stringify(sw)?.slice(0, 200)}`);
+      if (!/«sem papel»/.test(sw.note ?? "")) return fail("a nota não diz que a história sem atribuições não é «sem papel»");
+      return ok(`L1: ${recIds.length} recomendados em banda própria, 0 em excluded_by_level; explain DEP-011 recomendado@L1; PO go/no-go (05:37, 10:40) delegado com alçada citada; ${sw.published_total} histórias sem atribuições declaradas (fonte: ${sw.declared_by_source})`); } },
 
   { id: "TC-G-01", axis: "G", title: "trace válido: determinismo + paginação G1 (3 lentes, total, cursor, sem IRIs)", tool: "trace_sbd_toe_graph",
     run: async (c) => {

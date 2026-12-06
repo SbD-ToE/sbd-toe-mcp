@@ -81,7 +81,8 @@ const FIXTURES: readonly BaselineFixture[] = [
     // (2026-08-31): R2:narrowing-de-sinais-SES — a tarefa não tem sinais de
     // sessão/login/token de utilizador, SES-001..008 saem por narrowing declarado
     // (regra de serving, decisão pós-P2 do lead; não é alteração de dados).
-    citationIds: 104
+    // 107 desde o KG v2.1.0 (Manual v1.17.1, 2026-09-30): +3 (AUT-011, AUT-012, AUT-013).
+    citationIds: 107
   },
   {
     name: "fixture2",
@@ -99,7 +100,8 @@ const FIXTURES: readonly BaselineFixture[] = [
     // SES-001..008) — sem sinais de sessão na tarefa; regra de serving declarada.
     // 143 até v1.7.0; 152 desde o dev-build v1.8.0 (a fixture é um endpoint de
     // upload — o catálogo FIL aplica-se-lhe de facto: FIL ×8 + 1 controlo directo).
-    citationIds: 152
+    // 157 desde o KG v2.1.0 (Manual v1.17.1, 2026-09-30): +5 (AUT-011..013, OPS-016/017).
+    citationIds: 157
   }
 ];
 
@@ -203,7 +205,7 @@ const BUDGETS: Record<DetailLevel, Record<BaselineFixture["name"], SectionBudget
       "g2_context.relations": 150, // 0.21 §3: relations_ref no full (medido 121)
       manual_grounding: 3850,
       citations: 200, // 0.21 §3: invertido no full (medido 166; era citation_map 2.549)
-      activated_scope: 5100, // 0.21 §1: requisito fundido (description+verify+evidence) + description dos controlos directos — medido 4.754
+      activated_scope: 6250, // 2026-09-30 (KG v2.1.0): medido 5.812 (era 5.100/4.754 sobre v2.0.0; +3 requisitos AUT)
       g2_entities: 2200,
       rest: 2400, // medido 2.242 pós-§2 (adjacência detalhada inline + size_estimate)
       total: 13950 // medido 12.913 + ~8% (0.20.0: 20.400)
@@ -212,10 +214,10 @@ const BUDGETS: Record<DetailLevel, Record<BaselineFixture["name"], SectionBudget
       "g2_context.relations": 250, // relations_ref (medido 204)
       manual_grounding: 5300,
       citations: 200, // medido 166 (era 3.664)
-      activated_scope: 10900, // medido 10.119 (69 requisitos fundidos)
+      activated_scope: 13000, // 2026-09-30 (KG v2.1.0): medido 12.095 (era 10.900/10.119; 69→74 requisitos)
       g2_entities: 3050,
       rest: 2650, // medido 2.480 pós-§2
-      total: 22400 // medido 20.704 + ~8%
+      total: 24450 // 2026-09-30 (KG v2.1.0): medido 22.642 + ~8% (era 22.400/20.704)
     }
   },
   standard: {
@@ -223,7 +225,7 @@ const BUDGETS: Record<DetailLevel, Record<BaselineFixture["name"], SectionBudget
       "g2_context.relations": 100, // 0.21 §3: relations_summary (contabilidade; medido ~85)
       manual_grounding: 260, // 0.21: forma de contagens + entries_ref (era agrupada: 333)
       citations: 200,
-      activated_scope: 4700, // medido 4.462 (fundido)
+      activated_scope: 5850, // 2026-09-30 (KG v2.1.0): medido 5.504 (era 4.700/4.462; +3 requisitos AUT)
       g2_entities: 720,
       rest: 2250, // medido ~2.110 pós-§2 (instruções + template INLINE, verification, adjacência detalhada, size_estimate)
       total: 9200 // 🔴 envelope herdado (ratificado 2026-08-31, mantido 2026-09-25)
@@ -243,7 +245,7 @@ const BUDGETS: Record<DetailLevel, Record<BaselineFixture["name"], SectionBudget
       "g2_context.relations": 100,
       manual_grounding: 260,
       citations: 200,
-      activated_scope: 4700,
+      activated_scope: 5850, // 2026-09-30 (KG v2.1.0): medido 5.504 (era 4.700/4.462; +3 requisitos AUT)
       g2_entities: 720,
       rest: 1780, // medido ~1.645 pós-§2 (resumo da adjacência)
       total: 8450 // 🔴 envelope herdado do minimal (ratificado 2026-08-31, herdado 2026-09-25)
@@ -422,7 +424,7 @@ describe("prepare_sbd_toe_codegen_context — orçamento de payload (v2-token-di
         // nem degrada: devolve lotes MEDIDOS (cada um cabe) cuja união é o conjunto inteiro.
         const blocked = result as { status: string; requirement_ceiling?: { basis: string; projected_tk: number; promise_tk: number; selected: number; union: { recall: number }; batches: Array<{ requirements: number; measured_tk: number; irreducible: boolean }> } };
         expect(blocked.status).toBe("needs_decomposition");
-        expect(blocked.requirement_ceiling!.selected).toBe(69);
+        expect(blocked.requirement_ceiling!.selected).toBe(74); // 2026-09-30 (KG v2.1.0): 69→74 (+5)
         expect(blocked.requirement_ceiling!.basis).toBe("measured_payload");
         expect(blocked.requirement_ceiling!.promise_tk).toBe(detail === "lista" ? 8450 : 9200);
         expect(blocked.requirement_ceiling!.projected_tk).toBeGreaterThan(blocked.requirement_ceiling!.promise_tk);

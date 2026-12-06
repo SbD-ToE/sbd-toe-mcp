@@ -1,6 +1,6 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "count": 306,
+  "count": 316,
   "entity_type": "RequirementControlLink",
   "items": [
     {
@@ -839,35 +839,32 @@
       "bundle_ids": [
         "04-arquitetura-segura"
       ],
-      "confidence": 0.888,
+      "confidence": 0.87,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
         "chapter_grounding",
-        "domain_mapping",
-        "lexical_alignment"
+        "domain_mapping"
       ],
-      "link_id": "ARC-006|maps_to_control|CTRL-infrastructure-segmentacao-e-controlo-arquitetural-dceb3c1f0b",
+      "link_id": "ARC-006|maps_to_control|CTRL-governance-arquitetura-segura-e-rastreavel-74562442c4",
       "link_type": "maps_to_control",
-      "matched_control_field": "description",
-      "matched_control_text": "Protege fronteiras de confiança, fluxos e segmentação técnica da arquitetura com desenho verificável e controlo entre zonas sensíveis.",
+      "matched_control_field": "alias",
+      "matched_control_text": "Atualização da baseline após alteração arquitetural significativa",
       "score_components": {
         "chapter_overlap": [
           "04-arquitetura-segura"
         ],
-        "runner_up_margin": 0.048,
+        "runner_up_margin": 0.0,
         "shared_salient_tokens": [
-          "entre",
-          "segmentacao",
-          "sensivei"
+          "alteracao"
         ],
-        "token_similarity": 0.16
+        "token_similarity": 0.0167
       },
       "source_id": "ARC-006",
       "source_label": "Controlos técnicos de isolamento entre domínios sensíveis",
       "source_type": "Requirement",
-      "target_id": "CTRL-infrastructure-segmentacao-e-controlo-arquitetural-dceb3c1f0b",
-      "target_label": "Segmentação e controlo arquitetural",
+      "target_id": "CTRL-governance-arquitetura-segura-e-rastreavel-74562442c4",
+      "target_label": "Arquitetura segura e rastreável",
       "target_type": "Control"
     },
     {
@@ -1143,7 +1140,7 @@
         "shared_salient_tokens": [
           "padroe"
         ],
-        "token_similarity": 0.0127
+        "token_similarity": 0.0075
       },
       "source_id": "ARC-014",
       "source_label": "Padrões arquitetónicos específicos para sistemas com componentes AI/ML",
@@ -1561,6 +1558,99 @@
       },
       "source_id": "AUT-010",
       "source_label": "Alerta de acessos suspeitos",
+      "source_type": "Requirement",
+      "target_id": "CTRL-identity-identidade-autenticacao-e-sessoes-aplicacionais-c9d3f51e82",
+      "target_label": "Identidade, autenticação e sessões aplicacionais",
+      "target_type": "Control"
+    },
+    {
+      "bundle_ids": [
+        "02-requisitos-seguranca"
+      ],
+      "confidence": 0.92,
+      "evidence_unit_ids": [],
+      "justification": [
+        "catalogue_rule"
+      ],
+      "link_id": "AUT-011|maps_to_control|CTRL-identity-identidade-autenticacao-e-sessoes-aplicacionais-c9d3f51e82",
+      "link_type": "maps_to_control",
+      "matched_control_field": "catalogue_rule",
+      "matched_control_text": "Autenticação e identidade da aplicação — âncora do próprio C1 (cap. 02 addon-02 §AUT; addon-07 §4). AUT-010: a primária curada MON (D1) prevalece; a regra fornece C1 como secundária.",
+      "score_components": {
+        "chapter_overlap": [],
+        "rule": {
+          "confidence_model": "deterministic",
+          "role": "primary",
+          "source": "ontology/sbdtoe-ontology.yaml#catalogue_rules"
+        },
+        "runner_up_margin": null,
+        "shared_salient_tokens": [],
+        "token_similarity": 0.0
+      },
+      "source_id": "AUT-011",
+      "source_label": "Sem credenciais por defeito",
+      "source_type": "Requirement",
+      "target_id": "CTRL-identity-identidade-autenticacao-e-sessoes-aplicacionais-c9d3f51e82",
+      "target_label": "Identidade, autenticação e sessões aplicacionais",
+      "target_type": "Control"
+    },
+    {
+      "bundle_ids": [
+        "02-requisitos-seguranca"
+      ],
+      "confidence": 0.92,
+      "evidence_unit_ids": [],
+      "justification": [
+        "catalogue_rule"
+      ],
+      "link_id": "AUT-012|maps_to_control|CTRL-identity-identidade-autenticacao-e-sessoes-aplicacionais-c9d3f51e82",
+      "link_type": "maps_to_control",
+      "matched_control_field": "catalogue_rule",
+      "matched_control_text": "Autenticação e identidade da aplicação — âncora do próprio C1 (cap. 02 addon-02 §AUT; addon-07 §4). AUT-010: a primária curada MON (D1) prevalece; a regra fornece C1 como secundária.",
+      "score_components": {
+        "chapter_overlap": [],
+        "rule": {
+          "confidence_model": "deterministic",
+          "role": "primary",
+          "source": "ontology/sbdtoe-ontology.yaml#catalogue_rules"
+        },
+        "runner_up_margin": null,
+        "shared_salient_tokens": [],
+        "token_similarity": 0.0
+      },
+      "source_id": "AUT-012",
+      "source_label": "Autenticadores criptográficos e biometria local",
+      "source_type": "Requirement",
+      "target_id": "CTRL-identity-identidade-autenticacao-e-sessoes-aplicacionais-c9d3f51e82",
+      "target_label": "Identidade, autenticação e sessões aplicacionais",
+      "target_type": "Control"
+    },
+    {
+      "bundle_ids": [
+        "02-requisitos-seguranca"
+      ],
+      "confidence": 0.92,
+      "evidence_unit_ids": [],
+      "justification": [
+        "catalogue_rule"
+      ],
+      "link_id": "AUT-013|maps_to_control|CTRL-identity-identidade-autenticacao-e-sessoes-aplicacionais-c9d3f51e82",
+      "link_type": "maps_to_control",
+      "matched_control_field": "catalogue_rule",
+      "matched_control_text": "Autenticação e identidade da aplicação — âncora do próprio C1 (cap. 02 addon-02 §AUT; addon-07 §4). AUT-010: a primária curada MON (D1) prevalece; a regra fornece C1 como secundária.",
+      "score_components": {
+        "chapter_overlap": [],
+        "rule": {
+          "confidence_model": "deterministic",
+          "role": "primary",
+          "source": "ontology/sbdtoe-ontology.yaml#catalogue_rules"
+        },
+        "runner_up_margin": null,
+        "shared_salient_tokens": [],
+        "token_similarity": 0.0
+      },
+      "source_id": "AUT-013",
+      "source_label": "Gestão e recuperação dos factores de autenticação",
       "source_type": "Requirement",
       "target_id": "CTRL-identity-identidade-autenticacao-e-sessoes-aplicacionais-c9d3f51e82",
       "target_label": "Identidade, autenticação e sessões aplicacionais",
@@ -2501,7 +2591,7 @@
           "classificacao",
           "risco"
         ],
-        "token_similarity": 0.0625
+        "token_similarity": 0.0465
       },
       "source_id": "CLA-007",
       "source_label": "Risco residual com compensação formalizada, owner e TTL",
@@ -3220,11 +3310,11 @@
         "chapter_overlap": [
           "05-dependencias-sbom-sca"
         ],
-        "runner_up_margin": 0.44,
+        "runner_up_margin": 0.41,
         "shared_salient_tokens": [
           "analise"
         ],
-        "token_similarity": 0.037
+        "token_similarity": 0.0233
       },
       "source_id": "DEP-008",
       "source_label": "Actualização automatizada com análise de impacto",
@@ -4080,7 +4170,7 @@
         "shared_salient_tokens": [
           "canary"
         ],
-        "token_similarity": 0.0169
+        "token_similarity": 0.0159
       },
       "source_id": "DPL-011",
       "source_label": "Canary e demoção de autonomia no release de modelos",
@@ -4741,7 +4831,7 @@
         "token_similarity": 0.0
       },
       "source_id": "ENC-007",
-      "source_label": "Rotação periódica de chaves e segredos",
+      "source_label": "Ciclo de vida de chaves, segredos e certificados",
       "source_type": "Requirement",
       "target_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
       "target_label": "Criptografia aplicacional e protecção de dados",
@@ -5784,29 +5874,26 @@
       "bundle_ids": [
         "14-governanca-contratacao"
       ],
-      "confidence": 0.901,
+      "confidence": 0.87,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
         "chapter_grounding",
-        "domain_mapping",
-        "lexical_alignment"
+        "domain_mapping"
       ],
       "link_id": "GOV-011|maps_to_control|CTRL-governance-governacao-organizacional-ownership-e-conformidade-761d416ead",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "KPIs de Domínio - Governação e Contratação",
+      "matched_control_text": "Aprovação formal e auditoria periódica das políticas organizacionais",
       "score_components": {
         "chapter_overlap": [
           "14-governanca-contratacao"
         ],
-        "runner_up_margin": 0.031,
+        "runner_up_margin": 0.0,
         "shared_salient_tokens": [
-          "dominio",
-          "governacao",
-          "kpis"
+          "politica"
         ],
-        "token_similarity": 0.1034
+        "token_similarity": 0.0238
       },
       "source_id": "GOV-011",
       "source_label": "KPIs de governação definidos, recolhidos e reportados",
@@ -5870,7 +5957,7 @@
         "shared_salient_tokens": [
           "contractor"
         ],
-        "token_similarity": 0.0161
+        "token_similarity": 0.0145
       },
       "source_id": "GOV-013",
       "source_label": "Onboarding técnico e formação obrigatória pré-acesso de terceiros",
@@ -5922,7 +6009,7 @@
       "bundle_ids": [
         "14-governanca-contratacao"
       ],
-      "confidence": 0.9053,
+      "confidence": 0.9155,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
@@ -5933,27 +6020,125 @@
       "link_id": "GOV-014|maps_to_control|CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Revisão Trimestral de Acesso de Contractors (Least Privilege)",
+      "matched_control_text": "Revisão Periódica de Acesso: Contractors, Identidades Internas e Contas Privilegiadas (Least Privilege)",
       "score_components": {
         "chapter_overlap": [
           "14-governanca-contratacao"
         ],
-        "runner_up_margin": 0.0353,
+        "runner_up_margin": 0.0455,
         "shared_salient_tokens": [
           "acesso",
+          "conta",
           "contractor",
+          "identidade",
+          "interna",
           "least",
+          "periodica",
           "privilege",
-          "revisao",
-          "trimestral"
+          "privilegiada",
+          "revisao"
         ],
-        "token_similarity": 0.1176
+        "token_similarity": 0.1515
       },
       "source_id": "GOV-014",
-      "source_label": "Revisão periódica de acesso de terceiros (least privilege)",
+      "source_label": "Revisão periódica de acesso aos sistemas de suporte (least privilege)",
       "source_type": "Requirement",
       "target_id": "CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af",
       "target_label": "Gestão de identidades, acessos e ownership",
+      "target_type": "Control"
+    },
+    {
+      "bundle_ids": [
+        "14-governanca-contratacao"
+      ],
+      "confidence": 0.84,
+      "evidence_unit_ids": [],
+      "justification": [
+        "bundle_grounding",
+        "chapter_grounding",
+        "domain_mapping"
+      ],
+      "link_id": "GOV-015|maps_to_control|CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
+      "link_type": "maps_to_control",
+      "matched_control_field": "name",
+      "matched_control_text": "Governação de fornecedores e exceções",
+      "score_components": {
+        "chapter_overlap": [
+          "14-governanca-contratacao"
+        ],
+        "runner_up_margin": 0.0,
+        "shared_salient_tokens": [],
+        "token_similarity": 0.0
+      },
+      "source_id": "GOV-015",
+      "source_label": "Divulgação coordenada de vulnerabilidades com canal de receção publicado",
+      "source_type": "Requirement",
+      "target_id": "CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
+      "target_label": "Governação de fornecedores e exceções",
+      "target_type": "Control"
+    },
+    {
+      "bundle_ids": [
+        "14-governanca-contratacao"
+      ],
+      "confidence": 0.87,
+      "evidence_unit_ids": [],
+      "justification": [
+        "bundle_grounding",
+        "chapter_grounding",
+        "domain_mapping"
+      ],
+      "link_id": "GOV-016|maps_to_control|CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af",
+      "link_type": "maps_to_control",
+      "matched_control_field": "alias",
+      "matched_control_text": "RBAC Mínimo e ServiceAccounts Dedicadas",
+      "score_components": {
+        "chapter_overlap": [
+          "14-governanca-contratacao"
+        ],
+        "runner_up_margin": 0.03,
+        "shared_salient_tokens": [
+          "dedicada"
+        ],
+        "token_similarity": 0.0179
+      },
+      "source_id": "GOV-016",
+      "source_label": "Contas privilegiadas e de administração dos sistemas de suporte",
+      "source_type": "Requirement",
+      "target_id": "CTRL-identity-gestao-de-identidades-acessos-e-ownership-d0919c69af",
+      "target_label": "Gestão de identidades, acessos e ownership",
+      "target_type": "Control"
+    },
+    {
+      "bundle_ids": [
+        "14-governanca-contratacao"
+      ],
+      "confidence": 0.87,
+      "evidence_unit_ids": [],
+      "justification": [
+        "bundle_grounding",
+        "chapter_grounding",
+        "domain_mapping"
+      ],
+      "link_id": "GOV-017|maps_to_control|CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
+      "link_type": "maps_to_control",
+      "matched_control_field": "alias",
+      "matched_control_text": "Ciclo contínuo de revisão e reavaliação de exceções",
+      "score_components": {
+        "chapter_overlap": [
+          "14-governanca-contratacao"
+        ],
+        "runner_up_margin": 0.0,
+        "shared_salient_tokens": [
+          "ciclo"
+        ],
+        "token_similarity": 0.0189
+      },
+      "source_id": "GOV-017",
+      "source_label": "Ciclo de vida das identidades com acesso aos sistemas",
+      "source_type": "Requirement",
+      "target_id": "CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
+      "target_label": "Governação de fornecedores e exceções",
       "target_type": "Control"
     },
     {
@@ -6164,7 +6349,7 @@
       "bundle_ids": [
         "08-iac-infraestrutura"
       ],
-      "confidence": 0.915,
+      "confidence": 0.9087,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
@@ -6175,18 +6360,19 @@
       "link_id": "IAC-007|maps_to_control|CTRL-infrastructure-infraestrutura-como-codigo-governada-5228bca905",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Revisão formal de plan antes de apply",
+      "matched_control_text": "Validações automáticas e bloqueantes (lint, segurança, policies) antes de qualquer apply",
       "score_components": {
         "chapter_overlap": [
           "08-iac-infraestrutura"
         ],
-        "runner_up_margin": 0.075,
+        "runner_up_margin": 0.0687,
         "shared_salient_tokens": [
           "ante",
           "apply",
-          "plan"
+          "politica",
+          "qualquer"
         ],
-        "token_similarity": 0.15
+        "token_similarity": 0.129
       },
       "source_id": "IAC-007",
       "source_label": "Plan rastreável e aprovado antes de qualquer apply",
@@ -7961,6 +8147,68 @@
     },
     {
       "bundle_ids": [
+        "12-monitorizacao-operacoes"
+      ],
+      "confidence": 0.98,
+      "evidence_unit_ids": [],
+      "justification": [
+        "bundle_grounding",
+        "chapter_grounding",
+        "domain_mapping",
+        "single_control_bundle"
+      ],
+      "link_id": "OPS-016|maps_to_control|CTRL-monitoring-monitorizacao-e-resposta-operacional-1797f0af70",
+      "link_type": "maps_to_control",
+      "matched_control_field": "name",
+      "matched_control_text": "Monitorização e resposta operacional",
+      "score_components": {
+        "chapter_overlap": [
+          "12-monitorizacao-operacoes"
+        ],
+        "runner_up_margin": 0.98,
+        "shared_salient_tokens": [],
+        "token_similarity": 0.0
+      },
+      "source_id": "OPS-016",
+      "source_label": "Cópias de segurança com restauro testado",
+      "source_type": "Requirement",
+      "target_id": "CTRL-monitoring-monitorizacao-e-resposta-operacional-1797f0af70",
+      "target_label": "Monitorização e resposta operacional",
+      "target_type": "Control"
+    },
+    {
+      "bundle_ids": [
+        "12-monitorizacao-operacoes"
+      ],
+      "confidence": 0.98,
+      "evidence_unit_ids": [],
+      "justification": [
+        "bundle_grounding",
+        "chapter_grounding",
+        "domain_mapping",
+        "single_control_bundle"
+      ],
+      "link_id": "OPS-017|maps_to_control|CTRL-monitoring-monitorizacao-e-resposta-operacional-1797f0af70",
+      "link_type": "maps_to_control",
+      "matched_control_field": "name",
+      "matched_control_text": "Monitorização e resposta operacional",
+      "score_components": {
+        "chapter_overlap": [
+          "12-monitorizacao-operacoes"
+        ],
+        "runner_up_margin": 0.98,
+        "shared_salient_tokens": [],
+        "token_similarity": 0.0
+      },
+      "source_id": "OPS-017",
+      "source_label": "Objectivos e procedimento de recuperação da aplicação",
+      "source_type": "Requirement",
+      "target_id": "CTRL-monitoring-monitorizacao-e-resposta-operacional-1797f0af70",
+      "target_label": "Monitorização e resposta operacional",
+      "target_type": "Control"
+    },
+    {
+      "bundle_ids": [
         "02-requisitos-seguranca"
       ],
       "confidence": 0.92,
@@ -8046,7 +8294,7 @@
         "token_similarity": 0.0
       },
       "source_id": "PRI-003",
-      "source_label": "Capacidade técnica de apagamento e exportação a pedido",
+      "source_label": "Capacidade técnica de acesso, rectificação, apagamento e exportação a pedido",
       "source_type": "Requirement",
       "target_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
       "target_label": "Criptografia aplicacional e protecção de dados",
@@ -8077,7 +8325,7 @@
         "token_similarity": 0.0
       },
       "source_id": "PRI-004",
-      "source_label": "Registo de finalidade por conjunto de dados pessoais",
+      "source_label": "Registo de finalidade e destinatários por conjunto de dados pessoais",
       "source_type": "Requirement",
       "target_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
       "target_label": "Criptografia aplicacional e protecção de dados",
@@ -8108,7 +8356,7 @@
         "token_similarity": 0.0
       },
       "source_id": "PRI-004",
-      "source_label": "Registo de finalidade por conjunto de dados pessoais",
+      "source_label": "Registo de finalidade e destinatários por conjunto de dados pessoais",
       "source_type": "Requirement",
       "target_id": "CTRL-governance-governacao-organizacional-ownership-e-conformidade-761d416ead",
       "target_label": "Governação organizacional, ownership e conformidade",
@@ -8174,6 +8422,68 @@
       "source_type": "Requirement",
       "target_id": "CTRL-monitoring-monitorizacao-e-resposta-operacional-1797f0af70",
       "target_label": "Monitorização e resposta operacional",
+      "target_type": "Control"
+    },
+    {
+      "bundle_ids": [
+        "02-requisitos-seguranca"
+      ],
+      "confidence": 0.92,
+      "evidence_unit_ids": [],
+      "justification": [
+        "catalogue_rule"
+      ],
+      "link_id": "PRI-006|maps_to_control|CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+      "link_type": "maps_to_control",
+      "matched_control_field": "catalogue_rule",
+      "matched_control_text": "v2.3 (Manual v1.8.0 §PRI): engenharia de dados pessoais — minimização, retenção máxima com apagamento efectivo, apagamento/exportação a pedido, finalidade, PII em registos — é protecção de dados aplicacional (C2, domínio data_protection). O lado legal fica no overlay regulatório (a própria prosa o diz). Fontes: autoria SbD-ToE + DSOMM «PII logging concept» + CWE-359.",
+      "score_components": {
+        "chapter_overlap": [],
+        "rule": {
+          "confidence_model": "deterministic",
+          "role": "primary",
+          "source": "ontology/sbdtoe-ontology.yaml#catalogue_rules"
+        },
+        "runner_up_margin": null,
+        "shared_salient_tokens": [],
+        "token_similarity": 0.0
+      },
+      "source_id": "PRI-006",
+      "source_label": "Gestão técnica do consentimento e das preferências de oposição",
+      "source_type": "Requirement",
+      "target_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+      "target_label": "Criptografia aplicacional e protecção de dados",
+      "target_type": "Control"
+    },
+    {
+      "bundle_ids": [
+        "02-requisitos-seguranca"
+      ],
+      "confidence": 0.92,
+      "evidence_unit_ids": [],
+      "justification": [
+        "catalogue_rule"
+      ],
+      "link_id": "PRI-007|maps_to_control|CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+      "link_type": "maps_to_control",
+      "matched_control_field": "catalogue_rule",
+      "matched_control_text": "v2.3 (Manual v1.8.0 §PRI): engenharia de dados pessoais — minimização, retenção máxima com apagamento efectivo, apagamento/exportação a pedido, finalidade, PII em registos — é protecção de dados aplicacional (C2, domínio data_protection). O lado legal fica no overlay regulatório (a própria prosa o diz). Fontes: autoria SbD-ToE + DSOMM «PII logging concept» + CWE-359.",
+      "score_components": {
+        "chapter_overlap": [],
+        "rule": {
+          "confidence_model": "deterministic",
+          "role": "primary",
+          "source": "ontology/sbdtoe-ontology.yaml#catalogue_rules"
+        },
+        "runner_up_margin": null,
+        "shared_salient_tokens": [],
+        "token_similarity": 0.0
+      },
+      "source_id": "PRI-007",
+      "source_label": "Privacidade por defeito nas definições voltadas ao utilizador",
+      "source_type": "Requirement",
+      "target_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+      "target_label": "Criptografia aplicacional e protecção de dados",
       "target_type": "Control"
     },
     {
@@ -8445,17 +8755,16 @@
       "link_id": "REQ-AGN-001|maps_to_control|CTRL-governance-classificacao-e-governacao-por-risco-97aceecf29",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Classificação e registo do *mandate* de agente AI",
+      "matched_control_text": "Ambiente de desenvolvimento governado",
       "score_components": {
         "chapter_overlap": [
           "02-requisitos-seguranca"
         ],
         "runner_up_margin": 0.3,
         "shared_salient_tokens": [
-          "agente",
-          "mandate"
+          "ambiente"
         ],
-        "token_similarity": 0.0811
+        "token_similarity": 0.027
       },
       "source_id": "REQ-AGN-001",
       "source_label": "Mandate registado e versionado",
@@ -8478,17 +8787,16 @@
       "link_id": "REQ-AGN-002|maps_to_control|CTRL-governance-classificacao-e-governacao-por-risco-97aceecf29",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Classificação e registo do *mandate* de agente AI",
+      "matched_control_text": "Ambiente de desenvolvimento governado",
       "score_components": {
         "chapter_overlap": [
           "02-requisitos-seguranca"
         ],
         "runner_up_margin": 0.3,
         "shared_salient_tokens": [
-          "agente",
-          "mandate"
+          "ambiente"
         ],
-        "token_similarity": 0.0741
+        "token_similarity": 0.0385
       },
       "source_id": "REQ-AGN-002",
       "source_label": "Nível de autonomia classificado por contexto",
@@ -8934,9 +9242,10 @@
         ],
         "runner_up_margin": 0.41,
         "shared_salient_tokens": [
+          "ameaca",
           "risco"
         ],
-        "token_similarity": 0.027
+        "token_similarity": 0.037
       },
       "source_id": "THR-003",
       "source_label": "Metodologia estruturada aplicada com cobertura mínima garantida",
@@ -9102,7 +9411,7 @@
           "ameaca",
           "modeling"
         ],
-        "token_similarity": 0.0299
+        "token_similarity": 0.0202
       },
       "source_id": "THR-008",
       "source_label": "Threat modeling estendido para sistemas com componentes AI/ML",
@@ -9329,7 +9638,7 @@
         "shared_salient_tokens": [
           "onboarding"
         ],
-        "token_similarity": 0.0769
+        "token_similarity": 0.0465
       },
       "source_id": "TRN-007",
       "source_label": "Onboarding de segurança equivalente para terceiros e contratados",
