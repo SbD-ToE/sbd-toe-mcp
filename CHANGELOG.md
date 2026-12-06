@@ -9,7 +9,7 @@ review_status: pending-human-review
 
 # Changelog
 
-## 0.23.0 — em preparação (sem data: merge, tag e `latest` são do lead)
+## 0.23.0 — 2026-12-06 — KG v3.0.0 (contrato v3.0) · recomendado não é «não aplicável» · quem aprova nas linhas que delegam · histórias sem atribuições
 
 **Re-pino ao KG v3.0.0, contrato v3.0 — INCOMPATÍVEL** (despacho do Orchestrator e «sim» directo do lead na sessão do
 Pontifex, 2026-12-06). Tag anotada `v3.0.0` (objecto `08855a5c`) → merge `0afdc503`; artefacto
