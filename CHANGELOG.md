@@ -9,7 +9,7 @@ review_status: pending-human-review
 
 # Changelog
 
-## 0.25.0 — por publicar — KG v4.0.0 (contrato v4.0) · Manual v1.20.0 (tema 3) · ids de secção pelo mapa · índice vetorial pinado
+## 0.25.0 — 2026-12-07 — KG v4.0.0 (contrato v4.0) · Manual v1.20.0 (tema 3) · ids de secção pelo mapa · índice vetorial pinado
 
 **Re-pino ao KG v4.0.0, contrato v4.0 — INCOMPATÍVEL** (despacho do Orchestrator de 2026-12-07 e «sim» directo do lead
 na sessão do Pontifex). Tag anotada `v4.0.0` (objecto `1a51f3c3`) → merge `94b8245a`; artefacto
