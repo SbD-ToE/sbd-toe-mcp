@@ -38,6 +38,12 @@
       "optional": true
     },
     {
+      "kind": "file",
+      "path": "data/publish/indexes/id_migrations.jsonl",
+      "since": "v3.0",
+      "optional": true
+    },
+    {
       "kind": "dir",
       "path": "data/publish/runtime"
     },
