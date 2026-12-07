@@ -25,7 +25,7 @@
     {
       "tool": "list_sbd_toe_chapters",
       "status": "byte-idêntico",
-      "bytes": 4293
+      "bytes": 4287
     },
     {
       "tool": "query_sbd_toe_entities",
@@ -74,7 +74,7 @@
     {
       "tool": "get_sbd_toe_verification_matrix",
       "status": "byte-idêntico",
-      "bytes": 250373
+      "bytes": 251213
     },
     {
       "tool": "assess_sbd_toe_implementation",
@@ -84,7 +84,7 @@
     {
       "tool": "plan_sbd_toe_rollout",
       "status": "byte-idêntico",
-      "bytes": 7508
+      "bytes": 7532
     },
     {
       "tool": "get_sbd_toe_macro_processes",
@@ -104,7 +104,7 @@
     {
       "tool": "get_sbd_toe_playbook",
       "status": "byte-idêntico",
-      "bytes": 9146
+      "bytes": 9597
     },
     {
       "tool": "map_sbd_toe_regulatory_activation",
@@ -114,7 +114,7 @@
     {
       "tool": "map_sbd_toe_applicability",
       "status": "byte-idêntico",
-      "bytes": 11846
+      "bytes": 11843
     },
     {
       "tool": "read_sbd_toe_resource",
