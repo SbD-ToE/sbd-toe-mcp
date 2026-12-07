@@ -1,6 +1,6 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "count": 281,
+  "count": 284,
   "entity_type": "Practice",
   "items": [
     {
@@ -514,6 +514,27 @@
         "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-05-definicao-de-criterios-de-validacao",
         "010-sbd-manual-02-requisitos-seguranca-intro--requisitos-de-seguranca--prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--como-deve-ser-feito",
         "010-sbd-manual-02-requisitos-seguranca-intro--requisitos-de-seguranca--prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--o-que-deve-ser-feito"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '02-requisitos-seguranca'",
+        "user story title normalized to 'especificacao-de-seguranca-para-implementacao-por-agente'"
+      ],
+      "id": "02-requisitos-seguranca:especificacao-de-seguranca-para-implementacao-por-agente",
+      "label": "Especificação de segurança para implementação por agente",
+      "normalized_label": "especificacao-de-seguranca-para-implementacao-por-agente",
+      "source_document_ids": [
+        "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-23"
       ],
       "warnings": []
     },
@@ -1361,6 +1382,27 @@
       "source_section_ids": [
         "010-sbd-manual-04-arquitetura-segura-addon-06-rastreabilidade--rastreabilidade-arquitetural",
         "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-02-ficha-de-solucao-com-controlos-e-rastreabilidade-arquitetural"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '04-arquitetura-segura'",
+        "user story title normalized to 'fontes-de-conhecimento-e-memoria-de-um-agente'"
+      ],
+      "id": "04-arquitetura-segura:fontes-de-conhecimento-e-memoria-de-um-agente",
+      "label": "Fontes de conhecimento e memória de um agente",
+      "normalized_label": "fontes-de-conhecimento-e-memoria-de-um-agente",
+      "source_document_ids": [
+        "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-20"
       ],
       "warnings": []
     },
@@ -4016,7 +4058,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-17-avaliacao-critica-de-cobertura-real-e-limitacoes"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-17-avaliacao-critica-de-cobertura-real-e-limitacoes"
       ],
       "warnings": []
     },
@@ -4037,7 +4079,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-23-confirmar-a-detecao-durante-os-testes-de-seguranca"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-23-confirmar-a-detecao-durante-os-testes-de-seguranca"
       ],
       "warnings": []
     },
@@ -4059,6 +4101,27 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-07-criterios-de-release-e-aceitacao-de-risco"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "10-testes-seguranca",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '10-testes-seguranca'",
+        "user story title normalized to 'criterios-que-um-agente-nao-consegue-contornar'"
+      ],
+      "id": "10-testes-seguranca:criterios-que-um-agente-nao-consegue-contornar",
+      "label": "Critérios que um agente não consegue contornar",
+      "normalized_label": "criterios-que-um-agente-nao-consegue-contornar",
+      "source_document_ids": [
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-24"
       ],
       "warnings": []
     },
@@ -4100,7 +4163,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-12-decisao-assistida-para-findings-de-testes-de-seguranca"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-12-decisao-assistida-para-findings-de-testes-de-seguranca"
       ],
       "warnings": []
     },
@@ -4142,7 +4205,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-11-feedback-automatico-de-findings-as-equipas"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-11-feedback-automatico-de-findings-as-equipas"
       ],
       "warnings": []
     },
@@ -4210,7 +4273,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-10-gestao-centralizada-de-findings-com-triagem-e-sla"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-10-gestao-centralizada-de-findings-com-triagem-e-sla"
       ],
       "warnings": []
     },
@@ -4231,7 +4294,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-21-governacao-do-uso-de-ia-em-testes-e-eval-suites-para-agentes"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-21-governacao-do-uso-de-ia-em-testes-e-eval-suites-para-agentes"
       ],
       "warnings": []
     },
@@ -4252,7 +4315,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-09-iast-com-instrumentacao-em-staging"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-09-iast-com-instrumentacao-em-staging"
       ],
       "warnings": []
     },
@@ -4278,7 +4341,7 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-10-testes-seguranca-addon-15-kpis-metricas--kpis-e-metricas-testes-de-seguranca",
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-20-kpis-de-eficacia-do-programa-de-testes"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-20-kpis-de-eficacia-do-programa-de-testes"
       ],
       "warnings": []
     },
@@ -4299,7 +4362,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-08-pentesting-ofensivo-baseado-em-risco"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-08-pentesting-ofensivo-baseado-em-risco"
       ],
       "warnings": []
     },
@@ -4320,7 +4383,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-18-perfil-de-regras-sast-versionado-com-baseline-de-falsos-positivos"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-18-perfil-de-regras-sast-versionado-com-baseline-de-falsos-positivos"
       ],
       "warnings": []
     },
@@ -4346,7 +4409,7 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-10-testes-seguranca-addon-14-tlpt-readiness--tlpt-readiness-e-enquadramento-regulatorio-dora",
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-22-preparacao-de-readiness-para-tlpt-dora"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-22-preparacao-de-readiness-para-tlpt-dora"
       ],
       "warnings": []
     },
@@ -4367,7 +4430,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-19-protecao-dos-ativos-do-processo-de-teste"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-19-protecao-dos-ativos-do-processo-de-teste"
       ],
       "warnings": []
     },
@@ -4424,7 +4487,7 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-10-testes-seguranca-addon-10-evidencia-reprodutibilidade--evidencia-reprodutibilidade-e-auditabilidade-em-testes-de-seguranca",
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-15-reprodutibilidade-de-resultados-criticos-de-testes-de-seguranca"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-15-reprodutibilidade-de-resultados-criticos-de-testes-de-seguranca"
       ],
       "warnings": []
     },
@@ -4466,7 +4529,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-16-separacao-formal-entre-sinal-automatico-e-decisao-de-bloqueiooverride"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-16-separacao-formal-entre-sinal-automatico-e-decisao-de-bloqueiooverride"
       ],
       "warnings": []
     },
@@ -4487,7 +4550,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-13-validacao-empirica-de-exploitabilidade-de-findings"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-13-validacao-empirica-de-exploitabilidade-de-findings"
       ],
       "warnings": []
     },
@@ -4508,7 +4571,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-14-validacao-humana-da-interpretacao-final-dos-resultados"
+        "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-14-validacao-humana-da-interpretacao-final-dos-resultados"
       ],
       "warnings": []
     },

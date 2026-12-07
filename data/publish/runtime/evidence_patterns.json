@@ -1351,7 +1351,7 @@
         "ci_cd",
         "documentation"
       ],
-      "evidence_expectation": "Sistemas que integram componentes AI/ML (LLMs, modelos preditivos, RAG, agentes autónomos) têm padrões arquitetónicos dedicados: trust boundaries explícitas entre training data / model artifacts / inference endpoints / tool invocations agenticas; controlos de input sanitization e output filtering específicos para prompt injection directa e indirecta (LLM01-2025, AML.T0051.001); rate limiting e isolamento de chamadas a LLM; aprovação de tool invocations agenticas com escopo limitado (AML.T0086); proveniência de modelos e datasets documentada (AML.T0010, LLM03-2025); arquitectura considera scenarios de model theft (ML05-2023) e training data poisoning (AML.T0020); zonas de confiança incluem componentes AI como participantes distintos (não como bibliotecas opacas). Supervisão humana mínima, proporcional à autonomia: quem supervisiona pode ignorar ou anular o *output* do componente, parar o componente em estado seguro ou passar a um *fallback* sem IA, e recebe sinais de anomalia (degradação, *drift*, respostas fora do esperado). Em sistemas que geram ou manipulam imagem, vídeo ou áudio realistas: filtros e classificadores de segurança de conteúdo na entrada e na saída, que bloqueiam a geração de imagens íntimas não consentidas de pessoas identificáveis e de material de abuso sexual de crianças; a utilização indevida detectada é bloqueada, registada e corrigida.",
+      "evidence_expectation": "Sistemas que integram componentes AI/ML (LLMs, modelos preditivos, RAG, agentes autónomos) têm padrões arquitetónicos dedicados: trust boundaries explícitas entre training data / model artifacts / inference endpoints / tool invocations agenticas; controlos de input sanitization e output filtering específicos para prompt injection directa e indirecta (LLM01-2025, AML.T0051.001); rate limiting e isolamento de chamadas a LLM; aprovação de tool invocations agenticas com escopo limitado (AML.T0086); proveniência de modelos e datasets documentada (AML.T0010, LLM03-2025); arquitectura considera scenarios de model theft (ML05-2023) e training data poisoning (AML.T0020); zonas de confiança incluem componentes AI como participantes distintos (não como bibliotecas opacas). Supervisão humana mínima, proporcional à autonomia: quem supervisiona pode ignorar ou anular o *output* do componente, parar o componente em estado seguro ou passar a um *fallback* sem IA, e recebe sinais de anomalia (degradação, *drift*, respostas fora do esperado). Em sistemas que geram ou manipulam imagem, vídeo ou áudio realistas: filtros e classificadores de segurança de conteúdo na entrada e na saída, que bloqueiam a geração de imagens íntimas não consentidas de pessoas identificáveis e de material de abuso sexual de crianças; a utilização indevida detectada é bloqueada, registada e corrigida. Quando um agente guarda memória entre sessões, a memória é tratada como um armazém de dados do sistema: está definido quem pode escrever nela e o quê, e cada entrada guarda a sua origem; o acesso está isolado por utilizador, por tarefa e por cliente; a retenção e o apagamento estão definidos, e os dados pessoais que lá ficam seguem as regras de tratamento da aplicação; o que se lê da memória entra no contexto do modelo como conteúdo não confiável (fontes de conhecimento do agente).",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-release-gate-57ec988cdb",
@@ -4059,7 +4059,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Sistemas com componentes AI/ML têm inventário dedicado de dependências AI: (1) modelos base com versão, hash do artefacto e fonte (model registry, fine-tuning provenance); (2) datasets de treino e fine-tuning com versão, fonte e processo de curadoria; (3) MCP servers e tools expostas a agentes com identificador, versão e scope (AML.T0110 AI Agent Tool Poisoning); (4) prompts embebidos relevantes para comportamento (system prompts, RAG templates) com versão e owner. O inventário é gerado por build e integrado no SBOM principal (DEP-001); incidentes upstream em modelos, datasets ou MCP servers (LLM03-2025 Supply Chain, AML.T0010 AI Supply Chain Compromise) accionam o mesmo processo de triagem de DEP-002/DEP-007. Em L1, quando há componentes AI/ML, basta uma lista declarada, versionada no repositório, dos modelos, fornecedores e MCP servers, com versão; os prompts embebidos, o hash, a curadoria de datasets e a geração por build aplicam-se a partir de L2.",
+      "evidence_expectation": "Sistemas com componentes AI/ML têm inventário dedicado de dependências AI: (1) modelos base com versão, hash do artefacto e fonte (model registry, fine-tuning provenance); (2) datasets de treino e fine-tuning com versão, fonte e processo de curadoria; (3) MCP servers e tools expostas a agentes com identificador, versão e scope (AML.T0110 AI Agent Tool Poisoning); (4) prompts embebidos relevantes para comportamento (system prompts, RAG templates) com versão e owner. O inventário é gerado por build e integrado no SBOM principal (DEP-001); incidentes upstream em modelos, datasets ou MCP servers (LLM03-2025 Supply Chain, AML.T0010 Supply Chain Compromise) accionam o mesmo processo de triagem de DEP-002/DEP-007. Em L1, quando há componentes AI/ML, basta uma lista declarada, versionada no repositório, dos modelos, fornecedores e MCP servers, com versão; os prompts embebidos, o hash, a curadoria de datasets e a geração por build aplicam-se a partir de L2.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-artifact-provenance-8b1bffca3c",
@@ -4096,7 +4096,7 @@
       "source_document": "010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Sistemas com componentes AI/ML têm inventário dedicado de dependências AI: (1) modelos base com versão, hash do artefacto e fonte (model registry, fine-tuning provenance); (2) datasets de treino e fine-tuning com versão, fonte e processo de curadoria; (3) MCP servers e tools expostas a agentes com identificador, versão e scope (AML.T0110 AI Agent Tool Poisoning); (4) prompts embebidos relevantes para comportamento (system prompts, RAG templates) com versão e owner. O inventário é gerado por build e integrado no SBOM principal (DEP-001); incidentes upstream em modelos, datasets ou MCP servers (LLM03-2025 Supply Chain, AML.T0010 AI Supply Chain Compromise) accionam o mesmo processo de triagem de DEP-002/DEP-007. Em L1, quando há componentes AI/ML, basta uma lista declarada, versionada no repositório, dos modelos, fornecedores e MCP servers, com versão; os prompts embebidos, o hash, a curadoria de datasets e a geração por build aplicam-se a partir de L2.",
+      "verification_logic": "Sistemas com componentes AI/ML têm inventário dedicado de dependências AI: (1) modelos base com versão, hash do artefacto e fonte (model registry, fine-tuning provenance); (2) datasets de treino e fine-tuning com versão, fonte e processo de curadoria; (3) MCP servers e tools expostas a agentes com identificador, versão e scope (AML.T0110 AI Agent Tool Poisoning); (4) prompts embebidos relevantes para comportamento (system prompts, RAG templates) com versão e owner. O inventário é gerado por build e integrado no SBOM principal (DEP-001); incidentes upstream em modelos, datasets ou MCP servers (LLM03-2025 Supply Chain, AML.T0010 Supply Chain Compromise) accionam o mesmo processo de triagem de DEP-002/DEP-007. Em L1, quando há componentes AI/ML, basta uma lista declarada, versionada no repositório, dos modelos, fornecedores e MCP servers, com versão; os prompts embebidos, o hash, a curadoria de datasets e a geração por build aplicam-se a partir de L2.",
       "verification_when": null
     },
     {
@@ -4150,7 +4150,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Modelos AI usados em produção ou em pipeline têm versão fixa explícita — ex.: claude-opus-4-7@sha:… em vez de claude-latest. Ranges semver, *aliases* dinâmicos (latest, stable) e referências sem versão são proibidos em qualquer ambiente que não seja exploratório. Mudança de versão maior do provider exige nova *eval suite* (Cap. 10 §C5) e revisão do *threat model* (Cap. 03 US-11). Mitiga *AI Supply Chain Rug Pull* (AML.T0109).",
+      "evidence_expectation": "Modelos AI usados em produção ou em pipeline têm versão fixa explícita: o identificador do modelo com a versão e, quando o fornecedor o publica, o *digest*, em vez de um *alias* como latest. Ranges semver, *aliases* dinâmicos (latest, stable) e referências sem versão são proibidos em qualquer ambiente que não seja exploratório. Mudança de versão maior do provider exige nova *eval suite* (Cap. 10 §C5) e revisão do *threat model* (Cap. 03 US-11). Mitiga *AI Supply Chain Rug Pull* (AML.T0109).",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-artifact-provenance-8b1bffca3c",
@@ -4159,7 +4159,7 @@
       "expected_artifacts": [
         {
           "artifact_type_id": "ART-artifact-provenance-8b1bffca3c",
-          "confidence": 0.92,
+          "confidence": 0.62,
           "name": "Artifact Provenance",
           "shared_salient_tokens": [
             "pipeline"
@@ -4186,7 +4186,7 @@
       "source_document": "010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Modelos AI usados em produção ou em pipeline têm versão fixa explícita — ex.: claude-opus-4-7@sha:… em vez de claude-latest. Ranges semver, *aliases* dinâmicos (latest, stable) e referências sem versão são proibidos em qualquer ambiente que não seja exploratório. Mudança de versão maior do provider exige nova *eval suite* (Cap. 10 §C5) e revisão do *threat model* (Cap. 03 US-11). Mitiga *AI Supply Chain Rug Pull* (AML.T0109).",
+      "verification_logic": "Modelos AI usados em produção ou em pipeline têm versão fixa explícita: o identificador do modelo com a versão e, quando o fornecedor o publica, o *digest*, em vez de um *alias* como latest. Ranges semver, *aliases* dinâmicos (latest, stable) e referências sem versão são proibidos em qualquer ambiente que não seja exploratório. Mudança de versão maior do provider exige nova *eval suite* (Cap. 10 §C5) e revisão do *threat model* (Cap. 03 US-11). Mitiga *AI Supply Chain Rug Pull* (AML.T0109).",
       "verification_when": null
     },
     {
@@ -4195,7 +4195,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Providers de modelos AI (Anthropic, OpenAI, HuggingFace, providers próprios self-hosted) usados pela organização estão numa lista aprovada com classificação de risco e cláusulas contratuais aplicáveis (cross-link Cap. 14 — contratação de AI providers). Critérios mínimos de aprovação: zero retention para dados sensíveis quando aplicável; localização de processamento conforme RGPD Art. 44–49; auditoria contratualizada; SLA de notificação prévia de mudanças de versão; conformidade declarada com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) se fornecer GPAI. Lista revista periodicamente conforme nível de criticidade.",
+      "evidence_expectation": "Providers de modelos AI (fornecedores comerciais de modelos, repositórios públicos de modelos e modelos próprios *self-hosted*) usados pela organização estão numa lista aprovada com classificação de risco e cláusulas contratuais aplicáveis (cross-link Cap. 14 — contratação de AI providers). Critérios mínimos de aprovação: zero retention para dados sensíveis quando aplicável; localização de processamento conforme RGPD Art. 44–49; auditoria contratualizada; SLA de notificação prévia de mudanças de versão; conformidade declarada com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) se fornecer GPAI. Lista revista periodicamente conforme nível de criticidade.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
@@ -4231,7 +4231,7 @@
       "source_document": "010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Providers de modelos AI (Anthropic, OpenAI, HuggingFace, providers próprios self-hosted) usados pela organização estão numa lista aprovada com classificação de risco e cláusulas contratuais aplicáveis (cross-link Cap. 14 — contratação de AI providers). Critérios mínimos de aprovação: zero retention para dados sensíveis quando aplicável; localização de processamento conforme RGPD Art. 44–49; auditoria contratualizada; SLA de notificação prévia de mudanças de versão; conformidade declarada com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) se fornecer GPAI. Lista revista periodicamente conforme nível de criticidade.",
+      "verification_logic": "Providers de modelos AI (fornecedores comerciais de modelos, repositórios públicos de modelos e modelos próprios *self-hosted*) usados pela organização estão numa lista aprovada com classificação de risco e cláusulas contratuais aplicáveis (cross-link Cap. 14 — contratação de AI providers). Critérios mínimos de aprovação: zero retention para dados sensíveis quando aplicável; localização de processamento conforme RGPD Art. 44–49; auditoria contratualizada; SLA de notificação prévia de mudanças de versão; conformidade declarada com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) se fornecer GPAI. Lista revista periodicamente conforme nível de criticidade.",
       "verification_when": null
     },
     {
@@ -7745,13 +7745,14 @@
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "ci_cd",
+        "documentation"
       ],
-      "evidence_expectation": "Evidência de revisão de código gerado. Pull request com revisão documentada.",
+      "evidence_expectation": "Evidência de revisão de código gerado. Pull request com revisão documentada; em AP2 e AP3, registo da amostra e da verificação independente.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-log-stream-b67ee06f7e",
-        "ART-operational-evidence-f5e852756f"
+        "ART-approval-record-6fe32eb803"
       ],
       "expected_artifacts": [
         {
@@ -7763,11 +7764,11 @@
           ]
         },
         {
-          "artifact_type_id": "ART-operational-evidence-f5e852756f",
+          "artifact_type_id": "ART-approval-record-6fe32eb803",
           "confidence": 0.54,
-          "name": "Operational Evidence",
+          "name": "Approval Record",
           "shared_salient_tokens": [
-            "evidencia"
+            "registo"
           ]
         }
       ],
@@ -7783,7 +7784,7 @@
       "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Rever amostras de código gerado. Confirmar existência de processo de revisão antes de integração.",
+      "verification_logic": "Rever amostras de código gerado. Confirmar existência de processo de revisão antes de integração; com apetite AP2 ou AP3, confirmar a preparação do apetite e o registo da amostra revista.",
       "verification_when": null
     },
     {

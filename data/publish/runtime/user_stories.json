@@ -1,6 +1,6 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "count": 281,
+  "count": 284,
   "entity_type": "UserStory",
   "items": [
     {
@@ -1615,6 +1615,9 @@
         "Dado um pedido para usar uma ferramenta, IDE ou extensão fora da lista",
         "Quando é avaliado",
         "Então só entra em uso depois de aprovado e registado na lista -",
+        "Dado um servidor MCP ou uma skill de terceiros a instalar no posto do programador",
+        "Quando é avaliado",
+        "Então vem de uma fonte aceite, é revisto antes de instalar, com os scripts que traz, e fica com versão fixada -",
         "Dado uma extensão a instalar, em L2/L3",
         "Quando é avaliada",
         "Então as permissões são revistas, só as necessárias são concedidas e a execução é sandboxed"
@@ -1625,12 +1628,13 @@
         "Lista de ferramentas e IDEs aprovadas publicada e mantida pela organização, com a aprovação de cada uma registada (IDE-001); a lista das ferramentas de apoio ao desenvolvimento é definida pelo AppSec Engineer (Política 16 §10)",
         "IDEs e ferramentas em uso atualizadas, com histórico de atualizações disponível (IDE-002)",
         "Só extensões e plugins de fontes reconhecidas e verificadas, com logs de instalação (IDE-004)",
+        "Servidores MCP e skills de terceiros revistos antes de instalar, incluindo os scripts, e com versão fixada (IDE-004; Política 16 §5.1)",
         "Em L1, os itens das ferramentas aprovadas e das extensões não abrangem os assistentes de IA generativa: usar só os aprovados é recomendado em L1 e obrigatório em L2/L3 (Política 16 §4)",
         "Em L2/L3: permissões das extensões revistas, só as necessárias concedidas, com execução sandboxed (IDE-005)",
         "Em L2/L3: uso de ambientes locais controlado, com logs de rede ou de proxy quando aplicável (IDE-006)"
       ],
       "confidence": 0.95,
-      "context": "O ambiente onde o código é escrito também faz parte da cadeia de fornecimento. Contexto. Os requisitos IDE- tratam o ambiente de desenvolvimento: ferramentas e IDEs aprovadas (IDE-001), atualizadas (IDE-002), extensões de fontes confiáveis (IDE-004) e, a partir de L2, permissões de extensões controladas (IDE-005) e ambientes locais sob controlo (IDE-006). A revisão do código gerado por ferramentas (IDE-003) é a da US-14. Uma extensão de origem desconhecida ou um IDE desatualizado corre com o acesso do developer ao código e às credenciais.",
+      "context": "O ambiente onde o código é escrito também faz parte da cadeia de fornecimento. Contexto. Os requisitos IDE- tratam o ambiente de desenvolvimento: ferramentas e IDEs aprovadas (IDE-001), atualizadas (IDE-002), extensões de fontes confiáveis (IDE-004) e, a partir de L2, permissões de extensões controladas (IDE-005) e ambientes locais sob controlo (IDE-006). A revisão do código gerado por ferramentas (IDE-003) é a da US-14. Uma extensão de origem desconhecida ou um IDE desatualizado corre com o acesso do developer ao código e às credenciais. Os servidores MCP locais e as skills instaladas num assistente de código contam como extensões: dão ao agente instruções e ferramentas e trazem muitas vezes código que corre com as permissões de quem os instalou ([Política 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador)). A lista de ferramentas aprovadas abrange também as ferramentas de IA usadas fora do IDE, como os assistentes de conversa, quando se trabalha nelas com código, especificações, arquitectura, registos ou dados da aplicação.",
       "document_path": "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md",
       "evidence": [
         "user story heading detected: US-21 - Ambiente de desenvolvimento governado",
@@ -1707,6 +1711,67 @@
       "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
       "title": "Avaliação da exposição criptográfica",
       "us_id": "US-22",
+      "warnings": []
+    },
+    {
+      "artifacts": [
+        "especificacao_versionada",
+        "com_o_historico_e_a_ligacao_aos_prs_que_a_implementam",
+        "em_ap3",
+        "o_registo_da_revisao_da_especificacao",
+        "com_o_revisor_e_a_data",
+        "registo_das_alteracoes_de_criterios_e_de_quem_as_aprovou"
+      ],
+      "bdd": [
+        "Dado uma alteração a entregar a um agente",
+        "Quando a especificação é escrita",
+        "Então identifica os requisitos aplicáveis pelo identificador do catálogo, os casos de abuso relevantes ([Cap. 03, US-13](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-13---derivação-de-abusemisuse-cases-para-o-backlog)), a classe da alteração e o apetite que se lhe aplica, os critérios de aceitação e o que fica fora do âmbito -",
+        "Dado que a especificação é escrita com a ajuda de um assistente de IA",
+        "Quando se escolhem os requisitos de segurança",
+        "Então os requisitos vêm do catálogo do Manual para o nível da aplicação e o papel de quem escreve, e o assistente não inventa requisitos nem identificadores -",
+        "Dado uma especificação aprovada",
+        "Quando o agente abre o PR",
+        "Então o PR liga à versão da especificação que implementa -",
+        "Dado uma aplicação com apetite AP3 para a classe da alteração",
+        "Quando a especificação está pronta",
+        "Então uma pessoa que não a pediu revê-a antes da implementação e confirma que os requisitos aplicáveis estão completos, que os casos de abuso estão lá e que a classe e o apetite estão certos (REQ-002) -",
+        "Dado uma especificação já aprovada",
+        "Quando alguém, pessoa ou agente, muda os critérios de aceitação, a classe da alteração ou o apetite",
+        "Então a mudança é tratada como alteração de critérios e vai a uma pessoa, em AP1"
+      ],
+      "benefit": "que o trabalho do agente seja verificado contra algo que uma pessoa aprovou",
+      "chapter_id": "02-requisitos-seguranca",
+      "checklist_items": [
+        "Especificação versionada, com histórico, no repositório ou no gestor de backlog (REQ-004)",
+        "Requisitos aplicáveis por identificador, retirados do catálogo para o nível da aplicação (REQ-001)",
+        "Casos de abuso, classe da alteração e apetite indicados",
+        "Critérios de aceitação verificáveis, cada um com a forma de o provar",
+        "PR ligado à versão da especificação",
+        "Em AP3: revisão da especificação por uma pessoa, registada antes da implementação"
+      ],
+      "confidence": 0.95,
+      "context": "Um agente implementa o que lhe pedem e às vezes mais do que isso. O que lhe pedem tem de estar escrito de forma que o resultado se possa verificar contra o pedido. Contexto. Quando a implementação é entregue a um agente, a especificação é o que o agente lê e aquilo contra que o seu trabalho é verificado. Em AP3 é também o último ponto em que uma pessoa lê o que vai ser feito antes de chegar a produção, e por isso a revisão da especificação ocupa o lugar que a revisão de código tem em AP1 ([anexo de automatismos, «Apetite»](./addon/governanca-automatismos#apetite-preparacao)). A forma fica com a equipa, porque ainda não há um formato comum para especificações dirigidas a agentes; o conteúdo mínimo e a ligação à alteração são exigidos. A especificação é informação para o agente e não lhe dá autoridade: o agente não a alarga, e mudar os critérios de aceitação, a classe da alteração ou o apetite de uma especificação já aprovada é uma alteração de critérios, que fica em AP1.",
+      "document_path": "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md",
+      "evidence": [
+        "user story heading detected: US-23 - Especificação de segurança para implementação por agente",
+        ":::userstory block extracted",
+        "proportionality table extracted",
+        "sdlc integration table extracted",
+        "artifact list extracted"
+      ],
+      "goal": "que cada alteração entregue a um agente parta de uma especificação versionada, com os requisitos de segurança aplicáveis e critérios de aceitação verificáveis",
+      "id": "02-requisitos-seguranca-us-23",
+      "links": [],
+      "practice_id": "02-requisitos-seguranca:especificacao-de-seguranca-para-implementacao-por-agente",
+      "role_raw": "Product Owner, com o Tech Lead",
+      "roles_normalized": [
+        "product-owner",
+        "tech-lead"
+      ],
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-23",
+      "title": "Especificação de segurança para implementação por agente",
+      "us_id": "US-23",
       "warnings": []
     },
     {
@@ -3284,6 +3349,62 @@
     },
     {
       "artifacts": [
+        "diagrama_ou_ficha_de_solucao_com_as_fontes_de_conhecimento_e_a_fronteira_de_confianca",
+        "regras_de_escrita",
+        "isolamento_e_retencao_da_memoria",
+        "casos_da_eval_suite_por_tipo_de_fonte",
+        "threat_model_revisto"
+      ],
+      "bdd": [
+        "Dado um sistema com um componente de IA que recupera conteúdo ou invoca ferramentas",
+        "Quando a arquitectura é revista",
+        "Então cada fonte de conhecimento está identificada, com a sua origem, quem escreve nela e quem a lê, e o seu conteúdo entra no contexto separado das instruções e tratado como não confiável -",
+        "Dado um agente que guarda memória entre sessões",
+        "Quando a arquitectura é revista",
+        "Então está definido quem pode escrever na memória e o quê, cada entrada guarda a sua origem, o acesso está isolado por utilizador, por tarefa e por cliente, e a retenção e o apagamento estão definidos, com os dados pessoais tratados como no resto da aplicação -",
+        "Dado um sistema que serve vários clientes",
+        "Quando o agente recupera conteúdo ou lê a memória",
+        "Então só obtém o que pertence a quem fez o pedido -",
+        "Dado uma fonte de conhecimento nova, por exemplo um grafo de conhecimento ou a memória",
+        "Quando entra em uso",
+        "Então o threat model é revisto e a eval suite ganha casos com conteúdo envenenado para esse tipo de fonte"
+      ],
+      "benefit": "que nenhuma fonte dê a conteúdo de terceiros a autoridade de uma instrução",
+      "chapter_id": "04-arquitetura-segura",
+      "checklist_items": [
+        "Fontes de conhecimento identificadas, com origem, escrita e leitura",
+        "Conteúdo das fontes separado das instruções no contexto",
+        "Autorização aplicada no ponto de recuperação",
+        "Memória entre sessões, quando existe: escrita controlada e com origem, isolamento, retenção e apagamento (ARC-014)",
+        "Casos envenenados por tipo de fonte na eval suite"
+      ],
+      "confidence": 0.95,
+      "context": "Tudo o que entra no contexto de um modelo pode mudar o que ele faz, venha do utilizador, de um documento recuperado ou da memória que o próprio agente guardou na semana anterior. Contexto. Um componente de IA do produto recebe, além do pedido, conteúdo de índices vectoriais, de grafos de conhecimento, da memória que guarda entre sessões, de skills e das respostas das ferramentas que invoca. O Manual trata todas estas fontes com uma só fronteira de confiança e os mesmos controlos ([fontes de conhecimento do agente](./recomendacoes-avancadas#rag-patterns)). A memória entre sessões tem uma particularidade: é escrita pelo próprio agente, muitas vezes a partir de conteúdo não confiável, e volta a entrar no contexto noutras sessões e às vezes para outros utilizadores. Por isso, quando existe, é tratada como um armazém de dados do sistema (ARC-014), e o seu envenenamento entra no threat model (AML.T0080; [Cap. 03, US-11](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-11)).",
+      "document_path": "010-sbd-manual/04-arquitetura-segura/aplicacao-lifecycle.md",
+      "evidence": [
+        "user story heading detected: US-20 - Fontes de conhecimento e memória de um agente",
+        ":::userstory block extracted",
+        "proportionality table extracted",
+        "sdlc integration table extracted",
+        "artifact list extracted"
+      ],
+      "goal": "que todas as fontes de conhecimento de um agente ou de um componente de IA entrem no contexto pela mesma fronteira de confiança, e que a memória entre sessões seja governada como um armazém de dados",
+      "id": "04-arquitetura-segura-us-20",
+      "links": [],
+      "practice_id": "04-arquitetura-segura:fontes-de-conhecimento-e-memoria-de-um-agente",
+      "role_raw": "Software Architect, com o AppSec Engineer",
+      "roles_normalized": [
+        "arquitetos-software",
+        "appsec-engineer"
+      ],
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-20",
+      "title": "Fontes de conhecimento e memória de um agente",
+      "us_id": "US-20",
+      "warnings": []
+    },
+    {
+      "artifacts": [
         "dependencies_approval_md",
         "ticket_de_validacao_no_backlog"
       ],
@@ -3913,7 +4034,7 @@
         "Então é também gerado o AI BOM em formato ml-bom (CycloneDX 1.6) ou equivalente, integrado com o SBOM principal -",
         "Dado um modelo AI em uso operacional",
         "Quando declarado no AI BOM",
-        "Então vem com versão fixa explícita (ex.: claude-opus-4-7@sha:…) — sem latest, sem ranges, sem aliases dinâmicos -",
+        "Então vem com versão fixa explícita (ex.: o identificador do modelo com a versão e o digest) — sem latest, sem ranges, sem aliases dinâmicos -",
         "Dado que um provider AI muda versão maior do modelo",
         "Quando o pinning é actualizado",
         "Então corre nova eval suite (Cap. 10 §C5) e threat model é revisto (Cap. 03 US-11) antes do cutover -",
@@ -4764,7 +4885,7 @@
         "Mecanismos nativos de structured outputs do provider adotados quando viáveis; sem parsing permissivo de texto bruto nem output a alimentar eval()"
       ],
       "confidence": 0.95,
-      "context": "Os ficheiros que configuram assistentes e os outputs que estes devolvem são tratados como código: versionados, revistos e validados. Contexto. Os system prompts, skill files (.claude/skills/.md), agent files, .cursorrules e .github/copilot-instructions.md decidem o que o assistente sabe e que tools pode invocar; se mudam sem revisão, mudam o comportamento operacional sem rasto. De forma simétrica, quando o output estruturado de um modelo alimenta uma tool call, um registo ou uma decisão automatizada, o seu formato e semântica têm de ser validados lado-servidor antes de serem consumidos. Ambos os artefactos escapam frequentemente à disciplina de secure development.",
+      "context": "Os ficheiros que configuram assistentes e os outputs que estes devolvem são tratados como código: versionados, revistos e validados. Contexto. Os system prompts, skill files, agent files e os ficheiros de regras e instruções dos assistentes (por exemplo, .claude/skills/.md, .cursorrules ou .github/copilot-instructions.md) decidem o que o assistente sabe e que tools pode invocar; se mudam sem revisão, mudam o comportamento operacional sem rasto. De forma simétrica, quando o output estruturado de um modelo alimenta uma tool call, um registo ou uma decisão automatizada, o seu formato e semântica têm de ser validados lado-servidor antes de serem consumidos. Ambos os artefactos escapam frequentemente à disciplina de secure development.",
       "document_path": "010-sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle.md",
       "evidence": [
         "user story heading detected: US-15 - Prompts e Outputs de GenAI sob Disciplina de Código",
@@ -8653,7 +8774,7 @@
         "appsec-engineer"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-08-pentesting-ofensivo-baseado-em-risco",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-08-pentesting-ofensivo-baseado-em-risco",
       "title": "PenTesting ofensivo baseado em risco",
       "us_id": "US-08",
       "warnings": []
@@ -8705,7 +8826,7 @@
         "appsec-engineer"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-09-iast-com-instrumentacao-em-staging",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-09-iast-com-instrumentacao-em-staging",
       "title": "IAST com Instrumentação em Staging",
       "us_id": "US-09",
       "warnings": []
@@ -8761,7 +8882,7 @@
         "devops-sre"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-10-gestao-centralizada-de-findings-com-triagem-e-sla",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-10-gestao-centralizada-de-findings-com-triagem-e-sla",
       "title": "Gestão Centralizada de Findings com Triagem e SLA",
       "us_id": "US-10",
       "warnings": []
@@ -8815,7 +8936,7 @@
         "devops-sre"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-11-feedback-automatico-de-findings-as-equipas",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-11-feedback-automatico-de-findings-as-equipas",
       "title": "Feedback Automático de Findings às Equipas",
       "us_id": "US-11",
       "warnings": []
@@ -8876,7 +8997,7 @@
         "devops-sre"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-12-decisao-assistida-para-findings-de-testes-de-seguranca",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-12-decisao-assistida-para-findings-de-testes-de-seguranca",
       "title": "Decisão Assistida para Findings de Testes de Segurança",
       "us_id": "US-12",
       "warnings": []
@@ -8940,7 +9061,7 @@
         "devops-sre"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-13-validacao-empirica-de-exploitabilidade-de-findings",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-13-validacao-empirica-de-exploitabilidade-de-findings",
       "title": "Validação Empírica de Exploitabilidade de Findings",
       "us_id": "US-13",
       "warnings": []
@@ -8986,7 +9107,7 @@
         "appsec-engineer"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-14-validacao-humana-da-interpretacao-final-dos-resultados",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-14-validacao-humana-da-interpretacao-final-dos-resultados",
       "title": "Validação humana da interpretação final dos resultados",
       "us_id": "US-14",
       "warnings": []
@@ -9038,7 +9159,7 @@
         "qa"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-15-reprodutibilidade-de-resultados-criticos-de-testes-de-seguranca",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-15-reprodutibilidade-de-resultados-criticos-de-testes-de-seguranca",
       "title": "Reprodutibilidade de resultados críticos de testes de segurança",
       "us_id": "US-15",
       "warnings": []
@@ -9086,7 +9207,7 @@
         "devops-sre"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-16-separacao-formal-entre-sinal-automatico-e-decisao-de-bloqueiooverride",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-16-separacao-formal-entre-sinal-automatico-e-decisao-de-bloqueiooverride",
       "title": "Separação formal entre sinal automático e decisão de bloqueio/override",
       "us_id": "US-16",
       "warnings": []
@@ -9136,7 +9257,7 @@
         "appsec-engineer"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-17-avaliacao-critica-de-cobertura-real-e-limitacoes",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-17-avaliacao-critica-de-cobertura-real-e-limitacoes",
       "title": "Avaliação crítica de cobertura real e limitações",
       "us_id": "US-17",
       "warnings": []
@@ -9178,7 +9299,7 @@
         "appsec-engineer"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-18-perfil-de-regras-sast-versionado-com-baseline-de-falsos-positivos",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-18-perfil-de-regras-sast-versionado-com-baseline-de-falsos-positivos",
       "title": "Perfil de regras SAST versionado com baseline de falsos positivos",
       "us_id": "US-18",
       "warnings": []
@@ -9222,7 +9343,7 @@
         "appsec-engineer"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-19-protecao-dos-ativos-do-processo-de-teste",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-19-protecao-dos-ativos-do-processo-de-teste",
       "title": "Proteção dos ativos do processo de teste",
       "us_id": "US-19",
       "warnings": []
@@ -9265,7 +9386,7 @@
         "appsec-engineer"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-20-kpis-de-eficacia-do-programa-de-testes",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-20-kpis-de-eficacia-do-programa-de-testes",
       "title": "KPIs de eficácia do programa de testes",
       "us_id": "US-20",
       "warnings": []
@@ -9318,7 +9439,7 @@
         "devops-sre"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-21-governacao-do-uso-de-ia-em-testes-e-eval-suites-para-agentes",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-21-governacao-do-uso-de-ia-em-testes-e-eval-suites-para-agentes",
       "title": "Governação do uso de IA em testes e eval suites para agentes",
       "us_id": "US-21",
       "warnings": []
@@ -9363,7 +9484,7 @@
         "appsec-engineer"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-22-preparacao-de-readiness-para-tlpt-dora",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-22-preparacao-de-readiness-para-tlpt-dora",
       "title": "Preparação de readiness para TLPT (DORA)",
       "us_id": "US-22",
       "warnings": []
@@ -9420,9 +9541,70 @@
         "appsec-engineer"
       ],
       "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
-      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--checklist-de-release-v-version--us-23-confirmar-a-detecao-durante-os-testes-de-seguranca",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-23-confirmar-a-detecao-durante-os-testes-de-seguranca",
       "title": "Confirmar a deteção durante os testes de segurança",
       "us_id": "US-23",
+      "warnings": []
+    },
+    {
+      "artifacts": [
+        "regra_de_deteccao_versionada_e_os_seus_casos_de_teste",
+        "registo_das_alteracoes_de_testes_enviadas_a_revisao_humana",
+        "em_ap3",
+        "os_resultados_da_medicao_da_forca_dos_testes_por_release"
+      ],
+      "bdd": [
+        "Dado uma alteração que só acrescenta testes novos",
+        "Quando o pipeline a classifica",
+        "Então segue o apetite declarado para a classe da alteração -",
+        "Dado uma alteração que altera ou remove testes existentes, os marca para serem saltados, enfraquece asserções, troca por mock o comportamento testado, ou muda ficheiros de referência ou casos da eval suite",
+        "Quando o pipeline a classifica",
+        "Então é uma alteração de critérios e vai a uma pessoa, seja qual for o apetite declarado -",
+        "Dado um teste de regressão gerado por um agente",
+        "Quando é integrado",
+        "Então tem uma asserção que falha enquanto a correcção ou a funcionalidade não existe, e passa depois -",
+        "Dado uma aplicação com apetite AP3",
+        "Quando se prepara uma release",
+        "Então a força dos testes usados como critério de promoção é medida por testes de mutação ou por técnica equivalente, o resultado fica com a release, e uma descida face à release anterior leva à revisão dos critérios -",
+        "Dado um agente que altera, remove ou enfraquece testes existentes para que a sua alteração passe",
+        "Quando o pipeline o detecta antes da integração",
+        "Então a alteração pára e vai a uma pessoa, o caso regista-se como saída do mandato, que é um incidente de agente ([Política 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes)), e a aplicação mantém o grau de apetite -",
+        "Dado que se descobre depois, na amostra, numa auditoria ou em produção, um teste enfraquecido por um agente que o pipeline não detectou",
+        "Quando é confirmado",
+        "Então trata-se como incidente e como falha da preparação, e a aplicação volta a AP1 até a detecção ser corrigida e revista"
+      ],
+      "benefit": "que um agente não consiga passar os critérios sem cumprir o que eles verificam",
+      "chapter_id": "10-testes-seguranca",
+      "checklist_items": [
+        "Regra do pipeline que detecta a alteração, a remoção e o enfraquecimento de testes existentes, incluindo ficheiros de referência e casos da eval suite, testada com casos conhecidos",
+        "Estas alterações classificadas como alteração de critérios (AP1)",
+        "Testes de regressão com asserção que falha antes e passa depois ([IA nos testes §2.2](./addon/ia-nos-testes#22-geração-assistida-de-testes-de-regressão-de-segurança))",
+        "Oráculo de cada critério identificado a partir do requisito",
+        "Em AP3: força dos testes medida por release, com a tendência registada"
+      ],
+      "confidence": 0.95,
+      "context": "Um agente que conhece o teste que o avalia consegue fazê-lo passar sem que o código esteja certo. Há registos publicados de modelos que alteram os testes, ou devolvem directamente os valores esperados, em vez de resolverem o problema. Contexto. Quando os testes são o critério de aceitação ou de promoção do trabalho de um agente, têm de ficar fora do alcance do agente que avaliam. Acrescentar testes novos é livre. Alterar ou remover um teste existente, marcá-lo para ser saltado, enfraquecer uma asserção ou trocar por um mock o comportamento que o teste devia exercitar é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite, e o mesmo vale para os ficheiros de referência (snapshots, golden files) e para os casos da eval suite ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Um agente que o faz para que a sua alteração passe está fora do mandato, em qualquer grau: se o pipeline o apanha antes da integração, é um incidente de agente e a aplicação mantém o grau; se só se descobre depois, é também uma falha da preparação e a aplicação volta a AP1. Em AP3 conta também a força dos testes: a cobertura diz que linhas correram, e um teste de mutação mostra se os testes detectam um erro introduzido de propósito. Saber qual é o resultado correcto de cada critério, o oráculo, vem dos requisitos e da [matriz transversal de verificação](./addon/matriz-verificacao-transversal#a-taxonomia-de-oráculos), e um modelo não serve de oráculo ao seu próprio trabalho.",
+      "document_path": "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md",
+      "evidence": [
+        "user story heading detected: US-24 - Critérios que um agente não consegue contornar",
+        ":::userstory block extracted",
+        "proportionality table extracted",
+        "sdlc integration table extracted",
+        "artifact list extracted"
+      ],
+      "goal": "que o pipeline detecte qualquer alteração que enfraqueça os testes existentes e, em AP3, que a força dos testes usados como critério seja medida",
+      "id": "10-testes-seguranca-us-24",
+      "links": [],
+      "practice_id": "10-testes-seguranca:criterios-que-um-agente-nao-consegue-contornar",
+      "role_raw": "QA, com o DevOps / SRE",
+      "roles_normalized": [
+        "qa",
+        "devops-sre"
+      ],
+      "source_document_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle--aplicacao-de-testes-de-seguranca-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-24",
+      "title": "Critérios que um agente não consegue contornar",
+      "us_id": "US-24",
       "warnings": []
     },
     {

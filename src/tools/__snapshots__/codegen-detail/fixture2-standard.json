@@ -1,7 +1,7 @@
 {
   "status": "needs_decomposition",
   "provenance": {
-    "kg": "v3.1.0",
+    "kg": "v4.0.0",
     "server": "<pkg>"
   },
   "mode": "codegen",

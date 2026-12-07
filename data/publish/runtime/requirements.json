@@ -730,7 +730,7 @@
         "L3": true
       },
       "category": "ARC",
-      "description": "Sistemas que integram componentes AI/ML (LLMs, modelos preditivos, RAG, agentes autónomos) têm padrões arquitetónicos dedicados: trust boundaries explícitas entre training data / model artifacts / inference endpoints / tool invocations agenticas; controlos de input sanitization e output filtering específicos para prompt injection directa e indirecta (LLM01-2025, AML.T0051.001); rate limiting e isolamento de chamadas a LLM; aprovação de tool invocations agenticas com escopo limitado (AML.T0086); proveniência de modelos e datasets documentada (AML.T0010, LLM03-2025); arquitectura considera scenarios de model theft (ML05-2023) e training data poisoning (AML.T0020); zonas de confiança incluem componentes AI como participantes distintos (não como bibliotecas opacas). Supervisão humana mínima, proporcional à autonomia: quem supervisiona pode ignorar ou anular o output do componente, parar o componente em estado seguro ou passar a um fallback sem IA, e recebe sinais de anomalia (degradação, drift, respostas fora do esperado). Em sistemas que geram ou manipulam imagem, vídeo ou áudio realistas: filtros e classificadores de segurança de conteúdo na entrada e na saída, que bloqueiam a geração de imagens íntimas não consentidas de pessoas identificáveis e de material de abuso sexual de crianças; a utilização indevida detectada é bloqueada, registada e corrigida.",
+      "description": "Sistemas que integram componentes AI/ML (LLMs, modelos preditivos, RAG, agentes autónomos) têm padrões arquitetónicos dedicados: trust boundaries explícitas entre training data / model artifacts / inference endpoints / tool invocations agenticas; controlos de input sanitization e output filtering específicos para prompt injection directa e indirecta (LLM01-2025, AML.T0051.001); rate limiting e isolamento de chamadas a LLM; aprovação de tool invocations agenticas com escopo limitado (AML.T0086); proveniência de modelos e datasets documentada (AML.T0010, LLM03-2025); arquitectura considera scenarios de model theft (ML05-2023) e training data poisoning (AML.T0020); zonas de confiança incluem componentes AI como participantes distintos (não como bibliotecas opacas). Supervisão humana mínima, proporcional à autonomia: quem supervisiona pode ignorar ou anular o output do componente, parar o componente em estado seguro ou passar a um fallback sem IA, e recebe sinais de anomalia (degradação, drift, respostas fora do esperado). Em sistemas que geram ou manipulam imagem, vídeo ou áudio realistas: filtros e classificadores de segurança de conteúdo na entrada e na saída, que bloqueiam a geração de imagens íntimas não consentidas de pessoas identificáveis e de material de abuso sexual de crianças; a utilização indevida detectada é bloqueada, registada e corrigida. Quando um agente guarda memória entre sessões, a memória é tratada como um armazém de dados do sistema: está definido quem pode escrever nela e o quê, e cada entrada guarda a sua origem; o acesso está isolado por utilizador, por tarefa e por cliente; a retenção e o apagamento estão definidos, e os dados pessoais que lá ficam seguem as regras de tratamento da aplicação; o que se lê da memória entra no contexto do modelo como conteúdo não confiável ([fontes de conhecimento do agente](/sbd-toe/sbd-manual/arquitetura-segura/recomendacoes-avancadas#rag-patterns)).",
       "domain": "architecture",
       "evidence_types": [],
       "level_status": {
@@ -2242,7 +2242,7 @@
         "L3": true
       },
       "category": "DEP",
-      "description": "Sistemas com componentes AI/ML têm inventário dedicado de dependências AI: (1) modelos base com versão, hash do artefacto e fonte (model registry, fine-tuning provenance); (2) datasets de treino e fine-tuning com versão, fonte e processo de curadoria; (3) MCP servers e tools expostas a agentes com identificador, versão e scope (AML.T0110 AI Agent Tool Poisoning); (4) prompts embebidos relevantes para comportamento (system prompts, RAG templates) com versão e owner. O inventário é gerado por build e integrado no SBOM principal (DEP-001); incidentes upstream em modelos, datasets ou MCP servers (LLM03-2025 Supply Chain, AML.T0010 AI Supply Chain Compromise) accionam o mesmo processo de triagem de DEP-002/DEP-007. Em L1, quando há componentes AI/ML, basta uma lista declarada, versionada no repositório, dos modelos, fornecedores e MCP servers, com versão; os prompts embebidos, o hash, a curadoria de datasets e a geração por build aplicam-se a partir de L2.",
+      "description": "Sistemas com componentes AI/ML têm inventário dedicado de dependências AI: (1) modelos base com versão, hash do artefacto e fonte (model registry, fine-tuning provenance); (2) datasets de treino e fine-tuning com versão, fonte e processo de curadoria; (3) MCP servers e tools expostas a agentes com identificador, versão e scope (AML.T0110 AI Agent Tool Poisoning); (4) prompts embebidos relevantes para comportamento (system prompts, RAG templates) com versão e owner. O inventário é gerado por build e integrado no SBOM principal (DEP-001); incidentes upstream em modelos, datasets ou MCP servers (LLM03-2025 Supply Chain, AML.T0010 Supply Chain Compromise) accionam o mesmo processo de triagem de DEP-002/DEP-007. Em L1, quando há componentes AI/ML, basta uma lista declarada, versionada no repositório, dos modelos, fornecedores e MCP servers, com versão; os prompts embebidos, o hash, a curadoria de datasets e a geração por build aplicam-se a partir de L2.",
       "domain": "dependencies-sbom-sca",
       "evidence_types": [],
       "level_status": {
@@ -2290,7 +2290,7 @@
         "L3": true
       },
       "category": "DEP",
-      "description": "Modelos AI usados em produção ou em pipeline têm versão fixa explícita — ex.: claude-opus-4-7@sha:… em vez de claude-latest. Ranges semver, aliases dinâmicos (latest, stable) e referências sem versão são proibidos em qualquer ambiente que não seja exploratório. Mudança de versão maior do provider exige nova eval suite (Cap. 10 §C5) e revisão do threat model (Cap. 03 US-11). Mitiga AI Supply Chain Rug Pull (AML.T0109).",
+      "description": "Modelos AI usados em produção ou em pipeline têm versão fixa explícita: o identificador do modelo com a versão e, quando o fornecedor o publica, o digest, em vez de um alias como latest. Ranges semver, aliases dinâmicos (latest, stable) e referências sem versão são proibidos em qualquer ambiente que não seja exploratório. Mudança de versão maior do provider exige nova eval suite (Cap. 10 §C5) e revisão do threat model (Cap. 03 US-11). Mitiga AI Supply Chain Rug Pull (AML.T0109).",
       "domain": "dependencies-sbom-sca",
       "evidence_types": [],
       "level_status": {
@@ -2314,7 +2314,7 @@
         "L3": true
       },
       "category": "DEP",
-      "description": "Providers de modelos AI (Anthropic, OpenAI, HuggingFace, providers próprios self-hosted) usados pela organização estão numa lista aprovada com classificação de risco e cláusulas contratuais aplicáveis (cross-link Cap. 14 — contratação de AI providers). Critérios mínimos de aprovação: zero retention para dados sensíveis quando aplicável; localização de processamento conforme RGPD Art. 44–49; auditoria contratualizada; SLA de notificação prévia de mudanças de versão; conformidade declarada com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) se fornecer GPAI. Lista revista periodicamente conforme nível de criticidade.",
+      "description": "Providers de modelos AI (fornecedores comerciais de modelos, repositórios públicos de modelos e modelos próprios self-hosted) usados pela organização estão numa lista aprovada com classificação de risco e cláusulas contratuais aplicáveis (cross-link Cap. 14 — contratação de AI providers). Critérios mínimos de aprovação: zero retention para dados sensíveis quando aplicável; localização de processamento conforme RGPD Art. 44–49; auditoria contratualizada; SLA de notificação prévia de mudanças de versão; conformidade declarada com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) se fornecer GPAI. Lista revista periodicamente conforme nível de criticidade.",
       "domain": "dependencies-sbom-sca",
       "evidence_types": [],
       "level_status": {
@@ -4418,7 +4418,7 @@
         "L3": true
       },
       "category": "IDE",
-      "description": "Apenas ferramentas aprovadas são utilizadas; lista mantida e actualizada pela organização.",
+      "description": "Apenas ferramentas aprovadas são utilizadas; lista mantida e actualizada pela organização. A lista inclui as ferramentas de IA em que se usa material do ciclo de vida (código, especificações, arquitectura, registos e dados da aplicação), dentro ou fora do IDE, nos termos da Política 16 §4 (em L1, para os assistentes de IA generativa, a lista é recomendada).",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "level_status": {
@@ -4466,7 +4466,7 @@
         "L3": true
       },
       "category": "IDE",
-      "description": "Código gerado por ferramentas ou assistentes é revisto antes de integração em produção.",
+      "description": "Código gerado por ferramentas ou assistentes é revisto antes de integração em produção. Esta revisão aplica-se no apetite AP1; com apetite AP2 ou AP3 declarado e a sua preparação, a revisão faz-se por amostragem e por excepção (AP2) ou por verificação independente com amostra revista depois (AP3), e as classes sensíveis ficam sempre em AP1 ([anexo de automatismos](./governanca-automatismos#apetite-regras)).",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "level_status": {
@@ -4490,7 +4490,7 @@
         "L3": true
       },
       "category": "IDE",
-      "description": "Apenas extensões de fontes reconhecidas e verificadas são instaladas; logs de instalação.",
+      "description": "Apenas extensões de fontes reconhecidas e verificadas são instaladas; logs de instalação. Os servidores MCP locais e as skills instalados no posto do programador ou nos seus agentes de código contam como extensões; uma skill de terceiros é revista antes de ser instalada, incluindo os scripts que traz, e fica com versão fixada.",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "level_status": {
@@ -4514,7 +4514,7 @@
         "L3": true
       },
       "category": "IDE",
-      "description": "Permissões de extensões revistas; apenas as necessárias concedidas; execução sandboxed.",
+      "description": "Permissões de extensões revistas; apenas as necessárias concedidas; execução sandboxed. Inclui as ferramentas e os acessos que um servidor MCP ou uma skill permite ao agente.",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "level_status": {
@@ -5814,7 +5814,7 @@
         "L3": true
       },
       "category": "REQ",
-      "description": "Requisitos de segurança explícitos em backlog/documentação; marcados e rastreáveis.",
+      "description": "Requisitos de segurança explícitos em backlog/documentação; marcados e rastreáveis. Quando a implementação é feita por um agente, a especificação que ele recebe identifica os requisitos aplicáveis pelo seu identificador ([US-23](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23)).",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "level_status": {
@@ -5838,7 +5838,7 @@
         "L3": true
       },
       "category": "REQ",
-      "description": "Processo de revisão documentado e evidenciado; responsável identificado.",
+      "description": "Processo de revisão documentado e evidenciado; responsável identificado. Com apetite AP3, a especificação de cada alteração feita por um agente é revista por uma pessoa antes da implementação ([anexo de automatismos](./governanca-automatismos#apetite-preparacao)).",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "level_status": {

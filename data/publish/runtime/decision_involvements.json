@@ -3427,26 +3427,26 @@
       "anchor_text": "| **Aprovação formal risco** | ⏳ Pendente | - | Aguarda Tech Lead + AppSec + Security Officer (Política 26 §4.1) |",
       "applicable_levels": null,
       "bundle_id": "10-testes-seguranca",
-      "involvement_id": "DI-10-cap-2f8c361d05-appsec-engineer",
+      "involvement_id": "DI-10-us07-2f8c361d05-appsec-engineer",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
       "role_id": "appsec-engineer",
       "source_mode": "derived",
-      "story_context": "cap"
+      "story_context": "us07"
     },
     {
       "anchor": "10-testes-seguranca/aplicacao-lifecycle.md:366",
       "anchor_text": "| **Aprovação formal risco** | ⏳ Pendente | - | Aguarda Tech Lead + AppSec + Security Officer (Política 26 §4.1) |",
       "applicable_levels": null,
       "bundle_id": "10-testes-seguranca",
-      "involvement_id": "DI-10-cap-2f8c361d05-tech-lead",
+      "involvement_id": "DI-10-us07-2f8c361d05-tech-lead",
       "kind": "approves",
       "refs": [],
       "role_canonical": true,
       "role_id": "tech-lead",
       "source_mode": "derived",
-      "story_context": "cap"
+      "story_context": "us07"
     },
     {
       "anchor": "10-testes-seguranca/aplicacao-lifecycle.md:467",

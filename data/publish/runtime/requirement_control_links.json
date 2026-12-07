@@ -1140,7 +1140,7 @@
         "shared_salient_tokens": [
           "padroe"
         ],
-        "token_similarity": 0.0075
+        "token_similarity": 0.0058
       },
       "source_id": "ARC-014",
       "source_label": "Padrões arquitetónicos específicos para sistemas com componentes AI/ML",
