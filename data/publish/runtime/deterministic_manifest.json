@@ -1,7 +1,7 @@
 {
   "artifacts": [
     {
-      "count": 284,
+      "count": 285,
       "entity_type": "Requirement",
       "file": "requirements.json",
       "name": "requirements",
@@ -26,7 +26,7 @@
       "source_artifact": "data/entities/canonical_controls.json"
     },
     {
-      "count": 273,
+      "count": 281,
       "entity_type": "Practice",
       "file": "practices.json",
       "name": "practices",
@@ -36,7 +36,7 @@
       "source_artifact": "data/entities/practices.json"
     },
     {
-      "count": 1746,
+      "count": 1821,
       "entity_type": "PracticeAssignment",
       "file": "assignments.json",
       "name": "assignments",
@@ -46,7 +46,7 @@
       "source_artifact": "data/entities/practice_assignments.json"
     },
     {
-      "count": 273,
+      "count": 281,
       "entity_type": "UserStory",
       "file": "user_stories.json",
       "name": "user_stories",
@@ -76,7 +76,7 @@
       "source_artifact": "data/entities/sdlc_phases_canonical_s6.json"
     },
     {
-      "chapter_relation_count": 472,
+      "chapter_relation_count": 476,
       "count": 45,
       "distinct_count": 45,
       "entity_type": "Artifact",
@@ -99,7 +99,7 @@
       "source_artifact": "data/entities/mitigated_threats.json"
     },
     {
-      "count": 284,
+      "count": 285,
       "entity_type": "EvidencePattern",
       "file": "evidence_patterns.json",
       "name": "evidence_patterns",
@@ -109,7 +109,7 @@
       "source_artifact": "data/entities/evidence_patterns.json"
     },
     {
-      "chapter_relation_count": 472,
+      "chapter_relation_count": 476,
       "count": 45,
       "distinct_count": 45,
       "entity_type": "ArtifactRequirement",
@@ -122,7 +122,7 @@
       "source_artifact": "data/entities/artifact_requirements.json"
     },
     {
-      "count": 251,
+      "count": 255,
       "entity_type": "DecisionInvolvement",
       "file": "decision_involvements.json",
       "name": "decision_involvements",
@@ -133,7 +133,7 @@
       "source_artifact": "data/entities/decision_involvements.json"
     },
     {
-      "count": 316,
+      "count": 317,
       "entity_type": "RequirementControlLink",
       "file": "requirement_control_links.json",
       "name": "requirement_control_links",
@@ -266,5 +266,5 @@
       ]
     }
   },
-  "version": "manual-v1.18.0+sbdtoe-ontology-v2.11"
+  "version": "manual-v1.19.0+sbdtoe-ontology-v2.11"
 }

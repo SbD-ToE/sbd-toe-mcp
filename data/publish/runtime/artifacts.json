@@ -1,8 +1,8 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "chapter_relation_count": 472,
+  "chapter_relation_count": 476,
   "count": 45,
-  "count_semantics": "`count` = distinct Artifact records (45); `chapter_occurrences` rows form the chapter<->artifact relation (472 rows) — sum them for relation edges, never for totals.",
+  "count_semantics": "`count` = distinct Artifact records (45); `chapter_occurrences` rows form the chapter<->artifact relation (476 rows) — sum them for relation edges, never for totals.",
   "distinct_count": 45,
   "entity_type": "Artifact",
   "items": [
@@ -575,7 +575,7 @@
       "description": "Release Artifact artifact used as auditable evidence.",
       "evidence": [
         "control CTRL-supply-chain-supply-chain-segura-de-imagens-e-containers-8a8af25a4d references container_image",
-        "practice 01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens matched alias 'imagens'",
+        "practice 01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens cites alias 'imagens' (classification practice: citation, not production)",
         "practice 07-cicd-seguro:validacao-de-integridade-de-imagens-base matched alias 'imagens'",
         "practice 09-containers-imagens:aplicacao-de-politicas-formais-de-seguranca-no-runtime-com-opa-kyverno matched alias 'imagens'",
         "practice 09-containers-imagens:aprovacao-depreciacao-e-revogacao-de-golden-base-images-catalogo-organizacional matched alias 'imagens'"
@@ -1073,10 +1073,10 @@
       "description": "Configuration artifact used as auditable evidence.",
       "evidence": [
         "control CTRL-infrastructure-infraestrutura-como-codigo-governada-5228bca905 references iac_plan",
-        "practice 01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens matched alias 'iac'",
+        "practice 01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens cites alias 'iac' (classification practice: citation, not production)",
+        "practice 08-iac-infraestrutura:agente-que-aplica-iac-plan-e-apply matched alias 'iac plan'",
         "practice 08-iac-infraestrutura:assinatura-e-proveniencia-de-artefactos-iac matched alias 'iac'",
-        "practice 08-iac-infraestrutura:backend-remoto-locking-e-rastreabilidade matched alias 'iac'",
-        "practice 08-iac-infraestrutura:detecao-e-correcao-de-drift matched alias 'iac'"
+        "practice 08-iac-infraestrutura:backend-remoto-locking-e-rastreabilidade matched alias 'iac'"
       ],
       "lifecycle_phases": [
         "design",
@@ -1909,6 +1909,7 @@
         "00-fundamentos",
         "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
+        "04-arquitetura-segura",
         "05-dependencias-sbom-sca",
         "06-desenvolvimento-seguro",
         "07-cicd-seguro",
@@ -2183,6 +2184,7 @@
         "03-threat-modeling",
         "04-arquitetura-segura",
         "05-dependencias-sbom-sca",
+        "06-desenvolvimento-seguro",
         "07-cicd-seguro",
         "08-iac-infraestrutura",
         "09-containers-imagens",
@@ -2236,6 +2238,8 @@
       "chapter_occurrences": [
         "00-fundamentos",
         "02-requisitos-seguranca",
+        "03-threat-modeling",
+        "04-arquitetura-segura",
         "05-dependencias-sbom-sca",
         "09-containers-imagens",
         "10-testes-seguranca",
@@ -2248,8 +2252,8 @@
         "control CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628 references supplier_assessment",
         "corpus document 010-sbd-manual/00-fundamentos/intro.md matched aliases ['fornecedor']",
         "corpus document 010-sbd-manual/00-fundamentos/macro-processos.md matched aliases ['fornecedor']",
-        "corpus document 010-sbd-manual/00-fundamentos/roles-responsabilidades/fornecedores-terceiros.md matched aliases ['fornecedor']",
-        "corpus document 010-sbd-manual/00-fundamentos/roles-responsabilidades/legal.md matched aliases ['fornecedor']"
+        "corpus document 010-sbd-manual/00-fundamentos/roles-responsabilidades/appsec-engineer.md matched aliases ['fornecedor']",
+        "corpus document 010-sbd-manual/00-fundamentos/roles-responsabilidades/fornecedores-terceiros.md matched aliases ['fornecedor']"
       ],
       "lifecycle_phases": [
         "design",

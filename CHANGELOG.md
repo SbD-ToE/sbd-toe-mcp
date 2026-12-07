@@ -9,6 +9,36 @@ review_status: pending-human-review
 
 # Changelog
 
+## 0.24.0 — 2026-12-07 — KG v3.1.0 (contrato v3.1) · Manual v1.19.0 · o mapa de migração de ids ao serviço do consumidor
+
+**Re-pino ao KG v3.1.0, contrato v3.1 — aditivo** (despacho do Orchestrator de 2026-12-07 e «sim» directo do lead na
+sessão do Pontifex). Tag anotada `v3.1.0` (objecto `af895687`) → merge `dced8e03`; artefacto
+`sbd-toe-knowledge-graph-bundle-v3.1.0.zip`, sha256 `98eb9dd22f686565a622aae8224e50463039073a4caccfacdd7cbb05521888c5`,
+verificado contra o `.sha256` publicado. Substrato `manual-v1.19.0+sbdtoe-ontology-v2.11` (Manual `82bc3d06`).
+- **O mapa de migração ao serviço do consumidor.** `id_migrations.jsonl` passa a ser materializado
+  (`bundle-files.json`, opcional desde o v3.0) e a ir no pacote. Em `resolve_entities(record_type="decision_involvement")`,
+  um `involvement_id` que esta versão não serve deixa de dar só `total: 0`: `meta.id_migration` diz o id atual
+  (`migrated`), `removed_in_source` (com o texto que o sustentava), `ambiguous_across_releases` (com os candidatos, sem
+  escolher) ou `not_in_map`. Novo parâmetro `from_release` (p. ex. `"v2.0.0"` para ids lidos da 0.22.0), que filtra
+  pelas linhas cujo `baseline_refs` o contém. Os 208 ids servidos pela 0.22.0 resolvem-se todos com `from_release:
+  "v2.0.0"` (154 migrados, 54 removidos); os 8 ids dependentes da release são ambíguos sem ele. Fecha o achado 2 da 0.23.0.
+- **Dado absorvido:** 285 requisitos (`ENC-010` novo, obrigatório em L1–L3); `ENC-003`, `DEP-011` e `DEP-012` passam a
+  obrigatórios em L1 (os recomendados de L1 passam de 7 a 5); 281 histórias; 1 821 atribuições; 255 decisões; 317
+  ligações requisito→controlo (+`ENC-010`); 476 relações capítulo↔artefacto (+4, −0). O cap. 01 deixa de «produzir ou
+  operar» Container Image e IaC Plan e passa a citá-los: **TC-F-66 e TC-F-71 voltam a passar sem mudar o oráculo**
+  (achado 1 da 0.23.0, corrigido na origem).
+- **Aceitação:** TC-F-79 novo (mapa de migração); TC-F-08 (316 → 317), TC-F-25 (472 → 476) e TC-F-78 (5 recomendados;
+  DEP-014 como exemplo, DEP-011 obrigatório) re-baselinados por dado. Perguntas de controlo sobre criptografia e
+  agentificação em `docs/acceptance-runs/2026-12-07-v0.24.0-perguntas-controlo.md`; diferenças para quem usa o `latest`
+  em `docs/acceptance-runs/2026-12-07-v0.24.0-diferencas-face-0.22.0.md`.
+- **Oráculo da invariante 3 re-baselinado e ratificado pelo programme lead a 2026-12-07** («sim» directo na sessão do
+  Pontifex): o caso «API pública/L3 + activadores» passa de 94 a 95 requisitos e de 283 a 284 ids citáveis
+  (+`ENC-010`, −0); os outros 8 casos não mudam. `citable-ids-0.24.0.json`, append-only sobre o 0.23.0; o teste prova a
+  linhagem. Prova em `docs/acceptance-runs/2026-12-07-v0.24.0-rebaseline-para-ratificacao.md`.
+
+Suite **894/894** (9 testes novos em `id-migration.test.ts`, 1 de linhagem do oráculo) · aceitação
+**186: 151 PASS, 12 PART, 0 FAIL, 23 SKIP; gate PASS** · Eixo H **10/10**.
+
 ## 0.23.0 — 2026-12-06 — KG v3.0.0 (contrato v3.0) · recomendado não é «não aplicável» · quem aprova nas linhas que delegam · histórias sem atribuições
 
 **Re-pino ao KG v3.0.0, contrato v3.0 — INCOMPATÍVEL** (despacho do Orchestrator e «sim» directo do lead na sessão do

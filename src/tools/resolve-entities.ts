@@ -38,6 +38,7 @@ import {
   type RegulatoryOverlayData,
   type RegulatoryPlaybook
 } from "./regulatory-overlay-loader.js";
+import { ID_MIGRATIONS_PATH, migrationReleases, resolveSupersededId } from "../serving/id-migration.js";
 import type { Affordance } from "../serving/protocol-envelope.js";
 import { resolveEntitiesAffordances } from "../serving/affordances.js";
 import {
@@ -575,6 +576,34 @@ function resolveEntitiesCore(
     } else {
       const citation = describeRequirementCitation(requirementIdFilter, knownRequirementIds);
       if (citation) result.meta = { ...result.meta, note: `${citation.note} ${result.meta.note}`, citation_note: citation };
+    }
+  }
+  // 0.24.0 (contrato v3.1): um `involvement_id` que esta versão não serve pode ser um id de uma
+  // release anterior. Declara-se o que o mapa de migração do KG diz dele, em vez de `total: 0` mudo.
+  const involvementFilter = result.meta.filtersApplied["involvement_id"];
+  if (recordType === "decision_involvement" && involvementFilter !== undefined) {
+    const asked =
+      typeof involvementFilter === "string"
+        ? [involvementFilter]
+        : isComparisonOp(involvementFilter) && Array.isArray(involvementFilter.in)
+          ? involvementFilter.in.filter((v): v is string => typeof v === "string")
+          : [];
+    const served = new Set((getOntologyData().decisionInvolvements ?? []).map((d) => d.involvement_id));
+    const missing = [...new Set(asked)].filter((id) => !served.has(id));
+    if (missing.length > 0) {
+      const fromRelease = typeof args["from_release"] === "string" && args["from_release"].trim() ? args["from_release"].trim() : undefined;
+      const resolutions = missing.map((id) => resolveSupersededId("decision_involvement", id, fromRelease));
+      result.meta = {
+        ...result.meta,
+        id_migration: {
+          source: ID_MIGRATIONS_PATH,
+          releases_covered: migrationReleases("decision_involvement"),
+          resolutions,
+          note:
+            "Ids pedidos que esta versão não serve, resolvidos pelo mapa de migração publicado pelo KG. " +
+            "Para ler o registo atual, repete o filtro com o `new_id`. Um id ambíguo só se resolve com `from_release`."
+        }
+      } as typeof result.meta;
     }
   }
   return withCoverage({ provenance: RUNTIME_V0_PROVENANCE, ...result });

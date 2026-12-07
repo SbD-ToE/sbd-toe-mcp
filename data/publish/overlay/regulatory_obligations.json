@@ -27102,7 +27102,10 @@
       "forca": "cobre",
       "framework_legado": "EXT-DORA",
       "mapa_evidencia": false,
-      "nota": null,
+      "nota": {
+        "en": "With declared appetite AP3 (automation annex, «Appetite»), approval before use and after maintenance is the human, named and recorded approval of the deterministic criteria under which the pipeline promotes, and each promotion records the criterion applied and the evidence assessed (CIC-011). In entities subject to DORA, the default level is AP1, as for everyone, and the maximum appetite without a documented compliance assessment is AP2, in which a person approves the release; AP3 requires a documented compliance assessment showing that those criteria meet the testing and approval this Article requires and that whoever approves them is independent of whoever requests and whoever implements the change (Article 17(1)(b)).",
+        "pt": "Com apetite AP3 declarado (anexo de automatismos, «Apetite»), a aprovação antes da utilização e após manutenção é a aprovação humana, nominal e registada, dos critérios determinísticos ao abrigo dos quais a pipeline promove, e cada promoção regista o critério aplicado e a evidência avaliada (CIC-011). Nas entidades sujeitas ao DORA, o grau por omissão é AP1, como para todos, e o apetite máximo sem avaliação de conformidade documentada é AP2, em que uma pessoa aprova a release; o AP3 exige uma avaliação de conformidade documentada que mostre que esses critérios cumprem o teste e a aprovação exigidos por este artigo e que quem os aprova é independente de quem pede e de quem aplica a alteração (art. 17.º, n.º 1, al. b))."
+      },
       "obligation_id": "DORA-RTS1774-16-2",
       "pendente": null,
       "razao_fora_de_ambito": null,
@@ -30473,7 +30476,10 @@
       "forca": "cobre",
       "framework_legado": "EXT-DORA",
       "mapa_evidencia": false,
-      "nota": null,
+      "nota": {
+        "en": "With declared appetite AP3 (automation annex, «Appetite»), approval before first use and before changes are introduced into the production environment is the human, named and recorded approval of the deterministic criteria under which the pipeline promotes, and each promotion records the criterion applied and the evidence assessed (CIC-011). In entities subject to DORA, the default level is AP1, as for everyone, and the maximum appetite without a documented compliance assessment is AP2, in which a person approves the release; AP3 requires a documented compliance assessment showing that those criteria meet the testing and approval this Article requires and that whoever approves them is independent of whoever requests and whoever implements the change. In the simplified framework, Article 5 of DORA and Article 17 of the RTS do not apply, and the Manual applies this requirement by its own choice, on the basis of Article 38(2) of the RTS.",
+        "pt": "Com apetite AP3 declarado (anexo de automatismos, «Apetite»), a aprovação antes da primeira utilização e antes da introdução de alterações no ambiente de produção é a aprovação humana, nominal e registada, dos critérios determinísticos ao abrigo dos quais a pipeline promove, e cada promoção regista o critério aplicado e a evidência avaliada (CIC-011). Nas entidades sujeitas ao DORA, o grau por omissão é AP1, como para todos, e o apetite máximo sem avaliação de conformidade documentada é AP2, em que uma pessoa aprova a release; o AP3 exige uma avaliação de conformidade documentada que mostre que esses critérios cumprem o teste e a aprovação exigidos por este artigo e que quem os aprova é independente de quem pede e de quem aplica a alteração. No quadro simplificado, o art. 5.º do DORA e o art. 17.º do RTS não se aplicam, e o Manual aplica esta exigência por escolha própria, com base no art. 38.º, n.º 2, do RTS."
+      },
       "obligation_id": "DORA-RTS1774-37-b",
       "pendente": null,
       "razao_fora_de_ambito": null,
@@ -44395,16 +44401,16 @@
   ],
   "provenance": {
     "contexts_file": "002-cross-check-normativo/_contextos-regulatorios.yaml",
-    "contexts_sha256": "64518deb17199d441d9ef976a3bc46f2a27908688a7958eb2e43c4ea0d0aa748",
-    "manual_commit": "63d4ba9607834e8c2f30b923027046d918db3652",
+    "contexts_sha256": "81bb252297c32ced57e2b23252ece32773cdcd26223e4c9ffdc2882273cd47c4",
+    "manual_commit": "82bc3d06a5f614953b6f69d1df7bc0d451d4edc9",
     "matrices": {
       "aiact": {
         "file": "002-cross-check-normativo/_matriz/aiact.yaml",
-        "sha256": "75ba368ad53dc8f2fe8a9c3839cf285baf009787eac25564dfb45352350d7e11"
+        "sha256": "2272ea5b4d5777dac40e576e1416b35369e14dc3e95aa46c6b88adbd62119abd"
       },
       "cra": {
         "file": "002-cross-check-normativo/_matriz/cra.yaml",
-        "sha256": "8dd0b093ec048ecd4c988398854355ea7ef7c16c303bd5fa6fa095445bc3a01e"
+        "sha256": "e6a9c5af04fdcf780884ad09b6891fdef22c5649a104c7d49c0d1a6e57734d63"
       },
       "csa": {
         "file": "002-cross-check-normativo/_matriz/csa.yaml",
@@ -44412,11 +44418,11 @@
       },
       "dora": {
         "file": "002-cross-check-normativo/_matriz/dora.yaml",
-        "sha256": "38bf1fbf90d2abc87193643ca9974de2830643f5d565ac552ce3c81ed53a2048"
+        "sha256": "41f6f1e2e877b9e6b2dea9c1e9c34e0f56803d245702d24557359bf1d87e8998"
       },
       "nis2": {
         "file": "002-cross-check-normativo/_matriz/nis2.yaml",
-        "sha256": "ca120db56e7b09c95285a8ee7e1c2d95125be78e716a2bea41d608ca134d8b24"
+        "sha256": "d8593ccb180e89aac99760eaa8e533e0ef73164abebed335755fbc776f9c40ec"
       },
       "rgpd": {
         "file": "002-cross-check-normativo/_matriz/rgpd.yaml",

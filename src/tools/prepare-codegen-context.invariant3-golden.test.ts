@@ -10,7 +10,8 @@
  * review/test-plan. Muda a forma; o conjunto não.
  *
  * 0.22.0: o oráculo passou a `citable-ids-0.22.0.json` (append-only; ver abaixo).
- * 0.23.0: o oráculo EM VIGOR é `citable-ids-0.23.0.json` (append-only sobre a 0.22.0).
+ * 0.23.0: o oráculo passou a `citable-ids-0.23.0.json` (append-only sobre a 0.22.0).
+ * 0.24.0: o oráculo EM VIGOR é `citable-ids-0.24.0.json` (append-only sobre a 0.23.0).
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -36,13 +37,19 @@ interface GoldenCase {
  * docs/acceptance-runs/2026-09-30-v0.23.0-oracle-rebaseline-9-casos.json — ver também
  * docs/acceptance-runs/2026-09-30-v0.23.0-rebaseline-para-ratificacao.md.
  * Append-only: os oráculos de 0.20.0 e 0.22.0 ficam; as duas linhagens provam-se abaixo.
+ *
+ * 0.24.0 — `citable-ids-0.24.0.json`: o de 0.23.0 com o caso «API pública/L3 + activadores» crescido pelo
+ * ENC-010, requisito novo do catálogo base no KG v3.1.0 (Manual v1.19.0): 94 → 95 requisitos, 283 → 284 ids,
+ * −0; os outros 8 casos idênticos. Ratificado pelo programme lead a 2026-12-07 contra o KG v3.1.0 —
+ * docs/acceptance-runs/2026-12-07-v0.24.0-rebaseline-para-ratificacao.md.
  */
 type Oracle = {
   generated_from: string;
   rebaselined?: { version: string; ratified_by: string; ratified_on: string; cases: Record<string, { removed: number }> };
   cases: Record<string, GoldenCase>;
 };
-const golden = JSON.parse(readFileSync(new URL("./__snapshots__/citable-ids-0.23.0.json", import.meta.url), "utf-8")) as Oracle;
+const golden = JSON.parse(readFileSync(new URL("./__snapshots__/citable-ids-0.24.0.json", import.meta.url), "utf-8")) as Oracle;
+const golden023 = JSON.parse(readFileSync(new URL("./__snapshots__/citable-ids-0.23.0.json", import.meta.url), "utf-8")) as Oracle;
 const golden022 = JSON.parse(readFileSync(new URL("./__snapshots__/citable-ids-0.22.0.json", import.meta.url), "utf-8")) as Oracle;
 const golden020 = JSON.parse(readFileSync(new URL("./__snapshots__/citable-ids-0.20.0.json", import.meta.url), "utf-8")) as Oracle;
 
@@ -68,15 +75,15 @@ describe("linhagem do oráculo — 0.22.0 sobre 0.20.0 (append-only, re-baselina
 
 describe("linhagem do oráculo — 0.23.0 sobre 0.22.0 (append-only, re-baselinagem ratificada)", () => {
   it("mesmos 9 casos; todos crescem (−0 em todos); nada de fora do catálogo novo verificado", () => {
-    expect(Object.keys(golden.cases).sort()).toEqual(Object.keys(golden022.cases).sort());
-    expect(golden.rebaselined?.ratified_by).toBe("programme lead");
-    expect(golden.rebaselined?.kg).toBe("v2.1.0");
-    const ratified = new Set(Object.keys(golden.rebaselined?.cases ?? {}));
+    expect(Object.keys(golden023.cases).sort()).toEqual(Object.keys(golden022.cases).sort());
+    expect(golden023.rebaselined?.ratified_by).toBe("programme lead");
+    expect(golden023.rebaselined?.kg).toBe("v2.1.0");
+    const ratified = new Set(Object.keys(golden023.rebaselined?.cases ?? {}));
     expect([...ratified].sort()).toEqual(Object.keys(golden022.cases).sort());
     const knownNewIds = new Set([
       "AUT-011", "AUT-012", "AUT-013", "PRI-006", "PRI-007", "OPS-016", "OPS-017", "GOV-015", "GOV-016", "GOV-017"
     ]);
-    for (const [name, c] of Object.entries(golden.cases)) {
+    for (const [name, c] of Object.entries(golden023.cases)) {
       const before = golden022.cases[name]!;
       const beforeIds = new Set(before.citable_ids ?? []);
       const now = new Set(c.citable_ids ?? []);
@@ -84,6 +91,29 @@ describe("linhagem do oráculo — 0.23.0 sobre 0.22.0 (append-only, re-baselina
       expect(now.size, name).toBeGreaterThan(beforeIds.size);
       const extras = [...now].filter((id) => !beforeIds.has(id));
       expect(extras.filter((id) => !knownNewIds.has(id)), `${name}: só requisitos novos verificados do catálogo (KG v2.1.0)`).toEqual([]);
+    }
+  });
+});
+
+describe("linhagem do oráculo — 0.24.0 sobre 0.23.0 (append-only, re-baselinagem ratificada)", () => {
+  it("mesmos 9 casos; só o caso ratificado muda, só cresce (+ENC-010, −0); os restantes são idênticos", () => {
+    expect(Object.keys(golden.cases).sort()).toEqual(Object.keys(golden023.cases).sort());
+    expect(golden.rebaselined?.ratified_by).toBe("programme lead");
+    expect(golden.rebaselined?.kg).toBe("v3.1.0");
+    const ratified = new Set(Object.keys(golden.rebaselined?.cases ?? {}));
+    expect([...ratified]).toEqual(["API pública/L3 + activadores"]);
+    for (const [name, c] of Object.entries(golden.cases)) {
+      const before = golden023.cases[name]!;
+      const beforeIds = new Set(before.citable_ids ?? []);
+      const now = new Set(c.citable_ids ?? []);
+      expect([...beforeIds].filter((id) => !now.has(id)), `${name}: nada removido`).toEqual([]);
+      if (ratified.has(name)) {
+        expect([...now].filter((id) => !beforeIds.has(id)), name).toEqual(["ENC-010"]);
+        expect(c.requirements, name).toBe((before.requirements ?? 0) + 1);
+      } else {
+        expect([...now].sort(), name).toEqual([...beforeIds].sort());
+        expect(c.requirements, name).toBe(before.requirements);
+      }
     }
   });
 });
@@ -106,7 +136,7 @@ function citableIds(payload: unknown): string[] {
   return Object.values(p.citations ?? {}).flatMap((g) => g.ids ?? (g.ids_from ?? []).flatMap(at));
 }
 
-describe("invariante 3 — conjunto de ids citáveis idêntico ao oráculo em vigor (0.23.0 = 0.22.0 + re-baselinagem ratificada)", () => {
+describe("invariante 3 — conjunto de ids citáveis idêntico ao oráculo em vigor (0.24.0 = 0.23.0 + re-baselinagem ratificada)", () => {
   expect(golden.generated_from).toBe("cb36422");
   const cases = Object.entries(golden.cases).filter(([, c]) => c.status === "ready_for_codegen");
   expect(cases.length).toBeGreaterThanOrEqual(9);

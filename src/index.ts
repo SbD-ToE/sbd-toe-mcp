@@ -1527,7 +1527,7 @@ class McpRuntime {
           name: "resolve_entities",
           title: "Resolve SbD-ToE Entities",
           description:
-            "Low-level entity resolver over the published artefacts, routed by record_type: runtime v0 (requirement, control, threat, artifact, evidence_pattern, decision_involvement, links), AppSec Core v1 (appsec_slice, control_objective, mechanism, appsec_practice, appsec_artifact, appsec_relation) and the regulatory overlay (regulatory_framework/_obligation/_mapping/_playbook). Filters: dot-notation ('applicable_levels.L2'), {gte, lte}, {in: [...]}, array membership. Unpublished overlay ⇒ total 0 with a declared reason. Use when the high-level tools do not cover the query. Nothing invented.",
+            "Low-level entity resolver over the published artefacts, routed by record_type: runtime v0 (requirement, control, threat, artifact, evidence_pattern, decision_involvement, links), AppSec Core v1 (appsec_slice, control_objective, mechanism, appsec_practice, appsec_artifact, appsec_relation) and the regulatory overlay (regulatory_*). Filters: dot-notation ('applicable_levels.L2'), {gte, lte}, {in: [...]}, array membership. Unpublished overlay ⇒ total 0, reason declared. Old involvement_ids: meta.id_migration (KG migration map). For queries the high-level tools miss. Nothing invented.",
           inputSchema: {
             type: "object",
             properties: {
@@ -1552,6 +1552,10 @@ class McpRuntime {
               offset: {
                 type: "number",
                 description: "0-based index of the first record to return. Follow `coverage.nextOffset` until it is null to read the whole set; `total` is always the full count."
+              },
+              from_release: {
+                type: "string",
+                description: "Only for decision_involvement with an involvement_id filter: the KG release you read an old id from (e.g. \"v2.0.0\" for MCP 0.22.0). Disambiguates ids that name different decisions in different releases; ids this version does not serve are resolved in meta.id_migration."
               }
             },
             required: ["record_type"],

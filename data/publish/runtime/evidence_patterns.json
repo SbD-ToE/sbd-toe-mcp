@@ -1,6 +1,6 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "count": 284,
+  "count": 285,
   "entity_type": "EvidencePattern",
   "items": [
     {
@@ -1293,7 +1293,7 @@
       "source_mode": "explicit",
       "supported_signal_ids": [],
       "verification_logic": "Checklist formal preenchido e assinado por responsável de segurança; registo de aprovação anterior ao deploy em produção",
-      "verification_when": "Gate de release para aplicações L3"
+      "verification_when": "Gate de *go-live* e de releases que mudam a arquitectura, para aplicações L3"
     },
     {
       "authority_class": "normative",
@@ -1397,7 +1397,7 @@
         "logs",
         "ci_cd"
       ],
-      "evidence_expectation": "Quando o sistema inclui agentes autónomos que invocam *tools* (criar PR, ler segredos, deploy, escrever em sistemas externos), cada agente é tratado como um principal não-humano distinto, com identidade própria (workload identity efémera via OIDC), *scope* mínimo necessário por *tool* e por ambiente, e nunca reutiliza credenciais humanas. Em níveis de autonomia A2+ (ver Cap. 02 — níveis de autonomia), a arquitectura inclui adicionalmente: (1) intent declaration estruturada antes de cada *tool call* destrutivo, registada em audit (REQ-AGN-004); (2) aprovação humana out-of-band para acções com efeito destrutivo ou em sistemas externos críticos (LLM06-2025 — Excessive Agency); (3) kill-switch operacional que revoga credenciais e termina sessões em segundos (REQ-AGN-003); (4) audit completo por tool invocation (timestamp, agent identity, scope, intent declarado, acção real, outcome) integrado com observabilidade do Cap. 12 (AML.M0024 AI Telemetry Logging).",
+      "evidence_expectation": "Quando o sistema inclui agentes autónomos que invocam *tools* (criar PR, ler segredos, deploy, escrever em sistemas externos), cada agente é tratado como um principal não-humano distinto, com identidade própria (workload identity efémera via OIDC), *scope* mínimo necessário por *tool* e por ambiente, e nunca reutiliza credenciais humanas. Em níveis de autonomia A2+ (ver Cap. 02 — níveis de autonomia), a arquitectura inclui adicionalmente: (1) intent declaration estruturada antes de cada *tool call* destrutivo, registada em audit (REQ-AGN-004); (2) aprovação humana out-of-band para acções com efeito destrutivo ou em sistemas externos críticos (LLM06-2025 — Excessive Agency); (3) kill-switch operacional que revoga credenciais e termina sessões em segundos (REQ-AGN-003); (4) audit completo por tool invocation (timestamp, agent identity, scope, intent declarado, acção real, outcome) integrado com observabilidade do Cap. 12 (AML.M0024 AI Telemetry Logging). A aprovação *out-of-band* segue o grau de autonomia, como na Política 16 §11.2: em A3 é substituída por *revert* automático e notificação, em A4 por auditoria periódica. Nos agentes de um sistema de IA de risco elevado, a supervisão humana que o AI Act exige não é retirada pelo apetite (invariante 2).",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
         "ART-log-stream-b67ee06f7e",
@@ -2398,7 +2398,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Etapas de validação de segurança (SAST, SCA, lint, secrets scan) configuradas como bloqueantes; promoção de artefactos entre ambientes requer aprovação humana explícita para acções irreversíveis; sem bypass automatizado.",
+      "evidence_expectation": "Etapas de validação de segurança (SAST, SCA, lint, secrets scan) configuradas como bloqueantes; promoção de artefactos entre ambientes requer aprovação humana explícita para acções irreversíveis; sem bypass automatizado. Em apetite AP3, uma promoção que o *rollback* automático testado desfaz não é irreversível e segue os critérios pré-aprovados do CIC-011; as acções irreversíveis de facto ficam sempre em AP1 («Apetite»).",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-sca-report-da2c6d2413",
@@ -2434,7 +2434,7 @@
       "source_document": "010-sbd-manual/07-cicd-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Etapas de validação de segurança (SAST, SCA, lint, secrets scan) configuradas como bloqueantes; promoção de artefactos entre ambientes requer aprovação humana explícita para acções irreversíveis; sem bypass automatizado.",
+      "verification_logic": "Etapas de validação de segurança (SAST, SCA, lint, secrets scan) configuradas como bloqueantes; promoção de artefactos entre ambientes requer aprovação humana explícita para acções irreversíveis; sem bypass automatizado. Em apetite AP3, uma promoção que o *rollback* automático testado desfaz não é irreversível e segue os critérios pré-aprovados do CIC-011; as acções irreversíveis de facto ficam sempre em AP1 («Apetite»).",
       "verification_when": null
     },
     {
@@ -3831,7 +3831,7 @@
         "ci_cd",
         "documentation"
       ],
-      "evidence_expectation": "Processo documentado de aprovação de novas bibliotecas com critérios mínimos: actividade de manutenção, licença compatível, ausência de CVEs activos, popularidade verificada; registo de aprovação disponível por dependência.",
+      "evidence_expectation": "Processo documentado de aprovação de novas bibliotecas com critérios mínimos: actividade de manutenção, licença compatível, ausência de CVEs activos, popularidade verificada; registo de aprovação disponível por dependência. Uma dependência nova é classe sensível: a aprovação é humana em qualquer grau de apetite, e o agente que a propõe não a aprova («Apetite»).",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-sca-report-da2c6d2413",
@@ -3868,7 +3868,7 @@
       "source_document": "010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Processo documentado de aprovação de novas bibliotecas com critérios mínimos: actividade de manutenção, licença compatível, ausência de CVEs activos, popularidade verificada; registo de aprovação disponível por dependência.",
+      "verification_logic": "Processo documentado de aprovação de novas bibliotecas com critérios mínimos: actividade de manutenção, licença compatível, ausência de CVEs activos, popularidade verificada; registo de aprovação disponível por dependência. Uma dependência nova é classe sensível: a aprovação é humana em qualquer grau de apetite, e o agente que a propõe não a aprova («Apetite»).",
       "verification_when": null
     },
     {
@@ -3923,7 +3923,7 @@
         "logs",
         "documentation"
       ],
-      "evidence_expectation": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (*auto-merge*) admitida só para actualizações *patch* ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações *minor* e *major* exigem revisão humana.",
+      "evidence_expectation": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (*auto-merge*) admitida só para actualizações *patch* ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações *minor* e *major* exigem revisão humana. Com apetite AP2 ou AP3 declarado, a revisão humana de *patch* e *minor* lê-se pela Política 13 §4; o *major* é classe sensível e fica sempre com revisão humana.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
@@ -3959,7 +3959,7 @@
       "source_document": "010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (*auto-merge*) admitida só para actualizações *patch* ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações *minor* e *major* exigem revisão humana.",
+      "verification_logic": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (*auto-merge*) admitida só para actualizações *patch* ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações *minor* e *major* exigem revisão humana. Com apetite AP2 ou AP3 declarado, a revisão humana de *patch* e *minor* lê-se pela Política 13 §4; o *major* é classe sensível e fica sempre com revisão humana.",
       "verification_when": null
     },
     {
@@ -4059,7 +4059,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Sistemas com componentes AI/ML têm inventário dedicado de dependências AI: (1) modelos base com versão, hash do artefacto e fonte (model registry, fine-tuning provenance); (2) datasets de treino e fine-tuning com versão, fonte e processo de curadoria; (3) MCP servers e tools expostas a agentes com identificador, versão e scope (AML.T0110 AI Agent Tool Poisoning); (4) prompts embebidos relevantes para comportamento (system prompts, RAG templates) com versão e owner. O inventário é gerado por build e integrado no SBOM principal (DEP-001); incidentes upstream em modelos, datasets ou MCP servers (LLM03-2025 Supply Chain, AML.T0010 AI Supply Chain Compromise) accionam o mesmo processo de triagem de DEP-002/DEP-007.",
+      "evidence_expectation": "Sistemas com componentes AI/ML têm inventário dedicado de dependências AI: (1) modelos base com versão, hash do artefacto e fonte (model registry, fine-tuning provenance); (2) datasets de treino e fine-tuning com versão, fonte e processo de curadoria; (3) MCP servers e tools expostas a agentes com identificador, versão e scope (AML.T0110 AI Agent Tool Poisoning); (4) prompts embebidos relevantes para comportamento (system prompts, RAG templates) com versão e owner. O inventário é gerado por build e integrado no SBOM principal (DEP-001); incidentes upstream em modelos, datasets ou MCP servers (LLM03-2025 Supply Chain, AML.T0010 AI Supply Chain Compromise) accionam o mesmo processo de triagem de DEP-002/DEP-007. Em L1, quando há componentes AI/ML, basta uma lista declarada, versionada no repositório, dos modelos, fornecedores e MCP servers, com versão; os prompts embebidos, o hash, a curadoria de datasets e a geração por build aplicam-se a partir de L2.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-artifact-provenance-8b1bffca3c",
@@ -4091,12 +4091,12 @@
       "requirement_category": "DEP",
       "requirement_name": "Inventário e proveniência de dependências AI/ML",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "05-dependencias-sbom-sca",
       "source_document": "010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Sistemas com componentes AI/ML têm inventário dedicado de dependências AI: (1) modelos base com versão, hash do artefacto e fonte (model registry, fine-tuning provenance); (2) datasets de treino e fine-tuning com versão, fonte e processo de curadoria; (3) MCP servers e tools expostas a agentes com identificador, versão e scope (AML.T0110 AI Agent Tool Poisoning); (4) prompts embebidos relevantes para comportamento (system prompts, RAG templates) com versão e owner. O inventário é gerado por build e integrado no SBOM principal (DEP-001); incidentes upstream em modelos, datasets ou MCP servers (LLM03-2025 Supply Chain, AML.T0010 AI Supply Chain Compromise) accionam o mesmo processo de triagem de DEP-002/DEP-007.",
+      "verification_logic": "Sistemas com componentes AI/ML têm inventário dedicado de dependências AI: (1) modelos base com versão, hash do artefacto e fonte (model registry, fine-tuning provenance); (2) datasets de treino e fine-tuning com versão, fonte e processo de curadoria; (3) MCP servers e tools expostas a agentes com identificador, versão e scope (AML.T0110 AI Agent Tool Poisoning); (4) prompts embebidos relevantes para comportamento (system prompts, RAG templates) com versão e owner. O inventário é gerado por build e integrado no SBOM principal (DEP-001); incidentes upstream em modelos, datasets ou MCP servers (LLM03-2025 Supply Chain, AML.T0010 AI Supply Chain Compromise) accionam o mesmo processo de triagem de DEP-002/DEP-007. Em L1, quando há componentes AI/ML, basta uma lista declarada, versionada no repositório, dos modelos, fornecedores e MCP servers, com versão; os prompts embebidos, o hash, a curadoria de datasets e a geração por build aplicam-se a partir de L2.",
       "verification_when": null
     },
     {
@@ -4105,7 +4105,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "O inventário AI/ML (DEP-011) é materializado como AI BOM em formato standardizado por *build* — prefere-se CycloneDX 1.6 com extensão ml-bom (publicada em 2024) ou equivalente reconhecido (ML-BOM, AIBOM). O AI BOM é artefacto do *build* (não análise separada), versionado, e ligado ao SBOM principal. Inclui modelos, datasets, MCP servers/tools e prompts embebidos com versão *pinned*, hash, *provider* e licença.",
+      "evidence_expectation": "O inventário AI/ML (DEP-011) é materializado como AI BOM em formato standardizado por *build* — prefere-se CycloneDX 1.6 com extensão ml-bom (publicada em 2024) ou equivalente reconhecido (ML-BOM, AIBOM). O AI BOM é artefacto do *build* (não análise separada), versionado, e ligado ao SBOM principal. Inclui modelos, datasets, MCP servers/tools e prompts embebidos com versão *pinned*, hash, *provider* e licença. Em L1, a lista declarada do DEP-011 faz as vezes de AI BOM, em formato livre; o formato standardizado por build aplica-se a partir de L2.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-sbom-ec0b691fce",
@@ -4136,12 +4136,12 @@
       "requirement_category": "DEP",
       "requirement_name": "AI BOM gerado por build em formato standardizado",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "05-dependencias-sbom-sca",
       "source_document": "010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "O inventário AI/ML (DEP-011) é materializado como AI BOM em formato standardizado por *build* — prefere-se CycloneDX 1.6 com extensão ml-bom (publicada em 2024) ou equivalente reconhecido (ML-BOM, AIBOM). O AI BOM é artefacto do *build* (não análise separada), versionado, e ligado ao SBOM principal. Inclui modelos, datasets, MCP servers/tools e prompts embebidos com versão *pinned*, hash, *provider* e licença.",
+      "verification_logic": "O inventário AI/ML (DEP-011) é materializado como AI BOM em formato standardizado por *build* — prefere-se CycloneDX 1.6 com extensão ml-bom (publicada em 2024) ou equivalente reconhecido (ML-BOM, AIBOM). O AI BOM é artefacto do *build* (não análise separada), versionado, e ligado ao SBOM principal. Inclui modelos, datasets, MCP servers/tools e prompts embebidos com versão *pinned*, hash, *provider* e licença. Em L1, a lista declarada do DEP-011 faz as vezes de AI BOM, em formato livre; o formato standardizado por build aplica-se a partir de L2.",
       "verification_when": null
     },
     {
@@ -4372,9 +4372,10 @@
       "confidence_model": "deterministic",
       "detectable_in": [
         "ci_cd",
+        "config",
         "documentation"
       ],
-      "evidence_expectation": "PRs com alterações em componentes de segurança, autenticação, autorização ou dados sensíveis sujeitos a revisão com checklist formal; evidência de checklist preenchido disponível por PR.",
+      "evidence_expectation": "PRs com alterações em componentes de segurança, autenticação, autorização ou dados sensíveis sujeitos a revisão com checklist formal; evidência de checklist preenchido disponível por PR. As alterações abrangidas são as das classes sensíveis do apetite, que ficam sempre em AP1; nos dados, são as que mudam o tratamento de dados pessoais, e as credenciais e os segredos contam como configuração de segurança.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-review-checklist-de29054201",
@@ -4411,7 +4412,7 @@
       "source_document": "010-sbd-manual/06-desenvolvimento-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "PRs com alterações em componentes de segurança, autenticação, autorização ou dados sensíveis sujeitos a revisão com checklist formal; evidência de checklist preenchido disponível por PR.",
+      "verification_logic": "PRs com alterações em componentes de segurança, autenticação, autorização ou dados sensíveis sujeitos a revisão com checklist formal; evidência de checklist preenchido disponível por PR. As alterações abrangidas são as das classes sensíveis do apetite, que ficam sempre em AP1; nos dados, são as que mudam o tratamento de dados pessoais, e as credenciais e os segredos contam como configuração de segurança.",
       "verification_when": null
     },
     {
@@ -4467,7 +4468,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Código de origem externa (reutilizado, adaptado, gerado por ferramentas de IA) identificado antes de incorporação; política de proveniência documentada; evidência de revisão humana por PR para código de proveniência não interna.",
+      "evidence_expectation": "Código de origem externa (reutilizado, adaptado, gerado por ferramentas de IA) identificado antes de incorporação; política de proveniência documentada; evidência de revisão humana por PR para código de proveniência não interna. A revisão por PR aplica-se no apetite AP1; com apetite AP2 ou AP3 declarado e a sua preparação, faz-se por amostragem e por excepção, ou por verificação independente com amostra revista depois («Apetite»).",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-artifact-provenance-8b1bffca3c",
@@ -4503,7 +4504,7 @@
       "source_document": "010-sbd-manual/06-desenvolvimento-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Código de origem externa (reutilizado, adaptado, gerado por ferramentas de IA) identificado antes de incorporação; política de proveniência documentada; evidência de revisão humana por PR para código de proveniência não interna.",
+      "verification_logic": "Código de origem externa (reutilizado, adaptado, gerado por ferramentas de IA) identificado antes de incorporação; política de proveniência documentada; evidência de revisão humana por PR para código de proveniência não interna. A revisão por PR aplica-se no apetite AP1; com apetite AP2 ou AP3 declarado e a sua preparação, faz-se por amostragem e por excepção, ou por verificação independente com amostra revista depois («Apetite»).",
       "verification_when": null
     },
     {
@@ -4512,7 +4513,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Política de uso de ferramentas de IA generativa no desenvolvimento documentada, versionada e comunicada à equipa; constrangimentos técnicos (âmbito, validação, aprovação) definidos e verificáveis; sem incorporação automática de sugestões sem revisão explícita.",
+      "evidence_expectation": "Política de uso de ferramentas de IA generativa no desenvolvimento documentada, versionada e comunicada à equipa; constrangimentos técnicos (âmbito, validação, aprovação) definidos e verificáveis; sem incorporação automática de sugestões sem revisão explícita. A revisão explícita é a do apetite declarado («Apetite»).",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
@@ -4548,7 +4549,7 @@
       "source_document": "010-sbd-manual/06-desenvolvimento-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Política de uso de ferramentas de IA generativa no desenvolvimento documentada, versionada e comunicada à equipa; constrangimentos técnicos (âmbito, validação, aprovação) definidos e verificáveis; sem incorporação automática de sugestões sem revisão explícita.",
+      "verification_logic": "Política de uso de ferramentas de IA generativa no desenvolvimento documentada, versionada e comunicada à equipa; constrangimentos técnicos (âmbito, validação, aprovação) definidos e verificáveis; sem incorporação automática de sugestões sem revisão explícita. A revisão explícita é a do apetite declarado («Apetite»).",
       "verification_when": null
     },
     {
@@ -4647,7 +4648,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Deploy em produção requer aprovação explícita de papel autorizado; aprovação registada com timestamp e identidade do aprovador; sem promoção automática para produção sem gate de aprovação humana.",
+      "evidence_expectation": "Deploy em produção requer aprovação explícita de papel autorizado; aprovação registada com timestamp e identidade do aprovador; sem promoção automática para produção sem gate de aprovação humana. Em apetite AP3, declarado com a preparação exigida, o gate de aprovação humana é a aprovação dos critérios ao abrigo dos quais a pipeline promove (nota do CIC-011); nas entidades sujeitas ao DORA, o apetite máximo sem avaliação de conformidade documentada é AP2 («Apetite»).",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
@@ -4683,7 +4684,7 @@
       "source_document": "010-sbd-manual/11-deploy-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Deploy em produção requer aprovação explícita de papel autorizado; aprovação registada com timestamp e identidade do aprovador; sem promoção automática para produção sem gate de aprovação humana.",
+      "verification_logic": "Deploy em produção requer aprovação explícita de papel autorizado; aprovação registada com timestamp e identidade do aprovador; sem promoção automática para produção sem gate de aprovação humana. Em apetite AP3, declarado com a preparação exigida, o gate de aprovação humana é a aprovação dos critérios ao abrigo dos quais a pipeline promove (nota do CIC-011); nas entidades sujeitas ao DORA, o apetite máximo sem avaliação de conformidade documentada é AP2 («Apetite»).",
       "verification_when": null
     },
     {
@@ -5476,7 +5477,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Dados classificados como sensíveis (PII, credenciais, dados financeiros) encriptados em armazenamento persistente; chaves de encriptação geridas separadamente dos dados; evidência de aplicação a todos os datastores relevantes.",
+      "evidence_expectation": "Dados classificados como sensíveis (PII, credenciais, dados financeiros) encriptados em armazenamento persistente; chaves de encriptação geridas separadamente dos dados; evidência de aplicação a todos os datastores relevantes. Em L3, os formatos de dados guardados que se criem ou revejam identificam o mecanismo e a chave que os protegem (formato versionado), para que uma troca de algoritmo se faça por etapas, sem decifrar tudo de uma vez.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-operational-evidence-f5e852756f",
@@ -5519,13 +5520,14 @@
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "config"
+        "ci_cd",
+        "documentation"
       ],
-      "evidence_expectation": "Apenas algoritmos aprovados e tamanhos de chave adequados em uso (ex: AES-256, RSA ≥ 2048, curvas elípticas aprovadas); algoritmos fracos ou deprecados (MD5, SHA-1 para integridade, DES) ausentes; lista de primitivas aprovadas documentada. Inventário das primitivas, bibliotecas e protocolos criptográficos por componente, mantido com o SBOM; a lista de primitivas é revista pelo menos anualmente e sempre que um aviso de criptoanálise a afecte (incluindo a transição pós-quântica). Em L3, os algoritmos podem ser trocados por configuração, sem alterar o código.",
-      "evidence_type": "config",
+      "evidence_expectation": "Relatório SAST sem usos proibidos; lista de dependências criptográficas (L1) ou CBOM (L2/L3); ADR com o ponto de troca (L2/L3); resultado do teste de troca (L3).",
+      "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-sbom-ec0b691fce",
-        "ART-approval-record-6fe32eb803"
+        "ART-dependency-inventory-4ddd43ae4f"
       ],
       "expected_artifacts": [
         {
@@ -5537,11 +5539,11 @@
           ]
         },
         {
-          "artifact_type_id": "ART-approval-record-6fe32eb803",
-          "confidence": 0.68,
-          "name": "Approval Record",
+          "artifact_type_id": "ART-dependency-inventory-4ddd43ae4f",
+          "confidence": 0.64,
+          "name": "Dependency Inventory",
           "shared_salient_tokens": [
-            "aprovacao"
+            "dependencia"
           ]
         }
       ],
@@ -5552,12 +5554,12 @@
       "requirement_category": "ENC",
       "requirement_name": "Algoritmos e configurações criptográficas robustas",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Correr o SAST com regras de algoritmos proibidos e rever cada uso marcado como sem função de segurança. Enviar um *token* com outro alg e confirmar a rejeição. Comparar a lista de bibliotecas e serviços criptográficos com o SBOM. Em L2/L3, confirmar que o CBOM corresponde à versão e declara a fronteira; em L3, executar o teste de troca de algoritmo.",
       "verification_when": null
     },
     {
@@ -5682,7 +5684,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Política de rotação definida por tipo de segredo; rotação executada nos prazos definidos; evidência de rotação auditável; ausência de chaves sem data de expiração para material crítico. Cada chave criptográfica tem ciclo de vida definido (geração, distribuição, armazenamento, cópia de segurança, arquivo, recuperação, revogação e destruição), com regras de utilização por tipo de chave; as chaves retiradas guardam-se só para decifrar dados existentes. Os certificados constam de um inventário com dono, validade e local de guarda da chave, com alerta antes da expiração e renovação automatizada quando possível (Política 18 §6.4).",
+      "evidence_expectation": "Política de rotação definida por tipo de segredo; rotação executada nos prazos definidos; evidência de rotação auditável; ausência de chaves sem data de expiração para material crítico. Cada chave criptográfica tem ciclo de vida definido (geração, distribuição, armazenamento, cópia de segurança, arquivo, recuperação, revogação e destruição), com regras de utilização por tipo de chave; as chaves retiradas guardam-se só para decifrar dados existentes. Os certificados constam de um inventário com dono, validade e local de guarda da chave, com alerta antes da expiração e renovação automatizada quando possível (Política 18 §6.4). Quando muda o algoritmo de uma chave que protege dados guardados, há um plano para esses dados, com dono e prazo: re-cifrar, voltar a embrulhar a chave de dados com a chave nova, ou mantê-los decifráveis até ao fim da retenção.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
         "ART-alert-policy-c55180d8ab",
@@ -5810,6 +5812,51 @@
       "source_mode": "catalog_criterion",
       "supported_signal_ids": [],
       "verification_logic": "",
+      "verification_when": null
+    },
+    {
+      "authority_class": "normative",
+      "confidence_model": "deterministic",
+      "detectable_in": [
+        "documentation"
+      ],
+      "evidence_expectation": "Registo da avaliação (ou da constatação de que a condição não se verifica); plano de transição com dono, prazo e data da última revisão.",
+      "evidence_type": "document",
+      "expected_artifact_type_ids": [
+        "ART-artifact-signature-1d67811ec5",
+        "ART-signature-attestation-67e300d959"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-artifact-signature-1d67811ec5",
+          "confidence": 0.88,
+          "name": "Artifact Signature",
+          "shared_salient_tokens": [
+            "assinatura"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-signature-attestation-67e300d959",
+          "confidence": 0.88,
+          "name": "Signature Attestation",
+          "shared_salient_tokens": [
+            "assinatura"
+          ]
+        }
+      ],
+      "id": "EP-ENC-010",
+      "maps_to_control_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+      "maps_to_control_name": "Criptografia aplicacional e protecção de dados",
+      "maps_to_requirement_id": "ENC-010",
+      "requirement_category": "ENC",
+      "requirement_name": "Avaliação da exposição criptográfica e plano de transição",
+      "responsible_roles": [],
+      "risk_level_hint": "L1+ (se aplicável)",
+      "source_bundle": "02-requisitos-seguranca",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
+      "supported_signal_ids": [],
+      "verification_logic": "Rever a condição com a informação da aplicação: que dados ou assinaturas protege, durante quanto tempo têm de valer, com que mecanismos. Se se verifica, confirmar o registo da avaliação e o plano com dono e prazo.",
       "verification_when": null
     },
     {
@@ -6563,11 +6610,11 @@
         "ci_cd",
         "documentation"
       ],
-      "evidence_expectation": "Fornecedores com acesso a dados, código ou pipelines são validados com questionário ou checklist antes de onboarding; validação proporcional ao risco (L3: SBOM, SLA de incidentes, direito de auditoria formal); registo de validação retido e rastreável.",
+      "evidence_expectation": "Fornecedores com acesso a dados, código ou pipelines são validados com questionário ou checklist antes de onboarding; validação proporcional ao risco (L3: SBOM, SLA de incidentes, direito de auditoria formal); registo de validação retido e rastreável. Em L3, o fornecedor entrega também o CBOM ou uma declaração criptográfica do que fornece e, quando sustenta uma função abrangida pelo ENC-010, o seu plano de migração. Em L3, na compra de equipamentos ou componentes de vida longa, o fornecedor declara também como se troca o mecanismo da raiz de confiança (por exemplo, o que verifica a assinatura do *firmware*).",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-sbom-ec0b691fce",
-        "ART-log-stream-b67ee06f7e"
+        "ART-artifact-signature-1d67811ec5"
       ],
       "expected_artifacts": [
         {
@@ -6579,11 +6626,11 @@
           ]
         },
         {
-          "artifact_type_id": "ART-log-stream-b67ee06f7e",
-          "confidence": 0.68,
-          "name": "Log Stream",
+          "artifact_type_id": "ART-artifact-signature-1d67811ec5",
+          "confidence": 0.88,
+          "name": "Artifact Signature",
           "shared_salient_tokens": [
-            "auditoria"
+            "assinatura"
           ]
         }
       ],
@@ -6599,7 +6646,7 @@
       "source_document": "010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Fornecedores com acesso a dados, código ou pipelines são validados com questionário ou checklist antes de onboarding; validação proporcional ao risco (L3: SBOM, SLA de incidentes, direito de auditoria formal); registo de validação retido e rastreável.",
+      "verification_logic": "Fornecedores com acesso a dados, código ou pipelines são validados com questionário ou checklist antes de onboarding; validação proporcional ao risco (L3: SBOM, SLA de incidentes, direito de auditoria formal); registo de validação retido e rastreável. Em L3, o fornecedor entrega também o CBOM ou uma declaração criptográfica do que fornece e, quando sustenta uma função abrangida pelo ENC-010, o seu plano de migração. Em L3, na compra de equipamentos ou componentes de vida longa, o fornecedor declara também como se troca o mecanismo da raiz de confiança (por exemplo, o que verifica a assinatura do *firmware*).",
       "verification_when": null
     },
     {
@@ -7304,7 +7351,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "PR com output de plan anexado e revisível; aprovação registada antes de apply; evidência de que o apply ocorreu após aprovação e sobre o mesmo plan; em L1, só para produção, com os aprovadores da Política 22 §4.2.",
+      "evidence_expectation": "PR com output de plan anexado e revisível; aprovação registada antes de apply; evidência de que o apply ocorreu após aprovação e sobre o mesmo plan; em L1, só para produção, com os aprovadores da Política 22 §4.2. Com apetite AP2 ou AP3 declarado, lê-se pela Política 22 §2.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",

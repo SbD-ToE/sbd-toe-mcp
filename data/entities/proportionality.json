@@ -1,6 +1,6 @@
 {
   "agent": "lifecycle_extractor",
-  "generated_at": "2026-12-06T14:10:37Z",
+  "generated_at": "2026-12-07T13:32:24Z",
   "items": [
     {
       "L1": "Obrigatório - Classificação simplificada, apenas eixos principais; validação por Tech Lead ou AppSec Engineer (Política 02 §6.2)",
@@ -367,7 +367,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado (A2+ apenas fora de produção)",
+      "L1": "Recomendado (A2+ apenas fora de produção); obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes))",
       "L2": "Intent declaration obrigatória em A2+",
       "L3": "Intent declaration obrigatória + reconciliação auditada por release",
       "confidence": 0.93,
@@ -420,6 +420,20 @@
       "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-21-ambiente-de-desenvolvimento-governado",
       "user_story_id": "02-requisitos-seguranca-us-21",
+      "warnings": []
+    },
+    {
+      "L1": "Obrigatório quando a condição se verifica; constatação simples quando não se verifica",
+      "L2": "Idem, com as dependências do CBOM",
+      "L3": "Idem, e o plano liga-se ao teste de troca de algoritmo ([Cap. 04 US-19](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19))",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-22"
+      ],
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
       "warnings": []
     },
     {
@@ -843,7 +857,7 @@
       "warnings": []
     },
     {
-      "L1": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente",
+      "L1": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente, recomendado; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes))",
       "L2": "Obrigatório para A2+ - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa; kill-switch exercitado trimestralmente (A3)",
       "L3": "Obrigatório para A2+; A3/A4 com revisão independente do AppSec Engineer - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) completa + revisão independente; A4 com assinatura formal do CISO no mandate; kill-switch exercitado mensalmente (A4)",
       "confidence": 0.93,
@@ -882,6 +896,20 @@
       "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-18-padroes-arquitetonicos-para-sistemas-aiml-nao-agentic",
       "user_story_id": "04-arquitetura-segura-us-18",
+      "warnings": []
+    },
+    {
+      "L1": "Recomendado: evitar presunções de tamanho fixo",
+      "L2": "Ponto de troca identificado em ADR",
+      "L3": "Troca demonstrada por teste; formatos versionados",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-19"
+      ],
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
       "warnings": []
     },
     {
@@ -1039,7 +1067,7 @@
       "warnings": []
     },
     {
-      "L1": "Recomendado; pinning obrigatório - AI BOM em formato simples; versão pinned explícita para modelos (DEP-013, Política 39 §8); lista de providers conhecida",
+      "L1": "Sim, quando há componentes AI - Lista declarada de modelos, providers e MCP servers, com versão, em formato livre (DEP-011, DEP-012); sem prompts embebidos, hash nem curadoria de datasets; versão pinned explícita para modelos (DEP-013, Política 39 §8)",
       "L2": "Obrigatório - AI BOM em formato standard, assinado e retido como o SBOM; providers aprovados; gate de CI",
       "L3": "Obrigatório - AI BOM standard, assinado e retido como o SBOM, + revisão GRC dos providers; cláusulas contratuais detalhadas (data retention, audit rights, localização); cross-link com cross-check AI Act",
       "confidence": 0.93,
@@ -1078,6 +1106,20 @@
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-16-governacao-documentada-de-politica-de-severidade-registries-e-registo-de-aprovacao",
       "user_story_id": "05-dependencias-sbom-sca-us-16",
+      "warnings": []
+    },
+    {
+      "L1": "Bibliotecas e serviços criptográficos identificados; CBOM recomendado",
+      "L2": "CBOM por versão com fronteira declarada",
+      "L3": "CBOM gerado no pipeline, comparado entre versões",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-17"
+      ],
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
       "warnings": []
     },
     {
@@ -1316,6 +1358,20 @@
       "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-17-criterios-de-seguranca-na-definition-of-done-da-equipa",
       "user_story_id": "06-desenvolvimento-seguro-us-17",
+      "warnings": []
+    },
+    {
+      "L1": "Obrigatório quando há agentes a abrir PRs: protecção do ramo e revisor distinto do agente",
+      "L2": "Idem + revisor independente de quem pediu o trabalho; verificador distinto do autor",
+      "L3": "Idem + revisão com AppSec nas classes sensíveis (Política 15 §2)",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-18"
+      ],
+      "practice_id": "06-desenvolvimento-seguro:revisao-independente-de-pr-escrito-por-agente",
+      "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-18",
+      "user_story_id": "06-desenvolvimento-seguro-us-18",
       "warnings": []
     },
     {
@@ -1641,6 +1697,20 @@
       "warnings": []
     },
     {
+      "L1": "Obrigatório quando um agente pode alterar estes caminhos: revisão humana e identidade do agente sem permissão de escrita directa",
+      "L2": "Idem + donos designados por caminho + comparação periódica da configuração dos gates",
+      "L3": "Idem + revisão com AppSec + comparação contínua no pipeline",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-24"
+      ],
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
       "L1": "Recomendado - Backend remoto + locking básico (Política 21 §5; IAC-001 a partir de L2)",
       "L2": "Obrigatório - Backend + locking + encriptação KMS",
       "L3": "Obrigatório - Backend + locking + encriptação + MFA + auditoria",
@@ -1904,6 +1974,20 @@
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-19-reabertura-da-revisao-de-hardening-por-integridade-do-baseline",
       "user_story_id": "08-iac-infraestrutura-us-19",
+      "warnings": []
+    },
+    {
+      "L1": "Obrigatório quando um agente pede apply: só pelo pipeline, com aprovação humana do plan em produção (ou regras de política em AP2/AP3)",
+      "L2": "Idem em staging e produção, com separação de funções",
+      "L3": "Idem + dupla aprovação nas classes sensíveis + plan assinado",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-20"
+      ],
+      "practice_id": "08-iac-infraestrutura:agente-que-aplica-iac-plan-e-apply",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-20",
+      "user_story_id": "08-iac-infraestrutura-us-20",
       "warnings": []
     },
     {
@@ -2901,6 +2985,20 @@
       "warnings": []
     },
     {
+      "L1": "Recomendado",
+      "L2": "Plano com método, dono e prazo",
+      "L3": "Idem, com formatos versionados e migração retomável",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-22"
+      ],
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
       "L1": "Obrigatório (conteúdo básico)",
       "L2": "Obrigatório",
       "L3": "Obrigatório + avaliação prática",
@@ -3253,7 +3351,7 @@
     {
       "L1": "Obrigatório (questionário ou checklist)",
       "L2": "Obrigatório",
-      "L3": "Obrigatório + SBOM, SLA de notificação de incidentes e direito formal de auditoria",
+      "L3": "Obrigatório + SBOM, CBOM ou declaração criptográfica, SLA de notificação de incidentes e direito formal de auditoria",
       "confidence": 0.93,
       "evidence": [
         "proportionality extracted for US-06"
@@ -3501,24 +3599,38 @@
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-23-divulgacao-coordenada-de-vulnerabilidades",
       "user_story_id": "14-governanca-contratacao-us-23",
       "warnings": []
+    },
+    {
+      "L1": "Dependências externas identificadas com dono",
+      "L2": "Idem, no CBOM",
+      "L3": "Idem + CBOM ou declaração criptográfica do fornecedor e plano de migração quando aplicável; troca da raiz de confiança declarada nos equipamentos de vida longa",
+      "confidence": 0.93,
+      "evidence": [
+        "proportionality extracted for US-24"
+      ],
+      "practice_id": "14-governanca-contratacao:dependencias-criptograficas-de-fornecedores-e-servicos-externos",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-24",
+      "user_story_id": "14-governanca-contratacao-us-24",
+      "warnings": []
     }
   ],
-  "run_id": "20261206T141037Z",
+  "run_id": "20261207T133224Z",
   "source": {
     "branch": "HEAD",
-    "commit_sha": "63d4ba9607834e8c2f30b923027046d918db3652",
+    "commit_sha": "82bc3d06a5f614953b6f69d1df7bc0d451d4edc9",
     "corpus_root": "manuals_src/docs/sbd-toe",
     "repo_url": "git@github.com:SbD-ToE/sbd-toe-manual.git"
   },
   "stats": {
     "errors": 0,
-    "processed_files": 253,
-    "processed_sections": 2551,
+    "processed_files": 254,
+    "processed_sections": 2580,
     "skipped": 0,
     "warnings": 36
   },
   "summary": {
-    "proportionality_rows": 250
+    "proportionality_rows": 258
   },
   "version": "0.1.0",
   "warnings": [

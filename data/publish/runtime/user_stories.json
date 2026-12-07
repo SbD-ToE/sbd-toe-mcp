@@ -1,6 +1,6 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "count": 273,
+  "count": 281,
   "entity_type": "UserStory",
   "items": [
     {
@@ -563,10 +563,11 @@
         "Atributos do risco avaliados explicitamente para a aplicação (detetabilidade, evidenciabilidade, reprodutibilidade, delegação/execução automática)",
         "Decisão de reforço (sim/não) documentada com racional técnico por atributo desencadeador",
         "Quando reforço aplicado: controlos do nível superior associados à aplicação e rastreáveis ao pipeline/backlog",
-        "Reforço aplicado independentemente da presença explícita de IA (regra tecnologicamente neutra)"
+        "Reforço aplicado independentemente da presença explícita de IA (regra tecnologicamente neutra)",
+        "Execução automática coberta pelo apetite declarado e pela sua preparação verificada não conta como atributo desencadeador; preparação em falha conta"
       ],
       "confidence": 0.95,
-      "context": "A classificação L1–L3 é uma projeção simplificada (E/D/I); certos atributos internos do risco exigem controlos do nível imediatamente superior, independentemente do nível atribuído. Contexto. Uma aplicação L1 ou L2 com baixa detetabilidade, baixa evidenciabilidade, comportamento não-determinístico ou delegação/execução automática com impacto real fica subprotegida se os controlos seguirem apenas o nível nominal.",
+      "context": "A classificação L1–L3 é uma projeção simplificada (E/D/I); certos atributos internos do risco exigem controlos do nível imediatamente superior, independentemente do nível atribuído. Contexto. Uma aplicação L1 ou L2 com baixa detetabilidade, baixa evidenciabilidade, comportamento não-determinístico ou delegação/execução automática com impacto real fica subprotegida se os controlos seguirem apenas o nível nominal. A execução automática não desencadeia o reforço quando a aplicação declarou apetite AP2 ou AP3 com a preparação exigida ([matriz, regra de reforço](/sbd-toe/sbd-manual/classificacao-aplicacoes/addon/matriz-controlos-por-risco#️-regra-de-reforço-obrigatório-de-controlos); [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).",
       "document_path": "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md",
       "evidence": [
         "user story heading detected: US-12 - Reforço de controlos por atributos do risco",
@@ -609,7 +610,7 @@
         "As interdições aplicam-se antes da alçada (Política 03 §7, ou Política 05 §6 numa exceção a controlo): uma aceitação interdita não se aprova a nenhum nível"
       ],
       "confidence": 0.95,
-      "context": "Há situações em que a aceitação de risco (e de risco residual) é categoricamente proibida, independentemente da urgência, custo ou nível da aplicação. Contexto. Sem um gate explícito de interdição, decisões/ações automatizadas com impacto real podem ser aceites sem revisão humana efetiva, ou com resultados não reproduzíveis, contornando os critérios formais de aceitação.",
+      "context": "Há situações em que a aceitação de risco (e de risco residual) é categoricamente proibida, independentemente da urgência, custo ou nível da aplicação. Contexto. Sem um gate explícito de interdição, decisões/ações automatizadas com impacto real podem ser aceites sem revisão humana efetiva, ou com resultados não reproduzíveis, contornando os critérios formais de aceitação. A revisão humana efectiva é a revisão do acto ou, com apetite AP2 ou AP3 declarado, a revisão dos critérios e da amostra com a preparação verificada ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-registo)).",
       "document_path": "010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md",
       "evidence": [
         "user story heading detected: US-13 - Interdições de aceitação de risco em automação e apoio à decisão",
@@ -1651,6 +1652,61 @@
       "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-21-ambiente-de-desenvolvimento-governado",
       "title": "Ambiente de desenvolvimento governado",
       "us_id": "US-21",
+      "warnings": []
+    },
+    {
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "bdd": [
+        "Dado a classificação da aplicação ou a sua revisão",
+        "Quando se avalia a criptografia",
+        "Então fica registado que dados ou assinaturas a aplicação protege, durante quanto tempo têm de valer e com que mecanismos, e se a condição do ENC-010 se verifica -",
+        "Dado que a condição se verifica",
+        "Quando a avaliação é concluída",
+        "Então há um registo com as funções afectadas, o prazo de protecção, o tempo estimado de migração, as dependências externas e os seus donos, e a decisão (migrar, atenuar ou aceitar pela Política 05), e um plano com dono e prazo -",
+        "Dado que muda a informação tratada ou a criptografia usada",
+        "Quando a alteração é aprovada",
+        "Então a avaliação é repetida -",
+        "Dado uma aplicação que usa RSA ou curvas elípticas",
+        "Quando a informação protegida não tem de valer para lá do horizonte",
+        "Então o nível da aplicação não muda e o ENC-010 não se aplica; fica só a constatação"
+      ],
+      "benefit": "que a migração comece a tempo",
+      "chapter_id": "02-requisitos-seguranca",
+      "checklist_items": [
+        "Horizonte de planeamento conhecido (o da organização ou, se não o declarou, o fim de 2030)",
+        "Constatação registada, com a informação da aplicação, sobre se a condição se verifica",
+        "Quando se verifica: registo da avaliação e plano de transição com dono e prazo",
+        "Plano revisto com a revisão da lista de primitivas (ENC-003)",
+        "Dependências externas envolvidas com o seu dono identificado (ver [Cap. 05 US-17](/sbd-toe/sbd-manual/dependencias-sbom-sca/aplicacao-lifecycle#us-17))"
+      ],
+      "confidence": 0.95,
+      "context": "Uma parte do que a aplicação cifra ou assina hoje tem de continuar protegida durante muitos anos. Quem interceptar agora tráfego cifrado com troca de chaves clássica pode guardá-lo e decifrá-lo mais tarde, quando a computação quântica o permitir. Contexto. O [ENC-010](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) aplica-se em qualquer nível, por condição de facto: quando a aplicação usa troca de chaves ou assinaturas de chave pública vulneráveis a computação quântica para proteger informação que tem de valer para lá do horizonte de planeamento da organização (por omissão, o fim de 2030). Quando a condição se verifica, o requisito pede uma avaliação registada e um plano, sem alterar o nível da aplicação. O tempo durante o qual a protecção tem de valer não é o prazo de retenção: dados apagados ao fim de um ano podem continuar sensíveis durante décadas na cópia de quem os interceptou ([modelo explicativo](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)).",
+      "document_path": "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md",
+      "evidence": [
+        "user story heading detected: US-22 - Avaliação da exposição criptográfica",
+        ":::userstory block extracted",
+        "proportionality table extracted",
+        "sdlc integration table extracted",
+        "artifact list extracted"
+      ],
+      "goal": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "id": "02-requisitos-seguranca-us-22",
+      "links": [],
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "role_raw": "AppSec Engineer, com o Software Architect",
+      "roles_normalized": [
+        "appsec-engineer",
+        "arquitetos-software"
+      ],
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "title": "Avaliação da exposição criptográfica",
+      "us_id": "US-22",
       "warnings": []
     },
     {
@@ -3044,7 +3100,7 @@
         "Identidade dedicada — agente tem workload identity efémera (OIDC) por ambiente; sem reuso de credenciais humanas; TTL ≤ 1h",
         "Scope mínimo per-tool — cada tool na allowlist com argumentos limitados ao necessário; etiquetada read/write/destructive/external",
         "Intent declaration — mecanismo ([REQ-AGN-004](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn)) emite intent event estruturado antes de cada tool call destrutivo, com schema mínimo: agent_id, mandate_ref, tool, args, intent, expected_outcome, risk_self_assessment",
-        "Aprovação out-of-band — canal independente do canal do agente (Slack approval com 2FA, GitHub review, webhook assinado, push notification); ataques de prompt injection no canal principal não conseguem aprovar",
+        "Aprovação out-of-band — canal independente do canal do agente (Slack approval com 2FA, GitHub review, webhook assinado, push notification); ataques de prompt injection no canal principal não conseguem aprovar; em A3 e A4, a aprovação por acção é substituída como na [Política 16 §11.2](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#112-regras-operacionais-para-a2)",
         "Kill-switch operacional — revogação de credenciais + terminação de runtime + isolamento de namespace + alerta on-call; exercitado em sandbox/staging com cadência registada (trimestral A3; mensal A4)",
         "Audit completo per-tool — event estruturado com timestamp, agent_id, session_id, mandate_ref, autonomy_level, tool, tool_version, args (PII e segredos redactados), intent_event_ref, outcome, external_effect; integrado com observabilidade do Cap. 12",
         "Threat model do agente (US-11 do Cap. 03) referenciado e mitigations mapeadas a este checklist"
@@ -3173,6 +3229,57 @@
       "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-18-padroes-arquitetonicos-para-sistemas-aiml-nao-agentic",
       "title": "Padrões arquitetónicos para sistemas AI/ML não-agentic",
       "us_id": "US-18",
+      "warnings": []
+    },
+    {
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "bdd": [
+        "Dado uma aplicação L2 ou L3",
+        "Quando se desenha ou altera uma função criptográfica material",
+        "Então o ADR identifica o ponto de troca (configuração ou um único ponto do código) e as dependências que a troca afecta -",
+        "Dado uma aplicação L3",
+        "Quando se executa o teste de troca",
+        "Então o algoritmo é substituído pelo ponto de troca, as interfaces e os dados guardados continuam a funcionar (ou o plano de migração de dados é accionado) e o resultado fica registado -",
+        "Dado um formato de dados, token ou mensagem que guarda material criptográfico",
+        "Quando é desenhado",
+        "Então não presume um tamanho fixo de chave, assinatura ou certificado, e identifica o mecanismo usado (formato versionado, ENC-002 em L3)"
+      ],
+      "benefit": "que trocar um mecanismo seja uma alteração delimitada",
+      "chapter_id": "04-arquitetura-segura",
+      "checklist_items": [
+        "Em L2/L3: ponto de troca de cada função criptográfica material em ADR",
+        "Em L2/L3: dependências da troca identificadas (interfaces, dados guardados, serviços externos)",
+        "Sem presunções de tamanho fixo em formatos, colunas e mensagens novos ou revistos",
+        "Em L3: teste de troca executado e registado",
+        "Sem recuo silencioso para um mecanismo mais fraco quando o novo falha"
+      ],
+      "confidence": 0.95,
+      "context": "Um algoritmo que hoje é seguro vai um dia deixar de o ser, e a pergunta de arquitectura é quanto custa trocá-lo: se basta uma alteração num sítio ou se é preciso procurá-lo por todo o código. Contexto. O [ENC-003](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede, em L2 e L3, o ponto de troca de cada função criptográfica material identificado num ADR (ARC-004) e, em L3, a troca de algoritmo como alteração delimitada, demonstrada por teste. Passar para uma troca de chaves ou uma assinatura pós-quântica muda os tamanhos das chaves, das assinaturas e dos certificados, e às vezes o protocolo, por isso um desenho que presume tamanhos fixos (colunas, cabeçalhos, frames, campos de token) torna a troca cara.",
+      "document_path": "010-sbd-manual/04-arquitetura-segura/aplicacao-lifecycle.md",
+      "evidence": [
+        "user story heading detected: US-19 - Troca delimitada de mecanismos criptográficos",
+        ":::userstory block extracted",
+        "proportionality table extracted",
+        "sdlc integration table extracted",
+        "artifact list extracted"
+      ],
+      "goal": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "id": "04-arquitetura-segura-us-19",
+      "links": [],
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "role_raw": "Software Architect, com o Developer",
+      "roles_normalized": [
+        "arquitetos-software",
+        "developer"
+      ],
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "title": "Troca delimitada de mecanismos criptográficos",
+      "us_id": "US-19",
       "warnings": []
     },
     {
@@ -3474,7 +3581,7 @@
       ],
       "bdd": [
         "Dado que é publicada nova versão",
-        "Quando o bot executa impact analysis - Então: - Se no‑impact ⇒ PR com auto‑merge condicionado a CI verde e gates ok - Se impact ⇒ PR requires‑human com diff, breaking notes, refactor hints, ou mesmo GenAI com a alteração adequada."
+        "Quando o bot executa impact analysis - Então: - Se no‑impact e a Política 13 §4 o admite para o nível e o apetite ⇒ PR com auto‑merge condicionado a CI verde e gates ok - Se major ⇒ PR requires‑human, seja qual for o apetite - Se impact ⇒ PR requires‑human com diff, breaking notes, refactor hints, ou mesmo GenAI com a alteração adequada."
       ],
       "benefit": "receber PRs seguros automaticamente e handoff humano quando necessário",
       "chapter_id": "05-dependencias-sbom-sca",
@@ -3567,7 +3674,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_da_us_11_us_11_alertas_sobre_vulnerabilidades_em_componentes_usados_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -3637,7 +3744,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_desta_historia_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -3801,7 +3908,7 @@
         "historico_de_versoes_pinned_por_modelo_com_data_e_sha"
       ],
       "bdd": [
-        "Dado um build de sistema com componentes AI",
+        "Dado um build de sistema com componentes AI, em L2 ou L3",
         "Quando o pipeline gera o SBOM",
         "Então é também gerado o AI BOM em formato ml-bom (CycloneDX 1.6) ou equivalente, integrado com o SBOM principal -",
         "Dado um modelo AI em uso operacional",
@@ -3817,13 +3924,14 @@
       "benefit": "garantir rastreabilidade equivalente à do SBOM clássico e detecção rápida de incidentes upstream em qualquer das classes",
       "chapter_id": "05-dependencias-sbom-sca",
       "checklist_items": [
-        "AI BOM gerado por build em formato standardizado (preferência: CycloneDX 1.6 ml-bom)",
-        "Modelos, datasets, MCP servers/tools, prompts com versão pinned + hash + provider",
+        "Em L1: lista declarada e versionada no repositório com os modelos, os providers e os MCP servers, cada um com a versão (DEP-011)",
+        "Em L2/L3: AI BOM gerado por build em formato standardizado (preferência: CycloneDX 1.6 ml-bom)",
+        "Em L2/L3: modelos, datasets, MCP servers/tools, prompts com versão pinned + hash + provider",
         "Lista de providers AI aprovados versionada em VCS, com classificação de risco",
         "Em L2/L3: cada provider aprovado cumpre os critérios mínimos do DEP-014: zero retention para dados sensíveis quando aplicável; localização do processamento conforme o RGPD (art. 44.º–49.º); auditoria contratualizada; SLA de notificação prévia de mudanças de versão; conformidade declarada com o AI Act art. 53.º (e art. 55.º, se o modelo tiver risco sistémico) quando fornece GPAI",
         "Lista de providers revista com a cadência da Política 39 §8 (anual em L1, semestral em L2, trimestral em L3), com registo da revisão",
         "Cláusulas contratuais aplicáveis registadas por provider (cross-link Cap. 14, Policy 33)",
-        "Gate de CI que falha se: (a) AI BOM não foi gerado, (b) componente usa latest/range, (c) provider não está na lista aprovada",
+        "Em L2/L3: gate de CI que falha se: (a) AI BOM não foi gerado, (b) componente usa latest/range, (c) provider não está na lista aprovada",
         "Processo de triagem DEP-007 estendido a incidentes em modelos/datasets/MCP/prompts (AML.T0010, AML.T0019, AML.T0109, AML.T0110, LLM03-2025)",
         "Eval suite + threat model corridos em cada mudança de versão maior",
         "Em L2/L3: AI BOM assinado como o SBOM a que está ligado (Política 11 §5.1) e retido pelos prazos do SBOM por build (Política 11 §8.2)"
@@ -3952,6 +4060,62 @@
     },
     {
       "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "bdd": [
+        "Dado uma aplicação L1",
+        "Quando se prepara uma versão",
+        "Então existe uma lista das bibliotecas criptográficas (as do SBOM) e dos serviços criptográficos externos de que a aplicação depende, com dono, e o que não se sabe está declarado como desconhecido -",
+        "Dado uma aplicação L2 ou L3",
+        "Quando a versão é construída",
+        "Então existe um CBOM ligado ao SBOM da mesma versão, com as superfícies cobertas, a técnica usada em cada uma e o que ficou de fora -",
+        "Dado uma aplicação L3",
+        "Quando o pipeline gera o CBOM",
+        "Então compara-o com o da versão anterior, a diferença é revista, e só bloqueia o que o ENC-003 proíbe; um inventário incompleto regista-se sem bloquear -",
+        "Dado que muda o código criptográfico, uma dependência, a configuração, um serviço externo ou a lista de primitivas",
+        "Quando se prepara a versão seguinte",
+        "Então o inventário é actualizado"
+      ],
+      "benefit": "que a organização saiba onde está cada algoritmo quando tiver de o trocar",
+      "chapter_id": "05-dependencias-sbom-sca",
+      "checklist_items": [
+        "Bibliotecas e serviços criptográficos identificados, com dono; desconhecidos declarados (L1+)",
+        "Em L2/L3: CBOM ligado ao SBOM e à versão, em CycloneDX 1.6 ou posterior ou equivalente",
+        "Em L2/L3: fronteira de descoberta declarada por superfície (código, bibliotecas, configuração, serviços externos, dados guardados, cadeia de fornecimento)",
+        "Em L2/L3: estado de cada activo (declarado, observado, inferido, desconhecido) e fonte da evidência",
+        "Nenhum segredo no inventário; acesso restrito como o do SBOM",
+        "Em L3: CBOM gerado no pipeline e diferença revista por versão"
+      ],
+      "confidence": 0.95,
+      "context": "Para migrar um algoritmo, a equipa tem primeiro de saber onde ele está. O SBOM diz que a biblioteca criptográfica está presente; não diz que algoritmo a aplicação usa, para quê, nem de que serviços externos depende. Contexto. O [ENC-003](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede, em L1, as bibliotecas e os serviços criptográficos identificados, com o desconhecido declarado; em L2 e L3, o inventário por componente mantido com o SBOM como CBOM ([Política 11 §12](/sbd-toe/assets/policies/policy-sbom#12-cbom-inventário-criptográfico)). As ferramentas de hoje geram uma boa parte desse inventário em algumas linguagens e quase nada noutras, e não vêem o que só existe em runtime. Por isso o CBOM declara a sua fronteira e completa-se à mão onde a ferramenta não chega.",
+      "document_path": "010-sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle.md",
+      "evidence": [
+        "user story heading detected: US-17 - Dependências criptográficas identificadas e CBOM por versão",
+        ":::userstory block extracted",
+        "proportionality table extracted",
+        "sdlc integration table extracted",
+        "artifact list extracted"
+      ],
+      "goal": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "id": "05-dependencias-sbom-sca-us-17",
+      "links": [],
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "role_raw": "DevOps/SRE, com o Developer",
+      "roles_normalized": [
+        "devops-sre",
+        "developer"
+      ],
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "title": "Dependências criptográficas identificadas e CBOM por versão",
+      "us_id": "US-17",
+      "warnings": []
+    },
+    {
+      "artifacts": [
         "guidelines_stack_md_diretorio_rules",
         "commit_ids_historico_do_pr"
       ],
@@ -4012,7 +4176,7 @@
         "Comentários de segurança registados quando aplicável",
         "Eventos de segurança do fluxo alterado registados conforme o catálogo de eventos críticos (Cap. 12, OPS-002), com os campos mínimos da Política 29 §4",
         "PR rejeitado automaticamente se checklist não estiver completa",
-        "O PR só progride quando existe aprovação humana registada (estado “revisto”)"
+        "O PR só progride quando existe aprovação humana registada (estado “revisto”), ou, com apetite AP2 ou AP3 declarado, nos termos do G1 acima"
       ],
       "confidence": 0.95,
       "context": null,
@@ -4643,7 +4807,7 @@
       "chapter_id": "06-desenvolvimento-seguro",
       "checklist_items": [
         "Proveniência do código incorporado (interno, reutilizado, adaptado ou GenAI) identificada antes da incorporação, com política de proveniência documentada",
-        "Revisão humana por PR registada para código de proveniência não interna",
+        "Revisão humana por PR registada para código de proveniência não interna (em apetite AP2/AP3, por amostragem e por excepção ou por verificação independente; DEV-006)",
         "Baseline de falsos positivos do SAST versionada e aprovada por AppSec Engineer",
         "Perfis de qualidade com thresholds de segurança por nível de risco versionados; desvios bloqueiam o pipeline ou exigem aprovação explícita documentada"
       ],
@@ -4714,6 +4878,62 @@
       "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-17-criterios-de-seguranca-na-definition-of-done-da-equipa",
       "title": "Critérios de segurança na Definition of Done da equipa",
       "us_id": "US-17",
+      "warnings": []
+    },
+    {
+      "artifacts": [
+        "configuracao_da_proteccao_do_ramo_e_das_permissoes_da_identidade_do_agente",
+        "prs_com_a_marca_de_autoria_do_agente",
+        "registo_de_revisao_com_o_revisor",
+        "em_ap2_ap3",
+        "registo_da_amostra"
+      ],
+      "bdd": [
+        "Dado um PR aberto por um agente",
+        "Quando é submetido para merge",
+        "Então está marcado como escrito por agente (identidade do agente e mandato), e a aprovação vem de uma pessoa que não é o agente; em L2 e L3, também não é quem lhe pediu o trabalho -",
+        "Dado a identidade de um agente",
+        "Quando tenta aprovar ou fazer merge de um PR no ramo protegido",
+        "Então a plataforma recusa, porque a identidade do agente não tem essa permissão -",
+        "Dado uma aplicação com apetite AP2 ou AP3 declarado para a classe de alteração, com a preparação verificada",
+        "Quando o PR do agente não toca em nenhuma classe sensível e passa os gates e o verificador independente",
+        "Então segue a regra do apetite: entra na amostra para revisão humana (AP2) ou faz merge ao abrigo dos critérios aprovados, com a amostra revista depois (AP3) -",
+        "Dado um PR do agente que a classificação determinística do pipeline põe numa classe sensível, ou que ela não consegue classificar",
+        "Quando é submetido",
+        "Então tem revisão humana, seja qual for o apetite declarado"
+      ],
+      "benefit": "que a revisão continue a ser um controlo efectivo",
+      "chapter_id": "06-desenvolvimento-seguro",
+      "checklist_items": [
+        "PRs de agentes identificados (identidade do agente, referência ao mandato)",
+        "Protecção do ramo: a identidade do agente não aprova nem faz merge",
+        "Revisor independente do agente e de quem pediu o trabalho",
+        "Verificador automático distinto do agente autor, quando usado",
+        "Classes sensíveis sempre com revisão humana",
+        "Em AP2/AP3: amostragem definida e registo da amostra revista"
+      ],
+      "confidence": 0.95,
+      "context": "Um agente escreve depressa, e um PR escrito por agente parece sempre bem escrito. O risco está em ninguém ser, de facto, independente de quem o escreveu. Contexto. Quando um agente abre PRs (grau A1 ou A2), as regras da revisão de código continuam a valer: a self-review é proibida ([Política 15 §5.2](/sbd-toe/assets/policies/policy-revisao-codigo#52-self-review)) e quem escreve não aprova (incompatibilidade INC-01 dos [papéis](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)). Com agentes, isto tem três consequências práticas: o agente que escreveu não aprova nem faz merge do seu PR, e a sua identidade não tem essa permissão no ramo protegido; o owner do agente não é revisor independente dos PRs do seu agente quando é ele quem pede o trabalho; e um segundo agente pode verificar, mas não substitui a revisão humana do apetite AP1. O volume de PRs que os agentes geram cansa os revisores, e, para rever menos sem perder o controlo, a aplicação declara apetite AP2 ou AP3 com a preparação que o sustenta ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)).",
+      "document_path": "010-sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle.md",
+      "evidence": [
+        "user story heading detected: US-18 - Revisão independente de PR escrito por agente",
+        ":::userstory block extracted",
+        "proportionality table extracted",
+        "sdlc integration table extracted",
+        "artifact list extracted"
+      ],
+      "goal": "que cada PR escrito por um agente seja revisto por alguém independente do autor, com o ramo protegido contra a aprovação e o merge pelo próprio agente",
+      "id": "06-desenvolvimento-seguro-us-18",
+      "links": [],
+      "practice_id": "06-desenvolvimento-seguro:revisao-independente-de-pr-escrito-por-agente",
+      "role_raw": "Tech Lead",
+      "roles_normalized": [
+        "tech-lead"
+      ],
+      "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-18",
+      "title": "Revisão independente de PR escrito por agente",
+      "us_id": "US-18",
       "warnings": []
     },
     {
@@ -5427,7 +5647,7 @@
         "Promoção exige aprovação nominal",
         "Registo inclui evidência referenciada",
         "Bloqueio automático a promoções “sem owner”",
-        "Em L2/L3: promoção automática só para desenvolvimento e, quando os gates passam e o staging não tem dados de produção, para staging (Política 25 §4.1); a promoção a produção exige sempre decisão humana nominal (Política 26 §3)",
+        "Em L2/L3: promoção automática só para desenvolvimento e, quando os gates passam e o staging não tem dados de produção, para staging (Política 25 §4.1); a promoção a produção exige sempre decisão humana nominal (Política 26 §3), que em apetite AP3 é a aprovação nominal dos critérios",
         "Em L2/L3: critérios de promoção automática determinísticos, versionados e pré-aprovados por pessoa identificada; a saída de um modelo probabilístico não é critério; quando um agente executa a promoção, o nível de autonomia está declarado (CIC-011)"
       ],
       "confidence": 0.95,
@@ -5856,6 +6076,59 @@
       "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-23",
       "title": "Custódia de artefactos, visibilidade de exceção e integrações externas",
       "us_id": "US-23",
+      "warnings": []
+    },
+    {
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "bdd": [
+        "Dado um PR de um agente que altera a definição do pipeline, a configuração de um gate, uma regra de política como código, um ficheiro de agente ou de skills, a tools_allowlist ou um mandato",
+        "Quando é submetido",
+        "Então exige revisão humana de um dono designado desses caminhos, distinto do agente e do seu owner, seja qual for o apetite declarado -",
+        "Dado a identidade de um agente",
+        "Quando tenta escrever directamente nesses caminhos, ou alterar a configuração dos gates fora do repositório",
+        "Então não tem permissão, e a tentativa fica registada -",
+        "Dado uma alteração aos gates ou às regras aplicada sem essa revisão",
+        "Quando é detectada (comparação da configuração em vigor com a versionada)",
+        "Então é tratada como incidente de agente (Política 16 §11.4) e a aplicação volta a apetite AP1 até a configuração ser reposta"
+      ],
+      "benefit": "que nenhum agente consiga alargar a sua própria autonomia",
+      "chapter_id": "07-cicd-seguro",
+      "checklist_items": [
+        "Caminhos do pipeline, dos gates, das regras, dos ficheiros de agente, da tools_allowlist e dos mandatos com donos designados (por exemplo, code owners)",
+        "A identidade dos agentes não escreve nesses caminhos nem na configuração dos gates",
+        "Revisão humana independente do agente e do seu owner",
+        "Configuração dos gates em vigor comparada com a versionada; desvio tratado como incidente",
+        "Alterações ao mandato aprovadas como a Política 38 pede"
+      ],
+      "confidence": 0.95,
+      "context": "Um agente com permissão para mudar o pipeline pode mudar os gates que o verificam, e essa é a forma mais curta de um agente se dar a si próprio mais autonomia. Contexto. O pipeline, a configuração dos gates, as regras de política como código, os ficheiros de agente e de skills, a tools_allowlist e os mandatos são os critérios e os guardrails ao abrigo dos quais os agentes trabalham. O CIC-001 pede o pipeline como código; a [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade) pede revisão das alterações ao pipeline, aos ficheiros de agente e à tools_allowlist. Estas alterações são classe sensível do apetite: ficam sempre com revisão humana, em qualquer grau, e um agente nunca aprova alterações aos seus próprios critérios, gates, pipeline, mandato ou guardrails ([invariante 7](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes)). Um agente pode propor estas alterações, mas não as aplica sozinho.",
+      "document_path": "010-sbd-manual/07-cicd-seguro/aplicacao-lifecycle.md",
+      "evidence": [
+        "user story heading detected: US-24 - Agente que altera o pipeline ou os próprios *guardrails*",
+        ":::userstory block extracted",
+        "proportionality table extracted",
+        "sdlc integration table extracted",
+        "artifact list extracted"
+      ],
+      "goal": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "id": "07-cicd-seguro-us-24",
+      "links": [],
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "role_raw": "DevOps / SRE, com o AppSec Engineer",
+      "roles_normalized": [
+        "devops-sre",
+        "appsec-engineer"
+      ],
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "title": "Agente que altera o pipeline ou os próprios *guardrails*",
+      "us_id": "US-24",
       "warnings": []
     },
     {
@@ -6827,6 +7100,61 @@
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-19-reabertura-da-revisao-de-hardening-por-integridade-do-baseline",
       "title": "Reabertura da revisão de hardening por integridade do baseline",
       "us_id": "US-19",
+      "warnings": []
+    },
+    {
+      "artifacts": [
+        "mandato_do_agente",
+        "plan_e_logs_do_apply_no_pipeline",
+        "registo_de_aprovacao_pessoa_ou_versao_das_regras",
+        "eventos_de_intencao",
+        "exercicio_do_kill_switch"
+      ],
+      "bdd": [
+        "Dado um agente com mandato para IaC",
+        "Quando pede um apply",
+        "Então declara a intenção antes (REQ-AGN-004), o apply corre no pipeline e a identidade do agente não tem permissão para o executar fora dele -",
+        "Dado um plan gerado por um agente em apetite AP1",
+        "Quando é submetido",
+        "Então é aprovado por uma pessoa distinta do agente e do seu owner, pelos aprovadores da Política 22 -",
+        "Dado um plan em apetite AP2 ou AP3 declarado, que só toca recursos fora das classes sensíveis",
+        "Quando passa todas as regras de política como código",
+        "Então aplica-se sem aprovação por plan, e o registo identifica a versão das regras e quem as aprovou -",
+        "Dado um plan que altera identidades e permissões, rede, ou que destrói recursos",
+        "Quando é submetido",
+        "Então exige aprovação humana, seja qual for o apetite declarado"
+      ],
+      "benefit": "que a infraestrutura não mude por iniciativa de um agente sem alguém que responda por isso",
+      "chapter_id": "08-iac-infraestrutura",
+      "checklist_items": [
+        "Mandato do agente com os ambientes e as acções de IaC permitidas",
+        "Identidade do agente sem permissão de apply fora do pipeline",
+        "Declaração de intenção antes de cada apply; kill-switch que revoga as credenciais do agente",
+        "Aprovação humana em AP1 e sempre nas classes sensíveis",
+        "Em AP2/AP3: política como código activa, versionada e aprovada; registo da versão das regras em cada apply"
+      ],
+      "confidence": 0.95,
+      "context": "Um apply cria, altera ou destrói infraestrutura real. Quando é um agente a pedi-lo, é preciso saber quem aprovou a alteração e com base em quê. Contexto. Um agente pode escrever IaC, gerar o plan e pedir o apply. As regras do apply não mudam por isso: o apply só corre no pipeline ([US-18](#us-18---proibição-de-apply-manuallocal-fora-do-pipeline)), sobre o plan aprovado ([US-06](#us-06---revisão-formal-de-plan-antes-de-apply)), com separação de funções ([US-15](#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply)). O agente pode ocupar o papel de autor ou de quem pede; nunca o de quem aprova. Em apetite AP1, uma pessoa aprova cada plan; em AP2 e AP3, declarados com a preparação exigida, um plan fora das classes sensíveis que passa a política como código aplica-se sem aprovação por plan ([Política 22 §2](/sbd-toe/assets/policies/policy-aprovacao-plan-iac#2-âmbito-e-obrigatoriedade)). Os plan que tocam identidades e permissões, rede, ou que destroem recursos ficam sempre com aprovação humana.",
+      "document_path": "010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md",
+      "evidence": [
+        "user story heading detected: US-20 - Agente que aplica IaC (`plan` e `apply`)",
+        ":::userstory block extracted",
+        "proportionality table extracted",
+        "sdlc integration table extracted",
+        "artifact list extracted"
+      ],
+      "goal": "que um agente que trabalha com IaC só consiga aplicar alterações pelo pipeline, sobre um plan aprovado por uma pessoa ou pelas regras de política aprovadas, com as classes sensíveis sempre aprovadas por uma pessoa",
+      "id": "08-iac-infraestrutura-us-20",
+      "links": [],
+      "practice_id": "08-iac-infraestrutura:agente-que-aplica-iac-plan-e-apply",
+      "role_raw": "DevOps / SRE",
+      "roles_normalized": [
+        "devops-sre"
+      ],
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-20",
+      "title": "Agente que aplica IaC (`plan` e `apply`)",
+      "us_id": "US-20",
       "warnings": []
     },
     {
@@ -8641,7 +8969,7 @@
         "Resultado final publicado (ex: backlog / plataforma central) com responsável identificado"
       ],
       "confidence": 0.85,
-      "context": "Ferramentas podem correlacionar, priorizar e sugerir severidade - mas não substituem validação humana. Esta US garante que a equipa não toma decisões (merge/release/aceitação) com base apenas em scoring automático ou agregação de resultados.",
+      "context": "Ferramentas podem correlacionar, priorizar e sugerir severidade - mas não substituem validação humana. Esta US garante que a equipa não toma decisões (merge/release/aceitação) com base apenas em scoring automático ou agregação de resultados. > Com apetite AP2 ou AP3 declarado e a sua preparação, o pass/fail de um gate determinístico é um critério pré-aprovado, e a validação humana desta história é a escalada: um gate que falha vai a um humano, que faz a triagem dos findings acima do limiar. Aceitar exceções e risco residual é sempre humano ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).",
       "document_path": "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md",
       "evidence": [
         "user story heading detected: US-14 - Validação humana da interpretação final dos resultados",
@@ -9198,7 +9526,7 @@
         "Então o deploy é bloqueado até decisão formal: correção, ou exceção aprovada pela Política 05. Em L3 não há exceção para Critical. -",
         "Dado uma release que passou os gates",
         "Quando é pedida a promoção para produção",
-        "Então a promoção só ocorre depois de aprovação humana explícita, registada com identidade, timestamp e digest: o go da release pelos aprovadores da Política 26 §4.1 e o deploy pelos da Política 25 §4, em todos os níveis"
+        "Então a promoção só ocorre depois de aprovação humana explícita, registada com identidade, timestamp e digest: o go da release pelos aprovadores da Política 26 §4.1 e o deploy pelos da Política 25 §4, em todos os níveis; com apetite AP3 declarado, a aprovação humana é a dos critérios ao abrigo dos quais a pipeline promove ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras))"
       ],
       "benefit": "bloquear releases inseguras",
       "chapter_id": "11-deploy-seguro",
@@ -9206,7 +9534,7 @@
         "Gates automáticos configurados",
         "Thresholds documentados",
         "Exceções registadas e aprovadas",
-        "Aprovação humana do go e do deploy registada antes da promoção, desde L1 (DPL-001)"
+        "Aprovação humana do go e do deploy registada antes da promoção, desde L1 (DPL-001); em apetite AP3, aprovação dos critérios e registo de cada promoção com o critério aplicado"
       ],
       "confidence": 0.95,
       "context": "Sem gates, a promoção a produção torna-se uma aposta - e a segurança não pode ser um jogo de sorte. Contexto. Releases sem gates podem promover código inseguro.",
@@ -9700,7 +10028,7 @@
         "Em L3: validação com aprovação dupla"
       ],
       "confidence": 0.95,
-      "context": "Um deploy automático bem-sucedido não é sinónimo de operação segura. Esta US complementa o gate prévio da US-03: depois de um deploy aprovado e executado por automação, um responsável humano valida o estado de segurança antes de fechar a release.",
+      "context": "Um deploy automático bem-sucedido não é sinónimo de operação segura. Esta US complementa o gate prévio da US-03: depois de um deploy aprovado e executado por automação, um responsável humano valida o estado de segurança antes de fechar a release. > Esta validação humana aplica-se no apetite AP1. Em AP2 e AP3, declarados com a preparação exigida, é a observação contínua com critérios de saúde pré-aprovados durante a janela, e um humano decide quando um critério falha ([Política 28 §7](/sbd-toe/assets/policies/policy-monitorizacao-pos-deploy#7-validação-humana-pós-deploy); [«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)).",
       "document_path": "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md",
       "evidence": [
         "user story heading detected: US-13 - Validação humana obrigatória após deploy automatizado",
@@ -9835,7 +10163,7 @@
         "Em L3: dupla aprovação"
       ],
       "confidence": 0.95,
-      "context": "Ferramentas podem agir, mas não decidir impactos irreversíveis.",
+      "context": "Ferramentas podem agir, mas não decidir impactos irreversíveis. > Esta história trata do irreversível de facto (purga, destruição, publicação pública) e das acções que tocam classes sensíveis (identidades e permissões, rede, configuração de segurança), que ficam sempre em AP1, em qualquer grau de apetite. Uma promoção ou um deploy que o rollback automático testado desfaz não é irreversível para este efeito ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)).",
       "document_path": "010-sbd-manual/11-deploy-seguro/aplicacao-lifecycle.md",
       "evidence": [
         "user story heading detected: US-16 - Separação entre ação automática e autorização irreversível",
@@ -10874,7 +11202,7 @@
         "Recomendado em L2/L3: revogação das credenciais e permissões de cada automação SOAR testada"
       ],
       "confidence": 0.95,
-      "context": "Automação que executa ações irreversíveis sem aprovação humana é um risco operacional, não um controlo. Contexto. A automação em SOAR combina decisões determinísticas (que podem operar sem aprovação) com decisões não-determinísticas (que exigem validação humana), e tem guardrails explícitos: ações irreversíveis — purga de logs, desativação de alertas, alteração de baselines — nunca são automáticas. Quando um alerta mal calibrado provoca uma alert storm, o kill-switch permite desativação temporária com limite temporal, notificação obrigatória e RCA antes de reativar.",
+      "context": "Uma automação que executa ações irreversíveis sem aprovação humana é, ela própria, um risco operacional, e por isso o irreversível de facto fica com aprovação humana em qualquer grau de apetite ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). Contexto. A automação em SOAR combina decisões determinísticas (que podem operar sem aprovação) com decisões não-determinísticas (que exigem validação humana), e tem guardrails explícitos: ações irreversíveis — purga de logs, desativação de alertas, alteração de baselines — nunca são automáticas. Quando um alerta mal calibrado provoca uma alert storm, o kill-switch permite desativação temporária com limite temporal, notificação obrigatória e RCA antes de reativar.",
       "document_path": "010-sbd-manual/12-monitorizacao-operacoes/aplicacao-lifecycle.md",
       "evidence": [
         "user story heading detected: US-18 - Governação de automação SOAR e kill-switch de alertas",
@@ -11067,6 +11395,64 @@
       "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-21-observabilidade-de-componentes-aiml-nao-agentic",
       "title": "Observabilidade de componentes AI/ML não-agentic",
       "us_id": "US-21",
+      "warnings": []
+    },
+    {
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "bdd": [
+        "Dado a mudança de algoritmo de uma chave que protege dados guardados",
+        "Quando a mudança é aprovada",
+        "Então existe um plano com o método escolhido (re-cifrar, voltar a embrulhar a chave de dados, ou manter decifrável até ao fim da retenção), dono e prazo -",
+        "Dado uma migração em curso",
+        "Quando é interrompida",
+        "Então retoma sem perda, porque cada registo indica o mecanismo e a chave com que está protegido -",
+        "Dado cópias de segurança protegidas com o mecanismo antigo",
+        "Quando a migração termina",
+        "Então um restauro de teste confirma que essas cópias continuam legíveis até expirarem, ou que foram migradas -",
+        "Dado que a migração termina",
+        "Quando já não há dados que dependam da chave antiga",
+        "Então a chave antiga é destruída, com registo (Política 18 §6.4) -",
+        "Dado que o mecanismo que protege dados guardados é declarado comprometido (incidente pela [Política 32 §5.1](/sbd-toe/assets/policies/policy-irp#51-mecanismo-criptográfico-comprometido))",
+        "Quando a migração de emergência começa",
+        "Então os dados e as assinaturas que ainda têm de valer migram primeiro, por ordem da avaliação da exposição histórica, sem esperar pelo prazo do plano; o que já possa ter sido capturado fica registado nessa avaliação, porque re-cifrar não protege cópias que já saíram"
+      ],
+      "benefit": "que a troca de mecanismo não deixe dados expostos nem ilegíveis",
+      "chapter_id": "12-monitorizacao-operacoes",
+      "checklist_items": [
+        "Em L2/L3: plano de migração de dados com método, dono e prazo",
+        "Em L3: formato dos dados identifica mecanismo e chave",
+        "Migração retomável e com progresso registado",
+        "Cópias de segurança incluídas e restauro de teste feito (ver [US-19](#us-19---cópias-de-segurança-com-restauro-testado-e-objetivos-de-recuperação))",
+        "Chave antiga destruída só quando nenhum dado depende dela"
+      ],
+      "confidence": 0.95,
+      "context": "Trocar o algoritmo de uma chave é rápido, mas os dados que essa chave protegeu ficam como estavam: cópias de segurança, arquivos e registos assinados continuam a depender do mecanismo antigo até alguém tratar deles. Contexto. O [ENC-007](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede, em L2 e L3, um plano para os dados guardados sempre que muda o algoritmo de uma chave que os protege: re-cifrar, voltar a embrulhar a chave de dados com a chave nova (quando há cifra de envelope), ou mantê-los decifráveis até ao fim da retenção. Em L3, o ENC-002 pede formatos que identificam o mecanismo e a chave, para que a migração se faça por etapas. Uma migração interrompida a meio não pode deixar dados ilegíveis nem cópias por migrar esquecidas.",
+      "document_path": "010-sbd-manual/12-monitorizacao-operacoes/aplicacao-lifecycle.md",
+      "evidence": [
+        "user story heading detected: US-22 - Migração de dados protegidos por criptografia",
+        ":::userstory block extracted",
+        "proportionality table extracted",
+        "sdlc integration table extracted",
+        "artifact list extracted"
+      ],
+      "goal": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "id": "12-monitorizacao-operacoes-us-22",
+      "links": [],
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "role_raw": "DevOps/SRE, com o Developer",
+      "roles_normalized": [
+        "devops-sre",
+        "developer"
+      ],
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "title": "Migração de dados protegidos por criptografia",
+      "us_id": "US-22",
       "warnings": []
     },
     {
@@ -12244,7 +12630,7 @@
         "Análise técnica por AppSec Engineer documentada",
         "Decisão formalizada (Aprovação / Rejeição / Exceção) registada em GRC",
         "Owner de Fornecedor designado e notificado",
-        "Em L3: aprovação condicionada a SBOM (software desenvolvido), SLA de notificação de incidentes e cláusula de direito formal de auditoria (GOV-007; Política 33 §3.1, §4.1 e §4.2)"
+        "Em L3: aprovação condicionada a SBOM (software desenvolvido), CBOM ou declaração criptográfica do que fornece (e, se sustenta uma função abrangida pelo ENC-010, o seu plano de migração), SLA de notificação de incidentes e cláusula de direito formal de auditoria (GOV-007; Política 33 §3.1, §4.1 e §4.2)"
       ],
       "confidence": 0.95,
       "context": "Contexto. Fornecedores não validados introduzem risco não rastreável na cadeia de suprimentos.",
@@ -12618,7 +13004,7 @@
       "bdd": [
         "Dado um fornecedor ativo com contrato vigente",
         "Quando chega data de revisão agendada (calendário) ou evento crítico ocorre (incidente, CVE crítico, mudança SLA)",
-        "Então fornecedor é reavaliado com questionário atualizado, evidência técnica validada (SBOM, SLA compliance, mudanças) e decisão é formalizada"
+        "Então fornecedor é reavaliado com questionário atualizado, evidência técnica validada (SBOM e, em L3, CBOM ou declaração criptográfica; SLA compliance; mudanças) e decisão é formalizada"
       ],
       "benefit": "assegurar que continuam a cumprir requisitos e SLA, que risco é mitigado, e que decisões de continuidade são baseadas em evidência",
       "chapter_id": "14-governanca-contratacao",
@@ -13170,6 +13556,62 @@
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-23-divulgacao-coordenada-de-vulnerabilidades",
       "title": "Divulgação coordenada de vulnerabilidades",
       "us_id": "US-23",
+      "warnings": []
+    },
+    {
+      "artifacts": [
+        "registo_das_dependencias_criptograficas_externas_com_dono",
+        "cbom_ou_declaracao_criptografica_do_fornecedor_l3",
+        "plano_de_migracao_do_fornecedor_l3",
+        "quando_aplicavel"
+      ],
+      "bdd": [
+        "Dado um serviço criptográfico externo de que a aplicação depende",
+        "Quando é identificado",
+        "Então fica registado com a interface usada e o dono -",
+        "Dado a validação de um fornecedor numa aplicação L3",
+        "Quando decorre o onboarding ou a reavaliação",
+        "Então o fornecedor entrega o CBOM ou uma declaração criptográfica do que fornece e, quando sustenta uma função abrangida pelo ENC-010, o seu plano de migração -",
+        "Dado uma declaração do fornecedor",
+        "Quando é avaliada",
+        "Então distingue-se o que é declarado do que foi verificado, e a decisão fica registada -",
+        "Dado a compra de equipamentos ou componentes de vida longa com raiz de confiança em hardware, numa aplicação L3",
+        "Quando o fornecedor é avaliado",
+        "Então declara como se troca o mecanismo da raiz de confiança (por exemplo, raiz dupla ou assinatura de firmware baseada em hash), e a resposta entra na decisão de compra"
+      ],
+      "benefit": "que as dependências fora do controlo da equipa tenham dono e não travem a transição",
+      "chapter_id": "14-governanca-contratacao",
+      "checklist_items": [
+        "Serviços criptográficos externos com interface e dono identificados (L1+)",
+        "Em L3: CBOM ou declaração criptográfica do fornecedor",
+        "Em L3: plano de migração do fornecedor quando sustenta uma função do ENC-010",
+        "Em L3: declaração de como se troca o mecanismo da raiz de confiança, na compra de equipamentos ou componentes de vida longa",
+        "Declarado e verificado distinguidos no registo de validação",
+        "Informação entregue ao programa de migração da organização, quando existe"
+      ],
+      "confidence": 0.95,
+      "context": "Parte da criptografia de que uma aplicação depende está fora do seu código, no serviço de gestão de chaves, no fornecedor de identidade, na autoridade de certificação ou no software de um fornecedor. A aplicação não gere essas infraestruturas, mas depende delas e tem de saber quem responde por elas. Contexto. O [ENC-003](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc) pede os serviços criptográficos externos identificados desde L1. O [GOV-007](/sbd-toe/sbd-manual/governanca-contratacao/addon/catalogo-requisitos-governanca#catálogo-gov---governação-e-contratação) pede, em L3, o CBOM ou uma declaração criptográfica do fornecedor e, quando ele sustenta uma função abrangida pelo ENC-010, o seu plano de migração. A política criptográfica da organização, a sua PKI e os seus HSM ficam fora do âmbito do Manual: a aplicação identifica a dependência, a interface e o dono, e entrega essa informação ao programa de migração da organização.",
+      "document_path": "010-sbd-manual/14-governanca-contratacao/aplicacao-lifecycle.md",
+      "evidence": [
+        "user story heading detected: US-24 - Dependências criptográficas de fornecedores e serviços externos",
+        ":::userstory block extracted",
+        "proportionality table extracted",
+        "sdlc integration table extracted",
+        "artifact list extracted"
+      ],
+      "goal": "obter dos fornecedores e serviços externos a informação criptográfica de que a aplicação depende e, em L3, o CBOM ou uma declaração criptográfica e o plano de migração quando aplicável",
+      "id": "14-governanca-contratacao-us-24",
+      "links": [],
+      "practice_id": "14-governanca-contratacao:dependencias-criptograficas-de-fornecedores-e-servicos-externos",
+      "role_raw": "Procurement Officer, com o AppSec Engineer",
+      "roles_normalized": [
+        "procurement",
+        "appsec-engineer"
+      ],
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-24",
+      "title": "Dependências criptográficas de fornecedores e serviços externos",
+      "us_id": "US-24",
       "warnings": []
     }
   ],

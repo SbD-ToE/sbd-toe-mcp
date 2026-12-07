@@ -1,6 +1,6 @@
 {
   "agent": "lifecycle_extractor",
-  "generated_at": "2026-12-06T14:10:37Z",
+  "generated_at": "2026-12-07T13:32:24Z",
   "items": [
     {
       "confidence": 0.91,
@@ -960,6 +960,47 @@
     {
       "confidence": 0.91,
       "evidence": [
+        "sdlc integration extracted for US-22"
+      ],
+      "id": "02-requisitos-seguranca-us-22-plan-1",
+      "phase": "Classificação inicial",
+      "phase_normalized": "plan",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "responsible": "AppSec Engineer + Software Architect",
+      "responsible_normalized": [
+        "appsec-engineer",
+        "arquitetos-software"
+      ],
+      "sla": "Antes do design",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "trigger": "Classificação da aplicação",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-22"
+      ],
+      "id": "02-requisitos-seguranca-us-22-govern-2",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "responsible": "AppSec Engineer",
+      "responsible_normalized": [
+        "appsec-engineer"
+      ],
+      "sla": "Na revisão ou antes da alteração entrar em produção",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "trigger": "Revisão da lista de primitivas ou mudança da informação tratada ou da criptografia",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
         "sdlc integration extracted for US-01"
       ],
       "id": "03-threat-modeling-us-01-plan-1",
@@ -1813,6 +1854,48 @@
     {
       "confidence": 0.91,
       "evidence": [
+        "sdlc integration extracted for US-19"
+      ],
+      "id": "04-arquitetura-segura-us-19-design-1",
+      "phase": "Design / Revisão",
+      "phase_normalized": "design",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "responsible": "Software Architect + AppSec Engineer",
+      "responsible_normalized": [
+        "arquitetos-software",
+        "appsec-engineer"
+      ],
+      "sla": "Antes da aprovação do design",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "trigger": "Introdução ou alteração de função criptográfica material",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-19"
+      ],
+      "id": "04-arquitetura-segura-us-19-test-2",
+      "phase": "Validação",
+      "phase_normalized": "test",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "responsible": "Developer + AppSec Engineer",
+      "responsible_normalized": [
+        "developer",
+        "appsec-engineer"
+      ],
+      "sla": "Antes da promoção",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "trigger": "Preparação de release com alteração criptográfica, ou revisão anual da lista de primitivas (L3)",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
         "sdlc integration extracted for US-01"
       ],
       "id": "05-dependencias-sbom-sca-us-01-design-1",
@@ -2391,6 +2474,48 @@
     {
       "confidence": 0.91,
       "evidence": [
+        "sdlc integration extracted for US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-us-17-build-1",
+      "phase": "Build",
+      "phase_normalized": "build",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "responsible": "DevOps/SRE (gera) + Developer (completa o que a ferramenta não vê)",
+      "responsible_normalized": [
+        "devops-sre",
+        "developer"
+      ],
+      "sla": "Por versão",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "trigger": "Cada versão",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-us-17-test-2",
+      "phase": "Revisão",
+      "phase_normalized": "test",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "responsible": "Developer + AppSec Engineer",
+      "responsible_normalized": [
+        "developer",
+        "appsec-engineer"
+      ],
+      "sla": "Na versão seguinte",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "trigger": "Mudança de código criptográfico, dependência, configuração, serviço externo ou lista de primitivas",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
         "sdlc integration extracted for US-01"
       ],
       "id": "06-desenvolvimento-seguro-us-01-plan-1",
@@ -2764,6 +2889,26 @@
       "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-17-criterios-de-seguranca-na-definition-of-done-da-equipa",
       "trigger": "Planeamento de cada iteração",
       "user_story_id": "06-desenvolvimento-seguro-us-17",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-18"
+      ],
+      "id": "06-desenvolvimento-seguro-us-18-develop-1",
+      "phase": "Desenvolvimento",
+      "phase_normalized": "develop",
+      "practice_id": "06-desenvolvimento-seguro:revisao-independente-de-pr-escrito-por-agente",
+      "responsible": "Tech Lead",
+      "responsible_normalized": [
+        "tech-lead"
+      ],
+      "sla": "Antes do *merge*",
+      "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-18",
+      "trigger": "Agente abre um PR",
+      "user_story_id": "06-desenvolvimento-seguro-us-18",
       "warnings": []
     },
     {
@@ -3847,6 +3992,47 @@
       "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-23",
       "trigger": "Adição/alteração de serviço externo",
       "user_story_id": "07-cicd-seguro-us-23",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-24"
+      ],
+      "id": "07-cicd-seguro-us-24-build-1",
+      "phase": "Build",
+      "phase_normalized": "build",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "responsible": "DevOps / SRE + AppSec Engineer",
+      "responsible_normalized": [
+        "devops-sre",
+        "appsec-engineer"
+      ],
+      "sla": "Antes do *merge*",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "trigger": "Agente propõe alteração ao pipeline, aos gates ou aos *guardrails*",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-24"
+      ],
+      "id": "07-cicd-seguro-us-24-operate-2",
+      "phase": "Operação",
+      "phase_normalized": "operate",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "responsible": "DevOps / SRE",
+      "responsible_normalized": [
+        "devops-sre"
+      ],
+      "sla": "Tratamento como incidente",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "trigger": "Desvio entre a configuração dos gates em vigor e a versionada",
+      "user_story_id": "07-cicd-seguro-us-24",
       "warnings": []
     },
     {
@@ -4998,6 +5184,47 @@
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-19-reabertura-da-revisao-de-hardening-por-integridade-do-baseline",
       "trigger": "Módulo obsoleto ou com vulnerabilidade conhecida identificado na revisão",
       "user_story_id": "08-iac-infraestrutura-us-19",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-20"
+      ],
+      "id": "08-iac-infraestrutura-us-20-build-1",
+      "phase": "Build",
+      "phase_normalized": "build",
+      "practice_id": "08-iac-infraestrutura:agente-que-aplica-iac-plan-e-apply",
+      "responsible": "DevOps / SRE",
+      "responsible_normalized": [
+        "devops-sre"
+      ],
+      "sla": "Antes do `apply`",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-20",
+      "trigger": "Agente gera um `plan`",
+      "user_story_id": "08-iac-infraestrutura-us-20",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-20"
+      ],
+      "id": "08-iac-infraestrutura-us-20-deploy-2",
+      "phase": "Release",
+      "phase_normalized": "deploy",
+      "practice_id": "08-iac-infraestrutura:agente-que-aplica-iac-plan-e-apply",
+      "responsible": "DevOps / SRE + AppSec Engineer",
+      "responsible_normalized": [
+        "devops-sre",
+        "appsec-engineer"
+      ],
+      "sla": "Aprovação (ou regras) antes do `apply`",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-20",
+      "trigger": "`apply` pedido por um agente",
+      "user_story_id": "08-iac-infraestrutura-us-20",
       "warnings": []
     },
     {
@@ -7801,6 +8028,68 @@
     {
       "confidence": 0.91,
       "evidence": [
+        "sdlc integration extracted for US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-us-22-unassigned-1",
+      "phase": "Alteração",
+      "phase_normalized": "unassigned",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "responsible": "DevOps/SRE + Developer",
+      "responsible_normalized": [
+        "devops-sre",
+        "developer"
+      ],
+      "sla": "Plano antes da mudança",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "trigger": "Mudança de algoritmo de uma chave que protege dados guardados",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-us-22-operate-2",
+      "phase": "Operação",
+      "phase_normalized": "operate",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "responsible": "DevOps/SRE",
+      "responsible_normalized": [
+        "devops-sre"
+      ],
+      "sla": "No prazo do plano",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "trigger": "Execução e conclusão da migração",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-us-22-operate-3",
+      "phase": "Incidente",
+      "phase_normalized": "operate",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "responsible": "DevOps/SRE + Developer, sob o Incident Commander",
+      "responsible_normalized": [
+        "devops-sre",
+        "developer"
+      ],
+      "sla": "Prioridades e prazos do incidente (Política 32 §5.1)",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "trigger": "Mecanismo em uso declarado comprometido",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
         "sdlc integration extracted for US-01"
       ],
       "id": "13-formacao-onboarding-us-01-govern-1",
@@ -9186,24 +9475,65 @@
       "trigger": "Vulnerabilidade relatada ativamente explorada",
       "user_story_id": "14-governanca-contratacao-us-23",
       "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-24"
+      ],
+      "id": "14-governanca-contratacao-us-24-govern-1",
+      "phase": "Pré-onboarding",
+      "phase_normalized": "govern",
+      "practice_id": "14-governanca-contratacao:dependencias-criptograficas-de-fornecedores-e-servicos-externos",
+      "responsible": "Procurement Officer + AppSec Engineer",
+      "responsible_normalized": [
+        "procurement",
+        "appsec-engineer"
+      ],
+      "sla": "Antes do onboarding",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-24",
+      "trigger": "Contratação ou renovação de fornecedor com função criptográfica",
+      "user_story_id": "14-governanca-contratacao-us-24",
+      "warnings": []
+    },
+    {
+      "confidence": 0.91,
+      "evidence": [
+        "sdlc integration extracted for US-24"
+      ],
+      "id": "14-governanca-contratacao-us-24-govern-2",
+      "phase": "Revisão periódica",
+      "phase_normalized": "govern",
+      "practice_id": "14-governanca-contratacao:dependencias-criptograficas-de-fornecedores-e-servicos-externos",
+      "responsible": "AppSec Engineer",
+      "responsible_normalized": [
+        "appsec-engineer"
+      ],
+      "sla": "Na reavaliação",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-24",
+      "trigger": "Reavaliação do fornecedor ou revisão do plano do `ENC-010`",
+      "user_story_id": "14-governanca-contratacao-us-24",
+      "warnings": []
     }
   ],
-  "run_id": "20261206T141037Z",
+  "run_id": "20261207T133224Z",
   "source": {
     "branch": "HEAD",
-    "commit_sha": "63d4ba9607834e8c2f30b923027046d918db3652",
+    "commit_sha": "82bc3d06a5f614953b6f69d1df7bc0d451d4edc9",
     "corpus_root": "manuals_src/docs/sbd-toe",
     "repo_url": "git@github.com:SbD-ToE/sbd-toe-manual.git"
   },
   "stats": {
     "errors": 0,
-    "processed_files": 253,
-    "processed_sections": 2551,
+    "processed_files": 254,
+    "processed_sections": 2580,
     "skipped": 0,
     "warnings": 36
   },
   "summary": {
-    "sdlc_integration_rows": 442
+    "sdlc_integration_rows": 458
   },
   "version": "0.1.0",
   "warnings": [
