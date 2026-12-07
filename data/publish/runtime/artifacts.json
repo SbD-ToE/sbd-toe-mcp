@@ -1356,10 +1356,10 @@
       "description": "Evidence artifact used as auditable evidence.",
       "evidence": [
         "control CTRL-governance-capacitacao-e-onboarding-de-seguranca-f84db7abdf references onboarding_checklist",
-        "practice 10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes matched alias 'checklist'",
-        "practice 10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca matched alias 'checklist'",
-        "practice 10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca matched alias 'checklist'",
-        "practice 10-testes-seguranca:feedback-automatico-de-findings-as-equipas matched alias 'checklist'"
+        "practice 13-formacao-onboarding:acao-corretiva-sobre-desvios-de-kpis matched alias 'onboarding'",
+        "practice 13-formacao-onboarding:caminho-de-remediacao-abaixo-do-limiar matched alias 'onboarding'",
+        "practice 13-formacao-onboarding:code-clinics-estruturadas-e-recorrentes matched alias 'onboarding'",
+        "practice 13-formacao-onboarding:exercicios-praticos-e-simulacoes matched alias 'onboarding'"
       ],
       "lifecycle_phases": [
         "test",
@@ -1713,9 +1713,9 @@
       "evidence": [
         "control CTRL-governance-classificacao-e-governacao-por-risco-97aceecf29 references review_checklist",
         "control CTRL-governance-governacao-organizacional-ownership-e-conformidade-761d416ead references review_checklist",
-        "practice 10-testes-seguranca:avaliacao-critica-de-cobertura-real-e-limitacoes matched alias 'checklist'",
-        "practice 10-testes-seguranca:confirmar-a-detecao-durante-os-testes-de-seguranca matched alias 'checklist'",
-        "practice 10-testes-seguranca:decisao-assistida-para-findings-de-testes-de-seguranca matched alias 'checklist'"
+        "practice 13-formacao-onboarding:onboarding-seguro-obrigatorio matched alias 'checklist'",
+        "practice 13-formacao-onboarding:validacao-formal-de-onboarding-via-checklist matched alias 'checklist'",
+        "practice 14-governanca-contratacao:offboarding-seguro-de-contractors-e-rescisao-de-fornecedores matched alias 'checklist'"
       ],
       "lifecycle_phases": [
         "test",

@@ -230,11 +230,12 @@
     }
   ],
   "phases_unassigned": {
-    "assignment_count": 33,
-    "chapter_count": 4,
+    "assignment_count": 39,
+    "chapter_count": 5,
     "chapters": [
       "02-requisitos-seguranca",
       "03-threat-modeling",
+      "04-arquitetura-segura",
       "07-cicd-seguro",
       "12-monitorizacao-operacoes"
     ],
@@ -250,7 +251,7 @@
     "verb": "opera-na-fase"
   },
   "unmapped_phase_labels": {
-    "Alteração": 2,
+    "Alteração": 3,
     "Aprovação": 1,
     "Build/Promoção": 2,
     "CI/CD / Pré-release": 1,

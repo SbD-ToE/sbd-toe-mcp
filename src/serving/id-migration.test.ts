@@ -10,7 +10,7 @@
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadIdMigrations, resolveSupersededId } from "./id-migration.js";
+import { MAP_BASE_RELEASE, loadIdMigrations, resolveSupersededId } from "./id-migration.js";
 import { getOntologyData } from "../tools/ontology-loader.js";
 import { handleResolveEntities } from "../tools/resolve-entities.js";
 
@@ -63,6 +63,7 @@ describe("os 208 ids servidos pela 0.22.0 (KG v2.0.0)", () => {
     }
     expect(bad, `\n${bad.join("\n")}`).toEqual([]);
     // Codex, publicação do KG v3.1.0: 134 same_decision + 20 anchor_text_changed = 154 migrados; 54 removidos.
+    // Igual no KG v4.0.0: as linhas de decision_involvement com baseline_refs não mudaram.
     expect(counts).toEqual({ migrated: 154, removed_in_source: 54 });
   });
 
@@ -115,3 +116,86 @@ describe("resolve_entities serve o mapa quando o id pedido não é servido", () 
     expect(out.meta.id_migration!.resolutions[0]!.status).toBe("not_in_map");
   });
 });
+
+/**
+ * 0.25.0 — CONTRATO v4.0 (KG v4.0.0): 270 ids de secção mudam. O mapa do v4.0.0 cobre-as sem
+ * `baseline_refs`, isto é, relativas à base (v3.1.0). Dos 334 `chunk_id` que a 0.22.0 servia e o
+ * v4.0.0 já não serve, 267 estão nesse mapa: resolvem-se, com a ressalva de que o mapa só os afirma
+ * desde a base (verificado à parte contra a cadeia dos quatro mapas publicados: os 267 dão o mesmo
+ * destino num passo e pela cadeia). Os outros 67 mudaram antes do v3.1.0 e o mapa pinado não os tem:
+ * são declarados `not_in_map` com a lacuna dita, nunca resolvidos por palpite.
+ */
+describe("ids de secção (chunk_id) da 0.22.0 contra o mapa do KG v4.0.0", () => {
+  const gone = (
+    JSON.parse(readFileSync(new URL("./__fixtures__/served-0.22.0-gone-chunk-ids.json", import.meta.url), "utf-8")) as { gone: string[] }
+  ).gone;
+  const servedChunks = new Set(
+    readFileSync(new URL("../../data/publish/indexes/mcp_chunks.jsonl", import.meta.url), "utf-8")
+      .split("\n")
+      .filter((l) => l.trim())
+      .map((l) => (JSON.parse(l) as { chunk_id: string }).chunk_id)
+  );
+
+  it("a base do mapa é a release anterior ao pino (v3.1.0)", () => {
+    expect(MAP_BASE_RELEASE).toBe("v3.1.0");
+  });
+
+  it("334 ids desaparecidos: 267 resolvem-se (com a ressalva da base), 67 ficam declarados fora do mapa", () => {
+    expect(gone).toHaveLength(334);
+    const counts: Record<string, number> = {};
+    const bad: string[] = [];
+    for (const id of gone) {
+      const r = resolveSupersededId("section", id, "v2.0.0");
+      counts[r.status] = (counts[r.status] ?? 0) + 1;
+      if (r.status === "migrated" && !servedChunks.has(r.new_id!)) bad.push(`${id} → ${r.new_id} não servido`);
+      if (r.status === "migrated" || r.status === "removed_in_source") {
+        if (r.asserted_from !== "v3.1.0" || !r.caveat) bad.push(`${id}: sem a ressalva da base`);
+      }
+      if (r.status === "not_in_map" && !/Lacuna declarada ao KG/.test(r.note)) bad.push(`${id}: not_in_map sem lacuna declarada`);
+      if (r.status === "ambiguous_across_releases") bad.push(`${id}: ambíguo`);
+    }
+    expect(bad, `\n${bad.join("\n")}`).toEqual([]);
+    expect((counts.migrated ?? 0) + (counts.removed_in_source ?? 0)).toBe(267);
+    expect(counts.not_in_map).toBe(67);
+  });
+
+  it("todo o new_id de secção do mapa é um chunk_id que esta versão serve", () => {
+    const orphans = loadIdMigrations()
+      .filter((r) => r.kind === "section" && r.new_id !== null && !servedChunks.has(r.new_id))
+      .map((r) => `${r.old_id} → ${r.new_id}`);
+    expect(orphans, `\n${orphans.join("\n")}`).toEqual([]);
+  });
+});
+
+describe("resolve_entities(record_type=\"id_migration\")", () => {
+  type Out = { total: number; entities: Array<{ kind: string }>; meta: { id_migration?: { resolutions: Array<{ kind: string; status: string; new_id?: string }> } }; coverage?: { total: number } };
+  it("sem old_id lista o mapa, filtrável por kind", () => {
+    const out = handleResolveEntities({ record_type: "id_migration", filters: { kind: "section" }, limit: 5 }) as unknown as Out;
+    expect(out.total).toBe(loadIdMigrations().filter((r) => r.kind === "section").length);
+    expect(out.entities.every((e) => e.kind === "section")).toBe(true);
+    expect(out.meta.id_migration).toBeUndefined();
+  });
+
+  it("um chunk_id antigo resolve-se para um chunk_id servido; um id de decisão também, pelo mesmo caminho", () => {
+    const sec = gone022Resolvable();
+    const out = handleResolveEntities({ record_type: "id_migration", filters: { old_id: sec } }) as unknown as Out;
+    const r = out.meta.id_migration!.resolutions;
+    expect(r).toHaveLength(1);
+    expect(r[0]!.kind).toBe("section");
+    const di = handleResolveEntities({ record_type: "id_migration", filters: { old_id: "DI-01-0036-appsec-engineer" }, from_release: "v2.0.0" }) as unknown as Out;
+    expect(di.meta.id_migration!.resolutions[0]!.status).toBe("migrated");
+  });
+
+  it("as duas decisões do cap. 10 passam a us07 (same_decision)", () => {
+    const rows = loadIdMigrations().filter((r) => r.kind === "decision_involvement" && /^DI-10-cap-2f8c361d05-/.test(r.old_id));
+    expect(rows.map((r) => r.new_id).sort()).toEqual(["DI-10-us07-2f8c361d05-appsec-engineer", "DI-10-us07-2f8c361d05-tech-lead"]);
+    for (const r of rows) expect(servedNow.has(r.new_id!)).toBe(true);
+  });
+});
+
+function gone022Resolvable(): string {
+  const gone = (
+    JSON.parse(readFileSync(new URL("./__fixtures__/served-0.22.0-gone-chunk-ids.json", import.meta.url), "utf-8")) as { gone: string[] }
+  ).gone;
+  return gone.find((id) => resolveSupersededId("section", id).status === "migrated")!;
+}

@@ -19,6 +19,10 @@
     },
     {
       "kind": "file",
+      "path": "data/publish/indexes/vector_chunks.jsonl"
+    },
+    {
+      "kind": "file",
       "path": "data/publish/indexes/chunk_entity_mentions.jsonl"
     },
     {

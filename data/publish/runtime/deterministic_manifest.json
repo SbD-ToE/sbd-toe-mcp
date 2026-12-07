@@ -26,7 +26,7 @@
       "source_artifact": "data/entities/canonical_controls.json"
     },
     {
-      "count": 281,
+      "count": 284,
       "entity_type": "Practice",
       "file": "practices.json",
       "name": "practices",
@@ -36,7 +36,7 @@
       "source_artifact": "data/entities/practices.json"
     },
     {
-      "count": 1821,
+      "count": 1857,
       "entity_type": "PracticeAssignment",
       "file": "assignments.json",
       "name": "assignments",
@@ -46,7 +46,7 @@
       "source_artifact": "data/entities/practice_assignments.json"
     },
     {
-      "count": 281,
+      "count": 284,
       "entity_type": "UserStory",
       "file": "user_stories.json",
       "name": "user_stories",
@@ -266,5 +266,5 @@
       ]
     }
   },
-  "version": "manual-v1.19.0+sbdtoe-ontology-v2.11"
+  "version": "manual-v1.20.0+sbdtoe-ontology-v2.11"
 }

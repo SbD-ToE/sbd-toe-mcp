@@ -323,6 +323,26 @@
         "EXT-AI-ACT",
         "EXT-ENISA-CSA"
       ],
+      "playbook_id": "OVR-EXEMPLO-PLAYBOOK-exemplo-sprint-com-agentes",
+      "playbook_kind": "illustrative_example",
+      "source_bundle_id": "exemplo-playbook",
+      "source_document_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes",
+      "source_path": "002-cross-check-normativo/exemplo-playbook/06-exemplo-sprint-com-agentes.md",
+      "title": "Exemplo: Um sprint com agentes"
+    },
+    {
+      "adoption_status": "example_only",
+      "applicability_scope": "multi_framework_support",
+      "authority_class": "illustrative_overlay",
+      "curation_status": "illustrative_example",
+      "framework_ids": [
+        "EXT-DORA",
+        "EXT-NIS2",
+        "EXT-CRA",
+        "EXT-RGPD",
+        "EXT-AI-ACT",
+        "EXT-ENISA-CSA"
+      ],
       "playbook_id": "OVR-EXEMPLO-PLAYBOOK-indice",
       "playbook_kind": "illustrative_index",
       "source_bundle_id": "exemplo-playbook",

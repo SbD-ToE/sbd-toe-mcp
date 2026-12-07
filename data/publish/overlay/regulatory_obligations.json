@@ -44402,7 +44402,7 @@
   "provenance": {
     "contexts_file": "002-cross-check-normativo/_contextos-regulatorios.yaml",
     "contexts_sha256": "81bb252297c32ced57e2b23252ece32773cdcd26223e4c9ffdc2882273cd47c4",
-    "manual_commit": "82bc3d06a5f614953b6f69d1df7bc0d451d4edc9",
+    "manual_commit": "69e892f0980465772cac1297031a29c3055dd4e8",
     "matrices": {
       "aiact": {
         "file": "002-cross-check-normativo/_matriz/aiact.yaml",

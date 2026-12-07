@@ -38,7 +38,7 @@ import {
   type RegulatoryOverlayData,
   type RegulatoryPlaybook
 } from "./regulatory-overlay-loader.js";
-import { ID_MIGRATIONS_PATH, migrationReleases, resolveSupersededId } from "../serving/id-migration.js";
+import { ID_MIGRATIONS_PATH, MAP_BASE_RELEASE, kindsOf, loadIdMigrations, migrationReleases, resolveSupersededId } from "../serving/id-migration.js";
 import type { Affordance } from "../serving/protocol-envelope.js";
 import { resolveEntitiesAffordances } from "../serving/affordances.js";
 import {
@@ -158,9 +158,16 @@ const OVERLAY_RECORD_TYPES: ReadonlySet<OverlayRecordType> = new Set([
   "regulatory_playbook"
 ]);
 
-/** Todos os `record_type` que esta tool resolve (v0 + v1 + overlay). */
+/**
+ * 0.25.0 — o mapa de migração do KG como tipo próprio. Qualquer id antigo (secção/`chunk_id`, registo
+ * `mcp::`/`vec::`, menção, dica, envolvimento de decisão) resolve-se aqui pelo `old_id`; sem `old_id`,
+ * lista as linhas do mapa (paginado, filtrável por `kind`, `cause`, `new_id`).
+ */
+export const ID_MIGRATION_RECORD_TYPE = "id_migration";
+
+/** Todos os `record_type` que esta tool resolve (v0 + v1 + overlay + mapa de migração). */
 export function validRecordTypes(): string[] {
-  return [...RUNTIME_V0_RECORD_TYPES, ...RUNTIME_V1_RECORD_TYPES, ...OVERLAY_RECORD_TYPES].sort();
+  return [...RUNTIME_V0_RECORD_TYPES, ...RUNTIME_V1_RECORD_TYPES, ...OVERLAY_RECORD_TYPES, ID_MIGRATION_RECORD_TYPE].sort();
 }
 
 export function isRuntimeV1RecordType(value: string): value is RuntimeV1RecordType {
@@ -516,6 +523,41 @@ function resolveEntitiesCore(
     return { provenance: RUNTIME_V0_PROVENANCE, ...result };
   }
 
+  if (recordType === ID_MIGRATION_RECORD_TYPE) {
+    const rows = loadIdMigrations().map((r) => ({ record_type: ID_MIGRATION_RECORD_TYPE, ...r }));
+    const result = _resolveEntities(args, rows, {
+      note:
+        "Linhas do mapa de migração de ids publicado pelo KG (data/publish/indexes/id_migrations.jsonl). Filtra por old_id para resolver um id antigo; por kind (section, record, mention, hint, decision_involvement), cause ou new_id para ler o mapa."
+    });
+    const oldIdFilter = result.meta.filtersApplied["old_id"];
+    const asked =
+      typeof oldIdFilter === "string"
+        ? [oldIdFilter]
+        : isComparisonOp(oldIdFilter) && Array.isArray(oldIdFilter.in)
+          ? oldIdFilter.in.filter((v): v is string => typeof v === "string")
+          : [];
+    if (asked.length > 0) {
+      const fromRelease = typeof args["from_release"] === "string" && args["from_release"].trim() ? args["from_release"].trim() : undefined;
+      const kindFilter = typeof result.meta.filtersApplied["kind"] === "string" ? (result.meta.filtersApplied["kind"] as string) : undefined;
+      const resolutions = [...new Set(asked)].flatMap((id) => {
+        const kinds = kindFilter ? [kindFilter] : kindsOf(id);
+        return (kinds.length > 0 ? kinds : ["section"]).map((k) => resolveSupersededId(k, id, fromRelease));
+      });
+      result.meta = {
+        ...result.meta,
+        id_migration: {
+          source: ID_MIGRATIONS_PATH,
+          map_base_release: MAP_BASE_RELEASE,
+          resolutions,
+          note:
+            "Resolução de cada old_id pedido. Para ler o registo atual, usa o new_id na tool que serve esse tipo. " +
+            "Um id ambíguo só se resolve com from_release; uma linha sem baseline_refs só é afirmada a partir de map_base_release (ver caveat)."
+        }
+      } as typeof result.meta;
+    }
+    return withCoverage({ provenance: { ...RUNTIME_V0_PROVENANCE, produced_by: "id_migration_lookup", source_data: ID_MIGRATIONS_PATH }, ...result });
+  }
+
   if (isRuntimeV1RecordType(recordType)) {
     const data = getG2Runtime();
     const items = selectV1Items(recordType, data);
@@ -549,7 +591,7 @@ function resolveEntitiesCore(
   // 0.17.0). Morre o total:0 silencioso; caso de teste: "ctrl_acore_alignment".
   const RUNTIME_V0_SET = new Set<string>(RUNTIME_V0_RECORD_TYPES);
   if (!RUNTIME_V0_SET.has(recordType)) {
-    const valid = [...RUNTIME_V0_SET, ...RUNTIME_V1_RECORD_TYPES, ...OVERLAY_RECORD_TYPES].sort();
+    const valid = validRecordTypes();
     return {
       provenance: RUNTIME_V0_PROVENANCE,
       record_type: recordType,

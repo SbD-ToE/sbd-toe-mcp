@@ -1534,7 +1534,7 @@ class McpRuntime {
               record_type: {
                 type: "string",
                 description:
-                  "Record type to resolve. Runtime v0: requirement, control, threat, artifact, evidence_pattern, decision_involvement (filters: role_id, bundle_id, kind), requirement_control_link (and related links). AppSec Core v1: appsec_slice, control_objective, mechanism, appsec_practice, appsec_artifact, appsec_relation. Regulatory overlay: regulatory_framework, regulatory_obligation, regulatory_mapping, regulatory_playbook. An unknown value returns a declared error listing the valid record types."
+                  "Record type to resolve. Runtime v0: requirement, control, threat, artifact, evidence_pattern, decision_involvement (filters: role_id, bundle_id, kind), requirement_control_link (and related links). AppSec Core v1: appsec_slice, control_objective, mechanism, appsec_practice, appsec_artifact, appsec_relation. Regulatory overlay: regulatory_framework, regulatory_obligation, regulatory_mapping, regulatory_playbook. id_migration: the KG id map — filter old_id to resolve a superseded id (chunk, record, mention, hint, decision). Unknown values return a declared error with the valid list."
               },
               filters: {
                 type: "object",
@@ -1555,7 +1555,7 @@ class McpRuntime {
               },
               from_release: {
                 type: "string",
-                description: "Only for decision_involvement with an involvement_id filter: the KG release you read an old id from (e.g. \"v2.0.0\" for MCP 0.22.0). Disambiguates ids that name different decisions in different releases; ids this version does not serve are resolved in meta.id_migration."
+                description: "For decision_involvement (involvement_id filter) or id_migration (old_id filter): the KG release you read an old id from (e.g. \"v2.0.0\" for MCP 0.22.0). Disambiguates ids that name different decisions in different releases; ids this version does not serve are resolved in meta.id_migration."
               }
             },
             required: ["record_type"],

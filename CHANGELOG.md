@@ -9,6 +9,47 @@ review_status: pending-human-review
 
 # Changelog
 
+## 0.25.0 — 2026-12-07 — KG v4.0.0 (contrato v4.0) · Manual v1.20.0 (tema 3) · ids de secção pelo mapa · índice vetorial pinado
+
+**Re-pino ao KG v4.0.0, contrato v4.0 — INCOMPATÍVEL** (despacho do Orchestrator de 2026-12-07 e «sim» directo do lead
+na sessão do Pontifex). Tag anotada `v4.0.0` (objecto `1a51f3c3`) → merge `94b8245a`; artefacto
+`sbd-toe-knowledge-graph-bundle-v4.0.0.zip`, sha256 `000b3e0333a09c543f051a8bee97f874899eb0b092a2198a00723be6c2223520`,
+verificado contra o `.sha256` publicado. Substrato `manual-v1.20.0+sbdtoe-ontology-v2.11` (Manual `69e892f0`). A
+aceitação da quebra fica no pino (`contract_major_acceptance` v3.1 → v4.0) e o `verify-consumed-bundle` passa a
+suportar o major 4.
+- **O que quebra:**
+  - 270 ids de secção mudam: um `#` dentro de um bloco de código deixa de ser cabeçalho. Com eles mudam 540 registos
+    `mcp::`/`vec::`, 53 menções e 25 dicas.
+  - Os excertos passam de 4 985 a 4 886.
+  - Os diagramas `mermaid` saem do texto e fica `[diagrama]`; os cartões passam a «título. resumo».
+  - Duas decisões do cap. 10 passam a `us07`.
+  - O cap. 10 deixa de produzir ou operar as Onboarding e Review Checklists.
+- **O mapa de migração para qualquer id.** `resolve_entities(record_type="id_migration")` é um tipo novo:
+  - com `old_id`, resolve um id antigo de qualquer `kind` (secção/`chunk_id`, registo, menção, dica, decisão);
+  - sem `old_id`, lista o mapa.
+  - As linhas sem `baseline_refs` resolvem-se com `asserted_from` (a base, v3.1.0) e uma ressalva.
+  - Dos 334 `chunk_id` da 0.22.0 que desapareceram, 267 resolvem-se. Verifiquei à parte, encadeando os quatro mapas
+    publicados, que os destinos estão certos.
+  - Os outros 67 são `not_in_map` com a lacuna dita; o pedido de um mapa cumulativo foi ao Codex.
+  - As notas passam a nomear o tipo de id.
+  - Registo em `docs/acceptance-runs/2026-12-07-v0.25.0-id-migration-seccoes.md`.
+- **O índice vetorial passa a vir do bundle.**
+  - `vector_chunks.jsonl` era uma cópia avulsa de março de 2026 (v0.9.0), fora de `bundle-files.json`. Nenhum re-pino
+    o refez: tinha 4 064 excertos, e 957 já não existiam no índice servido.
+  - Quem pedia `useVectorRecall` recebia um Manual antigo. Passa a ser materializado pelo sync: 4 886 excertos, os
+    mesmos do índice servido, sem `mermaid`.
+  - Teste novo: `vector-index-pin.test.ts`.
+- **Dado absorvido (tema 3):**
+  - 284 histórias (+02-US-23, 04-US-20, 10-US-24); 284 práticas; 1 857 atribuições.
+  - O texto de 10 requisitos muda, incluindo o `IDE-004` (*skills* e servidores MCP), sem mudança de nível.
+  - `site_phases` vem nas atribuições, mas ainda não é servido em superfície própria; a proposta está no relatório.
+- **Aceitação:** TC-F-80 novo (ids de secção pelo mapa, cap. 10, histórias do tema 3). Nenhum oráculo re-baselinado.
+  Os ratificados não mudam: a invariante 3 dá os mesmos 9 casos e o Eixo H 10/10. Perguntas de controlo do tema 3 em
+  `docs/acceptance-runs/2026-12-07-v0.25.0-perguntas-controlo.md`; diferenças para quem usa o `latest` em
+  `docs/acceptance-runs/2026-12-07-v0.25.0-diferencas-face-0.22.0.md`.
+
+Suite **902/902** · aceitação **187: 152 PASS, 12 PART, 0 FAIL, 23 SKIP; gate PASS** · Eixo H **10/10**.
+
 ## 0.24.0 — 2026-12-07 — KG v3.1.0 (contrato v3.1) · Manual v1.19.0 · o mapa de migração de ids ao serviço do consumidor
 
 **Re-pino ao KG v3.1.0, contrato v3.1 — aditivo** (despacho do Orchestrator de 2026-12-07 e «sim» directo do lead na

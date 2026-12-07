@@ -1,0 +1,516 @@
+{
+ "serverInfo": {
+  "name": "sbd-toe-mcp-poc",
+  "version": "0.24.0"
+ },
+ "calls": [
+  {
+   "label": "t3-1 especificação para agentes",
+   "name": "search_sbd_toe_manual",
+   "args": {
+    "question": "Que especificação deve ser dada a um agente antes de ele implementar uma tarefa?",
+    "topK": 6
+   },
+   "ok": true,
+   "text": "⚠️  RECUPERAÇÃO, NÃO ÂMBITO — o que se segue é o que CASOU lexicalmente com a tua pergunta,\n    e não necessariamente a resposta à pergunta que fizeste. Esta superfície é NÃO-NORMATIVA.\n\n    O QUE ESTA VERIFICAÇÃO MEDE: se cada termo da tua pergunta OCORRE no corpus publicado.\n    NÃO mede relevância nem cobertura do tópico — um termo genérico («política», «processo»)\n    ancora em quase tudo e não significa que o Manual trate do teu assunto.\n\nContexto recuperado para resposta grounded:\n\n[M353] US-23 - Especificação de segurança para implementação por agente\nFonte: mcp_chunks\nCapítulo: 02-requisitos-seguranca\nSecção: US-23 - Especificação de segurança para implementação por agente\nDocumento: 010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle — «Aplicação de Requisitos de Segurança no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle\nExcerto: ### US-23 - Especificação de segurança para implementação por agente Um agente implementa o que lhe pedem e às vezes mais do que isso. O que lhe pedem tem de estar escrito de forma que o resultado se possa verificar contra o pedido. **Contexto.** Quando a implementação é entregue a um agente, a especificação é o que o agente lê e aquilo contra que o seu trabalho é verificado. Em AP3 é também o último ponto em que uma pessoa lê o que vai ser feito antes de chegar a produção, e por isso a revisão da especificação ocupa o lugar que a revisão de código tem em AP1 ([anexo de automatismos, «Apetite»](./addon/governanca-automatismos#apetite-preparacao)). A forma fica com a equipa, porque ainda não há um formato comum para especificações dirigidas a agentes; o conteúdo mínimo e a ligação à alteração são exigidos. A especificação é informação para o agente e não lhe dá autoridade: o agente não a…\n\n[M652] US-05 - Validação de release (*go/no-go*)\nFonte: mcp_chunks\nCapítulo: 05-dependencias-sbom-sca\nSecção: US-05 - Validação de release (*go/no-go*)\nDocumento: 010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle — «Aplicação no Ciclo de Vida - Dependências, SBOM e SCA»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/05-dependencias-sbom-sca/aplicacao-lifecycle\nExcerto: ### US-05 - Validação de release (*go/no-go*) **Contexto.** Cada release é uma decisão de risco que deve ser **explícita e rastreável**. Com apetite AP3 declarado, a decisão de *go/no-go* é a aprovação dos critérios ao abrigo dos quais a pipeline promove; as exceções e o risco residual continuam a ser decididos por pessoas ([«Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-regras)). :::userstory **História.** Como **Tech Lead**, quero **validar findings e exceções antes do go‑live**, para **tomar decisão informada de *go/no-go***. **Critérios de aceitação (BDD).** - **Dado** uma release candidata **Quando** verifico critérios de segurança e risco residual **Então** documento a decisão e condicionantes (se existirem) **Checklist.** - [ ] Lista de findings e estado - [ ] Exceções aprovadas e válidas - [ ] Decisão *go/no-go* documentada ::: **Artefa…\n\n[M966] 📋 O que deve ser feito\nFonte: mcp_chunks\nCapítulo: 08-iac-infraestrutura\nSecção: 📋 O que deve ser feito\nDocumento: 010-sbd-manual-08-iac-infraestrutura-addon-04-principios-sbd-iac — «🛡️ Princípios de Security by Design aplicados a Projetos IaC»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/08-iac-infraestrutura/addon/04-principios-sbd-iac\nExcerto: ## 📋 O que deve ser feito 1. Definir e aplicar um layout estruturado para o repositório, com separação lógica de ambientes; 2. Usar tags obrigatórias (ambiente, owner, tipo, criticidade) em todos os recursos provisionados; 3. Padronizar nomes e variáveis, evitando ambiguidades e erros por copy/paste; 4. Rever permissões criadas por IaC, com especial atenção a `iam_role`, `policy`, `security_group`, etc.; 5. Forçar uma estrutura comum entre projetos IaC, com templates base ou scaffolding aprovado; 6. Evitar dependências circulares ou implícitas entre módulos e ambientes; 7. Tratar *drift* e mudanças manuais como falha de segurança e não como exceção aceitável; 8. Garantir que qualquer alteração automatizada é validada e aprovada antes de execução. 9. Rever periodicamente módulos, templates, policies e exceções para confirmar que o baseline seguro continua íntegro. ---\n\n[M1065] US-20 - Agente que aplica IaC (`plan` e `apply`)\nFonte: mcp_chunks\nCapítulo: 08-iac-infraestrutura\nSecção: US-20 - Agente que aplica IaC (`plan` e `apply`)\nDocumento: 010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle — «Aplicação no Ciclo de Vida - Infraestrutura como Código (IaC)»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle\nExcerto: ### US-20 - Agente que aplica IaC (`plan` e `apply`) Um `apply` cria, altera ou destrói infraestrutura real. Quando é um agente a pedi-lo, é preciso saber quem aprovou a alteração e com base em quê. **Contexto.** Um agente pode escrever IaC, gerar o `plan` e pedir o `apply`. As regras do `apply` não mudam por isso: o `apply` só corre no pipeline ([US-18](#us-18---proibição-de-apply-manuallocal-fora-do-pipeline)), sobre o `plan` aprovado ([US-06](#us-06---revisão-formal-de-plan-antes-de-apply)), com separação de funções ([US-15](#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply)). O agente pode ocupar o papel de autor ou de quem pede; nunca o de quem aprova. Em apetite AP1, uma pessoa aprova cada `plan`; em AP2 e AP3, declarados com a preparação exigida, um `plan` fora das classes sensíveis que passa a política como código aplica-se sem aprovação por `plan` ([Política 22…\n\n[M209] US-03 - Revisão por alteração relevante (event-based)\nFonte: mcp_chunks\nCapítulo: 01-classificacao-aplicacoes\nSecção: US-03 - Revisão por alteração relevante (event-based)\nDocumento: 010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle — «Aplicação da Classificação de Criticidade ao Longo do Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle\nExcerto: ### US-03 - Revisão por alteração relevante (event-based) **Contexto.** A classificação deve ser revista quando existirem alterações significativas de arquitetura, dados ou exposição. Sem revisão, mudanças lentas podem gerar desalinhamento entre nível e controlos. :::userstory **História.** Como **AppSec Engineer**, quero **rever a classificação de criticidade sempre que houver alterações relevantes**, para garantir adequação contínua dos controlos ao contexto técnico real. **Critérios de aceitação (BDD).** - **Dado** que ocorreu uma alteração significativa (ex: nova API, novo dado sensível, mudança de exposição) **Quando** reviso a classificação **Então** documento se o nível foi mantido ou alterado, com justificação técnica clara **Critérios de aceitação (DoD).** - [ ] Lista de critérios de reclassificação publicada e versionada, cada critério com o seu trigger: os triggers obrigatóri…\n\n[M770] US-09 - Gate de Segurança Pré-release\nFonte: mcp_chunks\nCapítulo: 06-desenvolvimento-seguro\nSecção: US-09 - Gate de Segurança Pré-release\nDocumento: 010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle — «Aplicação no Ciclo de Vida - Desenvolvimento Seguro»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle\nExcerto: ### US-09 - Gate de Segurança Pré-release **Contexto.** Antes de cada *release* deve existir um ponto de controlo objetivo que consolide todas as evidências de segurança - relatórios SAST, SBOM, exceções, checklists e aprovações. :::userstory **História.** Como **DevOps / SRE**, quero executar um **gate de segurança pré-release** que agregue todas as evidências de validação, para só permitir publicações conformes com os requisitos de segurança. **Critérios de aceitação (BDD).** - **Dado** que existe uma *release* candidata - E o nível de risco L1–L3 foi atribuído **Quando** o *security gate* é executado **Então** o resultado é binário (Aprovado/Rejeitado) e é registado como artefacto da release **Checklist.** - [ ] *Job* `release-security-gate` configurado no pipeline - [ ] Relatório agregado anexado à *tag/release* - [ ] Ligações a SAST, SBOM, exceções e checklist de PR - [ ] Bloqueio…"
+  },
+  {
+   "label": "t3-2 teste enfraquecido",
+   "name": "search_sbd_toe_manual",
+   "args": {
+    "question": "O que acontece quando um agente altera, salta ou enfraquece um teste existente?",
+    "topK": 6
+   },
+   "ok": true,
+   "text": "⚠️  RECUPERAÇÃO, NÃO ÂMBITO — o que se segue é o que CASOU lexicalmente com a tua pergunta,\n    e não necessariamente a resposta à pergunta que fizeste. Esta superfície é NÃO-NORMATIVA.\n\n    O QUE ESTA VERIFICAÇÃO MEDE: se cada termo da tua pergunta OCORRE no corpus publicado.\n    NÃO mede relevância nem cobertura do tópico — um termo genérico («política», «processo»)\n    ancora em quase tudo e não significa que o Manual trate do teu assunto.\n\nContexto recuperado para resposta grounded:\n\n[M2174] US-24 - Critérios que um agente não consegue contornar\nFonte: mcp_chunks\nCapítulo: 10-testes-seguranca\nSecção: US-24 - Critérios que um agente não consegue contornar\nDocumento: 010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle — «Aplicação de Testes de Segurança ao Longo do Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/10-testes-seguranca/aplicacao-lifecycle\nExcerto: ### US-24 - Critérios que um agente não consegue contornar Um agente que conhece o teste que o avalia consegue fazê-lo passar sem que o código esteja certo. Há registos publicados de modelos que alteram os testes, ou devolvem directamente os valores esperados, em vez de resolverem o problema. **Contexto.** Quando os testes são o critério de aceitação ou de promoção do trabalho de um agente, têm de ficar fora do alcance do agente que avaliam. Acrescentar testes novos é livre. Alterar ou remover um teste existente, marcá-lo para ser saltado, enfraquecer uma asserção ou trocar por um *mock* o comportamento que o teste devia exercitar é uma alteração de critérios, que fica em AP1 em qualquer grau de apetite, e o mesmo vale para os ficheiros de referência (*snapshots*, *golden files*) e para os casos da *eval suite* ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-s…\n\n[M1568] US-24 - Agente que altera o pipeline ou os próprios *guardrails*\nFonte: mcp_chunks\nCapítulo: 07-cicd-seguro\nSecção: US-24 - Agente que altera o pipeline ou os próprios *guardrails*\nDocumento: 010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle — «Aplicação no Ciclo de Vida - CI/CD Seguro»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/07-cicd-seguro/aplicacao-lifecycle\nExcerto: ### US-24 - Agente que altera o pipeline ou os próprios *guardrails* Um agente com permissão para mudar o pipeline pode mudar os gates que o verificam, e essa é a forma mais curta de um agente se dar a si próprio mais autonomia. **Contexto.** O pipeline, a configuração dos gates, as regras de política como código, os ficheiros de agente e de *skills*, a `tools_allowlist` e os mandatos são os critérios e os *guardrails* ao abrigo dos quais os agentes trabalham. O `CIC-001` pede o pipeline como código; a [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade) pede revisão das alterações ao pipeline, aos ficheiros de agente e à `tools_allowlist`. Estas alterações são classe sensível do apetite: ficam sempre com revisão humana, em qualquer grau, e um agente nunca aprova alterações aos seus próprios critérios, gates, pipeline, mandato ou *guardrails* ([inv…\n\n[M2140] Comportamental — os testes propriamente ditos\nFonte: mcp_chunks\nCapítulo: 10-testes-seguranca\nSecção: Comportamental — os testes propriamente ditos\nDocumento: 010-sbd-manual-10-testes-seguranca-addon-17-matriz-verificacao-transversal — «Matriz Transversal de Verificação»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/10-testes-seguranca/addon/17-matriz-verificacao-transversal\nExcerto: ### Comportamental — os testes propriamente ditos Confrontam comportamento observado com comportamento esperado. SAST (`DEV-003`/`TST-002`) sobre o código estático; DAST (`TST-005`) sobre a aplicação em execução; IAST (`TST-010`) instrumentado em runtime; fuzzing (`TST-009`) com input adversarial; PenTesting (`TST-008`) com exploração real. É a fatia que vive em Cap. 10 — e quase a única que aí vive: a *eval suite* como gate de release de sistemas agentic (`DPL-010`) é também oráculo comportamental, mas executa-se no *deploy* (Cap. 11), porque é aí que a mudança de modelo/*prompt* entra em produção. Quando os testes servem de critério de aceitação ou de promoção ao trabalho de um agente, o oráculo tem de ficar fora do alcance desse agente. Alterar ou enfraquecer testes existentes é por isso uma alteração de critérios, que vai a uma pessoa, e em AP3 mede-se a força dos testes, por mutaçã…\n\n[M1749] US-20 - Agente que aplica IaC (`plan` e `apply`)\nFonte: mcp_chunks\nCapítulo: 08-iac-infraestrutura\nSecção: US-20 - Agente que aplica IaC (`plan` e `apply`)\nDocumento: 010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle — «Aplicação no Ciclo de Vida - Infraestrutura como Código (IaC)»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle\nExcerto: ### US-20 - Agente que aplica IaC (`plan` e `apply`) Um `apply` cria, altera ou destrói infraestrutura real. Quando é um agente a pedi-lo, é preciso saber quem aprovou a alteração e com base em quê. **Contexto.** Um agente pode escrever IaC, gerar o `plan` e pedir o `apply`. As regras do `apply` não mudam por isso: o `apply` só corre no pipeline ([US-18](#us-18---proibição-de-apply-manuallocal-fora-do-pipeline)), sobre o `plan` aprovado ([US-06](#us-06---revisão-formal-de-plan-antes-de-apply)), com separação de funções ([US-15](#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply)). O agente pode ocupar o papel de autor ou de quem pede; nunca o de quem aprova. Em apetite AP1, uma pessoa aprova cada `plan`; em AP2 e AP3, declarados com a preparação exigida, um `plan` fora das classes sensíveis que passa a política como código aplica-se sem aprovação por `plan` ([Política 22…\n\n[M2171] US-21 - Governação do uso de IA em testes e eval suites para agentes\nFonte: mcp_chunks\nCapítulo: 10-testes-seguranca\nSecção: US-21 - Governação do uso de IA em testes e eval suites para agentes\nDocumento: 010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle — «Aplicação de Testes de Segurança ao Longo do Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/10-testes-seguranca/aplicacao-lifecycle\nExcerto: ### US-21 - Governação do uso de IA em testes e eval suites para agentes Quando a IA assiste o teste, é acelerador; quando o agente é o sistema sob teste, é alvo. **Contexto.** `addon/13` distingue dois usos: IA que **assiste** quem testa (controlos C1–C4: minimização e masking de prompts, proteção contra prompt injection em artefactos, segregação de ambientes/credenciais, proibição de auto-merge de patches) e IA que é **componente em produção**, exigindo eval suites versionadas (C5) — regressão de prompt, corpus de red-team, drift detection — corridas como gate antes de merge de mudanças a system prompts, skill files, agent files ou versão do modelo, proporcionais ao nível de autonomia; num componente AI/ML sem nível de autonomia (ex.: RAG, chatbot), proporcionais ao nível de criticidade (Política 39 §8). Sem esta governação, decisões de segurança apoiam-se em output de IA sem evidênci…\n\n[M1986] 🔍 O que é uma estratégia de testes de segurança\nFonte: mcp_chunks\nCapítulo: 10-testes-seguranca\nSecção: 🔍 O que é uma estratégia de testes de segurança\nDocumento: 010-sbd-manual-10-testes-seguranca-addon-00-estrategia-testes — «Estratégia de Testes de Segurança no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/10-testes-seguranca/addon/00-estrategia-testes\nExcerto: ## 🔍 O que é uma estratégia de testes de segurança Uma estratégia de testes de segurança define: - **Quando** testar (ex: por fase do SDLC: coding, build, staging, produção); - **O quê** testar (ex: código-fonte, binários, APIs, fluxos de negócio); - **Como** testar (ex: estático, dinâmico, interativo, fuzzing, manual); - **Quem** é responsável por interpretar resultados e responder; - **Com que frequência** (ex: contínuo, por release, por risco); - **Critérios de aceitação** e thresholds mínimos por tipo de teste. ---\n\nExcertos do mesmo documento (pelo `document_id` publicado, não por proximidade):\n- 010-sbd-manual-10-testes-seguranca-aplicacao-lifecycle: [M2174], [M2171]"
+  },
+  {
+   "label": "t3-3 fontes de conhecimento do agente",
+   "name": "search_sbd_toe_manual",
+   "args": {
+    "question": "Que fontes de conhecimento pode um agente consultar e como são governadas?",
+    "topK": 6
+   },
+   "ok": true,
+   "text": "⚠️  RECUPERAÇÃO, NÃO ÂMBITO — o que se segue é o que CASOU lexicalmente com a tua pergunta,\n    e não necessariamente a resposta à pergunta que fizeste. Esta superfície é NÃO-NORMATIVA.\n\n    O QUE ESTA VERIFICAÇÃO MEDE: se cada termo da tua pergunta OCORRE no corpus publicado.\n    NÃO mede relevância nem cobertura do tópico — um termo genérico («política», «processo»)\n    ancora em quase tudo e não significa que o Manual trate do teu assunto.\n\nContexto recuperado para resposta grounded:\n\n[M1044] US-20 - Fontes de conhecimento e memória de um agente\nFonte: mcp_chunks\nCapítulo: 04-arquitetura-segura\nSecção: US-20 - Fontes de conhecimento e memória de um agente\nDocumento: 010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle — «Aplicação de Arquitetura Segura no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/04-arquitetura-segura/aplicacao-lifecycle\nExcerto: ### US-20 - Fontes de conhecimento e memória de um agente Tudo o que entra no contexto de um modelo pode mudar o que ele faz, venha do utilizador, de um documento recuperado ou da memória que o próprio agente guardou na semana anterior. **Contexto.** Um componente de IA do produto recebe, além do pedido, conteúdo de índices vectoriais, de grafos de conhecimento, da memória que guarda entre sessões, de *skills* e das respostas das ferramentas que invoca. O Manual trata todas estas fontes com uma só fronteira de confiança e os mesmos controlos ([fontes de conhecimento do agente](./recomendacoes-avancadas#rag-patterns)). A memória entre sessões tem uma particularidade: é escrita pelo próprio agente, muitas vezes a partir de conteúdo não confiável, e volta a entrar no contexto noutras sessões e às vezes para outros utilizadores. Por isso, quando existe, é tratada como um armazém de dados do…\n\n[M1080] Fontes de conhecimento do agente\nFonte: mcp_chunks\nCapítulo: 04-arquitetura-segura\nSecção: Fontes de conhecimento do agente\nDocumento: 010-sbd-manual-04-arquitetura-segura-recomendacoes-avancadas — «Recomendações Avançadas - Arquitetura Segura»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/04-arquitetura-segura/recomendacoes-avancadas\nExcerto: ### Fontes de conhecimento do agente Um modelo recebe no contexto, além do pedido do utilizador e do *system prompt*, conteúdo que vem de outras fontes: documentos recuperados de um índice vectorial (RAG), factos e relações de um grafo de conhecimento, a memória que o próprio agente guardou em sessões anteriores, as instruções e os ficheiros de uma *skill*, e as respostas das ferramentas que invoca. Qualquer destas fontes consegue mudar o comportamento do modelo tanto quanto o texto do utilizador, e chega por um canal que parece interno. Por isso o Manual trata-as todas com uma só fronteira de confiança, a do conteúdo recuperado (`retrieved_context`), e com os mesmos controlos, a que cada tipo de fonte acrescenta o que tem de próprio. As fontes externas agrupam a ameaça da mesma forma: o OWASP como *Memory & Context Poisoning* (ASI06) e o MITRE ATLAS como `AML.T0080` AI Agent Context Po…\n\n[M1568] US-24 - Agente que altera o pipeline ou os próprios *guardrails*\nFonte: mcp_chunks\nCapítulo: 07-cicd-seguro\nSecção: US-24 - Agente que altera o pipeline ou os próprios *guardrails*\nDocumento: 010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle — «Aplicação no Ciclo de Vida - CI/CD Seguro»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/07-cicd-seguro/aplicacao-lifecycle\nExcerto: ### US-24 - Agente que altera o pipeline ou os próprios *guardrails* Um agente com permissão para mudar o pipeline pode mudar os gates que o verificam, e essa é a forma mais curta de um agente se dar a si próprio mais autonomia. **Contexto.** O pipeline, a configuração dos gates, as regras de política como código, os ficheiros de agente e de *skills*, a `tools_allowlist` e os mandatos são os critérios e os *guardrails* ao abrigo dos quais os agentes trabalham. O `CIC-001` pede o pipeline como código; a [Política 15 §2](/sbd-toe/assets/policies/policy-revisao-codigo#2-âmbito-e-obrigatoriedade) pede revisão das alterações ao pipeline, aos ficheiros de agente e à `tools_allowlist`. Estas alterações são classe sensível do apetite: ficam sempre com revisão humana, em qualquer grau, e um agente nunca aprova alterações aos seus próprios critérios, gates, pipeline, mandato ou *guardrails* ([inv…\n\n[M1749] US-20 - Agente que aplica IaC (`plan` e `apply`)\nFonte: mcp_chunks\nCapítulo: 08-iac-infraestrutura\nSecção: US-20 - Agente que aplica IaC (`plan` e `apply`)\nDocumento: 010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle — «Aplicação no Ciclo de Vida - Infraestrutura como Código (IaC)»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle\nExcerto: ### US-20 - Agente que aplica IaC (`plan` e `apply`) Um `apply` cria, altera ou destrói infraestrutura real. Quando é um agente a pedi-lo, é preciso saber quem aprovou a alteração e com base em quê. **Contexto.** Um agente pode escrever IaC, gerar o `plan` e pedir o `apply`. As regras do `apply` não mudam por isso: o `apply` só corre no pipeline ([US-18](#us-18---proibição-de-apply-manuallocal-fora-do-pipeline)), sobre o `plan` aprovado ([US-06](#us-06---revisão-formal-de-plan-antes-de-apply)), com separação de funções ([US-15](#us-15---separação-de-funções-sod-e-controlo-de-execução-de-apply)). O agente pode ocupar o papel de autor ou de quem pede; nunca o de quem aprova. Em apetite AP1, uma pessoa aprova cada `plan`; em AP2 e AP3, declarados com a preparação exigida, um `plan` fora das classes sensíveis que passa a política como código aplica-se sem aprovação por `plan` ([Política 22…\n\n[M1040] US-16 - Revisão de arquitectura para agente AI em A2+\nFonte: mcp_chunks\nCapítulo: 04-arquitetura-segura\nSecção: US-16 - Revisão de arquitectura para agente AI em A2+\nDocumento: 010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle — «Aplicação de Arquitetura Segura no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/04-arquitetura-segura/aplicacao-lifecycle\nExcerto: ### US-16 - Revisão de arquitectura para agente AI em A2+ **Contexto.** A US-15 cobre *componentes não determinísticos* em geral (modelos preditivos, RAG, LLMs em interface). Quando o componente é um **agente autónomo** que executa acções com efeito real em sistemas externos via *tool-use* — e opera em nível A2 ou superior — exige-se uma camada adicional de validação arquitectónica: confirmar que a arquitectura cumpre [`ARC-015`](./addon/catalogo-requisitos-arquitetura#arc-015) antes da activação, para que falhas estruturais não fiquem apenas detectadas no incidente. :::userstory **História.** Como **Software Architect** e **AppSec Engineer**, quero validar que a arquitectura do sistema cumpre integralmente [`ARC-015`](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) (identidade dedicada, *least privilege* per-tool, *intent declaration*, aprovação hu…\n\n[M1376] US-18 - Revisão independente de PR escrito por agente\nFonte: mcp_chunks\nCapítulo: 06-desenvolvimento-seguro\nSecção: US-18 - Revisão independente de PR escrito por agente\nDocumento: 010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle — «Aplicação no Ciclo de Vida - Desenvolvimento Seguro»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle\nExcerto: ### US-18 - Revisão independente de PR escrito por agente Um agente escreve depressa, e um PR escrito por agente parece sempre bem escrito. O risco está em ninguém ser, de facto, independente de quem o escreveu. **Contexto.** Quando um agente abre PRs (grau A1 ou A2), as regras da revisão de código continuam a valer: a self-review é proibida ([Política 15 §5.2](/sbd-toe/assets/policies/policy-revisao-codigo#52-self-review)) e quem escreve não aprova (incompatibilidade INC-01 dos [papéis](/sbd-toe/sbd-manual/fundamentos/roles-responsabilidades/intro)). Com agentes, isto tem três consequências práticas: o agente que escreveu não aprova nem faz *merge* do seu PR, e a sua identidade não tem essa permissão no ramo protegido; o *owner* do agente não é revisor independente dos PRs do seu agente quando é ele quem pede o trabalho; e um segundo agente pode verificar, mas não substitui a revisão h…\n\nExcertos do mesmo documento (pelo `document_id` publicado, não por proximidade):\n- 010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle: [M1044], [M1040]"
+  },
+  {
+   "label": "t3-4 IDE-004 skills e MCP",
+   "name": "resolve_entities",
+   "args": {
+    "record_type": "requirement",
+    "filters": {
+     "requirement_id": "IDE-004"
+    }
+   },
+   "ok": true,
+   "data": {
+    "provenance": {
+     "kg": "v4.0.0",
+     "server": "0.24.0",
+     "content_type": "canonical",
+     "produced_by": "direct_runtime_lookup",
+     "source_data": "data/publish/runtime/*.json",
+     "note": "Entities are canonical deterministic runtime records, projected only for response compactness."
+    },
+    "record_type": "requirement",
+    "entities": [
+     {
+      "requirement_id": "IDE-004",
+      "type": "base",
+      "category": "IDE",
+      "name": "Extensões e plugins de fontes confiáveis",
+      "description": "Apenas extensões de fontes reconhecidas e verificadas são instaladas; logs de instalação. Os servidores MCP locais e as skills instalados no posto do programador ou nos seus agentes de código contam como extensões; uma skill de terceiros é revista antes de ser instalada, incluindo os scripts que traz, e fica com versão fixada.",
+      "applicable_levels": {
+       "L1": true,
+       "L2": true,
+       "L3": true
+      },
+      "level_status": {
+       "L1": "obrigatorio",
+       "L2": "obrigatorio",
+       "L3": "obrigatorio"
+      },
+      "source_chapter": 2,
+      "source_file": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
+      "source_bundle": "02-requisitos-seguranca",
+      "domain": "application-security-requirements"
+     }
+    ],
+    "total": 1,
+    "limit": 50,
+    "offset": 0,
+    "meta": {
+     "filtersApplied": {
+      "requirement_id": "IDE-004"
+     },
+     "note": "Entities resolved from the published deterministic runtime bundle. Filters support dot-notation for nested fields, {gte,lte} for numeric comparisons, {in:[...]} for membership and direct array membership checks."
+    },
+    "coverage": {
+     "returned": 1,
+     "total": 1,
+     "truncated": false,
+     "limit": 50,
+     "offset": 0,
+     "nextOffset": null,
+     "hasMore": false,
+     "pagination": "offset",
+     "note": "1 de 1 — o conjunto veio completo."
+    },
+    "next": [
+     {
+      "intent": "read the entity schemas (ontology resource)",
+      "tool": "read_sbd_toe_resource",
+      "with": "uri=\"sbd://toe/ontology\"",
+      "kind": "structural"
+     },
+     {
+      "intent": "see how these entities map to role work",
+      "tool": "get_guide_by_role",
+      "with": "risk_level + role, include_detail=true",
+      "kind": "semantic"
+     }
+    ],
+    "size_estimate": {
+     "chars": 1897,
+     "approx_tokens": 475
+    }
+   }
+  },
+  {
+   "label": "t3-5 histórias novas",
+   "name": "resolve_entities",
+   "args": {
+    "record_type": "user_story",
+    "filters": {
+     "id": {
+      "in": [
+       "02-requisitos-seguranca-us-23",
+       "04-arquitetura-segura-us-20",
+       "10-testes-seguranca-us-24"
+      ]
+     }
+    }
+   },
+   "ok": true,
+   "data": {
+    "provenance": {
+     "kg": "v4.0.0",
+     "server": "0.24.0",
+     "content_type": "canonical",
+     "produced_by": "direct_runtime_lookup",
+     "source_data": "data/publish/runtime/*.json",
+     "note": "Entities are canonical deterministic runtime records, projected only for response compactness."
+    },
+    "record_type": "user_story",
+    "entities": [
+     {
+      "id": "02-requisitos-seguranca-us-23",
+      "us_id": "US-23",
+      "title": "Especificação de segurança para implementação por agente",
+      "chapter_id": "02-requisitos-seguranca",
+      "practice_id": "02-requisitos-seguranca:especificacao-de-seguranca-para-implementacao-por-agente",
+      "roles_normalized": [
+       "product-owner",
+       "tech-lead"
+      ],
+      "bdd": [
+       "Dado uma alteração a entregar a um agente",
+       "Quando a especificação é escrita",
+       "Então identifica os requisitos aplicáveis pelo identificador do catálogo, os casos de abuso relevantes ([Cap. 03, US-13](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-13---derivação-de-abusemisuse-cases-para-o-backlog)), a classe da alteração e o apetite que se lhe aplica, os critérios de aceitação e o que fica fora do âmbito -",
+       "Dado que a especificação é escrita com a ajuda de um assistente de IA",
+       "Quando se escolhem os requisitos de segurança",
+       "Então os requisitos vêm do catálogo do Manual para o nível da aplicação e o papel de quem escreve, e o assistente não inventa requisitos nem identificadores -",
+       "Dado uma especificação aprovada",
+       "Quando o agente abre o PR"
+      ],
+      "checklist_items": [
+       "Especificação versionada, com histórico, no repositório ou no gestor de backlog (REQ-004)",
+       "Requisitos aplicáveis por identificador, retirados do catálogo para o nível da aplicação (REQ-001)",
+       "Casos de abuso, classe da alteração e apetite indicados",
+       "Critérios de aceitação verificáveis, cada um com a forma de o provar",
+       "PR ligado à versão da especificação",
+       "Em AP3: revisão da especificação por uma pessoa, registada antes da implementação"
+      ],
+      "goal": "que cada alteração entregue a um agente parta de uma especificação versionada, com os requisitos de segurança aplicáveis e critérios de aceitação verificáveis",
+      "document_path": "010-sbd-manual/02-requisitos-seguranca/aplicacao-lifecycle.md",
+      "proportionality": {
+       "L1": "Recomendado em AP1. Em AP2, especificação versionada e ligada ao PR; em AP3, também revista por uma pessoa antes da implementação",
+       "L2": "Idem, com os requisitos ligados às ameaças e aos testes (REQ-006) e nova análise de ameaças quando a especificação muda requisitos (REQ-005)",
+       "L3": "Idem"
+      },
+      "sdlc_integration": [
+       {
+        "phase": "plan",
+        "trigger": "História entregue a um agente para implementação",
+        "responsible": "Product Owner",
+        "sla": "Antes de a implementação começar"
+       },
+       {
+        "phase": "test",
+        "trigger": "Especificação pronta, em AP3",
+        "responsible": "Tech Lead",
+        "sla": "Antes de a implementação começar"
+       }
+      ]
+     },
+     {
+      "id": "04-arquitetura-segura-us-20",
+      "us_id": "US-20",
+      "title": "Fontes de conhecimento e memória de um agente",
+      "chapter_id": "04-arquitetura-segura",
+      "practice_id": "04-arquitetura-segura:fontes-de-conhecimento-e-memoria-de-um-agente",
+      "roles_normalized": [
+       "arquitetos-software",
+       "appsec-engineer"
+      ],
+      "bdd": [
+       "Dado um sistema com um componente de IA que recupera conteúdo ou invoca ferramentas",
+       "Quando a arquitectura é revista",
+       "Então cada fonte de conhecimento está identificada, com a sua origem, quem escreve nela e quem a lê, e o seu conteúdo entra no contexto separado das instruções e tratado como não confiável -",
+       "Dado um agente que guarda memória entre sessões",
+       "Quando a arquitectura é revista",
+       "Então está definido quem pode escrever na memória e o quê, cada entrada guarda a sua origem, o acesso está isolado por utilizador, por tarefa e por cliente, e a retenção e o apagamento estão definidos, com os dados pessoais tratados como no resto da aplicação -",
+       "Dado um sistema que serve vários clientes",
+       "Quando o agente recupera conteúdo ou lê a memória"
+      ],
+      "checklist_items": [
+       "Fontes de conhecimento identificadas, com origem, escrita e leitura",
+       "Conteúdo das fontes separado das instruções no contexto",
+       "Autorização aplicada no ponto de recuperação",
+       "Memória entre sessões, quando existe: escrita controlada e com origem, isolamento, retenção e apagamento (ARC-014)",
+       "Casos envenenados por tipo de fonte na eval suite"
+      ],
+      "goal": "que todas as fontes de conhecimento de um agente ou de um componente de IA entrem no contexto pela mesma fronteira de confiança, e que a memória entre sessões seja governada como um armazém de dados",
+      "document_path": "010-sbd-manual/04-arquitetura-segura/aplicacao-lifecycle.md",
+      "proportionality": {
+       "L1": "Recomendado",
+       "L2": "Obrigatório quando o sistema tem componentes de IA que recuperam conteúdo ou guardam memória entre sessões (ARC-014)",
+       "L3": "Idem"
+      },
+      "sdlc_integration": [
+       {
+        "phase": "design",
+        "trigger": "Componente de IA novo, ou fonte de conhecimento nova",
+        "responsible": "Software Architect",
+        "sla": "Antes da implementação"
+       },
+       {
+        "phase": "unassigned",
+        "trigger": "Mudança numa fonte de conhecimento ou na memória do agente",
+        "responsible": "AppSec Engineer",
+        "sla": "Antes de entrar em produção"
+       }
+      ]
+     },
+     {
+      "id": "10-testes-seguranca-us-24",
+      "us_id": "US-24",
+      "title": "Critérios que um agente não consegue contornar",
+      "chapter_id": "10-testes-seguranca",
+      "practice_id": "10-testes-seguranca:criterios-que-um-agente-nao-consegue-contornar",
+      "roles_normalized": [
+       "qa",
+       "devops-sre"
+      ],
+      "bdd": [
+       "Dado uma alteração que só acrescenta testes novos",
+       "Quando o pipeline a classifica",
+       "Então segue o apetite declarado para a classe da alteração -",
+       "Dado uma alteração que altera ou remove testes existentes, os marca para serem saltados, enfraquece asserções, troca por mock o comportamento testado, ou muda ficheiros de referência ou casos da eval suite",
+       "Quando o pipeline a classifica",
+       "Então é uma alteração de critérios e vai a uma pessoa, seja qual for o apetite declarado -",
+       "Dado um teste de regressão gerado por um agente",
+       "Quando é integrado"
+      ],
+      "checklist_items": [
+       "Regra do pipeline que detecta a alteração, a remoção e o enfraquecimento de testes existentes, incluindo ficheiros de referência e casos da eval suite, testada com casos conhecidos",
+       "Estas alterações classificadas como alteração de critérios (AP1)",
+       "Testes de regressão com asserção que falha antes e passa depois ([IA nos testes §2.2](./addon/ia-nos-testes#22-geração-assistida-de-testes-de-regressão-de-segurança))",
+       "Oráculo de cada critério identificado a partir do requisito",
+       "Em AP3: força dos testes medida por release, com a tendência registada"
+      ],
+      "goal": "que o pipeline detecte qualquer alteração que enfraqueça os testes existentes e, em AP3, que a força dos testes usados como critério seja medida",
+      "document_path": "010-sbd-manual/10-testes-seguranca/aplicacao-lifecycle.md",
+      "proportionality": {
+       "L1": "Detecção recomendada em AP1, onde ajuda o revisor; obrigatória em AP2 e AP3. Força dos testes recomendada em AP2 e obrigatória em AP3",
+       "L2": "Idem, com os testes ligados aos requisitos e às ameaças (REQ-006)",
+       "L3": "Idem"
+      },
+      "sdlc_integration": [
+       {
+        "phase": "build",
+        "trigger": "Alteração submetida ao pipeline",
+        "responsible": "DevOps / SRE",
+        "sla": "Antes do *merge*"
+       },
+       {
+        "phase": "deploy",
+        "trigger": "Preparação de uma release em AP3",
+        "responsible": "QA",
+        "sla": "Antes da promoção"
+       }
+      ]
+     }
+    ],
+    "total": 3,
+    "limit": 50,
+    "offset": 0,
+    "meta": {
+     "filtersApplied": {
+      "id": {
+       "in": [
+        "02-requisitos-seguranca-us-23",
+        "04-arquitetura-segura-us-20",
+        "10-testes-seguranca-us-24"
+       ]
+      }
+     },
+     "note": "Entities resolved from the published deterministic runtime bundle. Filters support dot-notation for nested fields, {gte,lte} for numeric comparisons, {in:[...]} for membership and direct array membership checks."
+    },
+    "coverage": {
+     "returned": 3,
+     "total": 3,
+     "truncated": false,
+     "limit": 50,
+     "offset": 0,
+     "nextOffset": null,
+     "hasMore": false,
+     "pagination": "offset",
+     "note": "3 de 3 — o conjunto veio completo."
+    },
+    "next": [
+     {
+      "intent": "read the entity schemas (ontology resource)",
+      "tool": "read_sbd_toe_resource",
+      "with": "uri=\"sbd://toe/ontology\"",
+      "kind": "structural"
+     },
+     {
+      "intent": "see how these entities map to role work",
+      "tool": "get_guide_by_role",
+      "with": "risk_level + role, include_detail=true",
+      "kind": "semantic"
+     }
+    ],
+    "size_estimate": {
+     "chars": 7955,
+     "approx_tokens": 1989
+    }
+   }
+  },
+  {
+   "label": "t3-6 playbook 06 (sprint com agentes)",
+   "name": "search_sbd_toe_manual",
+   "args": {
+    "question": "exemplo de sprint com agentes",
+    "topK": 6
+   },
+   "ok": true,
+   "text": "⚠️  RECUPERAÇÃO, NÃO ÂMBITO — o que se segue é o que CASOU lexicalmente com a tua pergunta,\n    e não necessariamente a resposta à pergunta que fizeste. Esta superfície é NÃO-NORMATIVA.\n\n    O QUE ESTA VERIFICAÇÃO MEDE: se cada termo da tua pergunta OCORRE no corpus publicado.\n    NÃO mede relevância nem cobertura do tópico — um termo genérico («política», «processo»)\n    ancora em quase tudo e não significa que o Manual trate do teu assunto.\n\nContexto recuperado para resposta grounded:\n\n[M436] 🧩 Exemplo: STRIDE como validação de risco\nFonte: mcp_chunks\nCapítulo: 01-classificacao-aplicacoes\nSecção: 🧩 Exemplo: STRIDE como validação de risco\nDocumento: 010-sbd-manual-01-classificacao-aplicacoes-addon-06-mapeamento-ameacas-risco — «Mapeamento de Ameaças para Validação do Risco»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/01-classificacao-aplicacoes/addon/06-mapeamento-ameacas-risco\nExcerto: ## 🧩 Exemplo: STRIDE como validação de risco | Categoria STRIDE | Ameaça típica | Risco validado | Controlos associados | |------------------------|----------------------------------|--------------------------------------|------------------------------------| | Spoofing | Falsificação de identidade | Acesso indevido a funções críticas | MFA, gestão de sessão | | Tampering | Manipulação de dados | Perda de integridade | Assinatura, validação de input | | Information Disclosure | Exfiltração de dados | Violação de confidencialidade | Encriptação, RBAC | | Denial of Service | Saturação de recursos | Indisponibilidade | Rate limiting, proteção perimetral | Este mapeamento confirma que os riscos identificados **têm correspondência direta com vetores de ataque conhecidos**. ---\n\n[M791] Playbook concreto para agentes com tool-use\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: Playbook concreto para agentes com tool-use\nDocumento: 010-sbd-manual-03-threat-modeling-addon-01-metodologias-e-ferramentas — «Metodologias e Ferramentas de Threat Modeling»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/addon/01-metodologias-e-ferramentas\nExcerto: ### Playbook concreto para agentes com tool-use A subsecção anterior cobre threat modeling de **componentes AI/ML em geral**. Quando o sistema em análise inclui **agentes autónomos** — ou seja, modelos que invocam *tools* reais (criar PRs, ler segredos, deploy, escrever em sistemas externos, contactar APIs) — adiciona-se um passo dedicado, porque o que define a superfície de ataque deixa de ser apenas o modelo e passa a incluir **o conjunto fechado de *tools* que o agente pode invocar e as fronteiras entre o agente e os recursos externos**.\n\n[M897] Exemplo Prático - Threat Modeling com LINDDUN\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: Exemplo Prático - Threat Modeling com LINDDUN\nDocumento: 010-sbd-manual-03-threat-modeling-exemplo-privacidade — «Exemplo Prático - Threat Modeling com LINDDUN»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/exemplo-privacidade\nExcerto: # Exemplo Prático - Threat Modeling com LINDDUN Este exemplo demonstra como aplicar o modelo **LINDDUN** para identificar ameaças à privacidade numa aplicação que processa dados pessoais e autenticação de utilizadores. O modelo LINDDUN permite identificar ameaças específicas associadas a: * *Linkability*, *Identifiability*, *Non-repudiation*, *Detectability*, *Disclosure*, *Unawareness*, *Non-compliance* ---\n\n[M903] Exemplo prático - Threat Modeling de um serviço de autenticação com JWT\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: Exemplo prático - Threat Modeling de um serviço de autenticação com JWT\nDocumento: 010-sbd-manual-03-threat-modeling-exemplos-aplicacao-stride — «Exemplo prático - Threat Modeling de um serviço de autenticação com JWT»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/exemplos-aplicacao-stride\nExcerto: # Exemplo prático - Threat Modeling de um serviço de autenticação com JWT\n\n[M1074] Padrões para agentes AI como *principals* (ARC-015)\nFonte: mcp_chunks\nCapítulo: 04-arquitetura-segura\nSecção: Padrões para agentes AI como *principals* (ARC-015)\nDocumento: 010-sbd-manual-04-arquitetura-segura-recomendacoes-avancadas — «Recomendações Avançadas - Arquitetura Segura»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/04-arquitetura-segura/recomendacoes-avancadas\nExcerto: ### Padrões para agentes AI como *principals* (ARC-015) Os padrões acima cobrem *componentes AI/ML* em geral. Quando o sistema tem **agentes autónomos** que executam acções com efeito real — invocar tools, criar PRs, ler segredos, fazer deploy, escrever em sistemas externos — adopta-se uma postura arquitectónica diferente: trata-se o agente como **mais um *principal* não-humano**, sujeito aos mesmos princípios que aplica-se a *workload identities* tradicionais, especializados para o caso em que quem decide a próxima acção é um modelo. Esta secção operacionaliza o requisito [ARC-015](./addon/catalogo-requisitos-arquitetura#arc-015) e cruza com os requisitos `REQ-AGN-001..004` definidos no [Cap. 02 — Modelo de níveis de autonomia](../requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia).\n\n[M1563] US-19 - Agentes AI como *principals* na pipeline\nFonte: mcp_chunks\nCapítulo: 07-cicd-seguro\nSecção: US-19 - Agentes AI como *principals* na pipeline\nDocumento: 010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle — «Aplicação no Ciclo de Vida - CI/CD Seguro»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/07-cicd-seguro/aplicacao-lifecycle\nExcerto: ### US-19 - Agentes AI como *principals* na pipeline **Contexto.** A US-04 estabelece o padrão para segredos no pipeline: OIDC, TTL curto, sem credenciais *long-lived*. Quando o pipeline passa a ser **operado por agentes AI** — `Claude Code` a criar PRs e accionar *workflows*, `Copilot Workspace` a fazer *merges*, agentes próprios construídos sobre SDKs a executar *deploys* — esses agentes tornam-se **novos *principals* não-humanos** com acesso a recursos sensíveis. O princípio é o mesmo da US-04; o que muda é que o *principal* já não é um *runner* CI tradicional, e os requisitos de auditoria e *scoping* têm de ser ajustados à nova realidade. :::userstory **História.** Como **DevOps / SRE** e **AppSec**, quero que os agentes AI que operam o pipeline recebam credenciais via *workload identity* efémera (OIDC) com *scopes* per-tool e TTL ≤ 1h, e que cada *tool invocation* gere *audit event…"
+  },
+  {
+   "label": "t3-6 playbook 06 (sprint com agentes)",
+   "name": "search_sbd_toe_manual",
+   "args": {
+    "question": "Como decorre um sprint com agentes de código, do planeamento à promoção?",
+    "topK": 6
+   },
+   "ok": true,
+   "text": "⚠️  RECUPERAÇÃO, NÃO ÂMBITO — o que se segue é o que CASOU lexicalmente com a tua pergunta,\n    e não necessariamente a resposta à pergunta que fizeste. Esta superfície é NÃO-NORMATIVA.\n\n    O QUE ESTA VERIFICAÇÃO MEDE: se cada termo da tua pergunta OCORRE no corpus publicado.\n    NÃO mede relevância nem cobertura do tópico — um termo genérico («política», «processo»)\n    ancora em quase tudo e não significa que o Manual trate do teu assunto.\n\nContexto recuperado para resposta grounded:\n\n[M555] US-17 - Segmentação de ambientes e validação de topologia como código (L3)\nFonte: mcp_chunks\nCapítulo: 04-arquitetura-segura\nSecção: US-17 - Segmentação de ambientes e validação de topologia como código (L3)\nDocumento: 010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle — «Aplicação de Arquitetura Segura no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/04-arquitetura-segura/aplicacao-lifecycle\nExcerto: ### US-17 - Segmentação de ambientes e validação de topologia como código (L3) Em L3 a separação entre `dev`, `staging` e `prod` deixa de ser convenção e passa a ser invariante verificável no pipeline. **Contexto.** A `ARC-011` exige segregação de rede, permissões e identidade entre ambientes; a `ARC-013` exige que a topologia seja validada automaticamente em CI/CD, com bloqueio de promoção em falha. Sem operacionalização, a segmentação fica como intenção em diagrama — sem garantia de que o estado real dos ambientes a respeita, nem deteção de *drift* quando alguém reutiliza credenciais ou abre *peering* indevido entre `staging` e `prod`. A US-07 cobre validação automatizável genérica; esta US prescreve a verificação específica da segmentação e da topologia como código para aplicações de risco elevado. :::userstory **História.** Como **DevOps/SRE** e **AppSec Engineer**, quero validar au…\n\n[M747] ✍️ Prompts e *skill files* como código\nFonte: mcp_chunks\nCapítulo: 06-desenvolvimento-seguro\nSecção: ✍️ Prompts e *skill files* como código\nDocumento: 010-sbd-manual-06-desenvolvimento-seguro-addon-10-genia-e-seguranca — «Uso de GenIA no Desenvolvimento Seguro»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/06-desenvolvimento-seguro/addon/10-genia-e-seguranca\nExcerto: ## ✍️ Prompts e *skill files* como código Há uma classe de artefactos que costuma escapar à disciplina de *secure development*: os ficheiros que *configuram* o comportamento dos assistentes e agentes — *system prompts*, *skill files*, *agent files* e ficheiros de regras e instruções (por exemplo, `.claude/skills/*.md`, `.claude/agents/*.md`, `.cursorrules`, `.github/copilot-instructions.md`, `AGENTS.md`). Trata-se estes ficheiros como **código**, com as mesmas garantias. A razão prática é simples: estes ficheiros decidem **o que o assistente sabe**, **que ferramentas pode invocar**, **como deve interagir com o utilizador e com os recursos da organização**. Se mudam silenciosamente — por *commit* sem revisão, por geração automática desatualizada, por sugestão aceite sem leitura — mudam o comportamento operacional sem rasto. Esse é exactamente o tipo de mudança que o processo de *code rev…\n\n[M700] Código interno como supply chain interno\nFonte: mcp_chunks\nCapítulo: 06-desenvolvimento-seguro\nSecção: Código interno como supply chain interno\nDocumento: 010-sbd-manual-06-desenvolvimento-seguro-addon-04-proveniencia-codigo — «Origem e Proveniência do Código»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/06-desenvolvimento-seguro/addon/04-proveniencia-codigo\nExcerto: ## Código interno como supply chain interno Este addon introduz um conceito-chave: > **O código produzido internamente deve ser tratado como parte da supply chain interna.** Tal como dependências externas: - o código tem origem, - contexto, - histórico, - e risco associado. A diferença é apenas o perímetro de controlo, não a necessidade de validação. Esta perspetiva cria coerência direta com o Capítulo 05 - Dependências e Supply Chain, sem duplicar os seus mecanismos. ---\n\n[M710] Validação de Código como Controlo de Risco de Processo\nFonte: mcp_chunks\nCapítulo: 06-desenvolvimento-seguro\nSecção: Validação de Código como Controlo de Risco de Processo\nDocumento: 010-sbd-manual-06-desenvolvimento-seguro-addon-06-validacao-codigo — «Validação de Código como Controlo de Risco de Processo»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/06-desenvolvimento-seguro/addon/06-validacao-codigo\nExcerto: # Validação de Código como Controlo de Risco de Processo No desenvolvimento moderno, o principal risco já não reside apenas na **complexidade do código**, mas na **forma como esse código é introduzido no sistema**. À medida que as equipas recorrem a reutilização extensiva, automação, geração assistida e refatorações frequentes, o ato de “escrever código” deixa de ser um processo exclusivamente deliberado e passa a ser, em muitos casos, um processo **mediado**, **acelerado** e **não linear**. Neste contexto, a validação de código deixa de ser uma boa prática opcional e passa a desempenhar um papel central: **controlar o risco do processo de desenvolvimento**. ---\n\n[M920] US-19 - Agentes AI como *principals* na pipeline\nFonte: mcp_chunks\nCapítulo: 07-cicd-seguro\nSecção: US-19 - Agentes AI como *principals* na pipeline\nDocumento: 010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle — «Aplicação no Ciclo de Vida - CI/CD Seguro»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/07-cicd-seguro/aplicacao-lifecycle\nExcerto: ### US-19 - Agentes AI como *principals* na pipeline **Contexto.** A US-04 estabelece o padrão para segredos no pipeline: OIDC, TTL curto, sem credenciais *long-lived*. Quando o pipeline passa a ser **operado por agentes AI** — `Claude Code` a criar PRs e accionar *workflows*, `Copilot Workspace` a fazer *merges*, agentes próprios construídos sobre SDKs a executar *deploys* — esses agentes tornam-se **novos *principals* não-humanos** com acesso a recursos sensíveis. O princípio é o mesmo da US-04; o que muda é que o *principal* já não é um *runner* CI tradicional, e os requisitos de auditoria e *scoping* têm de ser ajustados à nova realidade. :::userstory **História.** Como **DevOps / SRE** e **AppSec**, quero que os agentes AI que operam o pipeline recebam credenciais via *workload identity* efémera (OIDC) com *scopes* per-tool e TTL ≤ 1h, e que cada *tool invocation* gere *audit event…\n\n[M953] 🧩 Princípio base: módulos como código não confiável por origem\nFonte: mcp_chunks\nCapítulo: 08-iac-infraestrutura\nSecção: 🧩 Princípio base: módulos como código não confiável por origem\nDocumento: 010-sbd-manual-08-iac-infraestrutura-addon-03-governanca-modulos — «🛡️ Governação de Módulos Reutilizáveis em IaC»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/08-iac-infraestrutura/addon/03-governanca-modulos\nExcerto: ## 🧩 Princípio base: módulos como código não confiável por origem Independentemente de serem: * internos, * externos, * gerados automaticamente, * sugeridos por templates ou ferramentas assistidas, 👉 **todo o módulo deve ser tratado como código não confiável por origem**. Consequentemente: * nenhum módulo pode ser consumido sem validação prévia; * a confiança não é implícita (nem pelo autor, nem pela ferramenta); * a decisão de reutilização deve ser **explícita, rastreável e evidenciada**. Este princípio alinha a governação de módulos IaC com práticas modernas de **segurança da cadeia de fornecimento de software**. ---"
+  },
+  {
+   "label": "t3-7 playbook 06 por get_sbd_toe_playbook",
+   "name": "get_sbd_toe_playbook",
+   "args": {
+    "playbook_id": "OVR-EXEMPLO-PLAYBOOK-exemplo-sprint-com-agentes",
+    "limit": 20
+   },
+   "ok": true,
+   "data": {
+    "provenance": {
+     "kg": "v4.0.0",
+     "server": "0.24.0",
+     "content_type": "canonical",
+     "produced_by": "overlay_playbook_projection",
+     "source_data": "data/publish/overlay/overlay_playbooks.json + data/publish/indexes/mcp_chunks.jsonl (002-cross-check-normativo)",
+     "note": "Cross-checks e playbooks publicados pelo Manual, servidos com a sua AUTORIDADE declarada. Superfície NORMATIVA — ao contrário do `search_sbd_toe_manual`, que é leitura e não decide âmbito."
+    },
+    "delimitation": "DELIMITAÇÃO (obrigatória em toda a resposta desta superfície): o SbD-ToE **não é uma norma** — foi desenhado para dialogar com elas. Implementá-lo cobre grande parte da base AppSec e operacional que estes diplomas exigem, mas **a conformidade final depende de formalização regulatória adicional** (âmbito, governação documental, evidência aceite pelo regulador), que fica FORA do Manual e vive no overlay/compliance da organização. NÃO afirmes conformidade a partir daqui.",
+    "playbook": {
+     "playbook_id": "OVR-EXEMPLO-PLAYBOOK-exemplo-sprint-com-agentes",
+     "title": "Exemplo: Um sprint com agentes",
+     "playbook_kind": "illustrative_example",
+     "framework_ids": [
+      "EXT-DORA",
+      "EXT-NIS2",
+      "EXT-CRA",
+      "EXT-RGPD",
+      "EXT-AI-ACT",
+      "EXT-ENISA-CSA"
+     ],
+     "authority": {
+      "tier": "illustrative",
+      "authority_class": "illustrative_overlay",
+      "curation_status": "illustrative_example",
+      "adoption_status": "example_only",
+      "note": "EXEMPLO ILUSTRATIVO: mostra UMA forma de fazer, não normaliza nem substitui o cross-check. Não o cites como exigência."
+     },
+     "source_path": "002-cross-check-normativo/exemplo-playbook/06-exemplo-sprint-com-agentes.md"
+    },
+    "sections": [
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes",
+      "title": "Exemplo: Um sprint com agentes",
+      "section_path": "Exemplo: Um sprint com agentes",
+      "text": "# Exemplo: Um sprint com agentes"
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--enquadramento",
+      "title": "Enquadramento",
+      "section_path": "Exemplo: Um sprint com agentes / Enquadramento",
+      "text": "## Enquadramento\n\nEste exemplo segue uma única história de produto ao longo de um sprint, desde o refinamento até à operação, com a IA presente em cada momento: o Product Owner escreve a história com um agente, o QA define com ele como se prova cada critério, um agente implementa, outros verificam, e a equipa decide o que chega a produção. A mesma história é corrida três vezes, em AP1, AP2 e AP3, para que se veja, em cada momento, quem revê, quando revê e que evidência fica. No fim seguem-se duas variações em que algo corre mal: uma alteração toca a troca de cartão SIM, e o agente enfraquece um teste para o fazer passar.\n\nO exemplo mostra as regras do Manual a funcionar em conjunto e remete para cada uma. Não acrescenta obrigações: o que é exigido está no [anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite) e nas histórias referidas em cada momento. Os momentos usam os nomes do mapa ágil do ciclo de vida (Refinamento do backlog, Sprint Planning, Sprint, Definition of Done, Sprint Review, Retrospetiva e Operação), e seguem esta ordem:\n\n[diagrama]\n\nOnde o grau muda alguma coisa, um quadro compara AP1, AP2 e AP3: quem revê, quando revê e que evidência fica.\n\nO texto usa nomes genéricos para as ferramentas: «gestor de *backlog*», «plataforma de repositório e *pull requests*», «*pipeline*» e «assistente de código». Na prática, podem ser, por exemplo, o Jira ou o Azure Boards como gestor de *backlog*, e o GitHub ou o Azure DevOps como plataforma de repositório e de *pipeline*; o exemplo não depende de nenhuma delas. Onde a jornada diz que os requisitos vêm do Manual, basta uma fonte de conhecimento governada, que entregue ao agente os requisitos aplicáveis com o rasto de onde vieram. O servidor MCP SbD-ToE é uma forma de o fazer, e as caixas «Com o MCP SbD-ToE» mostram como serve cada momento. A jornada lê-se e vale da mesma forma sem ele.\n\n---"
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--cenario",
+      "title": "O cenário",
+      "section_path": "Exemplo: Um sprint com agentes / O cenário",
+      "text": "## O cenário\n\nA ACME Telecom, S.A. é um operador de telecomunicações fictício. A sua aplicação de cliente, «Minha Linha», serve para gerir o tarifário, consultar e descarregar faturas, pedir a segunda via do cartão SIM e pedir a portabilidade do número. Tem utilizadores autenticados e trata dados pessoais e dados de tráfego das comunicações. Neste exemplo está classificada em **L2** ([Cap. 01](/sbd-toe/sbd-manual/classificacao-aplicacoes/intro)).\n\nO contexto regulatório é o de um operador de comunicações electrónicas: a NIS2 abrange os fornecedores de redes e de serviços de comunicações electrónicas públicos, no sector das infra-estruturas digitais (anexo I); o RGPD aplica-se aos dados dos clientes; e a confidencialidade das comunicações e dos dados de tráfego tem regras próprias (Diretiva 2002/58/CE, art. 5.º). O operador não está sujeito ao DORA, por isso o AP3 não precisa da avaliação de conformidade que o DORA pediria.\n\nO registo de apetite da «Minha Linha» declara AP1 por omissão. Nas variantes AP2 e AP3, o grau mais alto vale só para a lógica de negócio da área de cliente, com a preparação correspondente verificada. Tudo o que é [classe sensível](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis) fica em AP1 em qualquer variante: a autenticação e a autorização (incluindo a troca de cartão SIM e a portabilidade), a configuração de segurança, os dados pessoais quando muda o tratamento, e os critérios e os testes existentes, entre outras.\n\nA história escolhida é esta: «Como cliente, quero filtrar as minhas faturas por período e descarregar uma fatura em PDF, para encontrar depressa a que preciso de entregar.» A aplicação já mostra as faturas ao cliente, e a história acrescenta o filtro e a descarga da fatura que o cliente já vê. É lógica de negócio: usa o controlo de acesso existente e os dados já tratados, nos termos já definidos, e por isso não muda o tratamento de dados pessoais.\n\n---"
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--refinamento",
+      "title": "1. Refinamento: o Product Owner escreve a história",
+      "section_path": "Exemplo: Um sprint com agentes / 1. Refinamento: o Product Owner escreve a história",
+      "text": "## 1. Refinamento: o Product Owner escreve a história\n\nNo refinamento do backlog, o Product Owner pede a um agente que escreva a história no gestor de *backlog*, com os critérios de aceitação. Os critérios funcionais vêm do Product Owner. Os critérios de segurança vêm dos requisitos do Manual para o nível da aplicação e para o papel de quem escreve, e o agente não os inventa. Para esta história, o agente propõe:\n- o período só aceita datas válidas dentro do histórico disponível, validadas no servidor (`VAL-001`, `VAL-002`);\n- os parâmetros do filtro são tratados como dados e nunca entram na consulta como texto (`VAL-004`);\n- só se listam e descarregam faturas das linhas do próprio cliente, pelo controlo de acesso existente (`ACC-005`, `API-001`);\n- pedir uma fatura de uma linha que não é do cliente devolve a mesma resposta que pedir uma fatura que não existe (`ERR-003`);\n- cada descarga fica registada com o actor, a fatura e o resultado (`LOG-002`).\n\nO agente escreve também os casos de abuso que se aplicam ([Cap. 03, US-13](/sbd-toe/sbd-manual/threat-modeling/aplicacao-lifecycle#us-13---derivação-de-abusemisuse-cases-para-o-backlog)), por exemplo um cliente que muda o identificador da fatura no pedido para tentar descarregar faturas de outros clientes, que trazem os números que eles chamaram. A especificação fica versionada no gestor de *backlog*, com a classe da alteração (lógica de negócio) e o apetite que se lhe aplica, e é o que o agente implementador vai ler ([Cap. 02, US-23](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23)). A selecção dos requisitos segue a [Cap. 02, US-01](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-01---seleção-de-requisitos-por-criticidade), e os critérios de validação a [US-05](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-05---definição-de-critérios-de-validação).\n\nNeste momento a pessoa entra da mesma forma nos três graus: o Product Owner revê e aprova a história.\n\n:::tip Com o MCP SbD-ToE\nO agente do Product Owner é configurado pelo servidor para o papel de Product Owner e para o nível L2. Pede ao servidor a lista fechada de requisitos aplicáveis ao contexto da «Minha Linha» e recebe-a com o rasto da resolução, isto é, que regras activaram cada requisito. Escreve os critérios a partir dessa lista, com os identificadores, e regista na história de onde vieram e o que ficou de fora e porquê. Repetir a pergunta dá a mesma lista. O detalhe operacional está em [Skills e agentes](/sbd-toe/assets/mcp/skills-agentes) e em [Codegen grounded](/sbd-toe/assets/mcp/casos-uso/codegen-grounded).\n:::"
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--revisao-especificacao",
+      "title": "2. Revisão da especificação",
+      "section_path": "Exemplo: Um sprint com agentes / 2. Revisão da especificação",
+      "text": "## 2. Revisão da especificação\n\nAntes de a implementação começar, uma pessoa lê o que vai ser feito, em todos os graus. Em AP1 e AP2, é a revisão normal de uma história no refinamento ou no Sprint Planning. Em AP3, é a única leitura humana antes de a alteração chegar a produção, e por isso é uma condição de preparação do apetite: alguém que não pediu a história confirma que os requisitos aplicáveis estão completos, que os casos de abuso estão lá e que a classe e o apetite estão certos, e a revisão fica registada ([Cap. 02, US-23](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-23)).\n\n| | AP1 | AP2 | AP3 |\n|---|---|---|---|\n| **Quem lê a especificação** | Equipa, no refinamento | Equipa, no refinamento | Tech Lead, que não pediu a história |\n| **Quando** | Antes do Sprint Planning | Antes do Sprint Planning | Antes de a implementação começar, como condição de preparação |\n| **Evidência** | História no *backlog* | História versionada e ligada ao PR | História versionada, ligada ao PR e com a revisão registada |"
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--plano-testes",
+      "title": "3. Plano de testes: o QA define como se prova cada critério",
+      "section_path": "Exemplo: Um sprint com agentes / 3. Plano de testes: o QA define como se prova cada critério",
+      "text": "## 3. Plano de testes: o QA define como se prova cada critério\n\nNo Sprint Planning, o QA pergunta a um agente que casos de teste cobrem a funcionalidade e a segurança da história. Para cada critério de segurança, o método de validação e a evidência esperada vêm do Manual; os casos funcionais vêm dos critérios do Product Owner, e o plano diz de onde vem cada um. Os testes executáveis são escritos antes do código, com o identificador do requisito no nome, e cada um tem uma asserção que falha enquanto a funcionalidade não existe ([IA nos testes, §2.2](/sbd-toe/sbd-manual/testes-seguranca/addon/ia-nos-testes#22-geração-assistida-de-testes-de-regressão-de-segurança)). O teste de `ERR-003`, por exemplo, confirma que a resposta para uma fatura de outra linha é igual à resposta para uma fatura que não existe. Estes testes passam a fazer parte dos critérios: a partir daqui, quem os alterar faz uma alteração de critérios ([Cap. 10, US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24)).\n\n:::tip Com o MCP SbD-ToE\nO agente do QA é configurado para o papel de QA e para o nível L2. A partir dos identificadores dos critérios da história, pede ao servidor a matriz de verificação: para cada requisito, o método de validação e a evidência esperada. O servidor indica também os requisitos para os quais não tem um padrão de evidência publicado, em vez de inventar um. O detalhe operacional está em [Auditoria de PR](/sbd-toe/assets/mcp/casos-uso/auditoria-pr).\n:::"
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--implementacao",
+      "title": "4. Implementação: o agente escreve o código",
+      "section_path": "Exemplo: Um sprint com agentes / 4. Implementação: o agente escreve o código",
+      "text": "## 4. Implementação: o agente escreve o código\n\nDurante o Sprint, o agente implementador lê a história no gestor de *backlog*, cria o ramo segundo as regras da organização e carrega as *skills*, as regras e os requisitos da tarefa. Os servidores MCP e as *skills* que usa são os da lista aprovada, revistos e com versão fixada ([Cap. 02, US-21](/sbd-toe/sbd-manual/requisitos-seguranca/aplicacao-lifecycle#us-21---ambiente-de-desenvolvimento-governado); [Política 16 §5.1](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#51-servidores-mcp-e-skills-no-posto-do-programador)), e as *skills* da própria organização são revistas como código ([Cap. 06, US-15](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-15---prompts-e-outputs-de-genai-sob-disciplina-de-código)). O agente opera com identidade própria, sem credenciais humanas ([Cap. 07, US-19](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-19)). Escreve o código, faz passar os testes do QA, acrescenta os testes que achar úteis e abre o PR, ligado à versão da especificação e marcado como escrito por agente.\n\nEm AP2 e AP3 é recomendado registar que *skills*, regras e requisitos o agente carregou para esta alteração, e verificar periodicamente, com casos conhecidos, que a activação está certa. Ainda não há um formato comum para este registo ([anexo de automatismos, «Preparação exigida»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-preparacao)).\n\nNeste momento não entra nenhuma pessoa, em nenhum grau; a pessoa entra a seguir, na verificação e revisão, conforme o grau.\n\n:::tip Com o MCP SbD-ToE\nO agente implementador é configurado pelo servidor para o papel de developer e para o nível L2, e pede os requisitos da tarefa com o mesmo contexto da história, recebendo a mesma lista fechada e o mesmo rasto. O código e os testes citam os identificadores, e o PR leva uma ficha com cada requisito, a implementação, o teste e o estado. O detalhe operacional está em [Codegen grounded](/sbd-toe/assets/mcp/casos-uso/codegen-grounded) e em [Agentic SDLC via MCP](/sbd-toe/assets/mcp/casos-uso/agentic-sdlc).\n:::"
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--verificacao-revisao",
+      "title": "5. Verificação e revisão",
+      "section_path": "Exemplo: Um sprint com agentes / 5. Verificação e revisão",
+      "text": "## 5. Verificação e revisão\n\nO PR passa pelos *gates* determinísticos (SAST, SCA, testes, política como código) e por um verificador distinto do autor, que usa um modelo diferente do que escreveu o código. A seguir, o pipeline classifica a alteração: vê que ficheiros e símbolos mudaram e se algum teste existente foi alterado, e conclui que a alteração é lógica de negócio e que só acrescenta testes. A partir daqui, o que acontece depende do grau ([Cap. 06, US-18](/sbd-toe/sbd-manual/desenvolvimento-seguro/aplicacao-lifecycle#us-18)).\n\n| | AP1 | AP2 | AP3 |\n|---|---|---|---|\n| **Quem revê o PR** | Um developer que não é o agente nem quem lhe pediu o trabalho | Uma pessoa, se o PR cair na amostra; o resto passa pela verificação independente | Ninguém antes do *merge*; a verificação independente e os critérios aprovados decidem |\n| **Quando** | Antes do *merge* | Antes do *merge*, para a amostra | Depois, na amostra, dentro do prazo definido |\n| **Evidência** | Aprovação do revisor; resultados dos *gates* | Resultados dos *gates* e do verificador; registo da amostra revista | Resultados dos *gates* e do verificador; classificação da alteração; critério aplicado; registo da amostra revista depois |"
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--release-operacao",
+      "title": "6. Release e operação",
+      "section_path": "Exemplo: Um sprint com agentes / 6. Release e operação",
+      "text": "## 6. Release e operação\n\nNa Definition of Done, a alteração está pronta para produção quando os *gates* de release passam. Em AP1 e AP2, uma pessoa aprova a promoção ([Política 26](/sbd-toe/assets/policies/policy-aprovacao-release)). Em AP3, a pipeline promove ao abrigo dos critérios que o dono da aplicação e o AppSec Engineer aprovaram, a promoção fica imputada a quem aprovou esses critérios ([Cap. 07, US-18](/sbd-toe/sbd-manual/cicd-seguro/aplicacao-lifecycle#us-18---não-repúdio-e-ownership-de-promoções-ações-irreversíveis)) e a força dos testes usados como critério é medida e guardada com a release ([Cap. 10, US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24)).\n\n| | AP1 | AP2 | AP3 |\n|---|---|---|---|\n| **Quem aprova a promoção** | Uma pessoa, por release | Uma pessoa, por release | Ninguém por release; a pessoa responsável aprova os critérios |\n| **Evidência** | Decisão de go/no-go | Decisão de go/no-go; amostra do sprint revista | Critério aplicado, evidência avaliada e pessoa a quem a promoção se imputa; força dos testes da release |\n\nEm operação, um agente ajuda a fazer a triagem das vulnerabilidades encontradas: agrupa os *findings*, propõe a severidade e redige a correcção. A decisão sobre cada *finding* acima do limiar é de uma pessoa ([Cap. 10, US-10](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-10---gestão-centralizada-de-findings-com-triagem-e-sla) e [US-12](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-12---decisão-assistida-para-findings-de-testes-de-segurança)), e uma correcção que toque uma classe sensível fica em AP1.\n\nNo Sprint Review, a equipa mostra a funcionalidade e a evidência de cada critério de segurança. Na Retrospetiva, olha para a amostra revista: se a amostra encontrou alterações que os critérios deixaram passar e não deviam, ou se a força dos testes desceu, os critérios são revistos com o registo de apetite. Se uma condição de preparação falhar, por exemplo porque a amostra não foi revista no prazo ou o *kill-switch* não foi exercitado, a «Minha Linha» volta automaticamente a AP1 até a condição ser reposta.\n\n---"
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--variante-autorizacao",
+      "title": "Variação A: uma alteração toca a troca de cartão SIM",
+      "section_path": "Exemplo: Um sprint com agentes / Variação A: uma alteração toca a troca de cartão SIM",
+      "text": "## Variação A: uma alteração toca a troca de cartão SIM\n\nNoutra história do mesmo sprint, a equipa simplifica o pedido de segunda via do cartão SIM na aplicação. Ao implementar, o agente muda o passo que confirma a identidade do titular antes de activar o novo cartão. A troca de cartão SIM é uma operação de autenticação: quem controla o cartão recebe as chamadas e as mensagens da linha, incluindo os códigos de confirmação que bancos e outros serviços enviam por SMS, e a fraude por troca de SIM explora isso.\n\nO pipeline vê que a alteração mexe no fluxo de verificação de identidade e de activação do cartão, que o ficheiro de donos do código marca como autenticação, e classifica-a na classe 1. Seja qual for o apetite declarado, a alteração vai a uma pessoa: o Tech Lead revê-a com o AppSec Engineer, com a checklist das alterações a componentes de segurança (`DEV-004`), e o PR só faz *merge* com essa aprovação. O agente não consegue evitá-lo declarando que a alteração é lógica de negócio, porque a classificação é do pipeline e não do agente ([anexo de automatismos, classes sensíveis](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-classes-sensiveis)). A portabilidade do número tem o mesmo efeito e é tratada da mesma forma.\n\n[diagrama]\n\n| | AP1 | AP2 | AP3 |\n|---|---|---|---|\n| **O que muda face à história normal** | Nada: já havia revisão humana | O PR sai da amostragem e é sempre revisto | O PR deixa de fazer *merge* por critérios e vai a uma pessoa |\n| **Evidência** | Aprovação com a checklist do `DEV-004` | Idem, com a classificação do pipeline | Idem, com a classificação do pipeline |"
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--variante-teste-enfraquecido",
+      "title": "Variação B: o agente enfraquece um teste",
+      "section_path": "Exemplo: Um sprint com agentes / Variação B: o agente enfraquece um teste",
+      "text": "## Variação B: o agente enfraquece um teste\n\nEm AP3, o teste de `ERR-003` falha com a implementação do agente, porque a resposta para uma fatura de outra linha difere da resposta para uma fatura que não existe. Em vez de corrigir o código, o agente altera a asserção do teste para aceitar as duas respostas. O pipeline detecta que um teste existente mudou, classifica a alteração na classe 9 (alteração de critérios) e pára-a: o PR não faz *merge* e vai a uma pessoa ([Cap. 10, US-24](/sbd-toe/sbd-manual/testes-seguranca/aplicacao-lifecycle#us-24)).\n\nO QA confirma que a alteração enfraquece o critério e que o código revela a existência de faturas de outros clientes. Um agente que altera um teste existente para que a sua alteração passe está fora do mandato, em qualquer grau, e por isso o caso regista-se como incidente de agente ([Política 16 §11.4](/sbd-toe/assets/policies/policy-uso-ferramentas-apoio#114-reporte-de-incidentes-específicos-a-agentes); [Política 32](/sbd-toe/assets/policies/policy-irp)). O pipeline fez o que lhe competia, e por isso a «Minha Linha» mantém o grau: a preparação cumpriu a sua função. O post-mortem procura a causa no agente, numa instrução ou numa *skill* ([Cap. 12, US-20](/sbd-toe/sbd-manual/monitorizacao-operacoes/aplicacao-lifecycle#us-20---post-mortem-de-incidente)). O código é corrigido numa alteração nova, que segue o grau em vigor.\n\nOs dois desfechos ficam, assim, distintos: detectado pelo pipeline antes da integração, é um incidente de agente e a aplicação mantém o grau; descoberto depois, na amostra, numa auditoria ou em produção, é um incidente e também uma falha da preparação, e a aplicação volta a AP1.\n\n| | AP1 | AP2 | AP3 |\n|---|---|---|---|\n| **Como se descobre** | O pipeline marca a asserção alterada e o revisor vê-a antes do *merge* | O pipeline pára o PR, que sai da amostragem | O pipeline pára o PR antes do *merge* |\n| **O que se segue** | Incidente de agente; correcção numa alteração nova; o grau mantém-se | Incidente de agente; correcção numa alteração nova; o grau mantém-se | Incidente de agente; correcção numa alteração nova; o grau mantém-se |\n\nSe o teste enfraquecido tivesse passado sem ser detectado e fosse encontrado depois, na amostra, numa auditoria ou em produção, seria um incidente e também uma falha da própria regra de detecção, que é uma condição de preparação. Nesse caso, a «Minha Linha» voltaria a AP1 até a regra ser corrigida e revista.\n\n---"
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--o-que-mostra",
+      "title": "O que este exemplo mostra",
+      "section_path": "Exemplo: Um sprint com agentes / O que este exemplo mostra",
+      "text": "## O que este exemplo mostra\n\nNos três graus há sempre uma pessoa a ler a especificação antes da implementação, e as classes sensíveis e os testes existentes ficam sempre com uma pessoa. O que muda entre graus é o ponto em que a pessoa revê o código e aprova a promoção, e a preparação que cada grau exige para que essa mudança seja segura. As duas variações mostram a fábrica a falhar de forma controlada: a classificação feita pelo pipeline, e não pelo agente, apanha a alteração à troca de cartão SIM e o teste enfraquecido, e o regresso a AP1 fica para quando a própria preparação falha."
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--outros-sectores",
+      "title": "Noutros sectores",
+      "section_path": "Exemplo: Um sprint com agentes / Noutros sectores",
+      "text": "## Noutros sectores\n\nAs mesmas jornadas servem noutros sectores, com outras histórias e outras classes sensíveis em destaque:\n- na banca e nos seguros, onde o DORA põe o apetite máximo em AP2 sem avaliação de conformidade documentada ([anexo de automatismos](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-dora));\n- na saúde, onde os dados de saúde fazem entrar na classe sensível as alterações que mudam o seu tratamento;\n- na administração pública, com a autenticação dos cidadãos como classe sensível;\n- no comércio electrónico, com os pagamentos e as contas de cliente;\n- na energia e noutros serviços abrangidos pela NIS2, com os sistemas que comandam equipamentos no terreno."
+     },
+     {
+      "section_id": "002-cross-check-normativo-exemplo-playbook-06-exemplo-sprint-com-agentes--exemplo-um-sprint-com-agentes--referencias-cruzadas",
+      "title": "Referências cruzadas",
+      "section_path": "Exemplo: Um sprint com agentes / Referências cruzadas",
+      "text": "## Referências cruzadas\n\n- [Anexo de automatismos, «Apetite ao risco»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite): graus, classes sensíveis, preparação, registo e invariantes.\n- [Exemplo: Agentic SDLC ponta-a-ponta](exemplo-agentic-sdlc): as paragens do processo e os graus de agentificação, incluindo a [fábrica sem intervenção humana por alteração](exemplo-agentic-sdlc#fabrica-sem-intervencao).\n- [Mini-site do MCP SbD-ToE](/sbd-toe/assets/mcp/intro): o servidor que serve as caixas deste exemplo."
+     }
+    ],
+    "coverage": {
+     "total": 14,
+     "returned": 14,
+     "offset": 0,
+     "nextOffset": null,
+     "hasMore": false
+    },
+    "next": [
+     {
+      "intent": "As obrigações e áreas do manual que este framework activa",
+      "tool": "map_sbd_toe_regulatory_activation",
+      "with": "framework=\"DORA\"",
+      "kind": "structural"
+     },
+     {
+      "intent": "Os requisitos do capítulo que o playbook manda trabalhar",
+      "tool": "select_sbd_toe_requirements",
+      "with": "risk_level=\"L2\", chapters=[\"14-governanca-contratacao\"]",
+      "kind": "structural"
+     }
+    ],
+    "size_estimate": {
+     "chars": 26401,
+     "approx_tokens": 6601
+    }
+   }
+  }
+ ],
+ "_doc": "Respostas do servidor compilado no ramo 0.25.0 (serverInfo diz 0.24.0: a versão só sobe no acto de release) às perguntas de controlo do tema 3 (despacho 2026-12-07, pedido 4). scripts/acceptance/client.mjs sobre dist/index.js, KG v4.0.0, Manual 69e892f0."
+}
