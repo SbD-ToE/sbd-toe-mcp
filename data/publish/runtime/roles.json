@@ -601,6 +601,36 @@
       "procurement",
       "legal"
     ],
+    "anchor_declarations": [
+      {
+        "action": "declared; not corrected in the KG (the anchor is the Manual's)",
+        "anchor": "020-assets/policies/15_policy-revisao-codigo.md:113",
+        "line_text": "",
+        "owner": "INC-01",
+        "reason": "blank_line"
+      },
+      {
+        "action": "declared; not corrected in the KG (the anchor is the Manual's)",
+        "anchor": "020-assets/policies/22_policy-aprovacao-plan-iac.md:85",
+        "line_text": "---",
+        "owner": "INC-01",
+        "reason": "rule_line"
+      },
+      {
+        "action": "declared; not corrected in the KG (the anchor is the Manual's)",
+        "anchor": "020-assets/policies/22_policy-aprovacao-plan-iac.md:85",
+        "line_text": "---",
+        "owner": "INC-02",
+        "reason": "rule_line"
+      },
+      {
+        "action": "declared; not corrected in the KG (the anchor is the Manual's)",
+        "anchor": "010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md:876",
+        "line_text": "**Checklist.**",
+        "owner": "INC-02",
+        "reason": "label_only_line"
+      }
+    ],
     "canonical_count": 17,
     "composites": [
       {
@@ -805,7 +835,7 @@
       "pt": "Um papel é um conjunto de responsabilidades, não uma pessoa. Uma pessoa pode acumular papéis — o Tech Lead pode ser quem faz a arquitectura, ou até um júnior, se a organização o decidir. O Manual prescreve o que o papel tem de fazer, não quem o faz. As únicas restrições sobre quem são as incompatibilidades."
     },
     "schema": "sbdtoe-role-list/1",
-    "sha256": "e90da6d32a74762bee971edac1a63c79c0f795ac6f80222da75f01a6ee54541e",
+    "sha256": "2f24b3027fe77de947cc82f9022f76c312363546c043e9424b1f56503a438724",
     "source": "manual",
     "types": {
       "alias": {

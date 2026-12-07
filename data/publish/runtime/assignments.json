@@ -1,13 +1,14 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "count": 1746,
+  "count": 1821,
   "entity_type": "PracticeAssignment",
   "extraction_declarations": {
-    "count": 40,
+    "count": 42,
     "source_artifact": "data/entities/extraction_declarations.json",
     "summary": {
+      "sdlc_row_not_read": 1,
       "story_without_assignments": 23,
-      "unmapped_phase_label": 17
+      "unmapped_phase_label": 18
     }
   },
   "items": [
@@ -3323,7 +3324,7 @@
       "id": "02-requisitos-seguranca-appsec-engineer-l1-us-18-operate",
       "phase": "operate",
       "practice_id": "02-requisitos-seguranca:intent-declaration-por-tool-call-destrutivo-de-agente-ai",
-      "proportionality": "Recomendado (A2+ apenas fora de produção)",
+      "proportionality": "Recomendado (A2+ apenas fora de produção); obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes))",
       "risk_level": "L1",
       "role": "appsec-engineer",
       "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
@@ -3392,7 +3393,7 @@
       "id": "02-requisitos-seguranca-tech-lead-l1-us-18-operate",
       "phase": "operate",
       "practice_id": "02-requisitos-seguranca:intent-declaration-por-tool-call-destrutivo-de-agente-ai",
-      "proportionality": "Recomendado (A2+ apenas fora de produção)",
+      "proportionality": "Recomendado (A2+ apenas fora de produção); obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes))",
       "risk_level": "L1",
       "role": "tech-lead",
       "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
@@ -4056,6 +4057,294 @@
       "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-21-ambiente-de-desenvolvimento-governado",
       "user_story_id": "02-requisitos-seguranca-us-21",
+      "warnings": []
+    },
+    {
+      "action": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "02-requisitos-seguranca-appsec-engineer-l1-us-22-plan",
+      "phase": "plan",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "proportionality": "Obrigatório quando a condição se verifica; constatação simples quando não se verifica",
+      "risk_level": "L1",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "action": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "02-requisitos-seguranca-appsec-engineer-l2-us-22-plan",
+      "phase": "plan",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "proportionality": "Idem, com as dependências do CBOM",
+      "risk_level": "L2",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "action": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "02-requisitos-seguranca-appsec-engineer-l3-us-22-plan",
+      "phase": "plan",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "proportionality": "Idem, e o plano liga-se ao teste de troca de algoritmo ([Cap. 04 US-19](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19))",
+      "risk_level": "L3",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "action": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "02-requisitos-seguranca-appsec-engineer-l1-us-22-govern",
+      "phase": "govern",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "proportionality": "Obrigatório quando a condição se verifica; constatação simples quando não se verifica",
+      "risk_level": "L1",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "action": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "02-requisitos-seguranca-appsec-engineer-l2-us-22-govern",
+      "phase": "govern",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "proportionality": "Idem, com as dependências do CBOM",
+      "risk_level": "L2",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "action": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "02-requisitos-seguranca-appsec-engineer-l3-us-22-govern",
+      "phase": "govern",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "proportionality": "Idem, e o plano liga-se ao teste de troca de algoritmo ([Cap. 04 US-19](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19))",
+      "risk_level": "L3",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "action": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "02-requisitos-seguranca-arquitetos-software-l1-us-22-plan",
+      "phase": "plan",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "proportionality": "Obrigatório quando a condição se verifica; constatação simples quando não se verifica",
+      "risk_level": "L1",
+      "role": "arquitetos-software",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "action": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "02-requisitos-seguranca-arquitetos-software-l2-us-22-plan",
+      "phase": "plan",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "proportionality": "Idem, com as dependências do CBOM",
+      "risk_level": "L2",
+      "role": "arquitetos-software",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "action": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "02-requisitos-seguranca-arquitetos-software-l3-us-22-plan",
+      "phase": "plan",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "proportionality": "Idem, e o plano liga-se ao teste de troca de algoritmo ([Cap. 04 US-19](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19))",
+      "risk_level": "L3",
+      "role": "arquitetos-software",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "action": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "02-requisitos-seguranca-arquitetos-software-l1-us-22-govern",
+      "phase": "govern",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "proportionality": "Obrigatório quando a condição se verifica; constatação simples quando não se verifica",
+      "risk_level": "L1",
+      "role": "arquitetos-software",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "action": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "02-requisitos-seguranca-arquitetos-software-l2-us-22-govern",
+      "phase": "govern",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "proportionality": "Idem, com as dependências do CBOM",
+      "risk_level": "L2",
+      "role": "arquitetos-software",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
+      "warnings": []
+    },
+    {
+      "action": "avaliar, com a informação da própria aplicação, se a criptografia que ela usa protege informação para lá do horizonte de planeamento e, se proteger, registar a avaliação e um plano de transição com dono e prazo",
+      "artifacts": [
+        "registo_da_avaliacao_de_exposicao_ou_da_constatacao_de_que_a_condicao_nao_se_verifica",
+        "plano_de_transicao_com_dono",
+        "prazo_e_data_da_ultima_revisao",
+        "ligacao_ao_inventario_criptografico"
+      ],
+      "chapter_id": "02-requisitos-seguranca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "02-requisitos-seguranca-arquitetos-software-l3-us-22-govern",
+      "phase": "govern",
+      "practice_id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+      "proportionality": "Idem, e o plano liga-se ao teste de troca de algoritmo ([Cap. 04 US-19](/sbd-toe/sbd-manual/arquitetura-segura/aplicacao-lifecycle#us-19))",
+      "risk_level": "L3",
+      "role": "arquitetos-software",
+      "source_document_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-22",
+      "user_story_id": "02-requisitos-seguranca-us-22",
       "warnings": []
     },
     {
@@ -8239,7 +8528,7 @@
       "id": "04-arquitetura-segura-arquitetos-software-l1-us-16-design",
       "phase": "design",
       "practice_id": "04-arquitetura-segura:revisao-de-arquitectura-para-agente-ai-em-a2",
-      "proportionality": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente",
+      "proportionality": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente, recomendado; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes))",
       "risk_level": "L1",
       "role": "arquitetos-software",
       "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
@@ -8314,7 +8603,7 @@
       "id": "04-arquitetura-segura-arquitetos-software-l1-us-16-operate",
       "phase": "operate",
       "practice_id": "04-arquitetura-segura:revisao-de-arquitectura-para-agente-ai-em-a2",
-      "proportionality": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente",
+      "proportionality": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente, recomendado; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes))",
       "risk_level": "L1",
       "role": "arquitetos-software",
       "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
@@ -8389,7 +8678,7 @@
       "id": "04-arquitetura-segura-arquitetos-software-l1-us-16-govern",
       "phase": "govern",
       "practice_id": "04-arquitetura-segura:revisao-de-arquitectura-para-agente-ai-em-a2",
-      "proportionality": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente",
+      "proportionality": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente, recomendado; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes))",
       "risk_level": "L1",
       "role": "arquitetos-software",
       "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
@@ -8464,7 +8753,7 @@
       "id": "04-arquitetura-segura-appsec-engineer-l1-us-16-design",
       "phase": "design",
       "practice_id": "04-arquitetura-segura:revisao-de-arquitectura-para-agente-ai-em-a2",
-      "proportionality": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente",
+      "proportionality": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente, recomendado; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes))",
       "risk_level": "L1",
       "role": "appsec-engineer",
       "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
@@ -8539,7 +8828,7 @@
       "id": "04-arquitetura-segura-appsec-engineer-l1-us-16-operate",
       "phase": "operate",
       "practice_id": "04-arquitetura-segura:revisao-de-arquitectura-para-agente-ai-em-a2",
-      "proportionality": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente",
+      "proportionality": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente, recomendado; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes))",
       "risk_level": "L1",
       "role": "appsec-engineer",
       "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
@@ -8614,7 +8903,7 @@
       "id": "04-arquitetura-segura-appsec-engineer-l1-us-16-govern",
       "phase": "govern",
       "practice_id": "04-arquitetura-segura:revisao-de-arquitectura-para-agente-ai-em-a2",
-      "proportionality": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente",
+      "proportionality": "A2+ tipicamente fora de produção; revisão simplificada quando aplicável - Checklist [ARC-015](/sbd-toe/sbd-manual/arquitetura-segura/addon/catalogo-requisitos-arquitetura#arc-015) essencial; kill-switch exercitado anualmente, recomendado; obrigatório quando um agente A2+ age em produção com apetite AP2 ou AP3 ([invariante 3](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite-invariantes))",
       "risk_level": "L1",
       "role": "appsec-engineer",
       "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
@@ -8958,6 +9247,282 @@
       "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-18-padroes-arquitetonicos-para-sistemas-aiml-nao-agentic",
       "user_story_id": "04-arquitetura-segura-us-18",
+      "warnings": []
+    },
+    {
+      "action": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-19"
+      ],
+      "id": "04-arquitetura-segura-arquitetos-software-l1-us-19-design",
+      "phase": "design",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "proportionality": "Recomendado: evitar presunções de tamanho fixo",
+      "risk_level": "L1",
+      "role": "arquitetos-software",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "action": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-19"
+      ],
+      "id": "04-arquitetura-segura-arquitetos-software-l2-us-19-design",
+      "phase": "design",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "proportionality": "Ponto de troca identificado em ADR",
+      "risk_level": "L2",
+      "role": "arquitetos-software",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "action": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-19"
+      ],
+      "id": "04-arquitetura-segura-arquitetos-software-l3-us-19-design",
+      "phase": "design",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "proportionality": "Troca demonstrada por teste; formatos versionados",
+      "risk_level": "L3",
+      "role": "arquitetos-software",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "action": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-19"
+      ],
+      "id": "04-arquitetura-segura-arquitetos-software-l1-us-19-test",
+      "phase": "test",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "proportionality": "Recomendado: evitar presunções de tamanho fixo",
+      "risk_level": "L1",
+      "role": "arquitetos-software",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "action": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-19"
+      ],
+      "id": "04-arquitetura-segura-arquitetos-software-l2-us-19-test",
+      "phase": "test",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "proportionality": "Ponto de troca identificado em ADR",
+      "risk_level": "L2",
+      "role": "arquitetos-software",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "action": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-19"
+      ],
+      "id": "04-arquitetura-segura-arquitetos-software-l3-us-19-test",
+      "phase": "test",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "proportionality": "Troca demonstrada por teste; formatos versionados",
+      "risk_level": "L3",
+      "role": "arquitetos-software",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "action": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-19"
+      ],
+      "id": "04-arquitetura-segura-developer-l1-us-19-design",
+      "phase": "design",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "proportionality": "Recomendado: evitar presunções de tamanho fixo",
+      "risk_level": "L1",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "action": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-19"
+      ],
+      "id": "04-arquitetura-segura-developer-l2-us-19-design",
+      "phase": "design",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "proportionality": "Ponto de troca identificado em ADR",
+      "risk_level": "L2",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "action": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-19"
+      ],
+      "id": "04-arquitetura-segura-developer-l3-us-19-design",
+      "phase": "design",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "proportionality": "Troca demonstrada por teste; formatos versionados",
+      "risk_level": "L3",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "action": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-19"
+      ],
+      "id": "04-arquitetura-segura-developer-l1-us-19-test",
+      "phase": "test",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "proportionality": "Recomendado: evitar presunções de tamanho fixo",
+      "risk_level": "L1",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "action": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-19"
+      ],
+      "id": "04-arquitetura-segura-developer-l2-us-19-test",
+      "phase": "test",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "proportionality": "Ponto de troca identificado em ADR",
+      "risk_level": "L2",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
+      "warnings": []
+    },
+    {
+      "action": "que cada função criptográfica material tenha um ponto de troca identificado e, em L3, que a troca de algoritmo seja demonstrada por teste, incluindo as interfaces e os dados guardados que dependem dele",
+      "artifacts": [
+        "adr_com_o_ponto_de_troca",
+        "resultado_do_teste_de_troca_l3",
+        "formatos_de_dados_com_identificador_de_mecanismo_l3"
+      ],
+      "chapter_id": "04-arquitetura-segura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-19"
+      ],
+      "id": "04-arquitetura-segura-developer-l3-us-19-test",
+      "phase": "test",
+      "practice_id": "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
+      "proportionality": "Troca demonstrada por teste; formatos versionados",
+      "risk_level": "L3",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-19",
+      "user_story_id": "04-arquitetura-segura-us-19",
       "warnings": []
     },
     {
@@ -9500,7 +10065,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_da_us_11_us_11_alertas_sobre_vulnerabilidades_em_componentes_usados_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9533,7 +10098,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_da_us_11_us_11_alertas_sobre_vulnerabilidades_em_componentes_usados_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9566,7 +10131,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_da_us_11_us_11_alertas_sobre_vulnerabilidades_em_componentes_usados_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9599,7 +10164,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_da_us_11_us_11_alertas_sobre_vulnerabilidades_em_componentes_usados_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9632,7 +10197,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_da_us_11_us_11_alertas_sobre_vulnerabilidades_em_componentes_usados_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9665,7 +10230,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_da_us_11_us_11_alertas_sobre_vulnerabilidades_em_componentes_usados_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9698,7 +10263,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_da_us_11_us_11_alertas_sobre_vulnerabilidades_em_componentes_usados_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9731,7 +10296,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_da_us_11_us_11_alertas_sobre_vulnerabilidades_em_componentes_usados_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9764,7 +10329,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_da_us_11_us_11_alertas_sobre_vulnerabilidades_em_componentes_usados_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9798,7 +10363,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_desta_historia_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9832,7 +10397,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_desta_historia_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9866,7 +10431,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_desta_historia_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9900,7 +10465,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_desta_historia_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9934,7 +10499,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_desta_historia_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -9968,7 +10533,7 @@
         "mcp_servers_tools_e_prompts_embebidos_estes_componentes_escapam_ao_package_manager_tradicional_e_podem_mudar_de_comportamento_sem_mudar_de_versao_visivel",
         "um_modelo_legitimo_pode_ser_substituido_por_uma_variante_maliciosa_atraves_de_um_update_aml_t0109_a_pratica_e_a_mesma_do_sbom",
         "em_l2_e_l3_em_l1_e_recomendada",
-        "como_o_proprio_ai_bom_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
+        "a_lista_declarada_de_l1_ja_da_a_versao_a_comparar_a_detecao_de_drift_compara_a_versao_de_modelo_registada_em_producao_ops_011_com_a_versao_pinned_dep_013",
         "e_um_incidente_upstream_num_modelo",
         "dataset_ou_mcp_server_segue_o_mesmo_processo_de_triagem_das_outras_dependencias_dep_007",
         "com_os_sla_desta_historia_e_as_acoes_minimas_por_classe_de_incidente_da_politica_39_7_a_us_14_us_14_remete_para_esta_historia"
@@ -10351,7 +10916,7 @@
       "id": "05-dependencias-sbom-sca-appsec-engineer-l1-us-14-build",
       "phase": "build",
       "practice_id": "05-dependencias-sbom-sca:ai-bom-e-gestao-de-providers-de-modelos-ai",
-      "proportionality": "Recomendado; pinning obrigatório - AI BOM em formato simples; versão pinned explícita para modelos (DEP-013, Política 39 §8); lista de providers conhecida",
+      "proportionality": "Sim, quando há componentes AI - Lista declarada de modelos, providers e MCP servers, com versão, em formato livre (DEP-011, DEP-012); sem prompts embebidos, hash nem curadoria de datasets; versão pinned explícita para modelos (DEP-013, Política 39 §8)",
       "risk_level": "L1",
       "role": "appsec-engineer",
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
@@ -10426,7 +10991,7 @@
       "id": "05-dependencias-sbom-sca-appsec-engineer-l1-us-14-govern",
       "phase": "govern",
       "practice_id": "05-dependencias-sbom-sca:ai-bom-e-gestao-de-providers-de-modelos-ai",
-      "proportionality": "Recomendado; pinning obrigatório - AI BOM em formato simples; versão pinned explícita para modelos (DEP-013, Política 39 §8); lista de providers conhecida",
+      "proportionality": "Sim, quando há componentes AI - Lista declarada de modelos, providers e MCP servers, com versão, em formato livre (DEP-011, DEP-012); sem prompts embebidos, hash nem curadoria de datasets; versão pinned explícita para modelos (DEP-013, Política 39 §8)",
       "risk_level": "L1",
       "role": "appsec-engineer",
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
@@ -10501,7 +11066,7 @@
       "id": "05-dependencias-sbom-sca-appsec-engineer-l1-us-14-deploy",
       "phase": "deploy",
       "practice_id": "05-dependencias-sbom-sca:ai-bom-e-gestao-de-providers-de-modelos-ai",
-      "proportionality": "Recomendado; pinning obrigatório - AI BOM em formato simples; versão pinned explícita para modelos (DEP-013, Política 39 §8); lista de providers conhecida",
+      "proportionality": "Sim, quando há componentes AI - Lista declarada de modelos, providers e MCP servers, com versão, em formato livre (DEP-011, DEP-012); sem prompts embebidos, hash nem curadoria de datasets; versão pinned explícita para modelos (DEP-013, Política 39 §8)",
       "risk_level": "L1",
       "role": "appsec-engineer",
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
@@ -10576,7 +11141,7 @@
       "id": "05-dependencias-sbom-sca-devops-sre-l1-us-14-build",
       "phase": "build",
       "practice_id": "05-dependencias-sbom-sca:ai-bom-e-gestao-de-providers-de-modelos-ai",
-      "proportionality": "Recomendado; pinning obrigatório - AI BOM em formato simples; versão pinned explícita para modelos (DEP-013, Política 39 §8); lista de providers conhecida",
+      "proportionality": "Sim, quando há componentes AI - Lista declarada de modelos, providers e MCP servers, com versão, em formato livre (DEP-011, DEP-012); sem prompts embebidos, hash nem curadoria de datasets; versão pinned explícita para modelos (DEP-013, Política 39 §8)",
       "risk_level": "L1",
       "role": "devops-sre",
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
@@ -10651,7 +11216,7 @@
       "id": "05-dependencias-sbom-sca-devops-sre-l1-us-14-govern",
       "phase": "govern",
       "practice_id": "05-dependencias-sbom-sca:ai-bom-e-gestao-de-providers-de-modelos-ai",
-      "proportionality": "Recomendado; pinning obrigatório - AI BOM em formato simples; versão pinned explícita para modelos (DEP-013, Política 39 §8); lista de providers conhecida",
+      "proportionality": "Sim, quando há componentes AI - Lista declarada de modelos, providers e MCP servers, com versão, em formato livre (DEP-011, DEP-012); sem prompts embebidos, hash nem curadoria de datasets; versão pinned explícita para modelos (DEP-013, Política 39 §8)",
       "risk_level": "L1",
       "role": "devops-sre",
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
@@ -10726,7 +11291,7 @@
       "id": "05-dependencias-sbom-sca-devops-sre-l1-us-14-deploy",
       "phase": "deploy",
       "practice_id": "05-dependencias-sbom-sca:ai-bom-e-gestao-de-providers-de-modelos-ai",
-      "proportionality": "Recomendado; pinning obrigatório - AI BOM em formato simples; versão pinned explícita para modelos (DEP-013, Política 39 §8); lista de providers conhecida",
+      "proportionality": "Sim, quando há componentes AI - Lista declarada de modelos, providers e MCP servers, com versão, em formato livre (DEP-011, DEP-012); sem prompts embebidos, hash nem curadoria de datasets; versão pinned explícita para modelos (DEP-013, Política 39 §8)",
       "risk_level": "L1",
       "role": "devops-sre",
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
@@ -11274,6 +11839,294 @@
       "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-16-governacao-documentada-de-politica-de-severidade-registries-e-registo-de-aprovacao",
       "user_story_id": "05-dependencias-sbom-sca-us-16",
+      "warnings": []
+    },
+    {
+      "action": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "chapter_id": "05-dependencias-sbom-sca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-devops-sre-l1-us-17-build",
+      "phase": "build",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "proportionality": "Bibliotecas e serviços criptográficos identificados; CBOM recomendado",
+      "risk_level": "L1",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "action": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "chapter_id": "05-dependencias-sbom-sca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-devops-sre-l2-us-17-build",
+      "phase": "build",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "proportionality": "CBOM por versão com fronteira declarada",
+      "risk_level": "L2",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "action": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "chapter_id": "05-dependencias-sbom-sca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-devops-sre-l3-us-17-build",
+      "phase": "build",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "proportionality": "CBOM gerado no pipeline, comparado entre versões",
+      "risk_level": "L3",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "action": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "chapter_id": "05-dependencias-sbom-sca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-devops-sre-l1-us-17-test",
+      "phase": "test",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "proportionality": "Bibliotecas e serviços criptográficos identificados; CBOM recomendado",
+      "risk_level": "L1",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "action": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "chapter_id": "05-dependencias-sbom-sca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-devops-sre-l2-us-17-test",
+      "phase": "test",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "proportionality": "CBOM por versão com fronteira declarada",
+      "risk_level": "L2",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "action": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "chapter_id": "05-dependencias-sbom-sca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-devops-sre-l3-us-17-test",
+      "phase": "test",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "proportionality": "CBOM gerado no pipeline, comparado entre versões",
+      "risk_level": "L3",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "action": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "chapter_id": "05-dependencias-sbom-sca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-developer-l1-us-17-build",
+      "phase": "build",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "proportionality": "Bibliotecas e serviços criptográficos identificados; CBOM recomendado",
+      "risk_level": "L1",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "action": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "chapter_id": "05-dependencias-sbom-sca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-developer-l2-us-17-build",
+      "phase": "build",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "proportionality": "CBOM por versão com fronteira declarada",
+      "risk_level": "L2",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "action": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "chapter_id": "05-dependencias-sbom-sca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-developer-l3-us-17-build",
+      "phase": "build",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "proportionality": "CBOM gerado no pipeline, comparado entre versões",
+      "risk_level": "L3",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "action": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "chapter_id": "05-dependencias-sbom-sca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-developer-l1-us-17-test",
+      "phase": "test",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "proportionality": "Bibliotecas e serviços criptográficos identificados; CBOM recomendado",
+      "risk_level": "L1",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "action": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "chapter_id": "05-dependencias-sbom-sca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-developer-l2-us-17-test",
+      "phase": "test",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "proportionality": "CBOM por versão com fronteira declarada",
+      "risk_level": "L2",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
+      "warnings": []
+    },
+    {
+      "action": "que cada versão da aplicação tenha as suas dependências criptográficas identificadas e, a partir de L2, um CBOM ligado ao SBOM com a fronteira de descoberta declarada",
+      "artifacts": [
+        "lista_de_dependencias_criptograficas_l1",
+        "cbom_cdx_json_ou_equivalente_por_versao",
+        "ligado_ao_sbom_l2_l3",
+        "relatorio_da_diferenca_entre_versoes_l3"
+      ],
+      "chapter_id": "05-dependencias-sbom-sca",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-17"
+      ],
+      "id": "05-dependencias-sbom-sca-developer-l3-us-17-test",
+      "phase": "test",
+      "practice_id": "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
+      "proportionality": "CBOM gerado no pipeline, comparado entre versões",
+      "risk_level": "L3",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-05-dependencias-sbom-sca-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-dependencias-sbom-e-sca--user-stories-reutilizaveis--us-17",
+      "user_story_id": "05-dependencias-sbom-sca-us-17",
       "warnings": []
     },
     {
@@ -12666,6 +13519,81 @@
       "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-17-criterios-de-seguranca-na-definition-of-done-da-equipa",
       "user_story_id": "06-desenvolvimento-seguro-us-17",
+      "warnings": []
+    },
+    {
+      "action": "que cada PR escrito por um agente seja revisto por alguém independente do autor, com o ramo protegido contra a aprovação e o merge pelo próprio agente",
+      "artifacts": [
+        "configuracao_da_proteccao_do_ramo_e_das_permissoes_da_identidade_do_agente",
+        "prs_com_a_marca_de_autoria_do_agente",
+        "registo_de_revisao_com_o_revisor",
+        "em_ap2_ap3",
+        "registo_da_amostra"
+      ],
+      "chapter_id": "06-desenvolvimento-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-18"
+      ],
+      "id": "06-desenvolvimento-seguro-tech-lead-l1-us-18-develop",
+      "phase": "develop",
+      "practice_id": "06-desenvolvimento-seguro:revisao-independente-de-pr-escrito-por-agente",
+      "proportionality": "Obrigatório quando há agentes a abrir PRs: protecção do ramo e revisor distinto do agente",
+      "risk_level": "L1",
+      "role": "tech-lead",
+      "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-18",
+      "user_story_id": "06-desenvolvimento-seguro-us-18",
+      "warnings": []
+    },
+    {
+      "action": "que cada PR escrito por um agente seja revisto por alguém independente do autor, com o ramo protegido contra a aprovação e o merge pelo próprio agente",
+      "artifacts": [
+        "configuracao_da_proteccao_do_ramo_e_das_permissoes_da_identidade_do_agente",
+        "prs_com_a_marca_de_autoria_do_agente",
+        "registo_de_revisao_com_o_revisor",
+        "em_ap2_ap3",
+        "registo_da_amostra"
+      ],
+      "chapter_id": "06-desenvolvimento-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-18"
+      ],
+      "id": "06-desenvolvimento-seguro-tech-lead-l2-us-18-develop",
+      "phase": "develop",
+      "practice_id": "06-desenvolvimento-seguro:revisao-independente-de-pr-escrito-por-agente",
+      "proportionality": "Idem + revisor independente de quem pediu o trabalho; verificador distinto do autor",
+      "risk_level": "L2",
+      "role": "tech-lead",
+      "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-18",
+      "user_story_id": "06-desenvolvimento-seguro-us-18",
+      "warnings": []
+    },
+    {
+      "action": "que cada PR escrito por um agente seja revisto por alguém independente do autor, com o ramo protegido contra a aprovação e o merge pelo próprio agente",
+      "artifacts": [
+        "configuracao_da_proteccao_do_ramo_e_das_permissoes_da_identidade_do_agente",
+        "prs_com_a_marca_de_autoria_do_agente",
+        "registo_de_revisao_com_o_revisor",
+        "em_ap2_ap3",
+        "registo_da_amostra"
+      ],
+      "chapter_id": "06-desenvolvimento-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-18"
+      ],
+      "id": "06-desenvolvimento-seguro-tech-lead-l3-us-18-develop",
+      "phase": "develop",
+      "practice_id": "06-desenvolvimento-seguro:revisao-independente-de-pr-escrito-por-agente",
+      "proportionality": "Idem + revisão com AppSec nas classes sensíveis (Política 15 §2)",
+      "risk_level": "L3",
+      "role": "tech-lead",
+      "source_document_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-desenvolvimento-seguro--user-stories-reutilizaveis--us-18",
+      "user_story_id": "06-desenvolvimento-seguro-us-18",
       "warnings": []
     },
     {
@@ -16293,6 +17221,306 @@
       "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-23",
       "user_story_id": "07-cicd-seguro-us-23",
+      "warnings": []
+    },
+    {
+      "action": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "chapter_id": "07-cicd-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "07-cicd-seguro-devops-sre-l1-us-24-build",
+      "phase": "build",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "proportionality": "Obrigatório quando um agente pode alterar estes caminhos: revisão humana e identidade do agente sem permissão de escrita directa",
+      "risk_level": "L1",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
+      "action": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "chapter_id": "07-cicd-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "07-cicd-seguro-devops-sre-l2-us-24-build",
+      "phase": "build",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "proportionality": "Idem + donos designados por caminho + comparação periódica da configuração dos gates",
+      "risk_level": "L2",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
+      "action": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "chapter_id": "07-cicd-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "07-cicd-seguro-devops-sre-l3-us-24-build",
+      "phase": "build",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "proportionality": "Idem + revisão com AppSec + comparação contínua no pipeline",
+      "risk_level": "L3",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
+      "action": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "chapter_id": "07-cicd-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "07-cicd-seguro-devops-sre-l1-us-24-operate",
+      "phase": "operate",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "proportionality": "Obrigatório quando um agente pode alterar estes caminhos: revisão humana e identidade do agente sem permissão de escrita directa",
+      "risk_level": "L1",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
+      "action": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "chapter_id": "07-cicd-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "07-cicd-seguro-devops-sre-l2-us-24-operate",
+      "phase": "operate",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "proportionality": "Idem + donos designados por caminho + comparação periódica da configuração dos gates",
+      "risk_level": "L2",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
+      "action": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "chapter_id": "07-cicd-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "07-cicd-seguro-devops-sre-l3-us-24-operate",
+      "phase": "operate",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "proportionality": "Idem + revisão com AppSec + comparação contínua no pipeline",
+      "risk_level": "L3",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
+      "action": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "chapter_id": "07-cicd-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "07-cicd-seguro-appsec-engineer-l1-us-24-build",
+      "phase": "build",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "proportionality": "Obrigatório quando um agente pode alterar estes caminhos: revisão humana e identidade do agente sem permissão de escrita directa",
+      "risk_level": "L1",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
+      "action": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "chapter_id": "07-cicd-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "07-cicd-seguro-appsec-engineer-l2-us-24-build",
+      "phase": "build",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "proportionality": "Idem + donos designados por caminho + comparação periódica da configuração dos gates",
+      "risk_level": "L2",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
+      "action": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "chapter_id": "07-cicd-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "07-cicd-seguro-appsec-engineer-l3-us-24-build",
+      "phase": "build",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "proportionality": "Idem + revisão com AppSec + comparação contínua no pipeline",
+      "risk_level": "L3",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
+      "action": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "chapter_id": "07-cicd-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "07-cicd-seguro-appsec-engineer-l1-us-24-operate",
+      "phase": "operate",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "proportionality": "Obrigatório quando um agente pode alterar estes caminhos: revisão humana e identidade do agente sem permissão de escrita directa",
+      "risk_level": "L1",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
+      "action": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "chapter_id": "07-cicd-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "07-cicd-seguro-appsec-engineer-l2-us-24-operate",
+      "phase": "operate",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "proportionality": "Idem + donos designados por caminho + comparação periódica da configuração dos gates",
+      "risk_level": "L2",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
+      "warnings": []
+    },
+    {
+      "action": "que qualquer alteração de um agente ao pipeline, aos gates, às regras de política, aos ficheiros de agente, à tools_allowlist ou aos mandatos passe por revisão humana independente e nunca seja aplicada pelo próprio agente",
+      "artifacts": [
+        "ficheiro_de_donos_dos_caminhos_protegidos",
+        "permissoes_da_identidade_dos_agentes",
+        "prs_com_a_revisao_do_dono_designado",
+        "registo_da_comparacao_da_configuracao_dos_gates",
+        "registo_de_incidentes_de_agente"
+      ],
+      "chapter_id": "07-cicd-seguro",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "07-cicd-seguro-appsec-engineer-l3-us-24-operate",
+      "phase": "operate",
+      "practice_id": "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
+      "proportionality": "Idem + revisão com AppSec + comparação contínua no pipeline",
+      "risk_level": "L3",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-07-cicd-seguro-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-ci-cd-seguro--user-stories-adicionais-riscos-de-processo-do-cicd-moderno--us-24",
+      "user_story_id": "07-cicd-seguro-us-24",
       "warnings": []
     },
     {
@@ -22440,6 +23668,156 @@
       "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-19-reabertura-da-revisao-de-hardening-por-integridade-do-baseline",
       "user_story_id": "08-iac-infraestrutura-us-19",
+      "warnings": []
+    },
+    {
+      "action": "que um agente que trabalha com IaC só consiga aplicar alterações pelo pipeline, sobre um plan aprovado por uma pessoa ou pelas regras de política aprovadas, com as classes sensíveis sempre aprovadas por uma pessoa",
+      "artifacts": [
+        "mandato_do_agente",
+        "plan_e_logs_do_apply_no_pipeline",
+        "registo_de_aprovacao_pessoa_ou_versao_das_regras",
+        "eventos_de_intencao",
+        "exercicio_do_kill_switch"
+      ],
+      "chapter_id": "08-iac-infraestrutura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-20"
+      ],
+      "id": "08-iac-infraestrutura-devops-sre-l1-us-20-build",
+      "phase": "build",
+      "practice_id": "08-iac-infraestrutura:agente-que-aplica-iac-plan-e-apply",
+      "proportionality": "Obrigatório quando um agente pede apply: só pelo pipeline, com aprovação humana do plan em produção (ou regras de política em AP2/AP3)",
+      "risk_level": "L1",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-20",
+      "user_story_id": "08-iac-infraestrutura-us-20",
+      "warnings": []
+    },
+    {
+      "action": "que um agente que trabalha com IaC só consiga aplicar alterações pelo pipeline, sobre um plan aprovado por uma pessoa ou pelas regras de política aprovadas, com as classes sensíveis sempre aprovadas por uma pessoa",
+      "artifacts": [
+        "mandato_do_agente",
+        "plan_e_logs_do_apply_no_pipeline",
+        "registo_de_aprovacao_pessoa_ou_versao_das_regras",
+        "eventos_de_intencao",
+        "exercicio_do_kill_switch"
+      ],
+      "chapter_id": "08-iac-infraestrutura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-20"
+      ],
+      "id": "08-iac-infraestrutura-devops-sre-l2-us-20-build",
+      "phase": "build",
+      "practice_id": "08-iac-infraestrutura:agente-que-aplica-iac-plan-e-apply",
+      "proportionality": "Idem em staging e produção, com separação de funções",
+      "risk_level": "L2",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-20",
+      "user_story_id": "08-iac-infraestrutura-us-20",
+      "warnings": []
+    },
+    {
+      "action": "que um agente que trabalha com IaC só consiga aplicar alterações pelo pipeline, sobre um plan aprovado por uma pessoa ou pelas regras de política aprovadas, com as classes sensíveis sempre aprovadas por uma pessoa",
+      "artifacts": [
+        "mandato_do_agente",
+        "plan_e_logs_do_apply_no_pipeline",
+        "registo_de_aprovacao_pessoa_ou_versao_das_regras",
+        "eventos_de_intencao",
+        "exercicio_do_kill_switch"
+      ],
+      "chapter_id": "08-iac-infraestrutura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-20"
+      ],
+      "id": "08-iac-infraestrutura-devops-sre-l3-us-20-build",
+      "phase": "build",
+      "practice_id": "08-iac-infraestrutura:agente-que-aplica-iac-plan-e-apply",
+      "proportionality": "Idem + dupla aprovação nas classes sensíveis + plan assinado",
+      "risk_level": "L3",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-20",
+      "user_story_id": "08-iac-infraestrutura-us-20",
+      "warnings": []
+    },
+    {
+      "action": "que um agente que trabalha com IaC só consiga aplicar alterações pelo pipeline, sobre um plan aprovado por uma pessoa ou pelas regras de política aprovadas, com as classes sensíveis sempre aprovadas por uma pessoa",
+      "artifacts": [
+        "mandato_do_agente",
+        "plan_e_logs_do_apply_no_pipeline",
+        "registo_de_aprovacao_pessoa_ou_versao_das_regras",
+        "eventos_de_intencao",
+        "exercicio_do_kill_switch"
+      ],
+      "chapter_id": "08-iac-infraestrutura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-20"
+      ],
+      "id": "08-iac-infraestrutura-devops-sre-l1-us-20-deploy",
+      "phase": "deploy",
+      "practice_id": "08-iac-infraestrutura:agente-que-aplica-iac-plan-e-apply",
+      "proportionality": "Obrigatório quando um agente pede apply: só pelo pipeline, com aprovação humana do plan em produção (ou regras de política em AP2/AP3)",
+      "risk_level": "L1",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-20",
+      "user_story_id": "08-iac-infraestrutura-us-20",
+      "warnings": []
+    },
+    {
+      "action": "que um agente que trabalha com IaC só consiga aplicar alterações pelo pipeline, sobre um plan aprovado por uma pessoa ou pelas regras de política aprovadas, com as classes sensíveis sempre aprovadas por uma pessoa",
+      "artifacts": [
+        "mandato_do_agente",
+        "plan_e_logs_do_apply_no_pipeline",
+        "registo_de_aprovacao_pessoa_ou_versao_das_regras",
+        "eventos_de_intencao",
+        "exercicio_do_kill_switch"
+      ],
+      "chapter_id": "08-iac-infraestrutura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-20"
+      ],
+      "id": "08-iac-infraestrutura-devops-sre-l2-us-20-deploy",
+      "phase": "deploy",
+      "practice_id": "08-iac-infraestrutura:agente-que-aplica-iac-plan-e-apply",
+      "proportionality": "Idem em staging e produção, com separação de funções",
+      "risk_level": "L2",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-20",
+      "user_story_id": "08-iac-infraestrutura-us-20",
+      "warnings": []
+    },
+    {
+      "action": "que um agente que trabalha com IaC só consiga aplicar alterações pelo pipeline, sobre um plan aprovado por uma pessoa ou pelas regras de política aprovadas, com as classes sensíveis sempre aprovadas por uma pessoa",
+      "artifacts": [
+        "mandato_do_agente",
+        "plan_e_logs_do_apply_no_pipeline",
+        "registo_de_aprovacao_pessoa_ou_versao_das_regras",
+        "eventos_de_intencao",
+        "exercicio_do_kill_switch"
+      ],
+      "chapter_id": "08-iac-infraestrutura",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-20"
+      ],
+      "id": "08-iac-infraestrutura-devops-sre-l3-us-20-deploy",
+      "phase": "deploy",
+      "practice_id": "08-iac-infraestrutura:agente-que-aplica-iac-plan-e-apply",
+      "proportionality": "Idem + dupla aprovação nas classes sensíveis + plan assinado",
+      "risk_level": "L3",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-adicionais-processo-automatizado-e-assistido--us-20",
+      "user_story_id": "08-iac-infraestrutura-us-20",
       "warnings": []
     },
     {
@@ -34284,6 +35662,294 @@
       "warnings": []
     },
     {
+      "action": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-devops-sre-l1-us-22-unassigned",
+      "phase": "unassigned",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "proportionality": "Recomendado",
+      "risk_level": "L1",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "action": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-devops-sre-l2-us-22-unassigned",
+      "phase": "unassigned",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "proportionality": "Plano com método, dono e prazo",
+      "risk_level": "L2",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "action": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-devops-sre-l3-us-22-unassigned",
+      "phase": "unassigned",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "proportionality": "Idem, com formatos versionados e migração retomável",
+      "risk_level": "L3",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "action": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-devops-sre-l1-us-22-operate",
+      "phase": "operate",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "proportionality": "Recomendado",
+      "risk_level": "L1",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "action": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-devops-sre-l2-us-22-operate",
+      "phase": "operate",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "proportionality": "Plano com método, dono e prazo",
+      "risk_level": "L2",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "action": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-devops-sre-l3-us-22-operate",
+      "phase": "operate",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "proportionality": "Idem, com formatos versionados e migração retomável",
+      "risk_level": "L3",
+      "role": "devops-sre",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "action": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-developer-l1-us-22-unassigned",
+      "phase": "unassigned",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "proportionality": "Recomendado",
+      "risk_level": "L1",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "action": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-developer-l2-us-22-unassigned",
+      "phase": "unassigned",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "proportionality": "Plano com método, dono e prazo",
+      "risk_level": "L2",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "action": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-developer-l3-us-22-unassigned",
+      "phase": "unassigned",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "proportionality": "Idem, com formatos versionados e migração retomável",
+      "risk_level": "L3",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "action": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-developer-l1-us-22-operate",
+      "phase": "operate",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "proportionality": "Recomendado",
+      "risk_level": "L1",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "action": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-developer-l2-us-22-operate",
+      "phase": "operate",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "proportionality": "Plano com método, dono e prazo",
+      "risk_level": "L2",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
+      "action": "migrar os dados guardados quando muda o algoritmo que os protege, com plano, dono e prazo, incluindo as cópias de segurança",
+      "artifacts": [
+        "plano_de_migracao",
+        "registo_de_progresso",
+        "resultado_do_restauro_de_teste",
+        "registo_da_destruicao_da_chave_antiga"
+      ],
+      "chapter_id": "12-monitorizacao-operacoes",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-22"
+      ],
+      "id": "12-monitorizacao-operacoes-developer-l3-us-22-operate",
+      "phase": "operate",
+      "practice_id": "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
+      "proportionality": "Idem, com formatos versionados e migração retomável",
+      "risk_level": "L3",
+      "role": "developer",
+      "source_document_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-12-monitorizacao-operacoes-aplicacao-lifecycle--aplicacao-de-monitorizacao-operacoes-no-ciclo-de-vida--user-stories-reutilizaveis--us-22",
+      "user_story_id": "12-monitorizacao-operacoes-us-22",
+      "warnings": []
+    },
+    {
       "action": "garantir formação obrigatória de onboarding em SbD",
       "artifacts": [
         "certificados_lms",
@@ -37356,7 +39022,7 @@
       "id": "14-governanca-contratacao-procurement-l3-us-06-plan",
       "phase": "plan",
       "practice_id": "14-governanca-contratacao:execucao-de-fluxo-formal-de-validacao-de-fornecedores",
-      "proportionality": "Obrigatório + SBOM, SLA de notificação de incidentes e direito formal de auditoria",
+      "proportionality": "Obrigatório + SBOM, CBOM ou declaração criptográfica, SLA de notificação de incidentes e direito formal de auditoria",
       "risk_level": "L3",
       "role": "procurement",
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
@@ -42084,6 +43750,150 @@
       "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
       "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-23-divulgacao-coordenada-de-vulnerabilidades",
       "user_story_id": "14-governanca-contratacao-us-23",
+      "warnings": []
+    },
+    {
+      "action": "obter dos fornecedores e serviços externos a informação criptográfica de que a aplicação depende e, em L3, o CBOM ou uma declaração criptográfica e o plano de migração quando aplicável",
+      "artifacts": [
+        "registo_das_dependencias_criptograficas_externas_com_dono",
+        "cbom_ou_declaracao_criptografica_do_fornecedor_l3",
+        "plano_de_migracao_do_fornecedor_l3",
+        "quando_aplicavel"
+      ],
+      "chapter_id": "14-governanca-contratacao",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "14-governanca-contratacao-procurement-l1-us-24-govern",
+      "phase": "govern",
+      "practice_id": "14-governanca-contratacao:dependencias-criptograficas-de-fornecedores-e-servicos-externos",
+      "proportionality": "Dependências externas identificadas com dono",
+      "risk_level": "L1",
+      "role": "procurement",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-24",
+      "user_story_id": "14-governanca-contratacao-us-24",
+      "warnings": []
+    },
+    {
+      "action": "obter dos fornecedores e serviços externos a informação criptográfica de que a aplicação depende e, em L3, o CBOM ou uma declaração criptográfica e o plano de migração quando aplicável",
+      "artifacts": [
+        "registo_das_dependencias_criptograficas_externas_com_dono",
+        "cbom_ou_declaracao_criptografica_do_fornecedor_l3",
+        "plano_de_migracao_do_fornecedor_l3",
+        "quando_aplicavel"
+      ],
+      "chapter_id": "14-governanca-contratacao",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "14-governanca-contratacao-procurement-l2-us-24-govern",
+      "phase": "govern",
+      "practice_id": "14-governanca-contratacao:dependencias-criptograficas-de-fornecedores-e-servicos-externos",
+      "proportionality": "Idem, no CBOM",
+      "risk_level": "L2",
+      "role": "procurement",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-24",
+      "user_story_id": "14-governanca-contratacao-us-24",
+      "warnings": []
+    },
+    {
+      "action": "obter dos fornecedores e serviços externos a informação criptográfica de que a aplicação depende e, em L3, o CBOM ou uma declaração criptográfica e o plano de migração quando aplicável",
+      "artifacts": [
+        "registo_das_dependencias_criptograficas_externas_com_dono",
+        "cbom_ou_declaracao_criptografica_do_fornecedor_l3",
+        "plano_de_migracao_do_fornecedor_l3",
+        "quando_aplicavel"
+      ],
+      "chapter_id": "14-governanca-contratacao",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "14-governanca-contratacao-procurement-l3-us-24-govern",
+      "phase": "govern",
+      "practice_id": "14-governanca-contratacao:dependencias-criptograficas-de-fornecedores-e-servicos-externos",
+      "proportionality": "Idem + CBOM ou declaração criptográfica do fornecedor e plano de migração quando aplicável; troca da raiz de confiança declarada nos equipamentos de vida longa",
+      "risk_level": "L3",
+      "role": "procurement",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-24",
+      "user_story_id": "14-governanca-contratacao-us-24",
+      "warnings": []
+    },
+    {
+      "action": "obter dos fornecedores e serviços externos a informação criptográfica de que a aplicação depende e, em L3, o CBOM ou uma declaração criptográfica e o plano de migração quando aplicável",
+      "artifacts": [
+        "registo_das_dependencias_criptograficas_externas_com_dono",
+        "cbom_ou_declaracao_criptografica_do_fornecedor_l3",
+        "plano_de_migracao_do_fornecedor_l3",
+        "quando_aplicavel"
+      ],
+      "chapter_id": "14-governanca-contratacao",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "14-governanca-contratacao-appsec-engineer-l1-us-24-govern",
+      "phase": "govern",
+      "practice_id": "14-governanca-contratacao:dependencias-criptograficas-de-fornecedores-e-servicos-externos",
+      "proportionality": "Dependências externas identificadas com dono",
+      "risk_level": "L1",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-24",
+      "user_story_id": "14-governanca-contratacao-us-24",
+      "warnings": []
+    },
+    {
+      "action": "obter dos fornecedores e serviços externos a informação criptográfica de que a aplicação depende e, em L3, o CBOM ou uma declaração criptográfica e o plano de migração quando aplicável",
+      "artifacts": [
+        "registo_das_dependencias_criptograficas_externas_com_dono",
+        "cbom_ou_declaracao_criptografica_do_fornecedor_l3",
+        "plano_de_migracao_do_fornecedor_l3",
+        "quando_aplicavel"
+      ],
+      "chapter_id": "14-governanca-contratacao",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "14-governanca-contratacao-appsec-engineer-l2-us-24-govern",
+      "phase": "govern",
+      "practice_id": "14-governanca-contratacao:dependencias-criptograficas-de-fornecedores-e-servicos-externos",
+      "proportionality": "Idem, no CBOM",
+      "risk_level": "L2",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-24",
+      "user_story_id": "14-governanca-contratacao-us-24",
+      "warnings": []
+    },
+    {
+      "action": "obter dos fornecedores e serviços externos a informação criptográfica de que a aplicação depende e, em L3, o CBOM ou uma declaração criptográfica e o plano de migração quando aplicável",
+      "artifacts": [
+        "registo_das_dependencias_criptograficas_externas_com_dono",
+        "cbom_ou_declaracao_criptografica_do_fornecedor_l3",
+        "plano_de_migracao_do_fornecedor_l3",
+        "quando_aplicavel"
+      ],
+      "chapter_id": "14-governanca-contratacao",
+      "confidence": 0.86,
+      "evidence": [
+        "practice assignment derived from US-24"
+      ],
+      "id": "14-governanca-contratacao-appsec-engineer-l3-us-24-govern",
+      "phase": "govern",
+      "practice_id": "14-governanca-contratacao:dependencias-criptograficas-de-fornecedores-e-servicos-externos",
+      "proportionality": "Idem + CBOM ou declaração criptográfica do fornecedor e plano de migração quando aplicável; troca da raiz de confiança declarada nos equipamentos de vida longa",
+      "risk_level": "L3",
+      "role": "appsec-engineer",
+      "source_document_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle",
+      "source_section_id": "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-24",
+      "user_story_id": "14-governanca-contratacao-us-24",
       "warnings": []
     }
   ],

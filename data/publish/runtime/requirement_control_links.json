@@ -1,6 +1,6 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "count": 316,
+  "count": 317,
   "entity_type": "RequirementControlLink",
   "items": [
     {
@@ -1062,7 +1062,7 @@
         "shared_salient_tokens": [
           "risco"
         ],
-        "token_similarity": 0.05
+        "token_similarity": 0.0263
       },
       "source_id": "ARC-012",
       "source_label": "Critérios formais de aprovação para aplicações de risco elevado",
@@ -1163,16 +1163,16 @@
       "link_id": "ARC-015|maps_to_control|CTRL-governance-arquitetura-segura-e-rastreavel-74562442c4",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Gate arquitetural antes do Go-live",
+      "matched_control_text": "Estabelecer padrões de arquitetura proporcionais ao risco",
       "score_components": {
         "chapter_overlap": [
           "04-arquitetura-segura"
         ],
         "runner_up_margin": 0.0,
         "shared_salient_tokens": [
-          "ante"
+          "risco"
         ],
-        "token_similarity": 0.0099
+        "token_similarity": 0.0078
       },
       "source_id": "ARC-015",
       "source_label": "Agentes AI operam como principals isolados com mandate e least privilege",
@@ -2103,29 +2103,26 @@
       "bundle_ids": [
         "07-cicd-seguro"
       ],
-      "confidence": 0.9064,
+      "confidence": 0.87,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
         "chapter_grounding",
-        "domain_mapping",
-        "lexical_alignment"
+        "domain_mapping"
       ],
       "link_id": "CIC-004|maps_to_control|CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Assinar e registar proveniência de todos os artefactos e releases, com validação obrigatória antes de promoção.",
+      "matched_control_text": "Agentes AI como *principals* na pipeline",
       "score_components": {
         "chapter_overlap": [
           "07-cicd-seguro"
         ],
-        "runner_up_margin": 0.0364,
+        "runner_up_margin": 0.0,
         "shared_salient_tokens": [
-          "ante",
-          "artefacto",
-          "promocao"
+          "como"
         ],
-        "token_similarity": 0.1212
+        "token_similarity": 0.0196
       },
       "source_id": "CIC-004",
       "source_label": "Gates de segurança obrigatórios antes de promoção entre ambientes",
@@ -2148,7 +2145,7 @@
       "link_id": "CIC-005|maps_to_control|CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Agentes AI como *principals* na pipeline",
+      "matched_control_text": "Agente que altera o pipeline ou os próprios *guardrails*",
       "score_components": {
         "chapter_overlap": [
           "07-cicd-seguro"
@@ -2157,7 +2154,7 @@
         "shared_salient_tokens": [
           "pipeline"
         ],
-        "token_similarity": 0.037
+        "token_similarity": 0.0741
       },
       "source_id": "CIC-005",
       "source_label": "Rastreabilidade completa de cada execução de pipeline",
@@ -2282,7 +2279,7 @@
       "link_id": "CIC-009|maps_to_control|CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Agentes AI como *principals* na pipeline",
+      "matched_control_text": "Agente que altera o pipeline ou os próprios *guardrails*",
       "score_components": {
         "chapter_overlap": [
           "07-cicd-seguro"
@@ -2291,7 +2288,7 @@
         "shared_salient_tokens": [
           "pipeline"
         ],
-        "token_similarity": 0.0476
+        "token_similarity": 0.0455
       },
       "source_id": "CIC-009",
       "source_label": "Credenciais do pipeline com âmbito mínimo e rotação definida",
@@ -2350,7 +2347,7 @@
       "link_id": "CIC-011|maps_to_control|CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Agentes AI como *principals* na pipeline",
+      "matched_control_text": "Agente que altera o pipeline ou os próprios *guardrails*",
       "score_components": {
         "chapter_overlap": [
           "07-cicd-seguro"
@@ -2359,7 +2356,7 @@
         "shared_salient_tokens": [
           "agente"
         ],
-        "token_similarity": 0.0204
+        "token_similarity": 0.02
       },
       "source_id": "CIC-011",
       "source_label": "Promoção entre ambientes atribuível a um responsável identificado",
@@ -3250,7 +3247,7 @@
         "shared_salient_tokens": [
           "dependencia"
         ],
-        "token_similarity": 0.0435
+        "token_similarity": 0.027
       },
       "source_id": "DEP-006",
       "source_label": "Aprovação formal para introdução de novas dependências",
@@ -3314,7 +3311,7 @@
         "shared_salient_tokens": [
           "analise"
         ],
-        "token_similarity": 0.0233
+        "token_similarity": 0.0175
       },
       "source_id": "DEP-008",
       "source_label": "Actualização automatizada com análise de impacto",
@@ -3413,7 +3410,7 @@
           "dependencia",
           "inventario"
         ],
-        "token_similarity": 0.0317
+        "token_similarity": 0.026
       },
       "source_id": "DEP-011",
       "source_label": "Inventário e proveniência de dependências AI/ML",
@@ -3447,7 +3444,7 @@
           "analise",
           "inventario"
         ],
-        "token_similarity": 0.0465
+        "token_similarity": 0.0385
       },
       "source_id": "DEP-012",
       "source_label": "AI BOM gerado por build em formato standardizado",
@@ -3637,7 +3634,7 @@
         "shared_salient_tokens": [
           "codigo"
         ],
-        "token_similarity": 0.0476
+        "token_similarity": 0.0256
       },
       "source_id": "DEV-004",
       "source_label": "Revisão de código com checklist de segurança em componentes críticos",
@@ -3697,11 +3694,11 @@
         "chapter_overlap": [
           "06-desenvolvimento-seguro"
         ],
-        "runner_up_margin": 0.3122,
+        "runner_up_margin": 0.3734,
         "shared_salient_tokens": [
           "codigo"
         ],
-        "token_similarity": 0.0385
+        "token_similarity": 0.0227
       },
       "source_id": "DEV-006",
       "source_label": "Proveniência do código incorporado identificada e controlada",
@@ -3720,7 +3717,6 @@
         "bundle_grounding",
         "chapter_grounding",
         "domain_mapping",
-        "lexical_alignment",
         "single_control_bundle"
       ],
       "link_id": "DEV-007|maps_to_control|CTRL-code-integrity-desenvolvimento-seguro-e-validacao-de-codigo-63dedd7460",
@@ -3736,7 +3732,7 @@
           "codigo",
           "desenvolvimento"
         ],
-        "token_similarity": 0.1111
+        "token_similarity": 0.0968
       },
       "source_id": "DEV-007",
       "source_label": "Constrangimentos técnicos explícitos para código gerado por IA",
@@ -3813,29 +3809,26 @@
       "bundle_ids": [
         "11-deploy-seguro"
       ],
-      "confidence": 0.9174,
+      "confidence": 0.87,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
         "chapter_grounding",
-        "domain_mapping",
-        "lexical_alignment"
+        "domain_mapping"
       ],
       "link_id": "DPL-001|maps_to_control|CTRL-infrastructure-deploy-seguro-e-reversivel-ae204be5f0",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "*Gates* de aprovação no *deploy*",
+      "matched_control_text": "*Deploy* progressivo com estratégias *canary*/*blue-green*",
       "score_components": {
         "chapter_overlap": [
           "11-deploy-seguro"
         ],
-        "runner_up_margin": 0.0474,
+        "runner_up_margin": 0.0,
         "shared_salient_tokens": [
-          "aprovacao",
-          "deploy",
-          "gate"
+          "deploy"
         ],
-        "token_similarity": 0.1579
+        "token_similarity": 0.0217
       },
       "source_id": "DPL-001",
       "source_label": "Aprovação formal obrigatória antes de deploy em produção",
@@ -4908,6 +4901,37 @@
       "justification": [
         "catalogue_rule"
       ],
+      "link_id": "ENC-010|maps_to_control|CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+      "link_type": "maps_to_control",
+      "matched_control_field": "catalogue_rule",
+      "matched_control_text": "Dados sensíveis, criptografia, hashing e integridade — âncora do próprio C2 (§ENC; T06/T07). ENC-007: a primária curada SECR (D1) prevalece; regra fornece C2 como secundária. ENC-004 (hashing de passwords) é C2 por ser primitiva criptográfica, com C1 como secundária.",
+      "score_components": {
+        "chapter_overlap": [],
+        "rule": {
+          "confidence_model": "deterministic",
+          "role": "primary",
+          "source": "ontology/sbdtoe-ontology.yaml#catalogue_rules"
+        },
+        "runner_up_margin": null,
+        "shared_salient_tokens": [],
+        "token_similarity": 0.0
+      },
+      "source_id": "ENC-010",
+      "source_label": "Avaliação da exposição criptográfica e plano de transição",
+      "source_type": "Requirement",
+      "target_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
+      "target_label": "Criptografia aplicacional e protecção de dados",
+      "target_type": "Control"
+    },
+    {
+      "bundle_ids": [
+        "02-requisitos-seguranca"
+      ],
+      "confidence": 0.92,
+      "evidence_unit_ids": [],
+      "justification": [
+        "catalogue_rule"
+      ],
       "link_id": "ERR-001|maps_to_control|CTRL-code-integrity-desenvolvimento-seguro-e-validacao-de-codigo-63dedd7460",
       "link_type": "maps_to_control",
       "matched_control_field": "catalogue_rule",
@@ -5699,28 +5723,26 @@
       "bundle_ids": [
         "14-governanca-contratacao"
       ],
-      "confidence": 0.9046,
+      "confidence": 0.87,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
         "chapter_grounding",
-        "domain_mapping",
-        "lexical_alignment"
+        "domain_mapping"
       ],
       "link_id": "GOV-007|maps_to_control|CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Execução de fluxo formal de validação de fornecedores",
+      "matched_control_text": "Checklist de Offboarding Seguro",
       "score_components": {
         "chapter_overlap": [
           "14-governanca-contratacao"
         ],
-        "runner_up_margin": 0.0346,
+        "runner_up_margin": 0.0,
         "shared_salient_tokens": [
-          "formal",
-          "fornecedore"
+          "checklist"
         ],
-        "token_similarity": 0.1154
+        "token_similarity": 0.0167
       },
       "source_id": "GOV-007",
       "source_label": "Validação formal de fornecedores antes de onboarding",
@@ -6051,7 +6073,7 @@
       "bundle_ids": [
         "14-governanca-contratacao"
       ],
-      "confidence": 0.84,
+      "confidence": 0.87,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
@@ -6060,15 +6082,17 @@
       ],
       "link_id": "GOV-015|maps_to_control|CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
       "link_type": "maps_to_control",
-      "matched_control_field": "name",
-      "matched_control_text": "Governação de fornecedores e exceções",
+      "matched_control_field": "alias",
+      "matched_control_text": "Dependências criptográficas de fornecedores e serviços externos",
       "score_components": {
         "chapter_overlap": [
           "14-governanca-contratacao"
         ],
-        "runner_up_margin": 0.0,
-        "shared_salient_tokens": [],
-        "token_similarity": 0.0
+        "runner_up_margin": 0.03,
+        "shared_salient_tokens": [
+          "externo"
+        ],
+        "token_similarity": 0.0182
       },
       "source_id": "GOV-015",
       "source_label": "Divulgação coordenada de vulnerabilidades com canal de receção publicado",
@@ -6349,7 +6373,7 @@
       "bundle_ids": [
         "08-iac-infraestrutura"
       ],
-      "confidence": 0.9087,
+      "confidence": 0.9008,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
@@ -6365,14 +6389,14 @@
         "chapter_overlap": [
           "08-iac-infraestrutura"
         ],
-        "runner_up_margin": 0.0687,
+        "runner_up_margin": 0.0608,
         "shared_salient_tokens": [
           "ante",
           "apply",
           "politica",
           "qualquer"
         ],
-        "token_similarity": 0.129
+        "token_similarity": 0.1026
       },
       "source_id": "IAC-007",
       "source_label": "Plan rastreável e aprovado antes de qualquer apply",

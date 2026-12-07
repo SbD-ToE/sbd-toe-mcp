@@ -3059,6 +3059,10 @@
             "origem": "base"
           },
           {
+            "id": "ENC-003",
+            "origem": "base"
+          },
+          {
             "id": "ENC-004",
             "origem": "base"
           },
@@ -3068,6 +3072,10 @@
           },
           {
             "id": "ENC-006",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -3227,6 +3235,16 @@
           {
             "cap": "05",
             "id": "DEP-007",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-011",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-012",
             "origem": "base"
           },
           {
@@ -3876,6 +3894,10 @@
           },
           {
             "id": "ENC-008",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -5104,6 +5126,10 @@
           },
           {
             "id": "ENC-009",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -6295,6 +6321,10 @@
             "origem": "base"
           },
           {
+            "id": "ENC-003",
+            "origem": "base"
+          },
+          {
             "id": "ENC-004",
             "origem": "base"
           },
@@ -6304,6 +6334,10 @@
           },
           {
             "id": "ENC-006",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -6464,6 +6498,28 @@
             "cap": "05",
             "id": "DEP-007",
             "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-011",
+            "obrigacoes": [
+              "AIA-15-5"
+            ],
+            "origem": "elevado",
+            "pisos": [
+              "CTX-AIA-RE-P06"
+            ]
+          },
+          {
+            "cap": "05",
+            "id": "DEP-012",
+            "obrigacoes": [
+              "AIA-15-5"
+            ],
+            "origem": "elevado",
+            "pisos": [
+              "CTX-AIA-RE-P07"
+            ]
           },
           {
             "cap": "05",
@@ -6758,28 +6814,6 @@
             "pisos": [
               "CTX-AIA-RE-P05",
               "CTX-AIA-RE-P08"
-            ]
-          },
-          {
-            "cap": "05",
-            "id": "DEP-011",
-            "obrigacoes": [
-              "AIA-15-5"
-            ],
-            "origem": "elevado",
-            "pisos": [
-              "CTX-AIA-RE-P06"
-            ]
-          },
-          {
-            "cap": "05",
-            "id": "DEP-012",
-            "obrigacoes": [
-              "AIA-15-5"
-            ],
-            "origem": "elevado",
-            "pisos": [
-              "CTX-AIA-RE-P07"
             ]
           },
           {
@@ -7180,6 +7214,10 @@
           },
           {
             "id": "ENC-008",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -8446,6 +8484,10 @@
           },
           {
             "id": "ENC-009",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -9677,6 +9719,10 @@
             "origem": "base"
           },
           {
+            "id": "ENC-003",
+            "origem": "base"
+          },
+          {
             "id": "ENC-004",
             "origem": "base"
           },
@@ -9686,6 +9732,10 @@
           },
           {
             "id": "ENC-006",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -9851,6 +9901,16 @@
           {
             "cap": "05",
             "id": "DEP-007",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-011",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-012",
             "origem": "base"
           },
           {
@@ -10520,6 +10580,10 @@
           },
           {
             "id": "ENC-008",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -11779,6 +11843,10 @@
           },
           {
             "id": "ENC-009",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -13011,6 +13079,16 @@
             "origem": "base"
           },
           {
+            "id": "ENC-003",
+            "obrigacoes": [
+              "DORA-RTS1774-6-4"
+            ],
+            "origem": "elevado",
+            "pisos": [
+              "CTX-DORA-P17"
+            ]
+          },
+          {
             "id": "ENC-004",
             "origem": "base"
           },
@@ -13020,6 +13098,10 @@
           },
           {
             "id": "ENC-006",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -13186,6 +13268,16 @@
           {
             "cap": "05",
             "id": "DEP-007",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-011",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-012",
             "origem": "base"
           },
           {
@@ -13496,16 +13588,6 @@
             "origem": "elevado",
             "pisos": [
               "CTX-DORA-P04"
-            ]
-          },
-          {
-            "id": "ENC-003",
-            "obrigacoes": [
-              "DORA-RTS1774-6-4"
-            ],
-            "origem": "elevado",
-            "pisos": [
-              "CTX-DORA-P17"
             ]
           },
           {
@@ -13973,6 +14055,10 @@
           },
           {
             "id": "ENC-008",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -15292,6 +15378,10 @@
           },
           {
             "id": "ENC-009",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -16544,6 +16634,16 @@
             "origem": "base"
           },
           {
+            "id": "ENC-003",
+            "obrigacoes": [
+              "DORA-RTS1774-6-4"
+            ],
+            "origem": "elevado",
+            "pisos": [
+              "CTX-DORA-P17"
+            ]
+          },
+          {
             "id": "ENC-004",
             "origem": "base"
           },
@@ -16553,6 +16653,10 @@
           },
           {
             "id": "ENC-006",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -16712,6 +16816,16 @@
           {
             "cap": "05",
             "id": "DEP-007",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-011",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-012",
             "origem": "base"
           },
           {
@@ -17022,16 +17136,6 @@
             "origem": "elevado",
             "pisos": [
               "CTX-DORA-P04"
-            ]
-          },
-          {
-            "id": "ENC-003",
-            "obrigacoes": [
-              "DORA-RTS1774-6-4"
-            ],
-            "origem": "elevado",
-            "pisos": [
-              "CTX-DORA-P17"
             ]
           },
           {
@@ -17466,6 +17570,10 @@
           },
           {
             "id": "ENC-008",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -18758,6 +18866,10 @@
           },
           {
             "id": "ENC-009",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -19998,6 +20110,18 @@
             "origem": "base"
           },
           {
+            "grau": "PERTINENTE",
+            "id": "ENC-003",
+            "obrigacoes": [
+              "NIS2-IR2690-9.2",
+              "NIS2-IR2690-9.3"
+            ],
+            "origem": "elevado",
+            "pisos": [
+              "CTX-NIS2-P21"
+            ]
+          },
+          {
             "id": "ENC-004",
             "origem": "base"
           },
@@ -20007,6 +20131,10 @@
           },
           {
             "id": "ENC-006",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -20166,6 +20294,16 @@
           {
             "cap": "05",
             "id": "DEP-007",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-011",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-012",
             "origem": "base"
           },
           {
@@ -20511,18 +20649,6 @@
             "origem": "elevado",
             "pisos": [
               "CTX-NIS2-P04"
-            ]
-          },
-          {
-            "grau": "PERTINENTE",
-            "id": "ENC-003",
-            "obrigacoes": [
-              "NIS2-IR2690-9.2",
-              "NIS2-IR2690-9.3"
-            ],
-            "origem": "elevado",
-            "pisos": [
-              "CTX-NIS2-P21"
             ]
           },
           {
@@ -20998,6 +21124,10 @@
           },
           {
             "id": "ENC-008",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -22354,6 +22484,10 @@
           },
           {
             "id": "ENC-009",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -23630,6 +23764,10 @@
             "origem": "base"
           },
           {
+            "id": "ENC-003",
+            "origem": "base"
+          },
+          {
             "id": "ENC-004",
             "origem": "base"
           },
@@ -23639,6 +23777,10 @@
           },
           {
             "id": "ENC-006",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -23798,6 +23940,16 @@
           {
             "cap": "05",
             "id": "DEP-007",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-011",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-012",
             "origem": "base"
           },
           {
@@ -24424,6 +24576,10 @@
           },
           {
             "id": "ENC-008",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -25634,6 +25790,10 @@
           },
           {
             "id": "ENC-009",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -26809,6 +26969,10 @@
             "origem": "base"
           },
           {
+            "id": "ENC-003",
+            "origem": "base"
+          },
+          {
             "id": "ENC-004",
             "origem": "base"
           },
@@ -26818,6 +26982,10 @@
           },
           {
             "id": "ENC-006",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -26977,6 +27145,16 @@
           {
             "cap": "05",
             "id": "DEP-007",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-011",
+            "origem": "base"
+          },
+          {
+            "cap": "05",
+            "id": "DEP-012",
             "origem": "base"
           },
           {
@@ -27649,6 +27827,10 @@
           },
           {
             "id": "ENC-008",
+            "origem": "base"
+          },
+          {
+            "id": "ENC-010",
             "origem": "base"
           },
           {
@@ -28905,6 +29087,10 @@
             "origem": "base"
           },
           {
+            "id": "ENC-010",
+            "origem": "base"
+          },
+          {
             "id": "PRI-001",
             "origem": "base"
           },
@@ -29908,16 +30094,16 @@
   "ontology_dependency": "o operador «elevar» está declarado no vocabulário do overlay (dado do Manual); a ontologia v2.11 ainda regista requirement_selection_model.overlay_operators = gap — declaração do operador na ontologia é dependência do Archon (v2.12), não inventada aqui",
   "provenance": {
     "contexts_file": "002-cross-check-normativo/_contextos-regulatorios.yaml",
-    "contexts_sha256": "64518deb17199d441d9ef976a3bc46f2a27908688a7958eb2e43c4ea0d0aa748",
-    "manual_commit": "63d4ba9607834e8c2f30b923027046d918db3652",
+    "contexts_sha256": "81bb252297c32ced57e2b23252ece32773cdcd26223e4c9ffdc2882273cd47c4",
+    "manual_commit": "82bc3d06a5f614953b6f69d1df7bc0d451d4edc9",
     "matrices": {
       "aiact": {
         "file": "002-cross-check-normativo/_matriz/aiact.yaml",
-        "sha256": "75ba368ad53dc8f2fe8a9c3839cf285baf009787eac25564dfb45352350d7e11"
+        "sha256": "2272ea5b4d5777dac40e576e1416b35369e14dc3e95aa46c6b88adbd62119abd"
       },
       "cra": {
         "file": "002-cross-check-normativo/_matriz/cra.yaml",
-        "sha256": "8dd0b093ec048ecd4c988398854355ea7ef7c16c303bd5fa6fa095445bc3a01e"
+        "sha256": "e6a9c5af04fdcf780884ad09b6891fdef22c5649a104c7d49c0d1a6e57734d63"
       },
       "csa": {
         "file": "002-cross-check-normativo/_matriz/csa.yaml",
@@ -29925,11 +30111,11 @@
       },
       "dora": {
         "file": "002-cross-check-normativo/_matriz/dora.yaml",
-        "sha256": "38bf1fbf90d2abc87193643ca9974de2830643f5d565ac552ce3c81ed53a2048"
+        "sha256": "41f6f1e2e877b9e6b2dea9c1e9c34e0f56803d245702d24557359bf1d87e8998"
       },
       "nis2": {
         "file": "002-cross-check-normativo/_matriz/nis2.yaml",
-        "sha256": "ca120db56e7b09c95285a8ee7e1c2d95125be78e716a2bea41d608ca134d8b24"
+        "sha256": "d8593ccb180e89aac99760eaa8e533e0ef73164abebed335755fbc776f9c40ec"
       },
       "rgpd": {
         "file": "002-cross-check-normativo/_matriz/rgpd.yaml",

@@ -16,17 +16,18 @@ import { projectBundleToTriples, toNTriples, predicateManifest } from "./project
 // from 12 added / 2 removed — the 10 new requirements (AUT-011..013, PRI-006/007, OPS-016/017,
 // GOV-015..017) each gained a curated control link, and ARC-006/GOV-014 were RE-TARGETED to a
 // more specific control (not dropped: each keeps exactly one link, just to a different control_id).
+// KG v3.1.0 (Manual v1.19.0, 2026-12-07) → 317: +1, ENC-010 → CTRL-data-protection-criptografia-…, 0 removed.
 // relations.v1 unchanged throughout.
 describe("rdf projection (v2 / s1)", () => {
   it("loads every source with expected counts (no silent skip)", () => {
     const { counts } = projectBundleToTriples();
     expect(counts["relations.v1"]).toBe(529);
-    expect(counts["requirement_control_links"]).toBe(316); // KG v2.1.0: +10 requisitos novos
+    expect(counts["requirement_control_links"]).toBe(317); // KG v3.1.0: +ENC-010
     expect(counts["antipattern_requirement_links"]).toBe(2);
     expect(counts["antipattern_threat_links"]).toBe(5);
     expect(counts["signal_evidence_links"]).toBe(11);
 
-    const sum = 529 + 316 + 2 + 5 + 11; // KG v2.1.0: +10 requisitos novos
+    const sum = 529 + 317 + 2 + 5 + 11; // KG v3.1.0: +ENC-010
     expect(counts["__total__"]).toBe(sum);
 
     // every declared source contributed at least one edge

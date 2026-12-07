@@ -6,6 +6,9 @@
  * «não aplicável a L1» de 7 requisitos que o Manual recomenda a L1. Estes testes fecham a
  * classe: em nenhuma superfície um recomendado sai como não aplicável, nem um não aplicável
  * como recomendado, e as linhas que delegam a aprovação não voltam a afirmar aprovadores.
+ *
+ * 0.24.0 (KG v3.1.0, Manual v1.19.0): DEP-011 e DEP-012 passam a obrigatórios em L1 (e ENC-003,
+ * antes não aplicável). Os recomendados de L1 são agora 5. O exemplo de recomendado passa a DEP-014.
  */
 import { describe, it, expect } from "vitest";
 import { runSelection } from "./selection.js";
@@ -34,8 +37,8 @@ describe("level_status — dados do pino", () => {
     expect(offenders, `\n${offenders.join("\n")}`).toEqual([]);
   });
 
-  it("os recomendados do pino são os 7 de L1 que o contrato v3.0 nomeia", () => {
-    expect(recommendedAt("L1")).toEqual(["DEP-011", "DEP-012", "DEP-014", "GOV-013", "REQ-AGN-003", "REQ-AGN-004", "TRN-007"]);
+  it("os recomendados do pino são os 5 de L1 do KG v3.1.0 (DEP-011 e DEP-012 passaram a obrigatórios)", () => {
+    expect(recommendedAt("L1")).toEqual(["DEP-014", "GOV-013", "REQ-AGN-003", "REQ-AGN-004", "TRN-007"]);
     expect(recommendedAt("L2")).toEqual([]);
     expect(recommendedAt("L3")).toEqual([]);
   });
@@ -66,7 +69,7 @@ describe("selecção — recomendado tem banda própria, fora de excluded_by_lev
     expect(offenders, `\n${offenders.join("\n")}`).toEqual([]);
   });
 
-  it("por estrutura (categorias DEP, GOV, TRN, AGN) a L1, os 7 recomendados aparecem todos na banda, com razão de recomendado", () => {
+  it("por estrutura (categorias DEP, GOV, TRN, AGN) a L1, os recomendados aparecem todos na banda, com razão de recomendado", () => {
     const r = runSelection({ risk_level: "L1", categories: ["DEP", "GOV", "TRN", "AGN"] } as Parameters<typeof runSelection>[0]);
     const ids = r.recommended_at_level.flatMap((g) => g.requirement_ids).sort();
     expect(ids).toEqual(recommendedAt("L1"));
@@ -76,20 +79,24 @@ describe("selecção — recomendado tem banda própria, fora de excluded_by_lev
 });
 
 describe("explain_topic e consult — recomendado declarado, não exigido", () => {
-  it("explain_topic: DEP-011 é recomendado a L1, obrigatório a L2/L3", () => {
+  it("explain_topic: DEP-014 é recomendado a L1, obrigatório a L2/L3; DEP-011 passou a obrigatório nos três", () => {
     const out = handleExplainTopic({ category: "DEP", risk_level: "L1", limit: 200 }) as unknown as {
       requirements: { values: Array<{ requirement_id: string; applies_at: string[]; recommended_at?: string[]; applies_to_your_level?: boolean; status_at_your_level?: string }> };
     };
+    const dep014 = out.requirements.values.find((v) => v.requirement_id === "DEP-014")!;
+    expect(dep014.applies_at).toEqual(["L2", "L3"]);
+    expect(dep014.recommended_at).toEqual(["L1"]);
+    expect(dep014.applies_to_your_level).toBe(false);
+    expect(dep014.status_at_your_level).toBe("recomendado");
     const dep011 = out.requirements.values.find((v) => v.requirement_id === "DEP-011")!;
-    expect(dep011.applies_at).toEqual(["L2", "L3"]);
-    expect(dep011.recommended_at).toEqual(["L1"]);
-    expect(dep011.applies_to_your_level).toBe(false);
-    expect(dep011.status_at_your_level).toBe("recomendado");
+    expect(dep011.applies_at).toEqual(["L1", "L2", "L3"]);
+    expect(dep011.recommended_at).toBeUndefined();
+    expect(dep011.status_at_your_level).toBe("obrigatorio");
     const dep001 = out.requirements.values.find((v) => v.requirement_id === "DEP-001");
     if (dep001) expect(dep001.recommended_at).toBeUndefined();
   });
 
-  it("consult L1 sem concerns declara os 7 recomendados fora de requirements", () => {
+  it("consult L1 sem concerns declara os recomendados fora de requirements", () => {
     const res = _resolveConsultResult({ risk_level: "L1" }, ontology);
     expect(res.recommended_at_level?.requirement_ids).toEqual(recommendedAt("L1"));
     const inReqs = new Set(res.requirements.map((r) => r.requirement_id));

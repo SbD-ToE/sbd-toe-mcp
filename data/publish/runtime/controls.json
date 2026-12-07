@@ -121,6 +121,7 @@
         "Rastreiem decisões de segurança",
         "Rastreiem decisões de segurança através de anotações padronizadas no código e nos testes",
         "Revisão de Código Segura",
+        "Revisão independente de PR escrito por agente",
         "Validação de Padrões Perigosos e Anti-patterns",
         "Validações Locais Obrigatórias (Pre-commit)"
       ],
@@ -236,6 +237,7 @@
         "user story title normalized to 'proveniencia-e-quality-gate-com-baseline-aprovada'",
         "user story title normalized to 'rastreabilidade-com-anotacoes-de-seguranca'",
         "user story title normalized to 'revisao-de-codigo-segura'",
+        "user story title normalized to 'revisao-independente-de-pr-escrito-por-agente'",
         "user story title normalized to 'validacao-de-padroes-perigosos-e-anti-patterns'",
         "user story title normalized to 'validacoes-locais-obrigatorias-pre-commit'"
       ],
@@ -259,6 +261,7 @@
         "06-desenvolvimento-seguro:proveniencia-e-quality-gate-com-baseline-aprovada",
         "06-desenvolvimento-seguro:rastreabilidade-com-anotacoes-de-seguranca",
         "06-desenvolvimento-seguro:revisao-de-codigo-segura",
+        "06-desenvolvimento-seguro:revisao-independente-de-pr-escrito-por-agente",
         "06-desenvolvimento-seguro:validacao-de-padroes-perigosos-e-anti-patterns",
         "06-desenvolvimento-seguro:validacoes-locais-obrigatorias-pre-commit"
       ],
@@ -268,6 +271,7 @@
     {
       "abstraction_level": "technical",
       "aliases": [
+        "Agente que altera o pipeline ou os próprios *guardrails*",
         "Agentes AI como *principals* na pipeline",
         "Assinar e registar proveniência",
         "Assinar e registar proveniência de todos os artefactos e releases, com validação obrigatória antes de promoção.",
@@ -372,6 +376,7 @@
         "token overlap: ['isolamento', 'runner']",
         "token overlap: ['pipeline', 'revisao', 'versionamento']",
         "token overlap: ['rastreabilidade']",
+        "user story title normalized to 'agente-que-altera-o-pipeline-ou-os-proprios-guardrails'",
         "user story title normalized to 'agentes-ai-como-principals-na-pipeline'",
         "user story title normalized to 'assinatura-e-proveniencia'",
         "user story title normalized to 'cobertura-ampliada-containers-e-sbom'",
@@ -402,6 +407,7 @@
       "receives_requirements_secondary": [],
       "resolution_order": 7,
       "source_practice_ids": [
+        "07-cicd-seguro:agente-que-altera-o-pipeline-ou-os-proprios-guardrails",
         "07-cicd-seguro:agentes-ai-como-principals-na-pipeline",
         "07-cicd-seguro:assinatura-e-proveniencia",
         "07-cicd-seguro:cobertura-ampliada-containers-e-sbom",
@@ -457,7 +463,7 @@
       "applicable_levels_provenance": {
         "min_link_confidence": 0.8,
         "mode": "derived",
-        "n_links": 23,
+        "n_links": 24,
         "source_requirement_ids": [
           "API-005",
           "ENC-001",
@@ -469,6 +475,7 @@
           "ENC-007",
           "ENC-008",
           "ENC-009",
+          "ENC-010",
           "INT-002",
           "INT-003",
           "INT-004",
@@ -562,6 +569,7 @@
         "Sincronização Threat Modeling ↔ Arquitetura",
         "Threat Modeling",
         "Triggers de “arquitetura viva” e disciplina de revisão",
+        "Troca delimitada de mecanismos criptográficos",
         "Validar arquitetura antes de go-live",
         "Validar arquitetura antes de go-live e em alterações significativas",
         "Validação arquitetural automatizável no CI/CD (quando aplicável)"
@@ -640,6 +648,7 @@
         "user story title normalized to 'revisao-formal-do-design-arquitetural'",
         "user story title normalized to 'sincronizacao-threat-modeling-arquitetura'",
         "user story title normalized to 'triggers-de-arquitetura-viva-e-disciplina-de-revisao'",
+        "user story title normalized to 'troca-delimitada-de-mecanismos-criptograficos'",
         "user story title normalized to 'validacao-arquitetural-automatizavel-no-ci-cd-quando-aplicavel'"
       ],
       "name": "Arquitetura segura e rastreável",
@@ -664,6 +673,7 @@
         "04-arquitetura-segura:revisao-formal-do-design-arquitetural",
         "04-arquitetura-segura:sincronizacao-threat-modeling-arquitetura",
         "04-arquitetura-segura:triggers-de-arquitetura-viva-e-disciplina-de-revisao",
+        "04-arquitetura-segura:troca-delimitada-de-mecanismos-criptograficos",
         "04-arquitetura-segura:validacao-arquitetural-automatizavel-no-ci-cd-quando-aplicavel"
       ],
       "status": "existing",
@@ -842,6 +852,7 @@
         "Análise de Risco Residual",
         "Análise de risco residual",
         "Aplicação da matriz de controlo",
+        "Avaliação da exposição criptográfica",
         "Catálogo de Requisitos Aplicacionais",
         "Catálogo de requisitos do projeto (criação e manutenção)",
         "Classificação de Artefactos Técnicos (Pipeline, IaC, Imagens)",
@@ -992,6 +1003,7 @@
         "user story title normalized to 'ambiente-de-desenvolvimento-governado'",
         "user story title normalized to 'analise-de-risco-residual'",
         "user story title normalized to 'aplicacao-da-matriz-de-controlo'",
+        "user story title normalized to 'avaliacao-da-exposicao-criptografica'",
         "user story title normalized to 'catalogo-de-requisitos-do-projeto-criacao-e-manutencao'",
         "user story title normalized to 'classificacao-de-artefactos-tecnicos-pipeline-iac-imagens'",
         "user story title normalized to 'classificacao-do-tipo-de-controlo-na-matriz-de-rastreabilidade'",
@@ -1067,6 +1079,7 @@
         "01-classificacao-aplicacoes:revisao-por-alteracao-relevante-event-based",
         "01-classificacao-aplicacoes:validacao-antes-do-go-live",
         "02-requisitos-seguranca:ambiente-de-desenvolvimento-governado",
+        "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
         "02-requisitos-seguranca:catalogo-de-requisitos-do-projeto-criacao-e-manutencao",
         "02-requisitos-seguranca:classificacao-do-tipo-de-controlo-na-matriz-de-rastreabilidade",
         "02-requisitos-seguranca:classificacao-e-registo-do-mandate-de-agente-ai",
@@ -1095,6 +1108,7 @@
         "Cláusulas Contratuais de Segurança",
         "Cláusulas contratuais de segurança",
         "Contratação de provedores de modelos AI",
+        "Dependências criptográficas de fornecedores e serviços externos",
         "Execução de fluxo formal de validação de fornecedores",
         "Feedback Pós-Projeto e Rating de Contractors",
         "Incorporação de restrições legais, normativas e contratuais",
@@ -1112,7 +1126,7 @@
         "L3": true
       },
       "applicable_levels_provenance": {
-        "min_link_confidence": 0.84,
+        "min_link_confidence": 0.87,
         "mode": "derived",
         "n_links": 11,
         "source_requirement_ids": [
@@ -1149,7 +1163,7 @@
       "cited_chapter_ids": [
         "02-requisitos-seguranca"
       ],
-      "confidence": 0.95,
+      "confidence": 0.9499999999999998,
       "control_id": "CTRL-governance-governacao-de-fornecedores-e-excecoes-a9a9ab3628",
       "control_type": "governance",
       "defining_chapter_ids": [
@@ -1171,6 +1185,7 @@
         "user story title normalized to 'ciclo-continuo-de-revisao-e-reavaliacao-de-excecoes'",
         "user story title normalized to 'clausulas-contratuais-de-seguranca'",
         "user story title normalized to 'contratacao-de-provedores-de-modelos-ai'",
+        "user story title normalized to 'dependencias-criptograficas-de-fornecedores-e-servicos-externos'",
         "user story title normalized to 'execucao-de-fluxo-formal-de-validacao-de-fornecedores'",
         "user story title normalized to 'feedback-pos-projeto-e-rating-de-contractors'",
         "user story title normalized to 'incorporacao-de-restricoes-legais-normativas-e-contratuais'",
@@ -1191,6 +1206,7 @@
         "14-governanca-contratacao:ciclo-continuo-de-revisao-e-reavaliacao-de-excecoes",
         "14-governanca-contratacao:clausulas-contratuais-de-seguranca",
         "14-governanca-contratacao:contratacao-de-provedores-de-modelos-ai",
+        "14-governanca-contratacao:dependencias-criptograficas-de-fornecedores-e-servicos-externos",
         "14-governanca-contratacao:execucao-de-fluxo-formal-de-validacao-de-fornecedores",
         "14-governanca-contratacao:feedback-pos-projeto-e-rating-de-contractors",
         "14-governanca-contratacao:monitorizacao-continua-de-conformidade-de-fornecedores-alertas-e-escalacao",
@@ -1839,6 +1855,7 @@
       "abstraction_level": "technical",
       "aliases": [
         "*Rollback* e salvaguarda de *destroy*",
+        "Agente que aplica IaC (`plan` e `apply`)",
         "Assinatura e Proveniência de artefactos IaC",
         "Backend remoto, locking e rastreabilidade",
         "Catálogo de módulos internos certificados, pinados por versão e com origem auditável",
@@ -1940,6 +1957,7 @@
         "token overlap: ['iac']",
         "token overlap: ['modulo', 'origem']",
         "token overlap: ['versionamento']",
+        "user story title normalized to 'agente-que-aplica-iac-plan-e-apply'",
         "user story title normalized to 'assinatura-e-proveniencia-de-artefactos-iac'",
         "user story title normalized to 'backend-remoto-locking-e-rastreabilidade'",
         "user story title normalized to 'detecao-e-correcao-de-drift'",
@@ -1964,6 +1982,7 @@
       "receives_requirements_secondary": [],
       "resolution_order": 8,
       "source_practice_ids": [
+        "08-iac-infraestrutura:agente-que-aplica-iac-plan-e-apply",
         "08-iac-infraestrutura:assinatura-e-proveniencia-de-artefactos-iac",
         "08-iac-infraestrutura:backend-remoto-locking-e-rastreabilidade",
         "08-iac-infraestrutura:detecao-e-correcao-de-drift",
@@ -2075,6 +2094,7 @@
         "Integração com processos de resposta a incidentes",
         "Logging Estruturado e Centralizado",
         "Logging estruturado e centralizado",
+        "Migração de dados protegidos por criptografia",
         "Métricas de eficácia (MTTD/MTTR)",
         "Não-logging de secrets e gestão de exceções operacionais",
         "Observabilidade de componentes AI/ML não-agentic",
@@ -2183,6 +2203,7 @@
         "user story title normalized to 'integracao-com-siem-e-normalizacao-de-eventos'",
         "user story title normalized to 'logging-estruturado-e-centralizado'",
         "user story title normalized to 'metricas-de-eficacia-mttd-mttr'",
+        "user story title normalized to 'migracao-de-dados-protegidos-por-criptografia'",
         "user story title normalized to 'nao-logging-de-secrets-e-gestao-de-excecoes-operacionais'",
         "user story title normalized to 'observabilidade-de-componentes-ai-ml-nao-agentic'",
         "user story title normalized to 'post-mortem-de-incidente'",
@@ -2212,6 +2233,7 @@
         "12-monitorizacao-operacoes:integracao-com-siem-e-normalizacao-de-eventos",
         "12-monitorizacao-operacoes:logging-estruturado-e-centralizado",
         "12-monitorizacao-operacoes:metricas-de-eficacia-mttd-mttr",
+        "12-monitorizacao-operacoes:migracao-de-dados-protegidos-por-criptografia",
         "12-monitorizacao-operacoes:nao-logging-de-secrets-e-gestao-de-excecoes-operacionais",
         "12-monitorizacao-operacoes:observabilidade-de-componentes-ai-ml-nao-agentic",
         "12-monitorizacao-operacoes:post-mortem-de-incidente",
@@ -2322,6 +2344,7 @@
         "Auditoria Periódica de Bibliotecas Copiadas Manualmente",
         "Automação da atualização com avaliação de impacto",
         "Configurar package managers para usarem apenas repositórios internos.",
+        "Dependências criptográficas identificadas e CBOM por versão",
         "Exceções a CVEs formais e temporárias",
         "Gerar SBOM em cada build (CycloneDX/SPDX); arquivar.",
         "Geração de SBOM e assinatura de artefactos de build",
@@ -2392,7 +2415,7 @@
       "cited_chapter_ids": [
         "02-requisitos-seguranca"
       ],
-      "confidence": 0.95,
+      "confidence": 0.9499999999999998,
       "control_id": "CTRL-supply-chain-inventario-e-analise-de-dependencias-6b0fd9f7fb",
       "control_type": "detective",
       "defining_chapter_ids": [
@@ -2419,6 +2442,7 @@
         "user story title normalized to 'alertas-sobre-vulnerabilidades-em-componentes-usados'",
         "user story title normalized to 'auditoria-periodica-de-bibliotecas-copiadas-manualmente'",
         "user story title normalized to 'automacao-da-atualizacao-com-avaliacao-de-impacto'",
+        "user story title normalized to 'dependencias-criptograficas-identificadas-e-cbom-por-versao'",
         "user story title normalized to 'excecoes-a-cves-formais-e-temporarias'",
         "user story title normalized to 'geracao-de-sbom-e-assinatura-de-artefactos-de-build'",
         "user story title normalized to 'gestao-de-dependencias-seguras'",
@@ -2445,6 +2469,7 @@
         "05-dependencias-sbom-sca:alertas-sobre-vulnerabilidades-em-componentes-usados",
         "05-dependencias-sbom-sca:auditoria-periodica-de-bibliotecas-copiadas-manualmente",
         "05-dependencias-sbom-sca:automacao-da-atualizacao-com-avaliacao-de-impacto",
+        "05-dependencias-sbom-sca:dependencias-criptograficas-identificadas-e-cbom-por-versao",
         "05-dependencias-sbom-sca:excecoes-a-cves-formais-e-temporarias",
         "05-dependencias-sbom-sca:gestao-de-dependencias-seguras",
         "05-dependencias-sbom-sca:governacao-documentada-de-politica-de-severidade-registries-e-registo-de-aprovacao",
