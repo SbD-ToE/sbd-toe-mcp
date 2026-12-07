@@ -2487,6 +2487,29 @@ export const scenarios = [
       const a = amb.data.meta?.id_migration?.resolutions?.[0];
       if (!a || a.status !== "ambiguous_across_releases" || a.new_id || (a.candidates ?? []).length < 2) return fail(`id ambíguo resolvido por palpite: ${JSON.stringify(a)?.slice(0, 200)}`);
       return ok(`${old} (v2.0.0) → ${res.status}${res.new_id ? ` ${res.new_id}` : ""}; DI-01-0090-appsec-engineer sem from_release → ambíguo (${a.candidates.length} candidatos), sem sucessor escolhido`); } },
+  { id: "TC-F-80", axis: "F", title: "0.25.0 (KG v4.0.0, contrato v4.0): ids de secção da 0.22.0 pelo mapa; o cap. 10 cita e já não produz as duas checklists; as 3 histórias do tema 3", tool: "resolve_entities + get_sbd_toe_chapter_capability",
+    run: async (c) => {
+      // (1) um chunk_id que a 0.22.0 servia e o v4.0.0 renomeou (comentário de código deixou de ser cabeçalho)
+      const list = await c.tool("resolve_entities", { record_type: "id_migration", filters: { kind: "section", cause: "code_comment_not_heading" }, limit: 1 }); if (!list.ok) return fail(list.error);
+      const row = list.data.entities?.[0]; if (!row) return fail("mapa sem linhas de secção code_comment_not_heading");
+      const r = await c.tool("resolve_entities", { record_type: "id_migration", filters: { old_id: row.old_id }, from_release: "v2.0.0" }); if (!r.ok) return fail(r.error);
+      const res = r.data.meta?.id_migration?.resolutions?.[0];
+      if (!res || res.status !== "migrated" || res.new_id !== row.new_id) return fail(`resolução de ${row.old_id}: ${JSON.stringify(res)?.slice(0, 200)}`);
+      if (res.asserted_from !== r.data.meta.id_migration.map_base_release || !res.caveat) return fail("linha sem baseline_refs servida sem a ressalva da base");
+      const never = await c.tool("resolve_entities", { record_type: "id_migration", filters: { old_id: "010-sbd-manual-nao-existe--seccao-inventada" } }); if (!never.ok) return fail(never.error);
+      if (never.data.meta?.id_migration?.resolutions?.[0]?.status !== "not_in_map") return fail("id inventado não declarado not_in_map");
+      // (2) cap. 10: as duas checklists deixam de ser produzidas/operadas (vinham de um falso cabeçalho num bloco de código)
+      const cap = await c.tool("get_sbd_toe_chapter_capability", { chapter: "10-testes-seguranca" }); if (!cap.ok) return fail(cap.error);
+      const s = JSON.stringify(cap.data);
+      for (const art of ["ART-onboarding-checklist-3f28bb1e95", "ART-review-checklist-de29054201"]) {
+        const i = s.indexOf(`"artifact_type_id":"${art}"`); if (i < 0) return fail(`${art} ausente da capacidade do cap. 10`);
+        const rec = s.slice(i, s.indexOf("}", s.indexOf('"bases"', i)) + 1);
+        if (/produced_or_operated_by/.test(rec)) return fail(`${art} ainda «produzido ou operado» pelo cap. 10`);
+      }
+      // (3) as 3 histórias do tema 3
+      const us = await c.tool("resolve_entities", { record_type: "user_story", filters: { id: { in: ["02-requisitos-seguranca-us-23", "04-arquitetura-segura-us-20", "10-testes-seguranca-us-24"] } } }); if (!us.ok) return fail(us.error);
+      if (us.data.total !== 3) return fail(`histórias do tema 3: ${us.data.total}/3`);
+      return ok(`${row.old_id.slice(0, 50)}… → migrado (ressalva da base ${r.data.meta.id_migration.map_base_release}); id inventado not_in_map; cap. 10 cita sem produzir Onboarding/Review Checklist; 3/3 histórias do tema 3`); } },
 
   { id: "TC-G-01", axis: "G", title: "trace válido: determinismo + paginação G1 (3 lentes, total, cursor, sem IRIs)", tool: "trace_sbd_toe_graph",
     run: async (c) => {
