@@ -45,13 +45,30 @@ export function loadIdMigrations(): IdMigrationRow[] {
   return rows;
 }
 
-/** A base do mapa: linhas sem `baseline_refs` são relativas a ela (contrato v3.1). */
-export const MAP_BASE_RELEASE = "v3.0.0";
+/**
+ * A base do mapa: linhas sem `baseline_refs` são relativas a ela (contrato v3.1). O artefacto não a
+ * declara; vem da nota de publicação do Codex (KG v4.0.0: «base de comparação v3.1.0»). Muda a cada
+ * re-pino — o teste `id-migration.test.ts` confirma-a contra o pino.
+ */
+export const MAP_BASE_RELEASE = "v3.1.0";
+
+/** O que o id designa, por `kind` do mapa, para as notas. */
+const KIND_NOUN: Record<string, string> = {
+  decision_involvement: "envolvimento de decisão",
+  section: "secção (chunk_id)",
+  record: "registo de índice (mcp::/vec::)",
+  mention: "menção de entidade",
+  hint: "dica de relação"
+};
+const nounOf = (kind: string): string => KIND_NOUN[kind] ?? kind;
 
 export type MigrationStatus = "migrated" | "removed_in_source" | "ambiguous_across_releases" | "not_in_map";
 
 export interface IdMigrationResolution {
   old_id: string;
+  kind: string;
+  asserted_from?: string;
+  caveat?: string;
   status: MigrationStatus;
   /** O id atual a usar; só quando há exatamente um sucessor não nulo. */
   new_id?: string;
@@ -73,10 +90,31 @@ export function migrationReleases(kind: string): string[] {
   return [...s].sort();
 }
 
+/** Os `kind` do mapa em que um `old_id` aparece. */
+export function kindsOf(oldId: string): string[] {
+  return [...new Set(loadIdMigrations().filter((r) => r.old_id === oldId).map((r) => r.kind))].sort();
+}
+
+/**
+ * Uma linha sem `baseline_refs` só é afirmada pelo mapa a partir da base. Pedida com uma `from_release`
+ * anterior, aplica-se (o id antigo é o mesmo texto) mas declara-se: só vale se o id não mudou entre essa
+ * release e a base, e o mapa não o diz.
+ */
+function appliesFrom(r: IdMigrationRow, fromRelease: string): boolean {
+  return refsOf(r).includes(fromRelease) || !(Array.isArray(r.baseline_refs) && r.baseline_refs.length > 0);
+}
+
 export function resolveSupersededId(kind: string, oldId: string, fromRelease?: string): IdMigrationResolution {
   const all = loadIdMigrations().filter((r) => r.kind === kind && r.old_id === oldId);
-  const rows = fromRelease ? all.filter((r) => refsOf(r).includes(fromRelease)) : all;
-  const base = { old_id: oldId, ...(fromRelease ? { from_release: fromRelease } : {}) };
+  const rows = fromRelease ? all.filter((r) => appliesFrom(r, fromRelease)) : all;
+  const base = { old_id: oldId, kind, ...(fromRelease ? { from_release: fromRelease } : {}) };
+  const onlyFromBase =
+    fromRelease !== undefined && fromRelease !== MAP_BASE_RELEASE && rows.length === 1 && !(rows[0]!.baseline_refs?.length)
+      ? {
+          asserted_from: MAP_BASE_RELEASE,
+          caveat: `O mapa afirma esta linha só a partir de ${MAP_BASE_RELEASE}. Leste o id em ${fromRelease}: vale se o id não mudou entre ${fromRelease} e ${MAP_BASE_RELEASE}, o que o mapa publicado não diz.`
+        }
+      : {};
   if (rows.length === 0) {
     return {
       ...base,
@@ -84,7 +122,10 @@ export function resolveSupersededId(kind: string, oldId: string, fromRelease?: s
       note:
         all.length > 0
           ? `O id "${oldId}" está no mapa de migração, mas não para a release ${fromRelease}: está para ${[...new Set(all.flatMap(refsOf))].sort().join(", ")}. Confirma de que release o leste.`
-          : `O id "${oldId}" não é servido por esta versão nem está no mapa de migração do KG. Não é um id conhecido de nenhuma release mapeada.`
+          : `O id "${oldId}" não é servido por esta versão nem está no mapa de migração do KG. ` +
+            (kind === "decision_involvement"
+              ? "Não é um id conhecido de nenhuma release mapeada."
+              : `Para ${nounOf(kind)}, o mapa publicado só cobre mudanças a partir de ${MAP_BASE_RELEASE}: um id lido de uma release anterior pode ter mudado antes, sem entrada. Lacuna declarada ao KG.`)
     };
   }
   if (rows.length > 1) {
@@ -93,7 +134,7 @@ export function resolveSupersededId(kind: string, oldId: string, fromRelease?: s
       status: "ambiguous_across_releases",
       candidates: rows.map((r) => ({ new_id: r.new_id, cause: r.cause, baseline_refs: refsOf(r), ...(r.anchor_text ? { anchor_text: r.anchor_text } : {}) })),
       note:
-        `O id "${oldId}" designa decisões diferentes em releases diferentes (o id levava o número da linha, que só é único dentro da sua release). ` +
+        `O id "${oldId}" (${nounOf(kind)}) designa registos diferentes em releases diferentes (só é único dentro da sua release). ` +
         `Não escolho um sucessor: repete com \`from_release\` (a release de onde leste o id, p. ex. "v2.0.0" para a 0.22.0 do MCP).`
     };
   }
@@ -105,7 +146,8 @@ export function resolveSupersededId(kind: string, oldId: string, fromRelease?: s
       cause: r.cause,
       ...(r.anchor_text ? { anchor_text: r.anchor_text } : {}),
       ...(r.source_path ? { source_path: r.source_path } : {}),
-      note: `O envolvimento "${oldId}" foi removido da fonte (o Manual deixou de o dizer). Não há id atual; \`anchor_text\` é o texto que o sustentava.`
+      ...onlyFromBase,
+      note: `O id "${oldId}" (${nounOf(kind)}) foi removido da fonte: o Manual deixou de o ter. Não há id atual${r.anchor_text ? "; `anchor_text` é o texto que o sustentava" : ""}.`
     };
   }
   return {
@@ -113,6 +155,7 @@ export function resolveSupersededId(kind: string, oldId: string, fromRelease?: s
     status: "migrated",
     new_id: r.new_id,
     cause: r.cause,
+    ...onlyFromBase,
     note: `O id "${oldId}" foi substituído por "${r.new_id}" (${r.cause}). Usa o id novo.`
   };
 }
