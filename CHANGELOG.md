@@ -9,7 +9,7 @@ review_status: pending-human-review
 
 # Changelog
 
-## 0.24.0 — por publicar — KG v3.1.0 (contrato v3.1) · Manual v1.19.0 · o mapa de migração de ids ao serviço do consumidor
+## 0.24.0 — 2026-12-07 — KG v3.1.0 (contrato v3.1) · Manual v1.19.0 · o mapa de migração de ids ao serviço do consumidor
 
 **Re-pino ao KG v3.1.0, contrato v3.1 — aditivo** (despacho do Orchestrator de 2026-12-07 e «sim» directo do lead na
 sessão do Pontifex). Tag anotada `v3.1.0` (objecto `af895687`) → merge `dced8e03`; artefacto
@@ -31,11 +31,12 @@ verificado contra o `.sha256` publicado. Substrato `manual-v1.19.0+sbdtoe-ontolo
   DEP-014 como exemplo, DEP-011 obrigatório) re-baselinados por dado. Perguntas de controlo sobre criptografia e
   agentificação em `docs/acceptance-runs/2026-12-07-v0.24.0-perguntas-controlo.md`; diferenças para quem usa o `latest`
   em `docs/acceptance-runs/2026-12-07-v0.24.0-diferencas-face-0.22.0.md`.
-- **Oráculo da invariante 3 — por ratificar:** o caso «API pública/L3 + activadores» passa de 94 a 95 requisitos e de
-  283 a 284 ids citáveis (+`ENC-010`, −0); os outros 8 casos não mudam. Proposta em
-  `docs/acceptance-runs/2026-12-07-v0.24.0-rebaseline-para-ratificacao.md`.
+- **Oráculo da invariante 3 re-baselinado e ratificado pelo programme lead a 2026-12-07** («sim» directo na sessão do
+  Pontifex): o caso «API pública/L3 + activadores» passa de 94 a 95 requisitos e de 283 a 284 ids citáveis
+  (+`ENC-010`, −0); os outros 8 casos não mudam. `citable-ids-0.24.0.json`, append-only sobre o 0.23.0; o teste prova a
+  linhagem. Prova em `docs/acceptance-runs/2026-12-07-v0.24.0-rebaseline-para-ratificacao.md`.
 
-Suite **892/893** (a que falta é esse oráculo, por ratificar; 9 testes novos em `id-migration.test.ts`) · aceitação
+Suite **894/894** (9 testes novos em `id-migration.test.ts`, 1 de linhagem do oráculo) · aceitação
 **186: 151 PASS, 12 PART, 0 FAIL, 23 SKIP; gate PASS** · Eixo H **10/10**.
 
 ## 0.23.0 — 2026-12-06 — KG v3.0.0 (contrato v3.0) · recomendado não é «não aplicável» · quem aprova nas linhas que delegam · histórias sem atribuições
