@@ -39,7 +39,7 @@
     "from": "v3.1",
     "to": "v4.1",
     "accepted_on": "2026-12-07",
-    "reason": "KG v4.0.0 (contrato v4.0, MAJOR: 270 ids de secção mudam — comentários de código deixam de ser cabeçalhos —, todos em id_migrations.jsonl; mermaid fora do texto dos chunks; cartões em texto; 2 decisões do cap. 10 para us07; site_phases aditivo); despacho do Orchestrator 2026-12-07 e «sim» directo do lead na sessão do Pontifex; serving re-validado na 0.25.0",
+    "reason": "KG v4.0.0 (contrato v4.0, MAJOR: 270 ids de secção mudam — comentários de código deixam de ser cabeçalhos —, todos em id_migrations.jsonl; mermaid fora do texto dos chunks; cartões em texto; 2 decisões do cap. 10 para us07; site_phases aditivo); despacho do Orchestrator 2026-12-07 e «sim» directo do lead na sessão do Pontifex; serving re-validado na 0.25.0. 2026-12-08: KG v4.1.0 (contrato v4.1, ADITIVO — mapa cumulativo e base declarada) dentro do mesmo major; sem nova aceitação, serving re-validado na 0.26.0",
     "policy": "alignment_policy.breaking"
   }
 }

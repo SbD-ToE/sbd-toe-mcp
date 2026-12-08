@@ -9,11 +9,67 @@ review_status: pending-human-review
 
 # Changelog
 
-## 0.26.0 — em preparação (re-pino ao KG do Manual v1.23.0 por fazer; release do lead)
+## 0.26.0 — 2026-12-08 — KG v4.1.0 (contrato v4.1, aditivo) · Manual v1.23.0 (revisão por capítulos, tema 4) · mapa cumulativo · matriz paginada
 
-- **Matriz de verificação com página finita por omissão** (decisão do lead, 2026-12-08). `get_sbd_toe_verification_matrix` sem `limit` devolve 50 linhas, e não o nível inteiro: em L2 eram 260 linhas, 256 KB, ≈64k tokens, acima do corte habitual dos clientes (Claude Code: 25k). Agora são 43 KB (≈11k). O primeiro `next` dá a chamada exacta da página seguinte. Com `requirement_ids` a omissão continua a ser todas as linhas desses ids. Quem precisar do nível inteiro segue `coverage.nextOffset` ou passa `limit`.
-- **`trace_sbd_toe_requirement_sources` declara `size_estimate`** e deixa de vir indentado (−37 % de bytes). Era a única tool de resultado JSON fora da régua `toolText`. Um teste fixa a regra. `search`, `answer` e `inspect` devolvem prosa e continuam sem o campo.
-- **Medição de tamanhos por tool** (`npm run measure:response-size`): só medição, com os argumentos obrigatórios e as omissões. Base: `docs/acceptance-runs/2026-12-08-v0.25.0-tamanho-respostas.*`.
+**Re-pino ao KG v4.1.0, contrato v4.1, aditivo** (despacho do Orchestrator de 2026-12-08, com as emendas 1 a 3, e «sim» directo do lead na sessão do Pontifex). Proveniência:
+- tag anotada `v4.1.0` (objecto `535d1b19`) → `625aa776`;
+- artefacto `sbd-toe-knowledge-graph-bundle-v4.1.0.zip`, sha256 `a51d9ab8726994b236d3221542abee8b0cf3f48d1744aeb3f0c91aa729a4083f`, verificado contra o `.sha256` publicado;
+- substrato `manual-v1.23.0+sbdtoe-ontology-v2.11` (Manual `b9344f53`).
+
+O major não muda, por isso não há nova aceitação de quebra; o pino regista-o.
+
+### O mapa de migração passa a cumulativo, com a base declarada no artefacto
+- **A base vem do KG.** Lê-se de `publication_manifest.id_migrations.base_release`. Deixa de existir a constante `MAP_BASE_RELEASE`, escrita à mão a cada re-pino. Sem a base no manifesto, o servidor recusa resolver.
+- **A regra é a do contrato v4.1.** Para um id lido da release R, usa-se a linha cujo `baseline_refs` contém R; se não houver, a linha da base. A ordem é de preferência e as linhas não se juntam.
+- **Linhas `cumulative`.** A causa que decide é a do último passo, e o `steps` é servido ao cliente como o caminho do id.
+- **Ambiguidade.** Sem `from_release`, linhas que levam ao mesmo destino deixam de contar como ambíguas.
+- **Ressalva da base.** Só se aplica a releases fora da base e de `cumulative_refs`.
+- **Tipos novos nas notas:** atribuição, mapeamento do overlay, prática, relação semântica e conceito.
+- **Ids da 0.22.0:**
+  - os 334 `chunk_id` resolvem-se todos num passo: 276 migrados e 58 removidos. Na 0.25.0 eram 267 resolvidos e 67 fora do mapa;
+  - os 208 `involvement_id` dão 137 migrados e 71 removidos. Na 0.25.0 eram 154 e 54: 17 levavam a decisões que a v1.22.0 removeu e 31 ao id renomeado, verificados id a id contra o mapa do v4.0.0;
+  - os 8 ids que eram ambíguos passam a ter o mesmo destino de qualquer release.
+- **O conceito `sem:concept:ztcs`** migra para `sem:concept:zonas-de-confianca`. O MCP serve a migração, não a camada de conceitos.
+
+### Respostas mais pequenas onde passavam do limite dos clientes
+- **A matriz de verificação tem página de 50 linhas por omissão** (decisão do lead, 2026-12-08).
+  - Sem `limit` devolvia o nível inteiro: em L2, 260 linhas, 256 KB e cerca de 64 mil tokens, acima do corte habitual (o Claude Code corta em 25 mil). Agora são 50 linhas, cerca de 11 mil tokens.
+  - O primeiro `next` dá a chamada exacta da página seguinte.
+  - Com `requirement_ids`, a omissão continua a ser todas as linhas desses ids.
+  - Quem precisa do nível inteiro segue `coverage.nextOffset` ou passa `limit`.
+- **`trace_sbd_toe_requirement_sources` declara `size_estimate`** e deixa de vir indentado (−37 % de bytes).
+  - Era a única tool de resultado JSON que não passava pela régua `toolText`.
+  - Um teste novo fixa a regra.
+  - `search`, `answer` e `inspect` devolvem prosa e continuam sem `size_estimate`.
+- **Medição de tamanhos por tool** (`npm run measure:response-size`). É só medição, sem tectos. A base de comparação é `docs/acceptance-runs/2026-12-08-v0.25.0-tamanho-respostas.*` e a medição desta versão está em `…-v0.26.0-tamanho-respostas.*`.
+
+### Dado absorvido (Manual v1.21.0 a v1.23.0)
+- **Níveis:**
+  - `DEV-005` e `GOV-005` passam a obrigatórios em L1;
+  - `CNT-012` (deny-all de rede por namespace) passa de «só L3» a recomendado em L1 e obrigatório em L2 e L3;
+  - L1 fica com 149 obrigatórios e 6 recomendados.
+- **Alívios em L1:** nos logs, por exemplo, L1 exige LOG-001, 002, 003 e 005.
+- **Formação básica:** o cap. 13 em L1 passa a ter a formação básica obrigatória.
+- **Tema 4:**
+  - história 03-US-16 «Modelo de ameaças da fábrica de software»;
+  - secções «fábrica» e «atacante com IA»;
+  - texto novo no `THR-006`.
+- **Contagens:** 285 histórias, 2 016 atribuições, 275 decisões e 4 908 excertos (os mesmos no índice vetorial).
+- **Diferenças vindas do texto do Manual:**
+  - ARC-K01 L2 passa de «≥ 80%» a «100%»;
+  - os EP-ENC passam a publicar `validation_method`;
+  - o go/no-go do cap. 10 desce para `:38`;
+  - 0 histórias sem atribuições, por isso a banda é omitida.
+
+### Aceitação e oráculos
+- **Testes revistos um a um,** com o porquê em cada um: TC-A-07, TC-F-49, TC-F-78, TC-F-79, TC-F-80, os testes do mapa, `level-status` e `assess`.
+- **Nenhum oráculo ratificado mexe:**
+  - o invariante 3 continua em `citable-ids-0.24.0`;
+  - o Eixo H fica em 10/10.
+- **Snapshots de detalhe do `prepare`:** regenerados, com a mesma selecção e o texto novo de `verify` e `evidence`.
+- **Perguntas de controlo** (logs em L1, alçadas da P/05 §6, `CNT-012`, a fábrica, o atacante com IA, `ztcs`): `docs/acceptance-runs/2026-12-08-v0.26.0-perguntas-controlo.md`.
+
+Suite **907/907** · aceitação **187: 152 PASS, 12 PART, 0 FAIL, 23 SKIP; gate PASS** · Eixo H **10/10** · determinismo 28 + 1, 0 divergem.
 
 ## 0.25.0 — 2026-12-07 — KG v4.0.0 (contrato v4.0) · Manual v1.20.0 (tema 3) · ids de secção pelo mapa · índice vetorial pinado
 
