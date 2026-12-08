@@ -1306,7 +1306,7 @@
         "L3": true
       },
       "category": "CIC",
-      "description": "Segredos injectados via cofre ou variáveis de ambiente protegidas pela plataforma; ausência de segredos em YAML de pipeline, logs ou ficheiros versionados; mascaramento de valores sensíveis activo nos logs.",
+      "description": "Segredos injectados via cofre ou variáveis de ambiente protegidas pela plataforma; ausência de segredos em YAML de pipeline, logs ou ficheiros versionados; mascaramento de valores sensíveis activo nos logs; sem credenciais partilhadas entre pipelines de aplicações distintas: cada pipeline usa credenciais próprias.",
       "domain": "cicd",
       "evidence_types": [],
       "level_status": {
@@ -1450,7 +1450,7 @@
         "L3": true
       },
       "category": "CIC",
-      "description": "Tokens e credenciais usados pelo pipeline com âmbito mínimo necessário; rotação periódica definida e evidenciada; sem credenciais partilhadas entre pipelines de aplicações distintas.",
+      "description": "Tokens e credenciais usados pelo pipeline com âmbito mínimo necessário; rotação periódica definida e evidenciada. A proibição de credenciais partilhadas entre pipelines de aplicações distintas vale em todos os níveis e está no CIC-003.",
       "domain": "cicd",
       "evidence_types": [],
       "level_status": {
@@ -1546,7 +1546,7 @@
         "L3": true
       },
       "category": "CLA",
-      "description": "A classificação de cada aplicação é aprovada pela entidade proporcional ao risco: L1 pelo tech lead ou equivalente, L2 pelo AppSec referente da equipa, L3 pelo CISO ou equivalente; a aprovação é documentada, datada e rastreável ao responsável.",
+      "description": "A classificação de cada aplicação é aprovada pela entidade proporcional ao risco: L1 pelo tech lead ou equivalente, L2 pelo AppSec referente da equipa, L3 pelo CISO ou equivalente, após validação pelo AppSec, com consulta ao GRC/Compliance quando a aplicação está sujeita a regulação; a aprovação é documentada, datada e rastreável ao responsável.",
       "domain": null,
       "evidence_types": [],
       "level_status": {
@@ -1974,16 +1974,16 @@
     {
       "applicable_levels": {
         "L1": false,
-        "L2": false,
+        "L2": true,
         "L3": true
       },
       "category": "CNT",
-      "description": "Network policies activas por namespace; sem acesso inter-namespace por omissão; workloads críticos em namespaces dedicados com políticas de rede explícitas; evidência de enforcement activo.",
+      "description": "Network policies activas por namespace; sem acesso inter-namespace por omissão: política deny-all por defeito em cada namespace, com o tráfego de entrada permitido declarado explicitamente; evidência de enforcement activo. Em L3, também microssegmentação entre workloads dentro do namespace e workloads críticos em namespaces dedicados, com políticas de rede explícitas.",
       "domain": "containers-and-images",
       "evidence_types": [],
       "level_status": {
-        "L1": "nao_aplicavel",
-        "L2": "nao_aplicavel",
+        "L1": "recomendado",
+        "L2": "obrigatorio",
         "L3": "obrigatorio"
       },
       "name": "Isolamento de namespace e políticas de rede em Kubernetes",
@@ -2170,7 +2170,7 @@
         "L3": true
       },
       "category": "DEP",
-      "description": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (auto-merge) admitida só para actualizações patch ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações minor e major exigem revisão humana. Com apetite AP2 ou AP3 declarado, a revisão humana de patch e minor lê-se pela [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge); o major é classe sensível e fica sempre com revisão humana.",
+      "description": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (auto-merge) admitida em L2 só para actualizações patch ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações minor e major exigem revisão humana. Em L3, com o apetite por omissão (AP1), não há integração automática: as actualizações patch e de segurança têm revisão humana acelerada antes do merge ([Política 13 §4.1](/sbd-toe/assets/policies/policy-atualizacao-automatica#41-proporcionalidade-do-auto-merge)). Com apetite AP2 ou AP3 declarado, em L2 ou L3, a revisão humana de patch e minor lê-se pelo [modelo de apetite](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite) e pela [Política 13 §4](/sbd-toe/assets/policies/policy-atualizacao-automatica#4-critérios-de-auto-merge); o major é classe sensível e fica sempre em AP1, com revisão humana.",
       "domain": "dependencies-sbom-sca",
       "evidence_types": [],
       "level_status": {
@@ -2266,7 +2266,7 @@
         "L3": true
       },
       "category": "DEP",
-      "description": "O inventário AI/ML (DEP-011) é materializado como AI BOM em formato standardizado por build — prefere-se CycloneDX 1.6 com extensão ml-bom (publicada em 2024) ou equivalente reconhecido (ML-BOM, AIBOM). O AI BOM é artefacto do build (não análise separada), versionado, e ligado ao SBOM principal. Inclui modelos, datasets, MCP servers/tools e prompts embebidos com versão pinned, hash, provider e licença. Em L1, a lista declarada do DEP-011 faz as vezes de AI BOM, em formato livre; o formato standardizado por build aplica-se a partir de L2.",
+      "description": "O inventário AI/ML (DEP-011) é materializado como AI BOM em formato standardizado por build — prefere-se CycloneDX 1.6 ou posterior, com a capacidade ML-BOM (introduzida na v1.5, em 2023), ou equivalente reconhecido (ML-BOM, AIBOM). O AI BOM é artefacto do build (não análise separada), versionado, e ligado ao SBOM principal. Inclui modelos, datasets, MCP servers/tools e prompts embebidos com versão pinned, hash, provider e licença. Em L1, a lista declarada do DEP-011 faz as vezes de AI BOM, em formato livre; o formato standardizado por build aplica-se a partir de L2.",
       "domain": "dependencies-sbom-sca",
       "evidence_types": [],
       "level_status": {
@@ -2338,7 +2338,7 @@
         "L3": true
       },
       "category": "DEV",
-      "description": "Guidelines por linguagem/stack publicadas em repositório versionado; aprovação formal por Gestor Técnico e AppSec documentada; data de última revisão disponível e dentro do período de validade.",
+      "description": "Guidelines por linguagem/stack publicadas em repositório versionado; aprovação formal pelo Tech Lead e pelo AppSec documentada; data de última revisão disponível e dentro do período de validade.",
       "domain": "secure-development",
       "evidence_types": [],
       "level_status": {
@@ -2429,16 +2429,16 @@
     },
     {
       "applicable_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },
       "category": "DEV",
-      "description": "Excepções documentadas com: justificação técnica, mitigação definida, aprovação explícita por papel autorizado e prazo de validade; registo de excepções activas revisto periodicamente e disponível para auditoria.",
+      "description": "Excepções documentadas com: justificação técnica, mitigação definida, aprovação explícita por papel autorizado e prazo de validade; registo de excepções activas revisto periodicamente e disponível para auditoria. Em L1, a excepção regista-se na forma simples: uma linha com dono, justificação, prazo de no máximo 90 dias e o aprovador da alçada da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes).",
       "domain": "secure-development",
       "evidence_types": [],
       "level_status": {
-        "L1": "nao_aplicavel",
+        "L1": "obrigatorio",
         "L2": "obrigatorio",
         "L3": "obrigatorio"
       },
@@ -2530,7 +2530,7 @@
         "L3": true
       },
       "category": "DEV",
-      "description": "Decisões de segurança relevantes e excepções anotadas no código com referência rastreável ao requisito canónico ou decisão documentada (ex: // SEC-L3-VAL-SQLI, @sec:exception:DEV-005); possível auditar a ligação entre código e requisito sem contexto externo.",
+      "description": "Decisões de segurança relevantes e excepções anotadas no código com referência rastreável ao requisito canónico ou decisão documentada (ex: // SEC-L3-VAL-SQLI, @sec:justificado: ); possível auditar a ligação entre código e requisito sem contexto externo.",
       "domain": "secure-development",
       "evidence_types": [],
       "level_status": {
@@ -2674,7 +2674,7 @@
         "L3": true
       },
       "category": "DPL",
-      "description": "Credenciais usadas no deploy com âmbito limitado ao necessário e duração mínima (tokens de curta duração preferidos a credenciais permanentes); sem credenciais de deploy partilhadas entre aplicações; logs de uso de credenciais disponíveis.",
+      "description": "Credenciais usadas no deploy com âmbito limitado ao necessário e duração mínima: workload identity/OIDC obrigatório em L3, e em L2 onde a plataforma o suporta (caso contrário, credenciais de vida curta com rotação); recomendado em L1 (tokens de curta duração em vez de credenciais permanentes); sem credenciais de deploy partilhadas entre aplicações; logs de uso de credenciais disponíveis.",
       "domain": "secure-deploy",
       "evidence_types": [],
       "level_status": {
@@ -2794,7 +2794,7 @@
         "L3": true
       },
       "category": "DPL",
-      "description": "Aplicável a sistemas com agentes AI: em L2, canary de modelo; em L3, também gate de demoção automática de autonomia. Mudança de versão maior de modelo (provider, novo fine-tune ou system prompt com impacto material) é promovida via canary — fracção controlada de tráfego durante janela observável, com critérios objetivos de promoção e de rollback automático (taxa de erro, off-policy events, latência); um gate automático desce o autonomy_level do agente (ex.: A3 → A2) quando a eval suite não confirma o nível pretendido, até resolução.",
+      "description": "Aplicável a sistemas com agentes AI: em L2, canary de modelo; em L3, também gate de demoção automática de autonomia. Mudança de versão maior de modelo (provider, novo fine-tune ou system prompt com impacto material) é promovida via canary — fracção controlada de tráfego durante janela observável, com critérios objetivos de promoção e de rollback automático: em L2, os sinais que existem nesse nível (taxa de erro, latência, resultados da avaliação); em L3, também os off-policy events (OPS-014); um gate automático desce o autonomy_level do agente (ex.: A3 → A2) quando a eval suite não confirma o nível pretendido, até resolução.",
       "domain": "secure-deploy",
       "evidence_types": [],
       "level_status": {
@@ -3202,7 +3202,7 @@
         "L3": true
       },
       "category": "ENC",
-      "description": "Quando a aplicação usa troca de chaves ou assinaturas de chave pública vulneráveis a computação quântica (RSA, curvas elípticas, Diffie-Hellman) para proteger informação cuja confidencialidade ou autenticidade tem de se manter para além do horizonte de planeamento declarado pela organização (se não o declarou, o fim de 2030, data do roteiro coordenado da UE para os casos de risco elevado): há um registo da avaliação com as funções criptográficas afectadas, o prazo durante o qual a protecção tem de valer, o tempo estimado de migração, as dependências externas envolvidas e os seus donos, e a decisão tomada (migrar, atenuar, ou aceitar o risco pela [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes)); e há um plano de transição com dono e prazo, revisto com a lista de primitivas (ENC-003). A condição decide-se com a informação da própria aplicação: que dados ou assinaturas protege, durante quanto tempo têm de valer, e com que mecanismos. A avaliação faz-se na classificação e repete-se quando muda a informação tratada ou a criptografia usada. Usar RSA ou curvas elípticas não sobe, por si, o nível da aplicação nem activa este requisito ([modelo explicativo](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)).",
+      "description": "Quando a aplicação usa troca de chaves ou assinaturas de chave pública vulneráveis a computação quântica (RSA, curvas elípticas, Diffie-Hellman) para proteger informação cuja confidencialidade ou autenticidade tem de se manter para além do horizonte de planeamento declarado pela organização (se não o declarou, o fim de 2030, data do [roteiro coordenado da UE](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento) (NIS Cooperation Group, Junho de 2025) para os casos de risco elevado): há um registo da avaliação com as funções criptográficas afectadas, o prazo durante o qual a protecção tem de valer, o tempo estimado de migração, as dependências externas envolvidas e os seus donos, e a decisão tomada (migrar, atenuar, ou aceitar o risco pela [Política 05](/sbd-toe/assets/policies/policy-gestao-excecoes)); e há um plano de transição com dono e prazo, revisto com a lista de primitivas (ENC-003). A condição decide-se com a informação da própria aplicação: que dados ou assinaturas protege, durante quanto tempo têm de valer, e com que mecanismos. A avaliação faz-se na classificação e repete-se quando muda a informação tratada ou a criptografia usada. Usar RSA ou curvas elípticas não sobe, por si, o nível da aplicação nem activa este requisito ([modelo explicativo](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-referencia-primitivas#exposição-temporal-e-horizonte-de-planeamento)).",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "level_status": {
@@ -3789,16 +3789,16 @@
     },
     {
       "applicable_levels": {
-        "L1": false,
+        "L1": true,
         "L2": true,
         "L3": true
       },
       "category": "GOV",
-      "description": "Todas as excepções activas têm data de expiração definida; existe mecanismo de alerta antes de expiração; excepções expiradas sem renovação são tratadas como não conformidade; a lista de excepções activas é revista em cada ciclo de auditoria.",
+      "description": "Todas as excepções activas têm data de expiração definida; existe mecanismo de alerta antes de expiração; excepções expiradas sem renovação são tratadas como não conformidade; a lista de excepções activas é revista em cada ciclo de auditoria. Em L1 basta a forma simples: um registo de uma linha por excepção, com dono, prazo de no máximo 90 dias e o aprovador da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes); a expiração sem renovação é tratada como não conformidade.",
       "domain": "governance-and-procurement",
       "evidence_types": [],
       "level_status": {
-        "L1": "nao_aplicavel",
+        "L1": "obrigatorio",
         "L2": "obrigatorio",
         "L3": "obrigatorio"
       },
@@ -4154,7 +4154,7 @@
         "L3": true
       },
       "category": "IAC",
-      "description": "Pipeline com etapas de lint, análise de segurança (ex: tfsec, checkov) e validação de política; falha em qualquer etapa bloqueia o apply.",
+      "description": "Pipeline com etapas de lint, análise de segurança e validação de política; falha em qualquer etapa bloqueia o apply. Em L1 e L2, a validação de política faz-se com as regras dos scanners de IaC; as políticas próprias versionadas são as do IAC-009, obrigatórias em L3 e recomendadas em L2.",
       "domain": "infrastructure-as-code",
       "evidence_types": [],
       "level_status": {
@@ -5398,7 +5398,7 @@
         "L3": true
       },
       "category": "OPS",
-      "description": "Para cada agente AI em nível A1+ (ver [Cap. 02 — A0-A4](../../requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)) em uso operacional, cada tool call gera audit event estruturado com timestamp, agent_id, session_id, mandate_ref (Policy 38), autonomy_level, tool, tool_version, args (PII redactada), intent_event_ref ([REQ-AGN-004](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) em A2+), outcome, external_effect. Eventos integrados no SIEM (OPS-004); divergência entre intent declarado e acção real gera alerta accionável; reúne-se a base para auditoria do mandate_ref e para reconstrução post-mortem de qualquer sessão.",
+      "description": "Para cada agente AI em nível A1+ (ver [Cap. 02 — A0-A4](../../requisitos-seguranca/addon/governanca-automatismos#niveis-autonomia)) em uso operacional, cada tool call gera audit event estruturado com timestamp, agent_id, session_id, mandate_ref (Política 38), autonomy_level, tool, tool_version, args (PII redactada), intent_event_ref ([REQ-AGN-004](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) em A2+), outcome, external_effect. Eventos integrados no SIEM (OPS-004); divergência entre intent declarado e acção real gera alerta accionável; reúne-se a base para auditoria do mandate_ref e para reconstrução post-mortem de qualquer sessão.",
       "domain": "operations-monitoring",
       "evidence_types": [],
       "level_status": {
@@ -5982,7 +5982,7 @@
         "L3": true
       },
       "category": "AGN",
-      "description": "Cada agente em uso operacional (A1+) tem mandate documentado e versionado em VCS contendo: identidade, nível de autonomia, escopo de tools permitidas, ambientes onde opera, owner humano, periodicidade de revisão. Sem mandate válido o agente não opera além de A0. Operacionalizado por [Policy 38 — Mandates de agentes AI](/sbd-toe/assets/policies/policy-mandates-agentes).",
+      "description": "Cada agente em uso operacional (A1+) tem mandate documentado e versionado em VCS contendo: identidade, nível de autonomia, escopo de tools permitidas, ambientes onde opera, owner humano, periodicidade de revisão. Sem mandate válido o agente não opera além de A0. Operacionalizado por [Política 38 — Mandates de agentes AI](/sbd-toe/assets/policies/policy-mandates-agentes).",
       "domain": "application-security-requirements",
       "evidence_types": [],
       "level_status": {
@@ -6390,7 +6390,7 @@
         "L3": true
       },
       "category": "THR",
-      "description": "O threat model tem controlo de versão explícito; é revisto e actualizado no máximo a cada ciclo de release significativo ou no prazo máximo de 30 dias após trigger de mudança (nova integração, alteração de trust boundary, incidente de segurança ou nova ameaça com impacto relevante); a versão do threat model é referenciada nos artefactos de arquitectura e no processo de go-live.",
+      "description": "O threat model tem controlo de versão explícito; é revisto e actualizado no máximo a cada ciclo de release significativo ou no prazo máximo de 30 dias após trigger de mudança (nova integração, alteração de trust boundary, incidente de segurança ou nova ameaça com impacto relevante); a versão do threat model é referenciada nos artefactos de arquitectura e no processo de go-live. Os riscos aceites cuja justificação assenta na dificuldade de exploração revêem-se em cada revisão do modelo ([o atacante que usa IA](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#atacante-com-ia)).",
       "domain": null,
       "evidence_types": [],
       "level_status": {

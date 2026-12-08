@@ -1,7 +1,7 @@
 {
   "artifact_type": "v1_runtime_surface_manifest",
   "build": {
-    "generated_at": "2026-12-07T18:01:59.896181+00:00",
+    "generated_at": "2026-12-08T18:26:41.150257+00:00",
     "generator": "sbdtoe_indexing.workflows.build_v1_runtime_surface"
   },
   "drift_note": "Counts sourced from slice contracts (authoritative actual). Declared sum from consolidated index. Drift concentrated in working_contract slices (notably ASC-09 RPR); upstream V1 enumeration incomplete in some slices. Flagged for Archon visibility via Step 8 delivery handover.",
@@ -55,15 +55,15 @@
     },
     "manual_maturity_progression": {
       "path": "v1/manual_maturity_progression.jsonl",
-      "sha256": "53175341de5b8a835effbbcf7fa37fe36ef68ae71753ab205529e0e43b1b7957"
+      "sha256": "45a06eac1d33bedd2d37c07aee988fd5cad0f623c96a4908dbac4343569473c3"
     },
     "manual_rastreabilidade": {
       "path": "v1/manual_rastreabilidade.jsonl",
-      "sha256": "6a7e38b3344eaa9677f11f521ab0e6559bb2bc92cb548ff478f1d5eb983265cd"
+      "sha256": "6ba28f1a1d064c04cf799f5bbe024be4e1130f12ee0dbdff8e5d46118ff040e8"
     },
     "manual_threat_mitigation": {
       "path": "v1/manual_threat_mitigation.jsonl",
-      "sha256": "f83282a6d855fbcf5e8757f9975f705c56f3c940e58332777309b04c53c7f3f4"
+      "sha256": "2bde69b9426c2c095d15469ac104833c964278b7102f814475c79e43b167ac62"
     },
     "mechanisms": {
       "path": "v1/mechanisms.json",
@@ -87,7 +87,7 @@
       "entity_id": "ACM-IVF-004",
       "iter_registered": "iter-3",
       "manual_chapter": "06-desenvolvimento-seguro",
-      "note": "Content gap registered for P8 §10 future-work surface during Iter 3 Stage 5 Editorial Feedback; not closed at Iter 3 prose authoring.",
+      "note": "Content gap registered as future work; not yet closed in the Manual.",
       "registered_as": "p8_section_10"
     }
   ],
@@ -97,7 +97,7 @@
       "maturity_progression": 168,
       "total": 336
     },
-    "format_note": "Run 2 5-section structure (Manual ontology V2 entities (MaturityMapping) + SAMM/DSOMM maturity progression + SLSA build/integrity progression + Out-of-Maturity scope + Future-work register). Per §26 §4 discipline: SAMM v2.1 + DSOMM são fontes primárias; SLSA só onde fizer sentido como progressão de build/integridade; alinhamento regulatório NÃO é maturity score.",
+    "format_note": "5-section structure (Manual ontology V2 entities (MaturityMapping) + SAMM/DSOMM maturity progression + SLSA build/integrity progression + Out-of-Maturity scope + Future-work register). OWASP SAMM e DSOMM são as fontes primárias; SLSA só onde fizer sentido como progressão de build/integridade; alinhamento regulatório NÃO é maturity score.",
     "source_files": "<chapter>/achievable-maturity.md × 14 (Cap 00 fundamentos excluded)"
   },
   "manual_rastreabilidade": {
@@ -120,7 +120,7 @@
     "expected_iter3_commit_sha": "71b9c029",
     "expected_run2_commit_sha": "455124a1",
     "format_note": "run-2 5-section structure (Manual ontology V2 entities + Core-mapped + Manual-only + Out-of-AppSec + Future-work). Substrate refs surface in ES grounding column inline (`<Source>: <ref1>, <ref2>; ... ; + N more sources`). §26 methodology label per Core-mapped row (Explícito/Semântico/Parcial/Reparação/Gap/Scope boundary). Manual V2 entities indexed per chapter.",
-    "manual_commit_sha": "69e892f0980465772cac1297031a29c3055dd4e8",
+    "manual_commit_sha": "b9344f53a47cb2e642881fc42a4b3d9fa86f658c",
     "manual_iter_anchor": "run-2"
   },
   "manual_threat_mitigation": {
@@ -134,7 +134,7 @@
       "with_associated_control_ids": 233,
       "with_related_antipatterns": 5
     },
-    "format_note": "Run 2 6-section structure (Manual ontology V2 entities (Threat + AntiPattern + Signal) + Threat surfaces (Manual + CAPEC primary) + AntiPattern exposure mapping + CWE references (supporting only) + V1 overlay mitigation pathway + Future-work register). Mitigation strength labelled per threat row (forte / parcial / dependente_de_outros_capitulos). Since S3 (2026-08-30) each threat_mitigation row also carries `associated_control_ids` (chapter-grained: chapter requirements -> primary control in the curated Requirement->Control layer v3; derivation declared per record) and `associated_controls_text` (prose duplicated; `associated_controls` kept for compatibility). Since the data-debt cycle (2026-09-02) each row also materializes the joins: `associated_control_names` (id->name join, chapter-grained like the ids) and `related_antipatterns` (semantic AntiPattern->Threat links, per-threat grain, confidence declared per link; [] = no semantic link, coverage declared in counts).",
+    "format_note": "6-section structure (Manual ontology V2 entities (Threat + AntiPattern + Signal) + Threat surfaces (Manual + CAPEC primary) + AntiPattern exposure mapping + CWE references (supporting only) + V1 overlay mitigation pathway + Future-work register). Mitigation strength labelled per threat row (forte / parcial / dependente_de_outros_capitulos). Since S3 (2026-08-30) each threat_mitigation row also carries `associated_control_ids` (chapter-grained: chapter requirements -> primary control in the curated Requirement->Control layer v3; derivation declared per record) and `associated_controls_text` (prose duplicated; `associated_controls` kept for compatibility). Since the data-debt cycle (2026-09-02) each row also materializes the joins: `associated_control_names` (id->name join, chapter-grained like the ids) and `related_antipatterns` (semantic AntiPattern->Threat links, per-threat grain, confidence declared per link; [] = no semantic link, coverage declared in counts).",
     "source_files": "<chapter>/canon/50-ameacas-mitigadas.md × 14 (Cap 00 fundamentos excluded)"
   },
   "methodology_label_distribution": {

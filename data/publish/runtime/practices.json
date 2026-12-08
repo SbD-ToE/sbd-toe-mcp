@@ -1,6 +1,6 @@
 {
   "artifact_type": "deterministic_runtime_snapshot",
-  "count": 284,
+  "count": 285,
   "entity_type": "Practice",
   "items": [
     {
@@ -97,23 +97,18 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '01-classificacao-aplicacoes'",
-        "technical_detail occurrence linked from 010-sbd-manual/01-classificacao-aplicacoes/addon/05-matriz-controlos-por-risco.md",
-        "token overlap: ['controlo', 'matriz']",
         "user story title normalized to 'aplicacao-da-matriz-de-controlo'"
       ],
       "id": "01-classificacao-aplicacoes:aplicacao-da-matriz-de-controlo",
       "label": "Aplicação da matriz de controlo",
       "normalized_label": "aplicacao-da-matriz-de-controlo",
       "source_document_ids": [
-        "010-sbd-manual-01-classificacao-aplicacoes-addon-05-matriz-controlos-por-risco",
         "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle"
       ],
       "source_layers": [
-        "operational",
-        "technical_detail"
+        "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-01-classificacao-aplicacoes-addon-05-matriz-controlos-por-risco--matriz-de-controlos-minimos-por-nivel-de-risco",
         "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-02-aplicacao-da-matriz-de-controlo"
       ],
       "warnings": []
@@ -167,7 +162,6 @@
         "practice_id derived deterministically from chapter '01-classificacao-aplicacoes'",
         "summary occurrence linked from 010-sbd-manual/01-classificacao-aplicacoes/intro.md",
         "token overlap: ['apoio', 'automacao', 'decisao', 'risco']",
-        "token overlap: ['apoio', 'automacao', 'decisao']",
         "user story title normalized to 'interdicoes-de-aceitacao-de-risco-em-automacao-e-apoio-a-decisao'"
       ],
       "id": "01-classificacao-aplicacoes:interdicoes-de-aceitacao-de-risco-em-automacao-e-apoio-a-decisao",
@@ -292,27 +286,20 @@
       "chapter_id": "01-classificacao-aplicacoes",
       "confidence": 0.95,
       "evidence": [
-        "normalized labels share prefix/containment",
         "practice_id derived deterministically from chapter '01-classificacao-aplicacoes'",
-        "summary occurrence linked from 010-sbd-manual/01-classificacao-aplicacoes/intro.md",
-        "token overlap: ['atributo', 'risco']",
         "user story title normalized to 'reforco-de-controlos-por-atributos-do-risco'"
       ],
       "id": "01-classificacao-aplicacoes:reforco-de-controlos-por-atributos-do-risco",
       "label": "Reforço de controlos por atributos do risco",
       "normalized_label": "reforco-de-controlos-por-atributos-do-risco",
       "source_document_ids": [
-        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle",
-        "010-sbd-manual-01-classificacao-aplicacoes-intro"
+        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle"
       ],
       "source_layers": [
-        "operational",
-        "summary"
+        "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-12-reforco-de-controlos-por-atributos-do-risco",
-        "010-sbd-manual-01-classificacao-aplicacoes-intro--classificacao-da-criticidade-aplicacional--prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--como-deve-ser-feito",
-        "010-sbd-manual-01-classificacao-aplicacoes-intro--classificacao-da-criticidade-aplicacional--prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--o-que-deve-ser-feito"
+        "010-sbd-manual-01-classificacao-aplicacoes-aplicacao-lifecycle--aplicacao-da-classificacao-de-criticidade-ao-longo-do-ciclo-de-vida--user-stories-reutilizaveis--us-12-reforco-de-controlos-por-atributos-do-risco"
       ],
       "warnings": []
     },
@@ -496,7 +483,6 @@
         "practice_id derived deterministically from chapter '02-requisitos-seguranca'",
         "summary occurrence linked from 010-sbd-manual/02-requisitos-seguranca/intro.md",
         "token overlap: ['criterio', 'validacao']",
-        "token overlap: ['criterio']",
         "user story title normalized to 'definicao-de-criterios-de-validacao'"
       ],
       "id": "02-requisitos-seguranca:definicao-de-criterios-de-validacao",
@@ -512,8 +498,7 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-02-requisitos-seguranca-aplicacao-lifecycle--aplicacao-de-requisitos-de-seguranca-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-05-definicao-de-criterios-de-validacao",
-        "010-sbd-manual-02-requisitos-seguranca-intro--requisitos-de-seguranca--prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--como-deve-ser-feito",
-        "010-sbd-manual-02-requisitos-seguranca-intro--requisitos-de-seguranca--prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--o-que-deve-ser-feito"
+        "010-sbd-manual-02-requisitos-seguranca-intro--requisitos-de-seguranca--prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--como-deve-ser-feito"
       ],
       "warnings": []
     },
@@ -676,12 +661,10 @@
         "candidate covers all practice tokens",
         "normalized labels share prefix/containment",
         "practice_id derived deterministically from chapter '02-requisitos-seguranca'",
-        "short candidate anchored by a strong shared domain token",
         "summary occurrence linked from 010-sbd-manual/02-requisitos-seguranca/intro.md",
         "technical_detail occurrence linked from 010-sbd-manual/02-requisitos-seguranca/addon/03-taxonomia-rastreabilidade.md",
         "technical_detail occurrence linked from 010-sbd-manual/02-requisitos-seguranca/addon/04-rastreabilidade-controlo.md",
         "token overlap: ['rastreabilidade', 'requisito']",
-        "token overlap: ['rastreabilidade']",
         "user story title normalized to 'rastreabilidade-de-requisitos'"
       ],
       "id": "02-requisitos-seguranca:rastreabilidade-de-requisitos",
@@ -837,10 +820,8 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '02-requisitos-seguranca'",
-        "short candidate anchored by a strong shared domain token",
         "summary occurrence linked from 010-sbd-manual/02-requisitos-seguranca/intro.md",
         "token overlap: ['lx', 'requisito', 'sec', 'tags']",
-        "token overlap: ['tags']",
         "user story title normalized to 'validacao-de-tags-sec-lx-e-requisitos-no-pipeline'"
       ],
       "id": "02-requisitos-seguranca:validacao-de-tags-sec-lx-e-requisitos-no-pipeline",
@@ -907,11 +888,11 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '03-threat-modeling'",
-        "user story title normalized to 'aplicacao-linddun-quando-existir-tratamento-de-dados-pessoais-novo'"
+        "user story title normalized to 'aplicacao-linddun-quando-existir-tratamento-de-dados-pessoais'"
       ],
-      "id": "03-threat-modeling:aplicacao-linddun-quando-existir-tratamento-de-dados-pessoais-novo",
-      "label": "Aplicação LINDDUN quando existir tratamento de dados pessoais  *(novo)*",
-      "normalized_label": "aplicacao-linddun-quando-existir-tratamento-de-dados-pessoais-novo",
+      "id": "03-threat-modeling:aplicacao-linddun-quando-existir-tratamento-de-dados-pessoais",
+      "label": "Aplicação LINDDUN quando existir tratamento de dados pessoais",
+      "normalized_label": "aplicacao-linddun-quando-existir-tratamento-de-dados-pessoais",
       "source_document_ids": [
         "010-sbd-manual-03-threat-modeling-aplicacao-lifecycle"
       ],
@@ -919,7 +900,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-03-threat-modeling-aplicacao-lifecycle--aplicacao-de-threat-modeling-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-08-aplicacao-linddun-quando-existir-tratamento-de-dados-pessoais-novo"
+        "010-sbd-manual-03-threat-modeling-aplicacao-lifecycle--aplicacao-de-threat-modeling-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-08-aplicacao-linddun-quando-existir-tratamento-de-dados-pessoais"
       ],
       "warnings": []
     },
@@ -992,7 +973,6 @@
       "evidence": [
         "practice_id derived deterministically from chapter '03-threat-modeling'",
         "summary occurrence linked from 010-sbd-manual/03-threat-modeling/intro.md",
-        "token overlap: ['ameaca', 'modelo']",
         "token overlap: ['ameaca']",
         "user story title normalized to 'criacao-do-modelo-de-ameaca'"
       ],
@@ -1083,6 +1063,27 @@
       "source_section_ids": [
         "010-sbd-manual-03-threat-modeling-aplicacao-lifecycle--aplicacao-de-threat-modeling-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-04-justificacao-formal-de-risco-aceite",
         "010-sbd-manual-03-threat-modeling-intro--capitulo-3-threat-modeling--2-prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--o-que-deve-ser-feito"
+      ],
+      "warnings": []
+    },
+    {
+      "chapter_id": "03-threat-modeling",
+      "confidence": 0.95,
+      "evidence": [
+        "practice_id derived deterministically from chapter '03-threat-modeling'",
+        "user story title normalized to 'modelo-de-ameacas-da-fabrica-de-software'"
+      ],
+      "id": "03-threat-modeling:modelo-de-ameacas-da-fabrica-de-software",
+      "label": "Modelo de ameaças da fábrica de software",
+      "normalized_label": "modelo-de-ameacas-da-fabrica-de-software",
+      "source_document_ids": [
+        "010-sbd-manual-03-threat-modeling-aplicacao-lifecycle"
+      ],
+      "source_layers": [
+        "operational"
+      ],
+      "source_section_ids": [
+        "010-sbd-manual-03-threat-modeling-aplicacao-lifecycle--aplicacao-de-threat-modeling-no-ciclo-de-vida--user-stories-e-cartoes-reutilizaveis--us-16"
       ],
       "warnings": []
     },
@@ -1700,19 +1701,24 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '04-arquitetura-segura'",
+        "summary occurrence linked from 010-sbd-manual/04-arquitetura-segura/intro.md",
+        "token overlap: ['arquitetural', 'validacao']",
         "user story title normalized to 'validacao-arquitetural-automatizavel-no-ci-cd-quando-aplicavel'"
       ],
       "id": "04-arquitetura-segura:validacao-arquitetural-automatizavel-no-ci-cd-quando-aplicavel",
       "label": "Validação arquitetural automatizável no CI/CD (quando aplicável)",
       "normalized_label": "validacao-arquitetural-automatizavel-no-ci-cd-quando-aplicavel",
       "source_document_ids": [
-        "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle"
+        "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle",
+        "010-sbd-manual-04-arquitetura-segura-intro"
       ],
       "source_layers": [
-        "operational"
+        "operational",
+        "summary"
       ],
       "source_section_ids": [
-        "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-07-validacao-arquitetural-automatizavel-no-cicd-quando-aplicavel"
+        "010-sbd-manual-04-arquitetura-segura-aplicacao-lifecycle--aplicacao-de-arquitetura-segura-no-ciclo-de-vida--user-stories-reutilizaveis--us-07-validacao-arquitetural-automatizavel-no-cicd-quando-aplicavel",
+        "010-sbd-manual-04-arquitetura-segura-intro--arquitetura-segura--2-prescricao-pratica-o-que-quem-como-quando-porque-e-para-que--como-deve-ser-feito"
       ],
       "warnings": []
     },
@@ -2048,7 +2054,6 @@
         "practice_id derived deterministically from chapter '05-dependencias-sbom-sca'",
         "short candidate anchored by a strong shared domain token",
         "summary occurrence linked from 010-sbd-manual/05-dependencias-sbom-sca/intro.md",
-        "token overlap: ['automatico', 'sca']",
         "token overlap: ['sca']",
         "user story title normalized to 'sca-automatico-com-gates'"
       ],
@@ -2391,7 +2396,6 @@
         "practice_id derived deterministically from chapter '06-desenvolvimento-seguro'",
         "summary occurrence linked from 010-sbd-manual/06-desenvolvimento-seguro/intro.md",
         "token overlap: ['anotacoe', 'seguranca']",
-        "token overlap: ['seguranca']",
         "user story title normalized to 'rastreabilidade-com-anotacoes-de-seguranca'"
       ],
       "id": "06-desenvolvimento-seguro:rastreabilidade-com-anotacoes-de-seguranca",
@@ -2566,6 +2570,7 @@
         "practice_id derived deterministically from chapter '07-cicd-seguro'",
         "summary occurrence linked from 010-sbd-manual/07-cicd-seguro/intro.md",
         "token overlap: ['assinatura', 'proveniencia']",
+        "token overlap: ['proveniencia']",
         "user story title normalized to 'assinatura-e-proveniencia'"
       ],
       "id": "07-cicd-seguro:assinatura-e-proveniencia",
@@ -3196,7 +3201,6 @@
         "practice_id derived deterministically from chapter '08-iac-infraestrutura'",
         "summary occurrence linked from 010-sbd-manual/08-iac-infraestrutura/intro.md",
         "token overlap: ['automatico', 'enforcement', 'politica']",
-        "token overlap: ['automatico', 'enforcement']",
         "token overlap: ['enforcement', 'politica']",
         "user story title normalized to 'enforcement-automatico-de-politicas'"
       ],
@@ -3224,6 +3228,7 @@
       "evidence": [
         "practice_id derived deterministically from chapter '08-iac-infraestrutura'",
         "short candidate anchored by a strong shared domain token",
+        "summary occurrence linked from 010-sbd-manual/08-iac-infraestrutura/intro.md",
         "technical_detail occurrence linked from 010-sbd-manual/08-iac-infraestrutura/addon/09-gestao-excecoes.md",
         "token overlap: ['iac']",
         "user story title normalized to 'excecoes-formais-em-iac'"
@@ -3233,15 +3238,18 @@
       "normalized_label": "excecoes-formais-em-iac",
       "source_document_ids": [
         "010-sbd-manual-08-iac-infraestrutura-addon-09-gestao-excecoes",
-        "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle"
+        "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
+        "010-sbd-manual-08-iac-infraestrutura-intro"
       ],
       "source_layers": [
         "operational",
+        "summary",
         "technical_detail"
       ],
       "source_section_ids": [
         "010-sbd-manual-08-iac-infraestrutura-addon-09-gestao-excecoes--excepcoes-em-iac",
-        "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-14-excecoes-formais-em-iac"
+        "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-14-excecoes-formais-em-iac",
+        "010-sbd-manual-08-iac-infraestrutura-intro--seguranca-em-infraestrutura-como-codigo-iac--como-deve-ser-feito"
       ],
       "warnings": []
     },
@@ -3387,24 +3395,19 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '08-iac-infraestrutura'",
-        "summary occurrence linked from 010-sbd-manual/08-iac-infraestrutura/intro.md",
-        "token overlap: ['versionamento']",
         "user story title normalized to 'rastreabilidade-versionamento-e-naming'"
       ],
       "id": "08-iac-infraestrutura:rastreabilidade-versionamento-e-naming",
       "label": "Rastreabilidade, versionamento e naming",
       "normalized_label": "rastreabilidade-versionamento-e-naming",
       "source_document_ids": [
-        "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle",
-        "010-sbd-manual-08-iac-infraestrutura-intro"
+        "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle"
       ],
       "source_layers": [
-        "operational",
-        "summary"
+        "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-05-rastreabilidade-versionamento-e-naming",
-        "010-sbd-manual-08-iac-infraestrutura-intro--seguranca-em-infraestrutura-como-codigo-iac--o-que-deve-ser-feito"
+        "010-sbd-manual-08-iac-infraestrutura-aplicacao-lifecycle--aplicacao-no-ciclo-de-vida-infraestrutura-como-codigo-iac--user-stories-normalizadas--us-05-rastreabilidade-versionamento-e-naming"
       ],
       "warnings": []
     },
@@ -3559,11 +3562,11 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '09-containers-imagens'",
-        "user story title normalized to 'aplicacao-de-politicas-formais-de-seguranca-no-runtime-com-opa-kyverno'"
+        "user story title normalized to 'aplicacao-de-politicas-formais-de-seguranca-no-runtime-por-policy-as-code'"
       ],
-      "id": "09-containers-imagens:aplicacao-de-politicas-formais-de-seguranca-no-runtime-com-opa-kyverno",
-      "label": "Aplicação de políticas formais de segurança no runtime com OPA/Kyverno",
-      "normalized_label": "aplicacao-de-politicas-formais-de-seguranca-no-runtime-com-opa-kyverno",
+      "id": "09-containers-imagens:aplicacao-de-politicas-formais-de-seguranca-no-runtime-por-policy-as-code",
+      "label": "Aplicação de políticas formais de segurança no runtime por policy-as-code",
+      "normalized_label": "aplicacao-de-politicas-formais-de-seguranca-no-runtime-por-policy-as-code",
       "source_document_ids": [
         "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle"
       ],
@@ -3602,21 +3605,26 @@
       "evidence": [
         "practice_id derived deterministically from chapter '09-containers-imagens'",
         "summary occurrence linked from 010-sbd-manual/09-containers-imagens/intro.md",
+        "technical_detail occurrence linked from 010-sbd-manual/09-containers-imagens/addon/03-assinatura-cadeia-trust.md",
         "token overlap: ['assinatura', 'imagen', 'proveniencia']",
-        "user story title normalized to 'assinatura-e-verificacao-de-proveniencia-de-imagens-com-cosign-e-rekor'"
+        "token overlap: ['assinatura', 'imagen']",
+        "user story title normalized to 'assinatura-e-verificacao-de-proveniencia-de-imagens'"
       ],
-      "id": "09-containers-imagens:assinatura-e-verificacao-de-proveniencia-de-imagens-com-cosign-e-rekor",
-      "label": "Assinatura e verificação de proveniência de imagens com Cosign e Rekor",
-      "normalized_label": "assinatura-e-verificacao-de-proveniencia-de-imagens-com-cosign-e-rekor",
+      "id": "09-containers-imagens:assinatura-e-verificacao-de-proveniencia-de-imagens",
+      "label": "Assinatura e verificação de proveniência de imagens",
+      "normalized_label": "assinatura-e-verificacao-de-proveniencia-de-imagens",
       "source_document_ids": [
+        "010-sbd-manual-09-containers-imagens-addon-03-assinatura-cadeia-trust",
         "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle",
         "010-sbd-manual-09-containers-imagens-intro"
       ],
       "source_layers": [
         "operational",
-        "summary"
+        "summary",
+        "technical_detail"
       ],
       "source_section_ids": [
+        "010-sbd-manual-09-containers-imagens-addon-03-assinatura-cadeia-trust--assinatura-de-imagens-e-cadeia-de-confianca",
         "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle--aplicacao-ao-ciclo-de-vida-containers-e-execucao-isolada--user-stories-reutilizaveis--us-03-assinatura-e-verificacao-de-proveniencia-de-imagens-com-cosign-e-rekor",
         "010-sbd-manual-09-containers-imagens-intro--containers-e-execucao-isolada--como-deve-ser-feito"
       ],
@@ -3679,18 +3687,23 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '09-containers-imagens'",
+        "technical_detail occurrence linked from 010-sbd-manual/09-containers-imagens/addon/05-policies-runtime-opa.md",
+        "token overlap: ['enforcement', 'politica', 'runtime']",
         "user story title normalized to 'enforcement-centralizado-e-auditavel-de-politicas-no-runtime'"
       ],
       "id": "09-containers-imagens:enforcement-centralizado-e-auditavel-de-politicas-no-runtime",
       "label": "Enforcement Centralizado e Auditável de Políticas no Runtime",
       "normalized_label": "enforcement-centralizado-e-auditavel-de-politicas-no-runtime",
       "source_document_ids": [
+        "010-sbd-manual-09-containers-imagens-addon-05-policies-runtime-opa",
         "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle"
       ],
       "source_layers": [
-        "operational"
+        "operational",
+        "technical_detail"
       ],
       "source_section_ids": [
+        "010-sbd-manual-09-containers-imagens-addon-05-policies-runtime-opa--enforcement-tecnico-de-politicas-no-runtime-com-opa-e-kyverno",
         "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle--aplicacao-ao-ciclo-de-vida-containers-e-execucao-isolada--user-stories-reutilizaveis--us-13-enforcement-centralizado-e-auditavel-de-politicas-no-runtime"
       ],
       "warnings": []
@@ -3983,11 +3996,11 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '09-containers-imagens'",
-        "user story title normalized to 'sandboxing-avancado-com-gvisor-kata-para-workloads-criticas'"
+        "user story title normalized to 'sandbox-de-kernel-dedicada-para-workloads-que-executam-codigo-nao-confiavel'"
       ],
-      "id": "09-containers-imagens:sandboxing-avancado-com-gvisor-kata-para-workloads-criticas",
-      "label": "Sandboxing Avançado com gVisor/Kata para Workloads Críticas",
-      "normalized_label": "sandboxing-avancado-com-gvisor-kata-para-workloads-criticas",
+      "id": "09-containers-imagens:sandbox-de-kernel-dedicada-para-workloads-que-executam-codigo-nao-confiavel",
+      "label": "Sandbox de kernel dedicada para workloads que executam código não confiável",
+      "normalized_label": "sandbox-de-kernel-dedicada-para-workloads-que-executam-codigo-nao-confiavel",
       "source_document_ids": [
         "010-sbd-manual-09-containers-imagens-aplicacao-lifecycle"
       ],
@@ -5593,23 +5606,18 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '13-formacao-onboarding'",
-        "technical_detail occurrence linked from 010-sbd-manual/13-formacao-onboarding/addon/06-manual-formação-por-capitulo.md",
-        "token overlap: ['formacao', 'perfil']",
         "user story title normalized to 'formacao-continua-por-perfil'"
       ],
       "id": "13-formacao-onboarding:formacao-continua-por-perfil",
       "label": "Formação contínua por perfil",
       "normalized_label": "formacao-continua-por-perfil",
       "source_document_ids": [
-        "010-sbd-manual-13-formacao-onboarding-addon-06-manual-formacao-por-capitulo",
         "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle"
       ],
       "source_layers": [
-        "operational",
-        "technical_detail"
+        "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-13-formacao-onboarding-addon-06-manual-formacao-por-capitulo--manual-de-formacao-por-perfil",
         "010-sbd-manual-13-formacao-onboarding-aplicacao-lifecycle--aplicacao-de-formacao-e-capacitacao-no-ciclo-de-vida--user-stories-normalizadas--us-02-formacao-continua-por-perfil"
       ],
       "warnings": []
@@ -5986,7 +5994,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-22"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-22"
       ],
       "warnings": []
     },
@@ -6007,7 +6015,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-07-ciclo-continuo-de-revisao-e-reavaliacao-de-excecoes"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-07-ciclo-continuo-de-revisao-e-reavaliacao-de-excecoes"
       ],
       "warnings": []
     },
@@ -6056,7 +6064,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-11-consolidacao-de-kpis-de-governacao-e-maturidade"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-11-consolidacao-de-kpis-de-governacao-e-maturidade"
       ],
       "warnings": []
     },
@@ -6065,11 +6073,11 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '14-governanca-contratacao'",
-        "user story title normalized to 'contratacao-de-provedores-de-modelos-ai'"
+        "user story title normalized to 'contratacao-de-fornecedores-de-modelos-ai'"
       ],
-      "id": "14-governanca-contratacao:contratacao-de-provedores-de-modelos-ai",
-      "label": "Contratação de provedores de modelos AI",
-      "normalized_label": "contratacao-de-provedores-de-modelos-ai",
+      "id": "14-governanca-contratacao:contratacao-de-fornecedores-de-modelos-ai",
+      "label": "Contratação de fornecedores de modelos AI",
+      "normalized_label": "contratacao-de-fornecedores-de-modelos-ai",
       "source_document_ids": [
         "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle"
       ],
@@ -6077,7 +6085,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-21"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-21"
       ],
       "warnings": []
     },
@@ -6103,7 +6111,7 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-14-governanca-contratacao-addon-11-controlos-praticas-sbd--controlo-sistematico-das-praticas-do-sbd-toe",
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-13-controlo-sistematico-e-periodico-por-capitulo-sbd-toe"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-13-controlo-sistematico-e-periodico-por-capitulo-sbd-toe"
       ],
       "warnings": []
     },
@@ -6124,7 +6132,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-24"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-24"
       ],
       "warnings": []
     },
@@ -6145,7 +6153,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-09-designacao-formal-de-owners-de-seguranca-por-aplicacao"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-09-designacao-formal-de-owners-de-seguranca-por-aplicacao"
       ],
       "warnings": []
     },
@@ -6166,7 +6174,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-23-divulgacao-coordenada-de-vulnerabilidades"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-23-divulgacao-coordenada-de-vulnerabilidades"
       ],
       "warnings": []
     },
@@ -6187,7 +6195,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-06-execucao-de-fluxo-formal-de-validacao-de-fornecedores"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-06-execucao-de-fluxo-formal-de-validacao-de-fornecedores"
       ],
       "warnings": []
     },
@@ -6208,7 +6216,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-20-feedback-pos-projeto-e-rating-de-contractors"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-20-feedback-pos-projeto-e-rating-de-contractors"
       ],
       "warnings": []
     },
@@ -6229,7 +6237,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-12-formalizacao-de-modelo-de-governacao-por-nivel-de-risco"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-12-formalizacao-de-modelo-de-governacao-por-nivel-de-risco"
       ],
       "warnings": []
     },
@@ -6256,7 +6264,7 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-14-governanca-contratacao-addon-13-kpis-dominio-gov--kpis-de-dominio-governacao-e-contratacao",
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-05-kpis-de-governacao"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-05-kpis-de-governacao"
       ],
       "warnings": []
     },
@@ -6277,7 +6285,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-18-monitorizacao-continua-de-conformidade-de-fornecedores-alertas-e-escalacao"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-18-monitorizacao-continua-de-conformidade-de-fornecedores-alertas-e-escalacao"
       ],
       "warnings": []
     },
@@ -6303,7 +6311,7 @@
       ],
       "source_section_ids": [
         "010-sbd-manual-14-governanca-contratacao-addon-13-checklist-offboarding--checklist-de-offboarding-seguro",
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-17-offboarding-seguro-de-contractors-e-rescisao-de-fornecedores"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-17-offboarding-seguro-de-contractors-e-rescisao-de-fornecedores"
       ],
       "warnings": []
     },
@@ -6324,7 +6332,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-15-preparacao-tecnica-e-validacao-de-contractors-pre-acesso"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-15-preparacao-tecnica-e-validacao-de-contractors-pre-acesso"
       ],
       "warnings": []
     },
@@ -6394,7 +6402,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-14-reavaliacao-continua-e-rotacao-de-fornecedores-pos-onboarding"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-14-reavaliacao-continua-e-rotacao-de-fornecedores-pos-onboarding"
       ],
       "warnings": []
     },
@@ -6415,7 +6423,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-08-repositorio-de-conformidade-por-aplicacao-controlo-sistematico"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-08-repositorio-de-conformidade-por-aplicacao-controlo-sistematico"
       ],
       "warnings": []
     },
@@ -6436,7 +6444,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-19-revisao-trimestral-de-acesso-de-contractors-least-privilege"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-19"
       ],
       "warnings": []
     },
@@ -6457,7 +6465,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-16-trilho-de-formacao-obrigatoria-pre-acesso-contractors"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-16-trilho-de-formacao-obrigatoria-pre-acesso-contractors"
       ],
       "warnings": []
     },
@@ -6466,23 +6474,18 @@
       "confidence": 0.95,
       "evidence": [
         "practice_id derived deterministically from chapter '14-governanca-contratacao'",
-        "technical_detail occurrence linked from 010-sbd-manual/14-governanca-contratacao/addon/03-modelo-validacao-fornecedores.md",
-        "token overlap: ['fornecedore', 'validacao']",
         "user story title normalized to 'validacao-continua-de-fornecedores'"
       ],
       "id": "14-governanca-contratacao:validacao-continua-de-fornecedores",
       "label": "Validação contínua de fornecedores",
       "normalized_label": "validacao-continua-de-fornecedores",
       "source_document_ids": [
-        "010-sbd-manual-14-governanca-contratacao-addon-03-modelo-validacao-fornecedores",
         "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle"
       ],
       "source_layers": [
-        "operational",
-        "technical_detail"
+        "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-addon-03-modelo-validacao-fornecedores--modelo-de-validacao-de-fornecedores-e-terceiros",
         "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-03-validacao-continua-de-fornecedores"
       ],
       "warnings": []
@@ -6504,7 +6507,7 @@
         "operational"
       ],
       "source_section_ids": [
-        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--matriz-de-rastreabilidade-global--us-10-validacao-periodica-de-aplicacoes-ciclo-de-conformidade"
+        "010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle--aplicacao-de-governanca-contratacao-no-ciclo-de-vida--user-stories-normalizadas--us-10-validacao-periodica-de-aplicacoes-ciclo-de-conformidade"
       ],
       "warnings": []
     }

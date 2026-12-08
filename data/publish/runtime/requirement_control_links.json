@@ -2068,35 +2068,32 @@
       "bundle_ids": [
         "07-cicd-seguro"
       ],
-      "confidence": 0.9109,
+      "confidence": 0.87,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
         "chapter_grounding",
-        "domain_mapping",
-        "lexical_alignment"
+        "domain_mapping"
       ],
-      "link_id": "CIC-003|maps_to_control|CTRL-secrets-gestao-de-segredos-e-identidades-operacionais-e2c86cdfe9",
+      "link_id": "CIC-003|maps_to_control|CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Gestão e injeção segura de segredos",
+      "matched_control_text": "Agente que altera o pipeline ou os próprios *guardrails*",
       "score_components": {
         "chapter_overlap": [
           "07-cicd-seguro"
         ],
-        "runner_up_margin": 0.0409,
+        "runner_up_margin": 0.0,
         "shared_salient_tokens": [
-          "gestao",
-          "segredo",
-          "segura"
+          "pipeline"
         ],
-        "token_similarity": 0.1364
+        "token_similarity": 0.0286
       },
       "source_id": "CIC-003",
       "source_label": "Gestão segura de segredos no pipeline",
       "source_type": "Requirement",
-      "target_id": "CTRL-secrets-gestao-de-segredos-e-identidades-operacionais-e2c86cdfe9",
-      "target_label": "Gestão de segredos e identidades operacionais",
+      "target_id": "CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2",
+      "target_label": "Integridade e governação de pipelines",
       "target_type": "Control"
     },
     {
@@ -2201,30 +2198,26 @@
       "bundle_ids": [
         "07-cicd-seguro"
       ],
-      "confidence": 0.9162,
+      "confidence": 0.87,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
         "chapter_grounding",
-        "domain_mapping",
-        "lexical_alignment"
+        "domain_mapping"
       ],
       "link_id": "CIC-007|maps_to_control|CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Assinar e registar proveniência de todos os artefactos e releases, com validação obrigatória antes de promoção.",
+      "matched_control_text": "Agente que altera o pipeline ou os próprios *guardrails*",
       "score_components": {
         "chapter_overlap": [
           "07-cicd-seguro"
         ],
-        "runner_up_margin": 0.0762,
+        "runner_up_margin": 0.03,
         "shared_salient_tokens": [
-          "ante",
-          "artefacto",
-          "promocao",
-          "proveniencia"
+          "pipeline"
         ],
-        "token_similarity": 0.1538
+        "token_similarity": 0.04
       },
       "source_id": "CIC-007",
       "source_label": "Integridade e proveniência verificável dos artefactos produzidos",
@@ -2288,7 +2281,7 @@
         "shared_salient_tokens": [
           "pipeline"
         ],
-        "token_similarity": 0.0455
+        "token_similarity": 0.037
       },
       "source_id": "CIC-009",
       "source_label": "Credenciais do pipeline com âmbito mínimo e rotação definida",
@@ -2419,12 +2412,12 @@
         "chapter_overlap": [
           "01-classificacao-aplicacoes"
         ],
-        "runner_up_margin": 0.379,
+        "runner_up_margin": 0.41,
         "shared_salient_tokens": [
           "classificacao",
           "risco"
         ],
-        "token_similarity": 0.0741
+        "token_similarity": 0.0571
       },
       "source_id": "CLA-002",
       "source_label": "Aprovação proporcional ao nível de risco atribuído",
@@ -2755,7 +2748,7 @@
       "link_id": "CNT-004|maps_to_control|CTRL-supply-chain-supply-chain-segura-de-imagens-e-containers-8a8af25a4d",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Aplicação de políticas formais de segurança no runtime com OPA/Kyverno",
+      "matched_control_text": "Aplicação de políticas formais de segurança no runtime por policy-as-code",
       "score_components": {
         "chapter_overlap": [
           "09-containers-imagens"
@@ -2857,7 +2850,7 @@
       "bundle_ids": [
         "09-containers-imagens"
       ],
-      "confidence": 0.9557,
+      "confidence": 0.9647,
       "evidence_unit_ids": [],
       "justification": [
         "bundle_grounding",
@@ -2868,19 +2861,19 @@
       "link_id": "CNT-007|maps_to_control|CTRL-supply-chain-supply-chain-segura-de-imagens-e-containers-8a8af25a4d",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Assinatura e verificação de proveniência de imagens com Cosign e Rekor",
+      "matched_control_text": "Assinatura e verificação de proveniência de imagens",
       "score_components": {
         "chapter_overlap": [
           "09-containers-imagens"
         ],
-        "runner_up_margin": 0.0857,
+        "runner_up_margin": 0.0947,
         "shared_salient_tokens": [
           "assinatura",
           "imagen",
           "proveniencia",
           "verificacao"
         ],
-        "token_similarity": 0.1905
+        "token_similarity": 0.2105
       },
       "source_id": "CNT-007",
       "source_label": "Assinatura e verificação de proveniência de imagens",
@@ -3044,7 +3037,7 @@
       "link_id": "CNT-012|maps_to_control|CTRL-supply-chain-supply-chain-segura-de-imagens-e-containers-8a8af25a4d",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Aplicação de políticas formais de segurança no runtime com OPA/Kyverno",
+      "matched_control_text": "Aplicação de políticas formais de segurança no runtime por policy-as-code",
       "score_components": {
         "chapter_overlap": [
           "09-containers-imagens"
@@ -3053,7 +3046,7 @@
         "shared_salient_tokens": [
           "politica"
         ],
-        "token_similarity": 0.0435
+        "token_similarity": 0.0278
       },
       "source_id": "CNT-012",
       "source_label": "Isolamento de namespace e políticas de rede em Kubernetes",
@@ -3311,7 +3304,7 @@
         "shared_salient_tokens": [
           "analise"
         ],
-        "token_similarity": 0.0175
+        "token_similarity": 0.0139
       },
       "source_id": "DEP-008",
       "source_label": "Actualização automatizada com análise de impacto",
@@ -3444,7 +3437,7 @@
           "analise",
           "inventario"
         ],
-        "token_similarity": 0.0385
+        "token_similarity": 0.0364
       },
       "source_id": "DEP-012",
       "source_label": "AI BOM gerado por build em formato standardizado",
@@ -3539,7 +3532,7 @@
         "shared_salient_tokens": [
           "codigo"
         ],
-        "token_similarity": 0.08
+        "token_similarity": 0.0769
       },
       "source_id": "DEV-001",
       "source_label": "Guidelines de código seguro versionadas e aprovadas por stack",
@@ -3796,7 +3789,7 @@
         "shared_salient_tokens": [
           "codigo"
         ],
-        "token_similarity": 0.0323
+        "token_similarity": 0.0333
       },
       "source_id": "DEV-009",
       "source_label": "Anotações de segurança rastreáveis no código e nos testes",
@@ -3993,7 +3986,7 @@
         "shared_salient_tokens": [
           "deploy"
         ],
-        "token_similarity": 0.0385
+        "token_similarity": 0.0256
       },
       "source_id": "DPL-006",
       "source_label": "Credenciais de deploy com âmbito mínimo e vida curta",
@@ -4163,7 +4156,7 @@
         "shared_salient_tokens": [
           "canary"
         ],
-        "token_similarity": 0.0159
+        "token_similarity": 0.0143
       },
       "source_id": "DPL-011",
       "source_label": "Canary e demoção de autonomia no release de modelos",
@@ -5677,7 +5670,7 @@
         "shared_salient_tokens": [
           "ciclo"
         ],
-        "token_similarity": 0.0312
+        "token_similarity": 0.0196
       },
       "source_id": "GOV-005",
       "source_label": "Excepções com validade, monitorização e revalidação obrigatória",
@@ -6214,7 +6207,7 @@
       "link_id": "IAC-002|maps_to_control|CTRL-infrastructure-infraestrutura-como-codigo-governada-5228bca905",
       "link_type": "maps_to_control",
       "matched_control_field": "alias",
-      "matched_control_text": "Garantia de rastreabilidade completa entre código, recursos e ambientes",
+      "matched_control_text": "Rastreabilidade completa entre código, recursos e ambientes",
       "score_components": {
         "chapter_overlap": [
           "08-iac-infraestrutura"
@@ -6223,7 +6216,7 @@
         "shared_salient_tokens": [
           "ambiente"
         ],
-        "token_similarity": 0.04
+        "token_similarity": 0.0417
       },
       "source_id": "IAC-002",
       "source_label": "Ambientes segregados e versionados",
@@ -6261,7 +6254,7 @@
           "qualquer",
           "validacoe"
         ],
-        "token_similarity": 0.3684
+        "token_similarity": 0.25
       },
       "source_id": "IAC-003",
       "source_label": "Validações automáticas obrigatórias em pipeline",
@@ -9366,9 +9359,10 @@
         ],
         "runner_up_margin": 0.41,
         "shared_salient_tokens": [
-          "ameaca"
+          "ameaca",
+          "risco"
         ],
-        "token_similarity": 0.0263
+        "token_similarity": 0.0377
       },
       "source_id": "THR-006",
       "source_label": "Threat model versionado e actualizado dentro do ciclo ou após trigger",

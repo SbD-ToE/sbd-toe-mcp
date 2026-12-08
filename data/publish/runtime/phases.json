@@ -73,6 +73,7 @@
         "07-cicd-seguro",
         "08-iac-infraestrutura",
         "09-containers-imagens",
+        "10-testes-seguranca",
         "11-deploy-seguro",
         "12-monitorizacao-operacoes",
         "13-formacao-onboarding"
@@ -126,6 +127,7 @@
         "05-dependencias-sbom-sca",
         "06-desenvolvimento-seguro",
         "07-cicd-seguro",
+        "09-containers-imagens",
         "10-testes-seguranca",
         "11-deploy-seguro",
         "14-governanca-contratacao"
@@ -208,6 +210,7 @@
       "bundle_ids": [
         "01-classificacao-aplicacoes",
         "02-requisitos-seguranca",
+        "03-threat-modeling",
         "04-arquitetura-segura",
         "05-dependencias-sbom-sca",
         "06-desenvolvimento-seguro",
@@ -230,13 +233,17 @@
     }
   ],
   "phases_unassigned": {
-    "assignment_count": 39,
-    "chapter_count": 5,
+    "assignment_count": 87,
+    "chapter_count": 9,
     "chapters": [
+      "01-classificacao-aplicacoes",
       "02-requisitos-seguranca",
       "03-threat-modeling",
       "04-arquitetura-segura",
+      "05-dependencias-sbom-sca",
       "07-cicd-seguro",
+      "09-containers-imagens",
+      "10-testes-seguranca",
       "12-monitorizacao-operacoes"
     ],
     "note": "fase `unassigned` dos assignments autorados — declarada, nunca absorvida numa fase real nem filtrada em silêncio (paridade com phases_unassigned da beta.39)"
@@ -251,7 +258,7 @@
     "verb": "opera-na-fase"
   },
   "unmapped_phase_labels": {
-    "Alteração": 3,
+    "Alteração": 4,
     "Aprovação": 1,
     "Build/Promoção": 2,
     "CI/CD / Pré-release": 1,

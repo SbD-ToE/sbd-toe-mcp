@@ -612,23 +612,23 @@
       {
         "action": "declared; not corrected in the KG (the anchor is the Manual's)",
         "anchor": "020-assets/policies/22_policy-aprovacao-plan-iac.md:85",
-        "line_text": "---",
+        "line_text": "",
         "owner": "INC-01",
-        "reason": "rule_line"
+        "reason": "blank_line"
       },
       {
         "action": "declared; not corrected in the KG (the anchor is the Manual's)",
         "anchor": "020-assets/policies/22_policy-aprovacao-plan-iac.md:85",
-        "line_text": "---",
+        "line_text": "",
         "owner": "INC-02",
-        "reason": "rule_line"
+        "reason": "blank_line"
       },
       {
         "action": "declared; not corrected in the KG (the anchor is the Manual's)",
         "anchor": "010-sbd-manual/08-iac-infraestrutura/aplicacao-lifecycle.md:876",
-        "line_text": "**Checklist.**",
+        "line_text": "",
         "owner": "INC-02",
-        "reason": "label_only_line"
+        "reason": "blank_line"
       }
     ],
     "canonical_count": 17,

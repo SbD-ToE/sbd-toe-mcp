@@ -76,8 +76,7 @@
       "artifact_type_id": "ART-alert-policy-c55180d8ab",
       "canonical_aliases": [
         "alertas",
-        "monitorizacao",
-        "politica de alertas"
+        "monitorizacao"
       ],
       "category": "operational_record",
       "chapter_occurrences": [
@@ -577,7 +576,7 @@
         "control CTRL-supply-chain-supply-chain-segura-de-imagens-e-containers-8a8af25a4d references container_image",
         "practice 01-classificacao-aplicacoes:classificacao-de-artefactos-tecnicos-pipeline-iac-imagens cites alias 'imagens' (classification practice: citation, not production)",
         "practice 07-cicd-seguro:validacao-de-integridade-de-imagens-base matched alias 'imagens'",
-        "practice 09-containers-imagens:aplicacao-de-politicas-formais-de-seguranca-no-runtime-com-opa-kyverno matched alias 'imagens'",
+        "practice 09-containers-imagens:aplicacao-de-politicas-formais-de-seguranca-no-runtime-por-policy-as-code matched alias 'imagens'",
         "practice 09-containers-imagens:aprovacao-depreciacao-e-revogacao-de-golden-base-images-catalogo-organizacional matched alias 'imagens'"
       ],
       "lifecycle_phases": [
@@ -1813,7 +1812,6 @@
       "description": "Evidence artifact used as auditable evidence.",
       "evidence": [
         "control CTRL-governance-classificacao-e-governacao-por-risco-97aceecf29 references risk_matrix",
-        "corpus document 010-sbd-manual/01-classificacao-aplicacoes/aplicacao-lifecycle.md matched aliases ['matriz de risco']",
         "corpus document 010-sbd-manual/10-testes-seguranca/addon/06-cobertura-e-priorizacao.md matched aliases ['matriz de risco']",
         "corpus document 010-sbd-manual/13-formacao-onboarding/aplicacao-lifecycle.md matched aliases ['matriz de riscos']"
       ],
@@ -2106,7 +2104,6 @@
       "canonical_aliases": [
         "secret",
         "secret manager",
-        "secret managers",
         "secrets",
         "segredos",
         "vault",
@@ -2382,7 +2379,7 @@
       "evidence": [
         "control CTRL-governance-threat-modeling-e-gestao-de-risco-272c9a8ed0 references threat_model",
         "practice 01-classificacao-aplicacoes:mapeamento-de-ameacas-por-nivel-de-risco matched alias 'ameacas'",
-        "practice 03-threat-modeling:aplicacao-linddun-quando-existir-tratamento-de-dados-pessoais-novo matched alias 'threat modeling'",
+        "practice 03-threat-modeling:aplicacao-linddun-quando-existir-tratamento-de-dados-pessoais matched alias 'threat modeling'",
         "practice 03-threat-modeling:aprovacao-formal-do-threat-model-baseline-e-revisoes matched alias 'threat modeling'",
         "practice 03-threat-modeling:atualizacao-do-modelo-apos-alteracao-tecnica matched alias 'threat modeling'"
       ],

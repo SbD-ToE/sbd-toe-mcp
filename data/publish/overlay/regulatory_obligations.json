@@ -17030,8 +17030,8 @@
       "framework_legado": "EXT-DORA",
       "mapa_evidencia": false,
       "nota": {
-        "en": "Baseline requires monitoring of anomalies in all services; automatic alerts from L2 onwards.",
-        "pt": "Baseline obriga a monitorizar anomalias em todos os serviços; alertas automáticos a partir de L2."
+        "en": "The baseline requires structured logging persisted off the instance on every service (OPS-001); central correlation, anomaly monitoring and automatic alerts apply from L2 onwards.",
+        "pt": "O baseline obriga a registo estruturado e persistido fora da instância em todos os serviços (OPS-001); a correlação central, a monitorização de anomalias e os alertas automáticos aplicam-se a partir de L2."
       },
       "obligation_id": "DORA-9-1",
       "pendente": null,
@@ -18512,7 +18512,10 @@
       "forca": "cobre",
       "framework_legado": "EXT-DORA",
       "mapa_evidencia": false,
-      "nota": null,
+      "nota": {
+        "en": "At L1, the baseline requires structured logging persisted off the instance (OPS-001); central correlation and anomaly monitoring apply from L2 onwards.",
+        "pt": "Em L1, o baseline exige o registo estruturado e persistido fora da instância (OPS-001); a correlação central e a monitorização de anomalias aplicam-se a partir de L2."
+      },
       "obligation_id": "DORA-16-1-b",
       "pendente": null,
       "razao_fora_de_ambito": null,
@@ -28555,8 +28558,8 @@
       "framework_legado": "EXT-DORA",
       "mapa_evidencia": false,
       "nota": {
-        "en": "24/7 on-call for P1 only at L2/L3.",
-        "pt": "On-call 24/7 para P1 só em L2/L3."
+        "en": "24/7 on-call for P1 and the first-response SLAs of Policy 31 §3 are mandatory only at L2/L3; at L1, without on-call, the team defines and records its own first-response SLA within business hours.",
+        "pt": "On-call 24/7 para P1 e os SLAs de primeira resposta da Política 31 §3 só são obrigatórios em L2/L3; em L1, sem on-call, a equipa define e regista o seu SLA de primeira resposta em horário laboral."
       },
       "obligation_id": "DORA-RTS1774-23-2-c",
       "pendente": null,
@@ -34403,8 +34406,11 @@
       "conflito": false,
       "contexto": null,
       "explicacao_conflito": null,
-      "falta": null,
-      "forca": "cobre",
+      "falta": {
+        "en": "The periodic maturity assessment of the programme (Policy 35 §7) is mandatory only for an organisation that has L3 applications; for the others it is recommended, and the governance KPIs (GOV-011) measure performance but do not assess the effectiveness of the measures.",
+        "pt": "A avaliação periódica de maturidade do programa (Política 35 §7) só é obrigatória na organização que tem aplicações L3; nas restantes é recomendada, e os KPIs de governação (GOV-011) medem o desempenho, mas não avaliam a eficácia das medidas."
+      },
+      "forca": "parcial",
       "framework_legado": "EXT-NIS2",
       "mapa_evidencia": false,
       "nota": {
@@ -38915,8 +38921,11 @@
       "conflito": false,
       "contexto": null,
       "explicacao_conflito": null,
-      "falta": null,
-      "forca": "cobre",
+      "falta": {
+        "en": "The periodic maturity assessment of the programme (Policy 35 §7) is mandatory only for an organisation that has L3 applications; for the others it is recommended, and the governance KPIs (GOV-011) measure performance but do not assess the effectiveness of the measures.",
+        "pt": "A avaliação periódica de maturidade do programa (Política 35 §7) só é obrigatória na organização que tem aplicações L3; nas restantes é recomendada, e os KPIs de governação (GOV-011) medem o desempenho, mas não avaliam a eficácia das medidas."
+      },
+      "forca": "parcial",
       "framework_legado": "EXT-NIS2",
       "mapa_evidencia": false,
       "nota": {
@@ -44401,32 +44410,32 @@
   ],
   "provenance": {
     "contexts_file": "002-cross-check-normativo/_contextos-regulatorios.yaml",
-    "contexts_sha256": "81bb252297c32ced57e2b23252ece32773cdcd26223e4c9ffdc2882273cd47c4",
-    "manual_commit": "69e892f0980465772cac1297031a29c3055dd4e8",
+    "contexts_sha256": "d4aafe5e78cf171ee1f402490f4a5a86ae5f15d2402286a4d7ba4b527a5639d5",
+    "manual_commit": "b9344f53a47cb2e642881fc42a4b3d9fa86f658c",
     "matrices": {
       "aiact": {
         "file": "002-cross-check-normativo/_matriz/aiact.yaml",
-        "sha256": "2272ea5b4d5777dac40e576e1416b35369e14dc3e95aa46c6b88adbd62119abd"
+        "sha256": "01629b8bbd1f76cff17a1fd93738667477f946107cb1414221791a9fe658e911"
       },
       "cra": {
         "file": "002-cross-check-normativo/_matriz/cra.yaml",
-        "sha256": "e6a9c5af04fdcf780884ad09b6891fdef22c5649a104c7d49c0d1a6e57734d63"
+        "sha256": "8c278a7dd52970baf9f4a0364be822215f8fc5b8f44503862dcb657e083ae034"
       },
       "csa": {
         "file": "002-cross-check-normativo/_matriz/csa.yaml",
-        "sha256": "157c0971be7d42a12ea8c069bac0291dd80d36cf06f4830a02aacee24294d7aa"
+        "sha256": "b6e51f2a04926a62c0c87c55fe88c8eb065837b3eb03f9a1820011f0f37dccfb"
       },
       "dora": {
         "file": "002-cross-check-normativo/_matriz/dora.yaml",
-        "sha256": "41f6f1e2e877b9e6b2dea9c1e9c34e0f56803d245702d24557359bf1d87e8998"
+        "sha256": "34dfb29d497d3ad67be2de1f165fac4a27b229d68851ff061783f756fa6f7912"
       },
       "nis2": {
         "file": "002-cross-check-normativo/_matriz/nis2.yaml",
-        "sha256": "d8593ccb180e89aac99760eaa8e533e0ef73164abebed335755fbc776f9c40ec"
+        "sha256": "181a63c022e435b576af54808e468d4445d31d886c2341f554277dbd04813a2b"
       },
       "rgpd": {
         "file": "002-cross-check-normativo/_matriz/rgpd.yaml",
-        "sha256": "6f4b72b795685df2e9e7f93c94b7e0a1c9b2c17ab2d92a1d3886769e9ced1fba"
+        "sha256": "fdb5d156756c118f68ff1d9f959d1e28052ed0fdc0145b4556569dc4d55b2750"
       }
     },
     "obligation_texts": {

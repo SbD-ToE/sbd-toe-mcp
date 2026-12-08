@@ -15,12 +15,12 @@
       "metric_id": "ARC-K01",
       "metric_scope": "domain_kpi",
       "metric_type": "Q%",
-      "period": "Semestral / por release major",
+      "period": "Anual (L2) / semestral (L3), e por release major",
       "primary_source": null,
       "related_documents": [
         {
           "document_ref": "addon/01-catalogo-requisitos.md",
-          "relationship": "Requisitos ARC-001..013 que fundamentam os indicadores"
+          "relationship": "Requisitos ARC-001..015 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/06-rastreabilidade.md",
@@ -42,7 +42,7 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 80%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
@@ -50,9 +50,9 @@
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 80%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 80.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -80,7 +80,7 @@
       "related_documents": [
         {
           "document_ref": "addon/01-catalogo-requisitos.md",
-          "relationship": "Requisitos ARC-001..013 que fundamentam os indicadores"
+          "relationship": "Requisitos ARC-001..015 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/06-rastreabilidade.md",
@@ -102,24 +102,20 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 70%",
-        "L3": "≥ 95%"
+        "L2": "≥ 70% (meta de adopção)",
+        "L3": "≥ 95% (meta de adopção)"
       },
       "thresholds_by_level_parsed": {
         "L1": null,
         "L2": {
-          "comparable": true,
-          "operator": "gte",
-          "raw": "≥ 70%",
-          "unit": "pct",
-          "value": 70.0
+          "comparable": false,
+          "raw": "≥ 70% (meta de adopção)",
+          "reason": "qualitative"
         },
         "L3": {
-          "comparable": true,
-          "operator": "gte",
-          "raw": "≥ 95%",
-          "unit": "pct",
-          "value": 95.0
+          "comparable": false,
+          "raw": "≥ 95% (meta de adopção)",
+          "reason": "qualitative"
         }
       }
     },
@@ -140,7 +136,7 @@
       "related_documents": [
         {
           "document_ref": "addon/01-catalogo-requisitos.md",
-          "relationship": "Requisitos ARC-001..013 que fundamentam os indicadores"
+          "relationship": "Requisitos ARC-001..015 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/06-rastreabilidade.md",
@@ -161,12 +157,18 @@
       "source_file": "010-sbd-manual/04-arquitetura-segura/addon/10-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "-",
+        "L1": "= 0%",
         "L2": "= 0%",
         "L3": "= 0%"
       },
       "thresholds_by_level_parsed": {
-        "L1": null,
+        "L1": {
+          "comparable": true,
+          "operator": "eq",
+          "raw": "= 0%",
+          "unit": "pct",
+          "value": 0.0
+        },
         "L2": {
           "comparable": true,
           "operator": "eq",
@@ -201,7 +203,7 @@
       "related_documents": [
         {
           "document_ref": "addon/01-catalogo-requisitos.md",
-          "relationship": "Requisitos ARC-001..013 que fundamentam os indicadores"
+          "relationship": "Requisitos ARC-001..015 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/06-rastreabilidade.md",
@@ -223,7 +225,7 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 80%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
@@ -231,9 +233,9 @@
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 80%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 80.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -261,7 +263,7 @@
       "related_documents": [
         {
           "document_ref": "addon/01-catalogo-requisitos.md",
-          "relationship": "Requisitos ARC-001..013 que fundamentam os indicadores"
+          "relationship": "Requisitos ARC-001..015 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/06-rastreabilidade.md",
@@ -321,7 +323,7 @@
       "related_documents": [
         {
           "document_ref": "addon/01-catalogo-requisitos.md",
-          "relationship": "Requisitos ARC-001..013 que fundamentam os indicadores"
+          "relationship": "Requisitos ARC-001..015 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/06-rastreabilidade.md",
@@ -343,17 +345,15 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≤ 20%",
+        "L2": "≤ 20% (meta de adopção)",
         "L3": "= 0%"
       },
       "thresholds_by_level_parsed": {
         "L1": null,
         "L2": {
-          "comparable": true,
-          "operator": "lte",
-          "raw": "≤ 20%",
-          "unit": "pct",
-          "value": 20.0
+          "comparable": false,
+          "raw": "≤ 20% (meta de adopção)",
+          "reason": "qualitative"
         },
         "L3": {
           "comparable": true,
@@ -402,24 +402,24 @@
       "source_file": "010-sbd-manual/07-cicd-seguro/addon/13-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 60%",
-        "L2": "≥ 90%",
+        "L1": "100%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 60%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 60.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 90%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 90.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -468,7 +468,7 @@
       "source_file": "010-sbd-manual/07-cicd-seguro/addon/13-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 80%",
+        "L1": "100%",
         "L2": "100%",
         "L3": "100%"
       },
@@ -476,9 +476,9 @@
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 80%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 80.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
@@ -535,7 +535,7 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 70%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
@@ -543,9 +543,9 @@
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 70%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 70.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -594,31 +594,25 @@
       "source_file": "010-sbd-manual/07-cicd-seguro/addon/13-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 60%",
-        "L2": "≥ 90%",
-        "L3": "100%"
+        "L1": "≥ 60% (meta de adopção, escolha do Manual)",
+        "L2": "≥ 90% (meta de adopção, escolha do Manual)",
+        "L3": "100% (meta de adopção, escolha do Manual)"
       },
       "thresholds_by_level_parsed": {
         "L1": {
-          "comparable": true,
-          "operator": "gte",
-          "raw": "≥ 60%",
-          "unit": "pct",
-          "value": 60.0
+          "comparable": false,
+          "raw": "≥ 60% (meta de adopção, escolha do Manual)",
+          "reason": "qualitative"
         },
         "L2": {
-          "comparable": true,
-          "operator": "gte",
-          "raw": "≥ 90%",
-          "unit": "pct",
-          "value": 90.0
+          "comparable": false,
+          "raw": "≥ 90% (meta de adopção, escolha do Manual)",
+          "reason": "qualitative"
         },
         "L3": {
-          "comparable": true,
-          "operator": "gte",
-          "raw": "100%",
-          "unit": "pct",
-          "value": 100.0
+          "comparable": false,
+          "raw": "100% (meta de adopção, escolha do Manual)",
+          "reason": "qualitative"
         }
       }
     },
@@ -727,7 +721,7 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 80%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
@@ -735,9 +729,9 @@
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 80%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 80.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -920,24 +914,24 @@
       "source_file": "010-sbd-manual/01-classificacao-aplicacoes/addon/12-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 90%",
-        "L2": "≥ 95%",
+        "L1": "100%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 90%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 90.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 95%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 95.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -990,24 +984,24 @@
       "source_file": "010-sbd-manual/01-classificacao-aplicacoes/addon/12-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 80%",
-        "L2": "≥ 95%",
+        "L1": "100%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 80%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 80.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 95%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 95.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -1061,7 +1055,7 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 90%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
@@ -1069,9 +1063,9 @@
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 90%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 90.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -1124,18 +1118,22 @@
       "source_file": "010-sbd-manual/01-classificacao-aplicacoes/addon/12-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "-",
-        "L2": "≥ 85%",
+        "L1": "100% (registo simplificado)",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
-        "L1": null,
+        "L1": {
+          "comparable": false,
+          "raw": "100% (registo simplificado)",
+          "reason": "qualitative"
+        },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 85%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 85.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -1255,24 +1253,24 @@
       "source_file": "010-sbd-manual/09-containers-imagens/addon/11-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 70%",
-        "L2": "≥ 90%",
+        "L1": "100%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 70%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 70.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 90%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 90.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -1389,7 +1387,7 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 70%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
@@ -1397,9 +1395,9 @@
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 70%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 70.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -1449,7 +1447,7 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 80%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
@@ -1457,9 +1455,9 @@
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 80%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 80.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -1509,24 +1507,24 @@
       "source_file": "010-sbd-manual/09-containers-imagens/addon/11-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 70%",
-        "L2": "≥ 90%",
+        "L1": "100%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 70%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 70.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 90%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 90.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -1575,24 +1573,24 @@
       "source_file": "010-sbd-manual/09-containers-imagens/addon/11-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 50%",
-        "L2": "≥ 85%",
+        "L1": "100%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 50%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 50.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 85%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 85.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -1641,17 +1639,17 @@
       "source_file": "010-sbd-manual/09-containers-imagens/addon/11-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≤ 5",
+        "L1": "= 0",
         "L2": "= 0",
         "L3": "= 0"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
-          "operator": "lte",
-          "raw": "≤ 5",
+          "operator": "eq",
+          "raw": "= 0",
           "unit": "count",
-          "value": 5.0
+          "value": 0.0
         },
         "L2": {
           "comparable": true,
@@ -1686,15 +1684,15 @@
       "primary_source": null,
       "related_documents": [
         {
-          "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DEP-001..010 que fundamentam os indicadores"
+          "document_ref": "[00-catalogo-requisitos.md](./catalogo-requisitos-dependencias)",
+          "relationship": "Requisitos DEP-001..014 que fundamentam os indicadores"
         },
         {
-          "document_ref": "addon/08-rastreabilidade-vulnerabilidades.md",
+          "document_ref": "[08-rastreabilidade-vulnerabilidades.md](./rastreabilidade-vulnerabilidades)",
           "relationship": "Modelo de rastreabilidade CVE → aplicação → resolução"
         },
         {
-          "document_ref": "addon/09-excecoes-e-aceitacao-risco.md",
+          "document_ref": "[09-excecoes-e-aceitacao-risco.md](./excecoes-e-aceitacao-risco)",
           "relationship": "CVEs sem resolução dentro de SLA requerem excepção formal"
         },
         {
@@ -1708,24 +1706,24 @@
       "source_file": "010-sbd-manual/05-dependencias-sbom-sca/addon/10-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 50%",
-        "L2": "≥ 90%",
+        "L1": "100%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 50%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 50.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 90%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 90.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -1752,15 +1750,15 @@
       "primary_source": null,
       "related_documents": [
         {
-          "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DEP-001..010 que fundamentam os indicadores"
+          "document_ref": "[00-catalogo-requisitos.md](./catalogo-requisitos-dependencias)",
+          "relationship": "Requisitos DEP-001..014 que fundamentam os indicadores"
         },
         {
-          "document_ref": "addon/08-rastreabilidade-vulnerabilidades.md",
+          "document_ref": "[08-rastreabilidade-vulnerabilidades.md](./rastreabilidade-vulnerabilidades)",
           "relationship": "Modelo de rastreabilidade CVE → aplicação → resolução"
         },
         {
-          "document_ref": "addon/09-excecoes-e-aceitacao-risco.md",
+          "document_ref": "[09-excecoes-e-aceitacao-risco.md](./excecoes-e-aceitacao-risco)",
           "relationship": "CVEs sem resolução dentro de SLA requerem excepção formal"
         },
         {
@@ -1774,26 +1772,26 @@
       "source_file": "010-sbd-manual/05-dependencias-sbom-sca/addon/10-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 70% (SLA: 30d)",
-        "L2": "≥ 90% (SLA: 7d)",
+        "L1": "100% (SLA: 30d)",
+        "L2": "100% (SLA: 7d)",
         "L3": "100% (SLA: 3d)"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 70% (SLA: 30d)",
+          "raw": "100% (SLA: 30d)",
           "sla_days": 30,
           "unit": "pct",
-          "value": 70.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 90% (SLA: 7d)",
+          "raw": "100% (SLA: 7d)",
           "sla_days": 7,
           "unit": "pct",
-          "value": 90.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -1821,15 +1819,15 @@
       "primary_source": null,
       "related_documents": [
         {
-          "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DEP-001..010 que fundamentam os indicadores"
+          "document_ref": "[00-catalogo-requisitos.md](./catalogo-requisitos-dependencias)",
+          "relationship": "Requisitos DEP-001..014 que fundamentam os indicadores"
         },
         {
-          "document_ref": "addon/08-rastreabilidade-vulnerabilidades.md",
+          "document_ref": "[08-rastreabilidade-vulnerabilidades.md](./rastreabilidade-vulnerabilidades)",
           "relationship": "Modelo de rastreabilidade CVE → aplicação → resolução"
         },
         {
-          "document_ref": "addon/09-excecoes-e-aceitacao-risco.md",
+          "document_ref": "[09-excecoes-e-aceitacao-risco.md](./excecoes-e-aceitacao-risco)",
           "relationship": "CVEs sem resolução dentro de SLA requerem excepção formal"
         },
         {
@@ -1843,34 +1841,34 @@
       "source_file": "010-sbd-manual/05-dependencias-sbom-sca/addon/10-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 60% (SLA: 90d)",
-        "L2": "≥ 80% (SLA: 30d)",
-        "L3": "≥ 95% (SLA: 15d)"
+        "L1": "100% (SLA: 90d)",
+        "L2": "100% (SLA: 30d)",
+        "L3": "100% (SLA: 15d)"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 60% (SLA: 90d)",
+          "raw": "100% (SLA: 90d)",
           "sla_days": 90,
           "unit": "pct",
-          "value": 60.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 80% (SLA: 30d)",
+          "raw": "100% (SLA: 30d)",
           "sla_days": 30,
           "unit": "pct",
-          "value": 80.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 95% (SLA: 15d)",
+          "raw": "100% (SLA: 15d)",
           "sla_days": 15,
           "unit": "pct",
-          "value": 95.0
+          "value": 100.0
         }
       }
     },
@@ -1890,15 +1888,15 @@
       "primary_source": null,
       "related_documents": [
         {
-          "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DEP-001..010 que fundamentam os indicadores"
+          "document_ref": "[00-catalogo-requisitos.md](./catalogo-requisitos-dependencias)",
+          "relationship": "Requisitos DEP-001..014 que fundamentam os indicadores"
         },
         {
-          "document_ref": "addon/08-rastreabilidade-vulnerabilidades.md",
+          "document_ref": "[08-rastreabilidade-vulnerabilidades.md](./rastreabilidade-vulnerabilidades)",
           "relationship": "Modelo de rastreabilidade CVE → aplicação → resolução"
         },
         {
-          "document_ref": "addon/09-excecoes-e-aceitacao-risco.md",
+          "document_ref": "[09-excecoes-e-aceitacao-risco.md](./excecoes-e-aceitacao-risco)",
           "relationship": "CVEs sem resolução dentro de SLA requerem excepção formal"
         },
         {
@@ -1948,7 +1946,7 @@
         "T-01"
       ],
       "instrumentation_support": null,
-      "label": "% pipelines com SCA automatizado integrado com gate de bloqueio para CVEs críticos",
+      "label": "% pipelines com SCA automatizado integrado com gate de bloqueio por severidade (crítica e elevada; também média em L3)",
       "metric_id": "DEP-K05",
       "metric_scope": "domain_kpi",
       "metric_type": "Q%",
@@ -1956,15 +1954,15 @@
       "primary_source": null,
       "related_documents": [
         {
-          "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DEP-001..010 que fundamentam os indicadores"
+          "document_ref": "[00-catalogo-requisitos.md](./catalogo-requisitos-dependencias)",
+          "relationship": "Requisitos DEP-001..014 que fundamentam os indicadores"
         },
         {
-          "document_ref": "addon/08-rastreabilidade-vulnerabilidades.md",
+          "document_ref": "[08-rastreabilidade-vulnerabilidades.md](./rastreabilidade-vulnerabilidades)",
           "relationship": "Modelo de rastreabilidade CVE → aplicação → resolução"
         },
         {
-          "document_ref": "addon/09-excecoes-e-aceitacao-risco.md",
+          "document_ref": "[09-excecoes-e-aceitacao-risco.md](./excecoes-e-aceitacao-risco)",
           "relationship": "CVEs sem resolução dentro de SLA requerem excepção formal"
         },
         {
@@ -1978,24 +1976,24 @@
       "source_file": "010-sbd-manual/05-dependencias-sbom-sca/addon/10-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 60%",
-        "L2": "≥ 90%",
+        "L1": "100%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 60%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 60.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 90%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 90.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -2022,15 +2020,15 @@
       "primary_source": null,
       "related_documents": [
         {
-          "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DEP-001..010 que fundamentam os indicadores"
+          "document_ref": "[00-catalogo-requisitos.md](./catalogo-requisitos-dependencias)",
+          "relationship": "Requisitos DEP-001..014 que fundamentam os indicadores"
         },
         {
-          "document_ref": "addon/08-rastreabilidade-vulnerabilidades.md",
+          "document_ref": "[08-rastreabilidade-vulnerabilidades.md](./rastreabilidade-vulnerabilidades)",
           "relationship": "Modelo de rastreabilidade CVE → aplicação → resolução"
         },
         {
-          "document_ref": "addon/09-excecoes-e-aceitacao-risco.md",
+          "document_ref": "[09-excecoes-e-aceitacao-risco.md](./excecoes-e-aceitacao-risco)",
           "relationship": "CVEs sem resolução dentro de SLA requerem excepção formal"
         },
         {
@@ -2082,15 +2080,15 @@
       "primary_source": null,
       "related_documents": [
         {
-          "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DEP-001..010 que fundamentam os indicadores"
+          "document_ref": "[00-catalogo-requisitos.md](./catalogo-requisitos-dependencias)",
+          "relationship": "Requisitos DEP-001..014 que fundamentam os indicadores"
         },
         {
-          "document_ref": "addon/08-rastreabilidade-vulnerabilidades.md",
+          "document_ref": "[08-rastreabilidade-vulnerabilidades.md](./rastreabilidade-vulnerabilidades)",
           "relationship": "Modelo de rastreabilidade CVE → aplicação → resolução"
         },
         {
-          "document_ref": "addon/09-excecoes-e-aceitacao-risco.md",
+          "document_ref": "[09-excecoes-e-aceitacao-risco.md](./excecoes-e-aceitacao-risco)",
           "relationship": "CVEs sem resolução dentro de SLA requerem excepção formal"
         },
         {
@@ -2106,17 +2104,15 @@
       "thresholds_by_level": {
         "L1": "-",
         "L2": "-",
-        "L3": "≥ 80%"
+        "L3": "≥ 80% (meta de adopção, escolha do Manual)"
       },
       "thresholds_by_level_parsed": {
         "L1": null,
         "L2": null,
         "L3": {
-          "comparable": true,
-          "operator": "gte",
-          "raw": "≥ 80%",
-          "unit": "pct",
-          "value": 80.0
+          "comparable": false,
+          "raw": "≥ 80% (meta de adopção, escolha do Manual)",
+          "reason": "qualitative"
         }
       }
     },
@@ -2286,7 +2282,7 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 80%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
@@ -2294,9 +2290,9 @@
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 80%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 80.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -2345,7 +2341,7 @@
       "source_file": "010-sbd-manual/06-desenvolvimento-seguro/addon/11-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 80%",
+        "L1": "100%",
         "L2": "100%",
         "L3": "100%"
       },
@@ -2353,9 +2349,9 @@
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 80%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 80.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
@@ -2471,24 +2467,24 @@
       "source_file": "010-sbd-manual/06-desenvolvimento-seguro/addon/11-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 60%",
-        "L2": "≥ 90%",
+        "L1": "100%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 60%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 60.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 90%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 90.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -2516,11 +2512,11 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DPL-001..009 que fundamentam os indicadores"
+          "relationship": "Requisitos DPL-001..011 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/09-excecoes-deploy.md",
-          "relationship": "Processo de break-glass e aprovação post-facto (DPL-K02/K03/K07)"
+          "relationship": "Processo de break-glass: aprovação prévia e formalização a posteriori (DPL-K02/K03/K07)"
         },
         {
           "document_ref": "addon/04-validacoes-pre-deploy.md",
@@ -2528,7 +2524,7 @@
         },
         {
           "document_ref": "Cap. 14 kpis-governanca.md",
-          "relationship": "Dimensões transversais T-01, T-02"
+          "relationship": "Dimensões transversais T-01, T-02, T-03 e T-06"
         }
       ],
       "source_authority_score": 0.7,
@@ -2573,7 +2569,7 @@
         "T-02"
       ],
       "instrumentation_support": null,
-      "label": "% deploys de emergência (break-glass) com aprovação post-facto registada em menos de 24h",
+      "label": "% deploys de emergência (break-glass) com aprovação prévia e formalização registada em menos de 24h",
       "metric_id": "DPL-K02",
       "metric_scope": "domain_kpi",
       "metric_type": "Q%",
@@ -2582,11 +2578,11 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DPL-001..009 que fundamentam os indicadores"
+          "relationship": "Requisitos DPL-001..011 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/09-excecoes-deploy.md",
-          "relationship": "Processo de break-glass e aprovação post-facto (DPL-K02/K03/K07)"
+          "relationship": "Processo de break-glass: aprovação prévia e formalização a posteriori (DPL-K02/K03/K07)"
         },
         {
           "document_ref": "addon/04-validacoes-pre-deploy.md",
@@ -2594,7 +2590,7 @@
         },
         {
           "document_ref": "Cap. 14 kpis-governanca.md",
-          "relationship": "Dimensões transversais T-01, T-02"
+          "relationship": "Dimensões transversais T-01, T-02, T-03 e T-06"
         }
       ],
       "source_authority_score": 0.7,
@@ -2648,11 +2644,11 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DPL-001..009 que fundamentam os indicadores"
+          "relationship": "Requisitos DPL-001..011 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/09-excecoes-deploy.md",
-          "relationship": "Processo de break-glass e aprovação post-facto (DPL-K02/K03/K07)"
+          "relationship": "Processo de break-glass: aprovação prévia e formalização a posteriori (DPL-K02/K03/K07)"
         },
         {
           "document_ref": "addon/04-validacoes-pre-deploy.md",
@@ -2660,7 +2656,7 @@
         },
         {
           "document_ref": "Cap. 14 kpis-governanca.md",
-          "relationship": "Dimensões transversais T-01, T-02"
+          "relationship": "Dimensões transversais T-01, T-02, T-03 e T-06"
         }
       ],
       "source_authority_score": 0.7,
@@ -2708,11 +2704,11 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DPL-001..009 que fundamentam os indicadores"
+          "relationship": "Requisitos DPL-001..011 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/09-excecoes-deploy.md",
-          "relationship": "Processo de break-glass e aprovação post-facto (DPL-K02/K03/K07)"
+          "relationship": "Processo de break-glass: aprovação prévia e formalização a posteriori (DPL-K02/K03/K07)"
         },
         {
           "document_ref": "addon/04-validacoes-pre-deploy.md",
@@ -2720,7 +2716,7 @@
         },
         {
           "document_ref": "Cap. 14 kpis-governanca.md",
-          "relationship": "Dimensões transversais T-01, T-02"
+          "relationship": "Dimensões transversais T-01, T-02, T-03 e T-06"
         }
       ],
       "source_authority_score": 0.7,
@@ -2772,11 +2768,11 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DPL-001..009 que fundamentam os indicadores"
+          "relationship": "Requisitos DPL-001..011 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/09-excecoes-deploy.md",
-          "relationship": "Processo de break-glass e aprovação post-facto (DPL-K02/K03/K07)"
+          "relationship": "Processo de break-glass: aprovação prévia e formalização a posteriori (DPL-K02/K03/K07)"
         },
         {
           "document_ref": "addon/04-validacoes-pre-deploy.md",
@@ -2784,7 +2780,7 @@
         },
         {
           "document_ref": "Cap. 14 kpis-governanca.md",
-          "relationship": "Dimensões transversais T-01, T-02"
+          "relationship": "Dimensões transversais T-01, T-02, T-03 e T-06"
         }
       ],
       "source_authority_score": 0.7,
@@ -2832,11 +2828,11 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DPL-001..009 que fundamentam os indicadores"
+          "relationship": "Requisitos DPL-001..011 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/09-excecoes-deploy.md",
-          "relationship": "Processo de break-glass e aprovação post-facto (DPL-K02/K03/K07)"
+          "relationship": "Processo de break-glass: aprovação prévia e formalização a posteriori (DPL-K02/K03/K07)"
         },
         {
           "document_ref": "addon/04-validacoes-pre-deploy.md",
@@ -2844,7 +2840,7 @@
         },
         {
           "document_ref": "Cap. 14 kpis-governanca.md",
-          "relationship": "Dimensões transversais T-01, T-02"
+          "relationship": "Dimensões transversais T-01, T-02, T-03 e T-06"
         }
       ],
       "source_authority_score": 0.7,
@@ -2898,11 +2894,11 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos DPL-001..009 que fundamentam os indicadores"
+          "relationship": "Requisitos DPL-001..011 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/09-excecoes-deploy.md",
-          "relationship": "Processo de break-glass e aprovação post-facto (DPL-K02/K03/K07)"
+          "relationship": "Processo de break-glass: aprovação prévia e formalização a posteriori (DPL-K02/K03/K07)"
         },
         {
           "document_ref": "addon/04-validacoes-pre-deploy.md",
@@ -2910,7 +2906,7 @@
         },
         {
           "document_ref": "Cap. 14 kpis-governanca.md",
-          "relationship": "Dimensões transversais T-01, T-02"
+          "relationship": "Dimensões transversais T-01, T-02, T-03 e T-06"
         }
       ],
       "source_authority_score": 0.7,
@@ -3058,7 +3054,7 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos GOV-001..012 que fundamentam os indicadores"
+          "relationship": "Requisitos GOV-001..017 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/12-processo-excecoes.md",
@@ -3070,7 +3066,7 @@
         },
         {
           "document_ref": "addon/03-modelo-validacao-fornecedores.md",
-          "relationship": "Validação anual de fornecedores (GOV-K06)"
+          "relationship": "Validação semestral de fornecedores L3 (GOV-K06)"
         },
         {
           "document_ref": "addon/06-validacao-continuada.md",
@@ -3132,7 +3128,7 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos GOV-001..012 que fundamentam os indicadores"
+          "relationship": "Requisitos GOV-001..017 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/12-processo-excecoes.md",
@@ -3144,7 +3140,7 @@
         },
         {
           "document_ref": "addon/03-modelo-validacao-fornecedores.md",
-          "relationship": "Validação anual de fornecedores (GOV-K06)"
+          "relationship": "Validação semestral de fornecedores L3 (GOV-K06)"
         },
         {
           "document_ref": "addon/06-validacao-continuada.md",
@@ -3206,7 +3202,7 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos GOV-001..012 que fundamentam os indicadores"
+          "relationship": "Requisitos GOV-001..017 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/12-processo-excecoes.md",
@@ -3218,7 +3214,7 @@
         },
         {
           "document_ref": "addon/03-modelo-validacao-fornecedores.md",
-          "relationship": "Validação anual de fornecedores (GOV-K06)"
+          "relationship": "Validação semestral de fornecedores L3 (GOV-K06)"
         },
         {
           "document_ref": "addon/06-validacao-continuada.md",
@@ -3280,7 +3276,7 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos GOV-001..012 que fundamentam os indicadores"
+          "relationship": "Requisitos GOV-001..017 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/12-processo-excecoes.md",
@@ -3292,7 +3288,7 @@
         },
         {
           "document_ref": "addon/03-modelo-validacao-fornecedores.md",
-          "relationship": "Validação anual de fornecedores (GOV-K06)"
+          "relationship": "Validação semestral de fornecedores L3 (GOV-K06)"
         },
         {
           "document_ref": "addon/06-validacao-continuada.md",
@@ -3354,7 +3350,7 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos GOV-001..012 que fundamentam os indicadores"
+          "relationship": "Requisitos GOV-001..017 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/12-processo-excecoes.md",
@@ -3366,7 +3362,7 @@
         },
         {
           "document_ref": "addon/03-modelo-validacao-fornecedores.md",
-          "relationship": "Validação anual de fornecedores (GOV-K06)"
+          "relationship": "Validação semestral de fornecedores L3 (GOV-K06)"
         },
         {
           "document_ref": "addon/06-validacao-continuada.md",
@@ -3383,18 +3379,12 @@
       "source_file": "010-sbd-manual/14-governanca-contratacao/addon/13-kpis-dominio-gov.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 80%",
+        "L1": "-",
         "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
-        "L1": {
-          "comparable": true,
-          "operator": "gte",
-          "raw": "≥ 80%",
-          "unit": "pct",
-          "value": 80.0
-        },
+        "L1": null,
         "L2": {
           "comparable": true,
           "operator": "gte",
@@ -3428,7 +3418,7 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos GOV-001..012 que fundamentam os indicadores"
+          "relationship": "Requisitos GOV-001..017 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/12-processo-excecoes.md",
@@ -3440,7 +3430,7 @@
         },
         {
           "document_ref": "addon/03-modelo-validacao-fornecedores.md",
-          "relationship": "Validação anual de fornecedores (GOV-K06)"
+          "relationship": "Validação semestral de fornecedores L3 (GOV-K06)"
         },
         {
           "document_ref": "addon/06-validacao-continuada.md",
@@ -3490,7 +3480,7 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos GOV-001..012 que fundamentam os indicadores"
+          "relationship": "Requisitos GOV-001..017 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/12-processo-excecoes.md",
@@ -3502,7 +3492,7 @@
         },
         {
           "document_ref": "addon/03-modelo-validacao-fornecedores.md",
-          "relationship": "Validação anual de fornecedores (GOV-K06)"
+          "relationship": "Validação semestral de fornecedores L3 (GOV-K06)"
         },
         {
           "document_ref": "addon/06-validacao-continuada.md",
@@ -3558,7 +3548,7 @@
       "related_documents": [
         {
           "document_ref": "addon/00-catalogo-requisitos.md",
-          "relationship": "Requisitos GOV-001..012 que fundamentam os indicadores"
+          "relationship": "Requisitos GOV-001..017 que fundamentam os indicadores"
         },
         {
           "document_ref": "addon/12-processo-excecoes.md",
@@ -3570,7 +3560,7 @@
         },
         {
           "document_ref": "addon/03-modelo-validacao-fornecedores.md",
-          "relationship": "Validação anual de fornecedores (GOV-K06)"
+          "relationship": "Validação semestral de fornecedores L3 (GOV-K06)"
         },
         {
           "document_ref": "addon/06-validacao-continuada.md",
@@ -3623,7 +3613,7 @@
         "T-01"
       ],
       "instrumentation_support": null,
-      "label": "% módulos/stacks IaC com policy-as-code activa e em modo de bloqueio no pipeline",
+      "label": "% módulos/stacks IaC com validação de política activa e em modo de bloqueio no pipeline (regras dos scanners; em L3, políticas próprias)",
       "metric_id": "IAC-K01",
       "metric_scope": "domain_kpi",
       "metric_type": "Q%",
@@ -3653,24 +3643,24 @@
       "source_file": "010-sbd-manual/08-iac-infraestrutura/addon/12-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 50%",
-        "L2": "≥ 90%",
+        "L1": "100%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 50%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 50.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 90%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 90.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -3786,24 +3776,20 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≤ 10%",
-        "L3": "= 0%"
+        "L2": "≤ 10% (meta de adopção, escolha do Manual)",
+        "L3": "= 0% (meta de adopção, escolha do Manual)"
       },
       "thresholds_by_level_parsed": {
         "L1": null,
         "L2": {
-          "comparable": true,
-          "operator": "lte",
-          "raw": "≤ 10%",
-          "unit": "pct",
-          "value": 10.0
+          "comparable": false,
+          "raw": "≤ 10% (meta de adopção, escolha do Manual)",
+          "reason": "qualitative"
         },
         "L3": {
-          "comparable": true,
-          "operator": "eq",
-          "raw": "= 0%",
-          "unit": "pct",
-          "value": 0.0
+          "comparable": false,
+          "raw": "= 0% (meta de adopção, escolha do Manual)",
+          "reason": "qualitative"
         }
       }
     },
@@ -3845,7 +3831,7 @@
       "source_file": "010-sbd-manual/08-iac-infraestrutura/addon/12-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 80%",
+        "L1": "100%",
         "L2": "100%",
         "L3": "100%"
       },
@@ -3853,9 +3839,9 @@
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 80%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 80.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
@@ -4037,24 +4023,24 @@
       "source_file": "010-sbd-manual/08-iac-infraestrutura/addon/12-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 70%",
-        "L2": "≥ 95%",
+        "L1": "100%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
         "L1": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 70%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 70.0
+          "value": 100.0
         },
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 95%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 95.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -4559,18 +4545,12 @@
       "source_file": "010-sbd-manual/12-monitorizacao-operacoes/addon/11-kpis-metricas.md",
       "threshold": null,
       "thresholds_by_level": {
-        "L1": "≥ 80%",
+        "L1": "-",
         "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
-        "L1": {
-          "comparable": true,
-          "operator": "gte",
-          "raw": "≥ 80%",
-          "unit": "pct",
-          "value": 80.0
-        },
+        "L1": null,
         "L2": {
           "comparable": true,
           "operator": "gte",
@@ -5032,7 +5012,7 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 85%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
@@ -5040,9 +5020,9 @@
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 85%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 85.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -5096,7 +5076,7 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 90%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
@@ -5104,9 +5084,9 @@
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 90%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 90.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -5160,7 +5140,7 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 80%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
@@ -5168,9 +5148,9 @@
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 80%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 80.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -5224,7 +5204,7 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 85%",
+        "L2": "100%",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
@@ -5232,9 +5212,9 @@
         "L2": {
           "comparable": true,
           "operator": "gte",
-          "raw": "≥ 85%",
+          "raw": "100%",
           "unit": "pct",
-          "value": 85.0
+          "value": 100.0
         },
         "L3": {
           "comparable": true,
@@ -5288,24 +5268,20 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 70%",
-        "L3": "≥ 90%"
+        "L2": "≥ 70% (meta de adopção, escolha do Manual)",
+        "L3": "≥ 90% (meta de adopção, escolha do Manual)"
       },
       "thresholds_by_level_parsed": {
         "L1": null,
         "L2": {
-          "comparable": true,
-          "operator": "gte",
-          "raw": "≥ 70%",
-          "unit": "pct",
-          "value": 70.0
+          "comparable": false,
+          "raw": "≥ 70% (meta de adopção, escolha do Manual)",
+          "reason": "qualitative"
         },
         "L3": {
-          "comparable": true,
-          "operator": "gte",
-          "raw": "≥ 90%",
-          "unit": "pct",
-          "value": 90.0
+          "comparable": false,
+          "raw": "≥ 90% (meta de adopção, escolha do Manual)",
+          "reason": "qualitative"
         }
       }
     },
@@ -5824,18 +5800,12 @@
       "threshold": null,
       "thresholds_by_level": {
         "L1": "-",
-        "L2": "≥ 80%",
+        "L2": "-",
         "L3": "100%"
       },
       "thresholds_by_level_parsed": {
         "L1": null,
-        "L2": {
-          "comparable": true,
-          "operator": "gte",
-          "raw": "≥ 80%",
-          "unit": "pct",
-          "value": 80.0
-        },
+        "L2": null,
         "L3": {
           "comparable": true,
           "operator": "gte",
