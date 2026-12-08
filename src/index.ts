@@ -2376,7 +2376,7 @@ class McpRuntime {
         case "trace_sbd_toe_requirement_sources": {
           try {
             const result = handleTraceRequirementSources(args ?? {});
-            this.sendResponse(request.id, { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] });
+            this.sendResponse(request.id, { content: [{ type: "text", text: this.toolText(result) }] });
           } catch (error) {
             const rpc = (error as { rpcError?: { code: number; message: string } }).rpcError;
             this.sendError(request.id, rpc?.code ?? -32603, error instanceof Error ? error.message : "trace failed");
