@@ -108,6 +108,7 @@
     "eval:acceptance": "node scripts/run-acceptance-scenarios.mjs",
     "eval:axis-h": "node scripts/run-axis-h-selection.mjs",
     "eval:axis-i": "node scripts/run-axis-i-readings.mjs",
+    "measure:response-size": "node scripts/measure/response-size-matrix.mjs",
     "gate:band-matrix": "node scripts/band-surface-matrix.mjs",
     "gate:determinism": "node scripts/serving-determinism.mjs"
   },
