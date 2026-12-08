@@ -9,6 +9,12 @@ review_status: pending-human-review
 
 # Changelog
 
+## 0.26.0 — em preparação (re-pino ao KG do Manual v1.23.0 por fazer; release do lead)
+
+- **Matriz de verificação com página finita por omissão** (decisão do lead, 2026-12-08). `get_sbd_toe_verification_matrix` sem `limit` devolve 50 linhas, e não o nível inteiro: em L2 eram 260 linhas, 256 KB, ≈64k tokens, acima do corte habitual dos clientes (Claude Code: 25k). Agora são 43 KB (≈11k). O primeiro `next` dá a chamada exacta da página seguinte. Com `requirement_ids` a omissão continua a ser todas as linhas desses ids. Quem precisar do nível inteiro segue `coverage.nextOffset` ou passa `limit`.
+- **`trace_sbd_toe_requirement_sources` declara `size_estimate`** e deixa de vir indentado (−37 % de bytes). Era a única tool de resultado JSON fora da régua `toolText`. Um teste fixa a regra. `search`, `answer` e `inspect` devolvem prosa e continuam sem o campo.
+- **Medição de tamanhos por tool** (`npm run measure:response-size`): só medição, com os argumentos obrigatórios e as omissões. Base: `docs/acceptance-runs/2026-12-08-v0.25.0-tamanho-respostas.*`.
+
 ## 0.25.0 — 2026-12-07 — KG v4.0.0 (contrato v4.0) · Manual v1.20.0 (tema 3) · ids de secção pelo mapa · índice vetorial pinado
 
 **Re-pino ao KG v4.0.0, contrato v4.0 — INCOMPATÍVEL** (despacho do Orchestrator de 2026-12-07 e «sim» directo do lead
