@@ -7,10 +7,14 @@
  * `from_release: "v2.0.0"`, para um id que esta versão serve ou para «removido da fonte», e
  * nenhum fica por resolver nem ambíguo. Sem `from_release`, os 8 ids que designam decisões
  * diferentes em releases diferentes são declarados ambíguos, nunca resolvidos por palpite.
+ *
+ * 0.26.0 — CONTRATO v4.1 (KG v4.1.0): o mapa passa a CUMULATIVO (um passo desde v2.0.0, v2.1.0,
+ * v3.0.0 e v3.1.0, com `steps`) e declara a base no artefacto. Os 8 ids deixam de ser ambíguos:
+ * o mapa leva-os, de todas as releases, ao mesmo estado actual.
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { MAP_BASE_RELEASE, loadIdMigrations, resolveSupersededId } from "./id-migration.js";
+import { cumulativeRefs, loadIdMigrations, mapBaseRelease, resolveSupersededId } from "./id-migration.js";
 import { getOntologyData } from "../tools/ontology-loader.js";
 import { handleResolveEntities } from "../tools/resolve-entities.js";
 
@@ -30,7 +34,7 @@ const AMBIGUOUS = [
   "DI-06-0755-appsec-engineer"
 ];
 
-describe("mapa de migração — dados do pino (KG v3.1.0)", () => {
+describe("mapa de migração — dados do pino (KG v4.1.0)", () => {
   it("está materializado e traz linhas de decision_involvement com baseline_refs", () => {
     const di = loadIdMigrations().filter((r) => r.kind === "decision_involvement");
     expect(di.length).toBeGreaterThan(0);
@@ -64,18 +68,30 @@ describe("os 208 ids servidos pela 0.22.0 (KG v2.0.0)", () => {
     expect(bad, `\n${bad.join("\n")}`).toEqual([]);
     // Codex, publicação do KG v3.1.0: 134 same_decision + 20 anchor_text_changed = 154 migrados; 54 removidos.
     // Igual no KG v4.0.0: as linhas de decision_involvement com baseline_refs não mudaram.
-    expect(counts).toEqual({ migrated: 154, removed_in_source: 54 });
+    // KG v4.1.0 (mapa cumulativo, até ao estado actual): 137 / 71. Das 154 migrações, 17 levavam a
+    // decisões que a revisão por capítulos (Manual v1.22.0) removeu, e passam a removidas; 31 levam
+    // ao id renomeado (anchor_text_changed). Verificado contra o mapa do v4.0.0, id a id.
+    expect(counts).toEqual({ migrated: 137, removed_in_source: 71 });
   });
 
-  it("os 8 ids dependentes da release: sem from_release são ambíguos, com from_release v2.0.0 resolvem-se", () => {
+  it("os 8 ids que eram dependentes da release: o mapa cumulativo leva-os ao mesmo destino de qualquer release", () => {
     for (const id of AMBIGUOUS) {
       const loose = resolveSupersededId("decision_involvement", id);
-      expect(loose.status, id).toBe("ambiguous_across_releases");
-      expect(loose.new_id, id).toBeUndefined();
-      expect(loose.candidates!.length, id).toBeGreaterThan(1);
       const strict = resolveSupersededId("decision_involvement", id, "v2.0.0");
       expect(["migrated", "removed_in_source"], id).toContain(strict.status);
+      expect(loose.status, id).toBe(strict.status);
+      expect(loose.new_id, id).toBe(strict.new_id);
     }
+  });
+
+  it("nenhum old_id do mapa tem destinos diferentes por release (o caminho de ambiguidade fica sem caso real)", () => {
+    const byKey = new Map<string, Set<string | null>>();
+    for (const r of loadIdMigrations()) {
+      const k = `${r.kind}|${r.old_id}`;
+      if (!byKey.has(k)) byKey.set(k, new Set());
+      byKey.get(k)!.add(r.new_id);
+    }
+    expect([...byKey].filter(([, v]) => v.size > 1).map(([k]) => k)).toEqual([]);
   });
 });
 
@@ -94,10 +110,11 @@ describe("resolve_entities serve o mapa quando o id pedido não é servido", () 
     expect(again.meta.id_migration).toBeUndefined();
   });
 
-  it("um id ambíguo sem from_release é declarado ambíguo, sem sucessor escolhido", () => {
-    const out = handleResolveEntities({ record_type: "decision_involvement", filters: { involvement_id: AMBIGUOUS[0] } }) as unknown as Out;
-    expect(out.meta.id_migration!.resolutions[0]!.status).toBe("ambiguous_across_releases");
-    expect(out.meta.id_migration!.resolutions[0]!.new_id).toBeUndefined();
+  it("um id que era ambíguo resolve-se sem from_release, com o mesmo resultado que com ela", () => {
+    const loose = handleResolveEntities({ record_type: "decision_involvement", filters: { involvement_id: AMBIGUOUS[0] } }) as unknown as Out;
+    const strict = handleResolveEntities({ record_type: "decision_involvement", filters: { involvement_id: AMBIGUOUS[0] }, from_release: "v2.0.0" }) as unknown as Out;
+    expect(loose.meta.id_migration!.resolutions[0]!.status).not.toBe("ambiguous_across_releases");
+    expect(loose.meta.id_migration!.resolutions[0]!.new_id).toBe(strict.meta.id_migration!.resolutions[0]!.new_id);
   });
 
   it("um filtro {in:[...]} misto resolve só os que faltam", () => {
@@ -125,7 +142,11 @@ describe("resolve_entities serve o mapa quando o id pedido não é servido", () 
  * destino num passo e pela cadeia). Os outros 67 mudaram antes do v3.1.0 e o mapa pinado não os tem:
  * são declarados `not_in_map` com a lacuna dita, nunca resolvidos por palpite.
  */
-describe("ids de secção (chunk_id) da 0.22.0 contra o mapa do KG v4.0.0", () => {
+/**
+ * 0.26.0 — KG v4.1.0: o mapa cumulativo cobre os 67 que faltavam. Os 334 resolvem-se num passo
+ * (`steps` dá o caminho), sem ressalva da base: v2.0.0 está em `cumulative_refs`.
+ */
+describe("ids de secção (chunk_id) da 0.22.0 contra o mapa do KG v4.1.0 (cumulativo)", () => {
   const gone = (
     JSON.parse(readFileSync(new URL("./__fixtures__/served-0.22.0-gone-chunk-ids.json", import.meta.url), "utf-8")) as { gone: string[] }
   ).gone;
@@ -136,11 +157,13 @@ describe("ids de secção (chunk_id) da 0.22.0 contra o mapa do KG v4.0.0", () =
       .map((l) => (JSON.parse(l) as { chunk_id: string }).chunk_id)
   );
 
-  it("a base do mapa é a release anterior ao pino (v3.1.0)", () => {
-    expect(MAP_BASE_RELEASE).toBe("v3.1.0");
+  it("a base vem do artefacto (manifesto), igual em todas as linhas: v4.0.0; cumulativo desde v2.0.0", () => {
+    expect(mapBaseRelease()).toBe("v4.0.0");
+    expect(new Set(loadIdMigrations().map((r) => r.base_release))).toEqual(new Set(["v4.0.0"]));
+    expect(cumulativeRefs()).toEqual(["v2.0.0", "v2.1.0", "v3.0.0", "v3.1.0"]);
   });
 
-  it("334 ids desaparecidos: 267 resolvem-se (com a ressalva da base), 67 ficam declarados fora do mapa", () => {
+  it("334 ids desaparecidos: todos se resolvem num passo (276 migrados, 58 removidos), nenhum fora do mapa", () => {
     expect(gone).toHaveLength(334);
     const counts: Record<string, number> = {};
     const bad: string[] = [];
@@ -148,15 +171,15 @@ describe("ids de secção (chunk_id) da 0.22.0 contra o mapa do KG v4.0.0", () =
       const r = resolveSupersededId("section", id, "v2.0.0");
       counts[r.status] = (counts[r.status] ?? 0) + 1;
       if (r.status === "migrated" && !servedChunks.has(r.new_id!)) bad.push(`${id} → ${r.new_id} não servido`);
-      if (r.status === "migrated" || r.status === "removed_in_source") {
-        if (r.asserted_from !== "v3.1.0" || !r.caveat) bad.push(`${id}: sem a ressalva da base`);
-      }
-      if (r.status === "not_in_map" && !/Lacuna declarada ao KG/.test(r.note)) bad.push(`${id}: not_in_map sem lacuna declarada`);
+      if (r.caveat) bad.push(`${id}: ressalva da base, mas v2.0.0 é cumulativa`);
+      if (!r.steps?.length) bad.push(`${id}: sem steps`);
+      if (r.status === "not_in_map") bad.push(`${id}: fora do mapa`);
       if (r.status === "ambiguous_across_releases") bad.push(`${id}: ambíguo`);
     }
     expect(bad, `\n${bad.join("\n")}`).toEqual([]);
-    expect((counts.migrated ?? 0) + (counts.removed_in_source ?? 0)).toBe(267);
-    expect(counts.not_in_map).toBe(67);
+    // Codex (nota de contrato v4.1): dos 67 que faltavam, 11 migrados + 56 removidos; dos 267, 2
+    // foram entretanto removidos da fonte (58 = 56 + 2).
+    expect(counts).toEqual({ migrated: 276, removed_in_source: 58 });
   });
 
   it("todo o new_id de secção do mapa é um chunk_id que esta versão serve", () => {
@@ -186,9 +209,10 @@ describe("resolve_entities(record_type=\"id_migration\")", () => {
     expect(di.meta.id_migration!.resolutions[0]!.status).toBe("migrated");
   });
 
-  it("as duas decisões do cap. 10 passam a us07 (same_decision)", () => {
+  it("as duas decisões do cap. 10 passam a us07 (same_decision, depois anchor_text_changed)", () => {
     const rows = loadIdMigrations().filter((r) => r.kind === "decision_involvement" && /^DI-10-cap-2f8c361d05-/.test(r.old_id));
-    expect(rows.map((r) => r.new_id).sort()).toEqual(["DI-10-us07-2f8c361d05-appsec-engineer", "DI-10-us07-2f8c361d05-tech-lead"]);
+    // KG v4.1.0: a âncora mudou na revisão do cap. 10 (anchor_text_changed); o mapa cumulativo leva ao id actual.
+    expect(rows.map((r) => r.new_id).sort()).toEqual(["DI-10-us07-7899470668-appsec-engineer", "DI-10-us07-7899470668-tech-lead"]);
     for (const r of rows) expect(servedNow.has(r.new_id!)).toBe(true);
   });
 });

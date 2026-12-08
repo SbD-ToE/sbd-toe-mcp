@@ -38,7 +38,7 @@ import {
   type RegulatoryOverlayData,
   type RegulatoryPlaybook
 } from "./regulatory-overlay-loader.js";
-import { ID_MIGRATIONS_PATH, MAP_BASE_RELEASE, kindsOf, loadIdMigrations, migrationReleases, resolveSupersededId } from "../serving/id-migration.js";
+import { ID_MIGRATIONS_PATH, cumulativeRefs, kindsOf, mapBaseRelease, loadIdMigrations, migrationReleases, resolveSupersededId } from "../serving/id-migration.js";
 import type { Affordance } from "../serving/protocol-envelope.js";
 import { resolveEntitiesAffordances } from "../serving/affordances.js";
 import {
@@ -547,11 +547,12 @@ function resolveEntitiesCore(
         ...result.meta,
         id_migration: {
           source: ID_MIGRATIONS_PATH,
-          map_base_release: MAP_BASE_RELEASE,
+          map_base_release: mapBaseRelease(),
+          cumulative_refs: cumulativeRefs(),
           resolutions,
           note:
             "Resolução de cada old_id pedido. Para ler o registo atual, usa o new_id na tool que serve esse tipo. " +
-            "Um id ambíguo só se resolve com from_release; uma linha sem baseline_refs só é afirmada a partir de map_base_release (ver caveat)."
+            "Um id ambíguo só se resolve com from_release. Ids lidos de map_base_release ou de cumulative_refs resolvem num passo (steps dá o caminho); de outra release, a linha da base leva caveat."
         }
       } as typeof result.meta;
     }

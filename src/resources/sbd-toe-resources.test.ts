@@ -55,7 +55,11 @@ describe("buildChapterApplicabilityJson", () => {
     expect(by.get("06-desenvolvimento-seguro")?.demand.obrigatorio ?? 0).toBeGreaterThan(0); // cap06 dev L1 tem obrigatórios autorados
     expect(by.get("11-deploy-seguro")).toBeDefined();
     expect(by.get("13-formacao-onboarding")).toBeDefined();
-    expect(by.get("13-formacao-onboarding")?.dominant).not.toBe("obrigatorio");
+    // Até ao KG v4.0.0 o cap. 13 em L1 era sobretudo «específico» (1 obrigatório). O Manual v1.22.0
+    // (revisão por capítulos) autorou a formação básica como obrigatória em L1 (onboarding, trilho
+    // básico TRN-001, validação TRN-003, microlearning de IA): 15 obrigatórios, 13 recomendados no
+    // KG v4.1.0. O princípio do teste (L1 não exclui; procura graduada) mantém-se; a dominância é dado.
+    expect(by.get("13-formacao-onboarding")?.demand.obrigatorio ?? 0).toBeGreaterThan(0);
   });
 
   it("L2 carries chapter-06/11 with authored demand (nothing 'unlocks' — it scales)", () => {
