@@ -1351,27 +1351,27 @@
         "ci_cd",
         "documentation"
       ],
-      "evidence_expectation": "Sistemas que integram componentes AI/ML (LLMs, modelos preditivos, RAG, agentes autónomos) têm padrões arquitetónicos dedicados: trust boundaries explícitas entre training data / model artifacts / inference endpoints / tool invocations agenticas; controlos de input sanitization e output filtering específicos para prompt injection directa e indirecta (LLM01-2025, AML.T0051.001); rate limiting e isolamento de chamadas a LLM; aprovação de tool invocations agenticas com escopo limitado (AML.T0086); proveniência de modelos e datasets documentada (AML.T0010, LLM03-2025); arquitectura considera scenarios de model theft (ML05-2023) e training data poisoning (AML.T0020); zonas de confiança incluem componentes AI como participantes distintos (não como bibliotecas opacas). Supervisão humana mínima, proporcional à autonomia: quem supervisiona pode ignorar ou anular o *output* do componente, parar o componente em estado seguro ou passar a um *fallback* sem IA, e recebe sinais de anomalia (degradação, *drift*, respostas fora do esperado). Em sistemas que geram ou manipulam imagem, vídeo ou áudio realistas: filtros e classificadores de segurança de conteúdo na entrada e na saída, que bloqueiam a geração de imagens íntimas não consentidas de pessoas identificáveis e de material de abuso sexual de crianças; a utilização indevida detectada é bloqueada, registada e corrigida. Quando um agente guarda memória entre sessões, a memória é tratada como um armazém de dados do sistema: está definido quem pode escrever nela e o quê, e cada entrada guarda a sua origem; o acesso está isolado por utilizador, por tarefa e por cliente; a retenção e o apagamento estão definidos, e os dados pessoais que lá ficam seguem as regras de tratamento da aplicação; o que se lê da memória entra no contexto do modelo como conteúdo não confiável (fontes de conhecimento do agente).",
+      "evidence_expectation": "Padrões arquitetónicos específicos para sistemas com componentes AI/ML",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
-        "ART-release-gate-57ec988cdb",
-        "ART-artifact-provenance-8b1bffca3c"
+        "ART-artifact-provenance-8b1bffca3c",
+        "ART-dependency-inventory-4ddd43ae4f"
       ],
       "expected_artifacts": [
-        {
-          "artifact_type_id": "ART-release-gate-57ec988cdb",
-          "confidence": 0.9,
-          "name": "Release Gate",
-          "shared_salient_tokens": [
-            "aprovacao"
-          ]
-        },
         {
           "artifact_type_id": "ART-artifact-provenance-8b1bffca3c",
           "confidence": 0.88,
           "name": "Artifact Provenance",
           "shared_salient_tokens": [
             "proveniencia"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-dependency-inventory-4ddd43ae4f",
+          "confidence": 0.64,
+          "name": "Dependency Inventory",
+          "shared_salient_tokens": [
+            "componente"
           ]
         }
       ],
@@ -1381,42 +1381,44 @@
       "maps_to_requirement_id": "ARC-014",
       "requirement_category": "ARC",
       "requirement_name": "Padrões arquitetónicos específicos para sistemas com componentes AI/ML",
-      "responsible_roles": [],
+      "responsible_roles": [
+        "AppSec",
+        "Arquitecto"
+      ],
       "risk_level_hint": "L2+",
       "source_bundle": "04-arquitetura-segura",
-      "source_document": "04-arquitetura-segura/addon/01-catalogo-requisitos.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/04-arquitetura-segura/addon/05-validacao.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
-      "verification_when": null
+      "verification_logic": "Trust boundaries AI/ML no DFD, com a IA como participante distinto; controlos de entrada e de saída contra prompt injection; proveniência de modelos e datasets; supervisão humana proporcional à autonomia",
+      "verification_when": "Design inicial; introdução ou troca de componente de IA"
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "logs",
-        "ci_cd"
+        "ci_cd",
+        "documentation"
       ],
-      "evidence_expectation": "Quando o sistema inclui agentes autónomos que invocam *tools* (criar PR, ler segredos, deploy, escrever em sistemas externos), cada agente é tratado como um principal não-humano distinto, com identidade própria (workload identity efémera via OIDC), *scope* mínimo necessário por *tool* e por ambiente, e nunca reutiliza credenciais humanas. Em níveis de autonomia A2+ (ver Cap. 02 — níveis de autonomia), a arquitectura inclui adicionalmente: (1) intent declaration estruturada antes de cada *tool call* destrutivo, registada em audit (REQ-AGN-004); (2) aprovação humana out-of-band para acções com efeito destrutivo ou em sistemas externos críticos (LLM06-2025 — Excessive Agency); (3) kill-switch operacional que revoga credenciais e termina sessões em segundos (REQ-AGN-003); (4) audit completo por tool invocation (timestamp, agent identity, scope, intent declarado, acção real, outcome) integrado com observabilidade do Cap. 12 (AML.M0024 AI Telemetry Logging). A aprovação *out-of-band* segue o grau de autonomia, como na Política 16 §11.2: em A3 é substituída por *revert* automático e notificação, em A4 por auditoria periódica. Nos agentes de um sistema de IA de risco elevado, a supervisão humana que o AI Act exige não é retirada pelo apetite (invariante 2).",
-      "evidence_type": "log",
+      "evidence_expectation": "Agentes AI operam como *principals* isolados com mandate e least privilege",
+      "evidence_type": "workflow",
       "expected_artifact_type_ids": [
-        "ART-log-stream-b67ee06f7e",
-        "ART-approval-record-6fe32eb803"
+        "ART-approval-record-6fe32eb803",
+        "ART-release-gate-57ec988cdb"
       ],
       "expected_artifacts": [
-        {
-          "artifact_type_id": "ART-log-stream-b67ee06f7e",
-          "confidence": 0.7,
-          "name": "Log Stream",
-          "shared_salient_tokens": [
-            "audit",
-            "log"
-          ]
-        },
         {
           "artifact_type_id": "ART-approval-record-6fe32eb803",
           "confidence": 0.68,
           "name": "Approval Record",
+          "shared_salient_tokens": [
+            "aprovacao"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-release-gate-57ec988cdb",
+          "confidence": 0.68,
+          "name": "Release Gate",
           "shared_salient_tokens": [
             "aprovacao"
           ]
@@ -1428,14 +1430,17 @@
       "maps_to_requirement_id": "ARC-015",
       "requirement_category": "ARC",
       "requirement_name": "Agentes AI operam como principals isolados com mandate e least privilege",
-      "responsible_roles": [],
+      "responsible_roles": [
+        "AppSec",
+        "Arquitecto"
+      ],
       "risk_level_hint": "L2+",
       "source_bundle": "04-arquitetura-segura",
-      "source_document": "04-arquitetura-segura/addon/01-catalogo-requisitos.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/04-arquitetura-segura/addon/05-validacao.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
-      "verification_when": null
+      "verification_logic": "Identidade dedicada efémera e scope mínimo por tool; em A2+, intent declaration, aprovação out-of-band, kill-switch exercitado e audit por tool invocation (checklist da US-16)",
+      "verification_when": "Antes da activação do *mandate*; em cada subida de nível de autonomia"
     },
     {
       "authority_class": "normative",
@@ -2353,7 +2358,7 @@
         "logs",
         "ci_cd"
       ],
-      "evidence_expectation": "Segredos injectados via cofre ou variáveis de ambiente protegidas pela plataforma; ausência de segredos em YAML de pipeline, logs ou ficheiros versionados; mascaramento de valores sensíveis activo nos logs.",
+      "evidence_expectation": "Segredos injectados via cofre ou variáveis de ambiente protegidas pela plataforma; ausência de segredos em YAML de pipeline, logs ou ficheiros versionados; mascaramento de valores sensíveis activo nos logs; sem credenciais partilhadas entre pipelines de aplicações distintas: cada pipeline usa credenciais próprias.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
         "ART-log-stream-b67ee06f7e",
@@ -2378,8 +2383,8 @@
         }
       ],
       "id": "EP-CIC-003",
-      "maps_to_control_id": "CTRL-secrets-gestao-de-segredos-e-identidades-operacionais-e2c86cdfe9",
-      "maps_to_control_name": "Gestão de segredos e identidades operacionais",
+      "maps_to_control_id": "CTRL-code-integrity-integridade-e-governacao-de-pipelines-d5b14eeef2",
+      "maps_to_control_name": "Integridade e governação de pipelines",
       "maps_to_requirement_id": "CIC-003",
       "requirement_category": "CIC",
       "requirement_name": "Gestão segura de segredos no pipeline",
@@ -2389,7 +2394,7 @@
       "source_document": "010-sbd-manual/07-cicd-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Segredos injectados via cofre ou variáveis de ambiente protegidas pela plataforma; ausência de segredos em YAML de pipeline, logs ou ficheiros versionados; mascaramento de valores sensíveis activo nos logs.",
+      "verification_logic": "Segredos injectados via cofre ou variáveis de ambiente protegidas pela plataforma; ausência de segredos em YAML de pipeline, logs ou ficheiros versionados; mascaramento de valores sensíveis activo nos logs; sem credenciais partilhadas entre pipelines de aplicações distintas: cada pipeline usa credenciais próprias.",
       "verification_when": null
     },
     {
@@ -2617,7 +2622,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Tokens e credenciais usados pelo pipeline com âmbito mínimo necessário; rotação periódica definida e evidenciada; sem credenciais partilhadas entre pipelines de aplicações distintas.",
+      "evidence_expectation": "Tokens e credenciais usados pelo pipeline com âmbito mínimo necessário; rotação periódica definida e evidenciada. A proibição de credenciais partilhadas entre pipelines de aplicações distintas vale em todos os níveis e está no CIC-003.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-artifact-provenance-8b1bffca3c",
@@ -2653,7 +2658,7 @@
       "source_document": "010-sbd-manual/07-cicd-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Tokens e credenciais usados pelo pipeline com âmbito mínimo necessário; rotação periódica definida e evidenciada; sem credenciais partilhadas entre pipelines de aplicações distintas.",
+      "verification_logic": "Tokens e credenciais usados pelo pipeline com âmbito mínimo necessário; rotação periódica definida e evidenciada. A proibição de credenciais partilhadas entre pipelines de aplicações distintas vale em todos os níveis e está no CIC-003.",
       "verification_when": null
     },
     {
@@ -2799,7 +2804,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "A classificação de cada aplicação é aprovada pela entidade proporcional ao risco: L1 pelo tech lead ou equivalente, L2 pelo AppSec referente da equipa, L3 pelo CISO ou equivalente; a aprovação é documentada, datada e rastreável ao responsável.",
+      "evidence_expectation": "A classificação de cada aplicação é aprovada pela entidade proporcional ao risco: L1 pelo tech lead ou equivalente, L2 pelo AppSec referente da equipa, L3 pelo CISO ou equivalente, após validação pelo AppSec, com consulta ao GRC/Compliance quando a aplicação está sujeita a regulação; a aprovação é documentada, datada e rastreável ao responsável.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
@@ -2835,7 +2840,7 @@
       "source_document": "010-sbd-manual/01-classificacao-aplicacoes/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "A classificação de cada aplicação é aprovada pela entidade proporcional ao risco: L1 pelo tech lead ou equivalente, L2 pelo AppSec referente da equipa, L3 pelo CISO ou equivalente; a aprovação é documentada, datada e rastreável ao responsável.",
+      "verification_logic": "A classificação de cada aplicação é aprovada pela entidade proporcional ao risco: L1 pelo tech lead ou equivalente, L2 pelo AppSec referente da equipa, L3 pelo CISO ou equivalente, após validação pelo AppSec, com consulta ao GRC/Compliance quando a aplicação está sujeita a regulação; a aprovação é documentada, datada e rastreável ao responsável.",
       "verification_when": null
     },
     {
@@ -3558,7 +3563,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Network policies activas por namespace; sem acesso inter-namespace por omissão; workloads críticos em namespaces dedicados com políticas de rede explícitas; evidência de enforcement activo.",
+      "evidence_expectation": "Network policies activas por namespace; sem acesso inter-namespace por omissão: política deny-all por defeito em cada namespace, com o tráfego de entrada permitido declarado explicitamente; evidência de enforcement activo. Em L3, também microssegmentação entre workloads dentro do namespace e workloads críticos em namespaces dedicados, com políticas de rede explícitas.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-policy-report-7e52280504",
@@ -3589,12 +3594,12 @@
       "requirement_category": "CNT",
       "requirement_name": "Isolamento de namespace e políticas de rede em Kubernetes",
       "responsible_roles": [],
-      "risk_level_hint": "L3",
+      "risk_level_hint": "L2+",
       "source_bundle": "09-containers-imagens",
       "source_document": "010-sbd-manual/09-containers-imagens/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Network policies activas por namespace; sem acesso inter-namespace por omissão; workloads críticos em namespaces dedicados com políticas de rede explícitas; evidência de enforcement activo.",
+      "verification_logic": "Network policies activas por namespace; sem acesso inter-namespace por omissão: política deny-all por defeito em cada namespace, com o tráfego de entrada permitido declarado explicitamente; evidência de enforcement activo. Em L3, também microssegmentação entre workloads dentro do namespace e workloads críticos em namespaces dedicados, com políticas de rede explícitas.",
       "verification_when": null
     },
     {
@@ -3923,7 +3928,7 @@
         "logs",
         "documentation"
       ],
-      "evidence_expectation": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (*auto-merge*) admitida só para actualizações *patch* ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações *minor* e *major* exigem revisão humana. Com apetite AP2 ou AP3 declarado, a revisão humana de *patch* e *minor* lê-se pela Política 13 §4; o *major* é classe sensível e fica sempre com revisão humana.",
+      "evidence_expectation": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (*auto-merge*) admitida em L2 só para actualizações *patch* ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações *minor* e *major* exigem revisão humana. Em L3, com o apetite por omissão (AP1), não há integração automática: as actualizações *patch* e de segurança têm revisão humana acelerada antes do *merge* (Política 13 §4.1). Com apetite AP2 ou AP3 declarado, em L2 ou L3, a revisão humana de *patch* e *minor* lê-se pelo modelo de apetite e pela Política 13 §4; o *major* é classe sensível e fica sempre em AP1, com revisão humana.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
@@ -3959,7 +3964,7 @@
       "source_document": "010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (*auto-merge*) admitida só para actualizações *patch* ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações *minor* e *major* exigem revisão humana. Com apetite AP2 ou AP3 declarado, a revisão humana de *patch* e *minor* lê-se pela Política 13 §4; o *major* é classe sensível e fica sempre com revisão humana.",
+      "verification_logic": "Bot de actualização activo (ex: Dependabot, Renovate); PRs gerados automaticamente com informação de impacto semver, changelogs e testes; intervenção humana obrigatória para breaking changes; integração automática (*auto-merge*) admitida em L2 só para actualizações *patch* ou de segurança, com todos os gates obrigatórios verdes, registo rastreável e declarada na política de actualizações; actualizações *minor* e *major* exigem revisão humana. Em L3, com o apetite por omissão (AP1), não há integração automática: as actualizações *patch* e de segurança têm revisão humana acelerada antes do *merge* (Política 13 §4.1). Com apetite AP2 ou AP3 declarado, em L2 ou L3, a revisão humana de *patch* e *minor* lê-se pelo modelo de apetite e pela Política 13 §4; o *major* é classe sensível e fica sempre em AP1, com revisão humana.",
       "verification_when": null
     },
     {
@@ -4105,7 +4110,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "O inventário AI/ML (DEP-011) é materializado como AI BOM em formato standardizado por *build* — prefere-se CycloneDX 1.6 com extensão ml-bom (publicada em 2024) ou equivalente reconhecido (ML-BOM, AIBOM). O AI BOM é artefacto do *build* (não análise separada), versionado, e ligado ao SBOM principal. Inclui modelos, datasets, MCP servers/tools e prompts embebidos com versão *pinned*, hash, *provider* e licença. Em L1, a lista declarada do DEP-011 faz as vezes de AI BOM, em formato livre; o formato standardizado por build aplica-se a partir de L2.",
+      "evidence_expectation": "O inventário AI/ML (DEP-011) é materializado como AI BOM em formato standardizado por *build* — prefere-se CycloneDX 1.6 ou posterior, com a capacidade ML-BOM (introduzida na v1.5, em 2023), ou equivalente reconhecido (ML-BOM, AIBOM). O AI BOM é artefacto do *build* (não análise separada), versionado, e ligado ao SBOM principal. Inclui modelos, datasets, MCP servers/tools e prompts embebidos com versão *pinned*, hash, *provider* e licença. Em L1, a lista declarada do DEP-011 faz as vezes de AI BOM, em formato livre; o formato standardizado por build aplica-se a partir de L2.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-sbom-ec0b691fce",
@@ -4141,7 +4146,7 @@
       "source_document": "010-sbd-manual/05-dependencias-sbom-sca/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "O inventário AI/ML (DEP-011) é materializado como AI BOM em formato standardizado por *build* — prefere-se CycloneDX 1.6 com extensão ml-bom (publicada em 2024) ou equivalente reconhecido (ML-BOM, AIBOM). O AI BOM é artefacto do *build* (não análise separada), versionado, e ligado ao SBOM principal. Inclui modelos, datasets, MCP servers/tools e prompts embebidos com versão *pinned*, hash, *provider* e licença. Em L1, a lista declarada do DEP-011 faz as vezes de AI BOM, em formato livre; o formato standardizado por build aplica-se a partir de L2.",
+      "verification_logic": "O inventário AI/ML (DEP-011) é materializado como AI BOM em formato standardizado por *build* — prefere-se CycloneDX 1.6 ou posterior, com a capacidade ML-BOM (introduzida na v1.5, em 2023), ou equivalente reconhecido (ML-BOM, AIBOM). O AI BOM é artefacto do *build* (não análise separada), versionado, e ligado ao SBOM principal. Inclui modelos, datasets, MCP servers/tools e prompts embebidos com versão *pinned*, hash, *provider* e licença. Em L1, a lista declarada do DEP-011 faz as vezes de AI BOM, em formato livre; o formato standardizado por build aplica-se a partir de L2.",
       "verification_when": null
     },
     {
@@ -4238,7 +4243,7 @@
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [],
-      "evidence_expectation": "Guidelines por linguagem/stack publicadas em repositório versionado; aprovação formal por Gestor Técnico e AppSec documentada; data de última revisão disponível e dentro do período de validade.",
+      "evidence_expectation": "Guidelines por linguagem/stack publicadas em repositório versionado; aprovação formal pelo Tech Lead e pelo AppSec documentada; data de última revisão disponível e dentro do período de validade.",
       "evidence_type": "document",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
@@ -4274,7 +4279,7 @@
       "source_document": "010-sbd-manual/06-desenvolvimento-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Guidelines por linguagem/stack publicadas em repositório versionado; aprovação formal por Gestor Técnico e AppSec documentada; data de última revisão disponível e dentro do período de validade.",
+      "verification_logic": "Guidelines por linguagem/stack publicadas em repositório versionado; aprovação formal pelo Tech Lead e pelo AppSec documentada; data de última revisão disponível e dentro do período de validade.",
       "verification_when": null
     },
     {
@@ -4422,7 +4427,7 @@
         "ci_cd",
         "documentation"
       ],
-      "evidence_expectation": "Excepções documentadas com: justificação técnica, mitigação definida, aprovação explícita por papel autorizado e prazo de validade; registo de excepções activas revisto periodicamente e disponível para auditoria.",
+      "evidence_expectation": "Excepções documentadas com: justificação técnica, mitigação definida, aprovação explícita por papel autorizado e prazo de validade; registo de excepções activas revisto periodicamente e disponível para auditoria. Em L1, a excepção regista-se na forma simples: uma linha com dono, justificação, prazo de no máximo 90 dias e o aprovador da alçada da Política 05 §6.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
@@ -4454,12 +4459,12 @@
       "requirement_category": "DEV",
       "requirement_name": "Gestão formal de excepções técnicas e desvios a guidelines",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "06-desenvolvimento-seguro",
       "source_document": "010-sbd-manual/06-desenvolvimento-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Excepções documentadas com: justificação técnica, mitigação definida, aprovação explícita por papel autorizado e prazo de validade; registo de excepções activas revisto periodicamente e disponível para auditoria.",
+      "verification_logic": "Excepções documentadas com: justificação técnica, mitigação definida, aprovação explícita por papel autorizado e prazo de validade; registo de excepções activas revisto periodicamente e disponível para auditoria. Em L1, a excepção regista-se na forma simples: uma linha com dono, justificação, prazo de no máximo 90 dias e o aprovador da alçada da Política 05 §6.",
       "verification_when": null
     },
     {
@@ -4603,21 +4608,12 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Decisões de segurança relevantes e excepções anotadas no código com referência rastreável ao requisito canónico ou decisão documentada (ex: // SEC-L3-VAL-SQLI, @sec:exception:DEV-005); possível auditar a ligação entre código e requisito sem contexto externo.",
+      "evidence_expectation": "Decisões de segurança relevantes e excepções anotadas no código com referência rastreável ao requisito canónico ou decisão documentada (ex: // SEC-L3-VAL-SQLI, @sec:justificado: ); possível auditar a ligação entre código e requisito sem contexto externo.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
-        "ART-exception-record-7dd76e5b70",
         "ART-test-report-b11c5dfb8a"
       ],
       "expected_artifacts": [
-        {
-          "artifact_type_id": "ART-exception-record-7dd76e5b70",
-          "confidence": 0.54,
-          "name": "Exception Record",
-          "shared_salient_tokens": [
-            "exception"
-          ]
-        },
         {
           "artifact_type_id": "ART-test-report-b11c5dfb8a",
           "confidence": 0.54,
@@ -4639,7 +4635,7 @@
       "source_document": "010-sbd-manual/06-desenvolvimento-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Decisões de segurança relevantes e excepções anotadas no código com referência rastreável ao requisito canónico ou decisão documentada (ex: // SEC-L3-VAL-SQLI, @sec:exception:DEV-005); possível auditar a ligação entre código e requisito sem contexto externo.",
+      "verification_logic": "Decisões de segurança relevantes e excepções anotadas no código com referência rastreável ao requisito canónico ou decisão documentada (ex: // SEC-L3-VAL-SQLI, @sec:justificado: ); possível auditar a ligação entre código e requisito sem contexto externo.",
       "verification_when": null
     },
     {
@@ -4876,7 +4872,7 @@
         "logs",
         "ci_cd"
       ],
-      "evidence_expectation": "Credenciais usadas no deploy com âmbito limitado ao necessário e duração mínima (tokens de curta duração preferidos a credenciais permanentes); sem credenciais de deploy partilhadas entre aplicações; logs de uso de credenciais disponíveis.",
+      "evidence_expectation": "Credenciais usadas no deploy com âmbito limitado ao necessário e duração mínima: *workload identity*/OIDC obrigatório em L3, e em L2 onde a plataforma o suporta (caso contrário, credenciais de vida curta com rotação); recomendado em L1 (tokens de curta duração em vez de credenciais permanentes); sem credenciais de deploy partilhadas entre aplicações; logs de uso de credenciais disponíveis.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
         "ART-log-stream-b67ee06f7e",
@@ -4912,7 +4908,7 @@
       "source_document": "010-sbd-manual/11-deploy-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Credenciais usadas no deploy com âmbito limitado ao necessário e duração mínima (tokens de curta duração preferidos a credenciais permanentes); sem credenciais de deploy partilhadas entre aplicações; logs de uso de credenciais disponíveis.",
+      "verification_logic": "Credenciais usadas no deploy com âmbito limitado ao necessário e duração mínima: *workload identity*/OIDC obrigatório em L3, e em L2 onde a plataforma o suporta (caso contrário, credenciais de vida curta com rotação); recomendado em L1 (tokens de curta duração em vez de credenciais permanentes); sem credenciais de deploy partilhadas entre aplicações; logs de uso de credenciais disponíveis.",
       "verification_when": null
     },
     {
@@ -5100,7 +5096,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Aplicável a sistemas com agentes AI: em L2, canary de modelo; em L3, também gate de demoção automática de autonomia. Mudança de versão maior de modelo (provider, novo *fine-tune* ou *system prompt* com impacto material) é promovida via canary — fracção controlada de tráfego durante janela observável, com critérios objetivos de promoção e de rollback automático (taxa de erro, *off-policy events*, latência); um gate automático desce o autonomy_level do agente (ex.: A3 → A2) quando a *eval suite* não confirma o nível pretendido, até resolução.",
+      "evidence_expectation": "Aplicável a sistemas com agentes AI: em L2, canary de modelo; em L3, também gate de demoção automática de autonomia. Mudança de versão maior de modelo (provider, novo *fine-tune* ou *system prompt* com impacto material) é promovida via canary — fracção controlada de tráfego durante janela observável, com critérios objetivos de promoção e de rollback automático: em L2, os sinais que existem nesse nível (taxa de erro, latência, resultados da avaliação); em L3, também os *off-policy events* (OPS-014); um gate automático desce o autonomy_level do agente (ex.: A3 → A2) quando a *eval suite* não confirma o nível pretendido, até resolução.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-release-gate-57ec988cdb",
@@ -5137,7 +5133,7 @@
       "source_document": "010-sbd-manual/11-deploy-seguro/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Aplicável a sistemas com agentes AI: em L2, canary de modelo; em L3, também gate de demoção automática de autonomia. Mudança de versão maior de modelo (provider, novo *fine-tune* ou *system prompt* com impacto material) é promovida via canary — fracção controlada de tráfego durante janela observável, com critérios objetivos de promoção e de rollback automático (taxa de erro, *off-policy events*, latência); um gate automático desce o autonomy_level do agente (ex.: A3 → A2) quando a *eval suite* não confirma o nível pretendido, até resolução.",
+      "verification_logic": "Aplicável a sistemas com agentes AI: em L2, canary de modelo; em L3, também gate de demoção automática de autonomia. Mudança de versão maior de modelo (provider, novo *fine-tune* ou *system prompt* com impacto material) é promovida via canary — fracção controlada de tráfego durante janela observável, com critérios objetivos de promoção e de rollback automático: em L2, os sinais que existem nesse nível (taxa de erro, latência, resultados da avaliação); em L3, também os *off-policy events* (OPS-014); um gate automático desce o autonomy_level do agente (ex.: A3 → A2) quando a *eval suite* não confirma o nível pretendido, até resolução.",
       "verification_when": null
     },
     {
@@ -5452,10 +5448,30 @@
       "detectable_in": [
         "config"
       ],
-      "evidence_expectation": "Toda a comunicação entre cliente e servidor e entre serviços internos usa TLS com versão mínima definida; versões inseguras (TLS 1.0, 1.1, SSLv3) desactivadas e verificáveis por configuração.",
+      "evidence_expectation": "Resultado de scanner TLS. Configuração com versão mínima.",
       "evidence_type": "config",
-      "expected_artifact_type_ids": [],
-      "expected_artifacts": [],
+      "expected_artifact_type_ids": [
+        "ART-sca-report-da2c6d2413",
+        "ART-test-report-b11c5dfb8a"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-sca-report-da2c6d2413",
+          "confidence": 0.88,
+          "name": "Sca Report",
+          "shared_salient_tokens": [
+            "scan"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-test-report-b11c5dfb8a",
+          "confidence": 0.76,
+          "name": "Test Report",
+          "shared_salient_tokens": [
+            "scan"
+          ]
+        }
+      ],
       "id": "EP-ENC-001",
       "maps_to_control_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
       "maps_to_control_name": "Criptografia aplicacional e protecção de dados",
@@ -5465,42 +5481,22 @@
       "responsible_roles": [],
       "risk_level_hint": "L1+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Verificar a configuração TLS entre cliente e servidor e entre serviços internos. Confirmar a versão mínima e que as versões inseguras estão desativadas.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "config"
       ],
-      "evidence_expectation": "Dados classificados como sensíveis (PII, credenciais, dados financeiros) encriptados em armazenamento persistente; chaves de encriptação geridas separadamente dos dados; evidência de aplicação a todos os datastores relevantes. Em L3, os formatos de dados guardados que se criem ou revejam identificam o mecanismo e a chave que os protegem (formato versionado), para que uma troca de algoritmo se faça por etapas, sem decifrar tudo de uma vez.",
-      "evidence_type": "workflow",
-      "expected_artifact_type_ids": [
-        "ART-operational-evidence-f5e852756f",
-        "ART-validation-evidence-79f6aaf0ec"
-      ],
-      "expected_artifacts": [
-        {
-          "artifact_type_id": "ART-operational-evidence-f5e852756f",
-          "confidence": 0.54,
-          "name": "Operational Evidence",
-          "shared_salient_tokens": [
-            "evidencia"
-          ]
-        },
-        {
-          "artifact_type_id": "ART-validation-evidence-79f6aaf0ec",
-          "confidence": 0.54,
-          "name": "Validation Evidence",
-          "shared_salient_tokens": [
-            "evidencia"
-          ]
-        }
-      ],
+      "evidence_expectation": "Configuração de encriptação por *datastore*. Chaves geridas separadamente dos dados.",
+      "evidence_type": "config",
+      "expected_artifact_type_ids": [],
+      "expected_artifacts": [],
       "id": "EP-ENC-002",
       "maps_to_control_id": "CTRL-data-protection-criptografia-aplicacional-e-proteccao-de-dados-a4afa5b411",
       "maps_to_control_name": "Criptografia aplicacional e protecção de dados",
@@ -5510,10 +5506,10 @@
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Rever a configuração de cada *datastore* com dados sensíveis e a gestão das chaves. Em L3, confirmar que os formatos novos ou revistos identificam o mecanismo e a chave.",
       "verification_when": null
     },
     {
@@ -5566,9 +5562,10 @@
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "ci_cd",
+        "config"
       ],
-      "evidence_expectation": "Passwords armazenadas com algoritmo adaptativo resistente a força bruta (bcrypt, Argon2, PBKDF2); factor de custo configurado e revisto periodicamente; ausência de hashing estático ou reversível confirmada.",
+      "evidence_expectation": "Configuração do *hashing*. Ausência de *hash* estático ou reversível.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [],
       "expected_artifacts": [],
@@ -5581,10 +5578,10 @@
       "responsible_roles": [],
       "risk_level_hint": "L1+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Rever o armazenamento de *passwords*. Confirmar algoritmo adaptativo e fator de custo configurado.",
       "verification_when": null
     },
     {
@@ -5593,7 +5590,7 @@
       "detectable_in": [
         "logs"
       ],
-      "evidence_expectation": "Passwords, tokens, números de cartão, dados pessoais sensíveis não aparecem em claro em logs, respostas de erro ou outputs de debugging; cobertura verificada por análise de logs e teste.",
+      "evidence_expectation": "Amostra de logs e respostas sem dados sensíveis em claro.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
         "ART-log-stream-b67ee06f7e",
@@ -5626,19 +5623,20 @@
       "responsible_roles": [],
       "risk_level_hint": "L1+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Provocar operações e erros com dados sensíveis. Confirmar que não aparecem em claro em logs, respostas de erro ou *outputs* de *debugging*.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "ci_cd",
+        "documentation"
       ],
-      "evidence_expectation": "Ferramenta de detecção de segredos activa no pipeline (ex: truffleHog, gitleaks, detect-secrets); commits com segredos detectados bloqueados ou alertados; sem segredos em claro no histórico do repositório.",
+      "evidence_expectation": "Relatório da deteção. *Commit* bloqueado ou alertado. Histórico sem segredos em claro.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
         "ART-artifact-provenance-8b1bffca3c",
@@ -5672,19 +5670,20 @@
       "responsible_roles": [],
       "risk_level_hint": "L1+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Confirmar a deteção de segredos ativa no *pipeline* e fazer um *commit* de teste com um segredo fictício.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "ci_cd",
+        "documentation"
       ],
-      "evidence_expectation": "Política de rotação definida por tipo de segredo; rotação executada nos prazos definidos; evidência de rotação auditável; ausência de chaves sem data de expiração para material crítico. Cada chave criptográfica tem ciclo de vida definido (geração, distribuição, armazenamento, cópia de segurança, arquivo, recuperação, revogação e destruição), com regras de utilização por tipo de chave; as chaves retiradas guardam-se só para decifrar dados existentes. Os certificados constam de um inventário com dono, validade e local de guarda da chave, com alerta antes da expiração e renovação automatizada quando possível (Política 18 §6.4). Quando muda o algoritmo de uma chave que protege dados guardados, há um plano para esses dados, com dono e prazo: re-cifrar, voltar a embrulhar a chave de dados com a chave nova, ou mantê-los decifráveis até ao fim da retenção.",
+      "evidence_expectation": "Registos de rotação. Inventário de certificados com dono e validade.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
         "ART-alert-policy-c55180d8ab",
@@ -5693,11 +5692,10 @@
       "expected_artifacts": [
         {
           "artifact_type_id": "ART-alert-policy-c55180d8ab",
-          "confidence": 0.66,
+          "confidence": 0.64,
           "name": "Alert Policy",
           "shared_salient_tokens": [
-            "alerta",
-            "politica"
+            "alerta"
           ]
         },
         {
@@ -5718,20 +5716,18 @@
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Rever a política de rotação, o ciclo de vida das chaves e o inventário de certificados. Confirmar rotações dentro dos prazos e alertas antes da expiração.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
-      "detectable_in": [
-        "config"
-      ],
-      "evidence_expectation": "Respostas com dados sensíveis incluem cabeçalhos que inibem caching (Cache-Control: no-store, etc.); configuração verificável por análise de headers em ambiente de teste.",
-      "evidence_type": "config",
+      "detectable_in": [],
+      "evidence_expectation": "Cabeçalhos que inibem *caching* (Cache-Control: no-store).",
+      "evidence_type": "test",
       "expected_artifact_type_ids": [
         "ART-environment-inventory-154c4568fd",
         "ART-test-report-b11c5dfb8a"
@@ -5763,39 +5759,39 @@
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Analisar os cabeçalhos das respostas com dados sensíveis em ambiente de teste.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "documentation"
       ],
-      "evidence_expectation": "Dados críticos com mecanismo de verificação de integridade (MACs, assinaturas, checksums); adulterações detectadas e registadas; cobertura aplicada a dados com impacto de negócio ou regulatório.",
-      "evidence_type": "workflow",
+      "evidence_expectation": "Mecanismo de integridade configurado. Registo da adulteração detetada.",
+      "evidence_type": "document",
       "expected_artifact_type_ids": [
-        "ART-artifact-signature-1d67811ec5",
-        "ART-signature-attestation-67e300d959"
+        "ART-approval-record-6fe32eb803",
+        "ART-finding-register-b39d52b4e7"
       ],
       "expected_artifacts": [
         {
-          "artifact_type_id": "ART-artifact-signature-1d67811ec5",
-          "confidence": 0.88,
-          "name": "Artifact Signature",
+          "artifact_type_id": "ART-approval-record-6fe32eb803",
+          "confidence": 0.54,
+          "name": "Approval Record",
           "shared_salient_tokens": [
-            "assinatura"
+            "registo"
           ]
         },
         {
-          "artifact_type_id": "ART-signature-attestation-67e300d959",
-          "confidence": 0.88,
-          "name": "Signature Attestation",
+          "artifact_type_id": "ART-finding-register-b39d52b4e7",
+          "confidence": 0.54,
+          "name": "Finding Register",
           "shared_salient_tokens": [
-            "assinatura"
+            "registo"
           ]
         }
       ],
@@ -5808,10 +5804,10 @@
       "responsible_roles": [],
       "risk_level_hint": "L3",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Alterar um dado crítico fora do fluxo normal. Confirmar a deteção da adulteração e o registo.",
       "verification_when": null
     },
     {
@@ -6081,12 +6077,33 @@
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "ci_cd",
+        "documentation"
       ],
-      "evidence_expectation": "Ficheiros acima do limite definido por funcionalidade são rejeitados antes de qualquer processamento; o limite está documentado.",
+      "evidence_expectation": "Limite documentado por funcionalidade. Registo da rejeição.",
       "evidence_type": "workflow",
-      "expected_artifact_type_ids": [],
-      "expected_artifacts": [],
+      "expected_artifact_type_ids": [
+        "ART-approval-record-6fe32eb803",
+        "ART-finding-register-b39d52b4e7"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-approval-record-6fe32eb803",
+          "confidence": 0.54,
+          "name": "Approval Record",
+          "shared_salient_tokens": [
+            "registo"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-finding-register-b39d52b4e7",
+          "confidence": 0.54,
+          "name": "Finding Register",
+          "shared_salient_tokens": [
+            "registo"
+          ]
+        }
+      ],
       "id": "EP-FIL-001",
       "maps_to_control_id": "CTRL-code-integrity-desenvolvimento-seguro-e-validacao-de-codigo-63dedd7460",
       "maps_to_control_name": "Desenvolvimento seguro e validação de código",
@@ -6096,29 +6113,31 @@
       "responsible_roles": [],
       "risk_level_hint": "L1+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Submeter um ficheiro acima do limite da funcionalidade. Confirmar a rejeição antes de qualquer processamento.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
-      "detectable_in": [],
-      "evidence_expectation": "A extensão confere com o tipo esperado e o conteúdo corresponde ao tipo (verificação de *magic bytes*, *re-writing* de imagens ou biblioteca de validação de conteúdo); ficheiros não conformes são rejeitados.",
-      "evidence_type": "artifact",
+      "detectable_in": [
+        "config"
+      ],
+      "evidence_expectation": "Teste com ficheiro disfarçado rejeitado. Configuração da validação de conteúdo.",
+      "evidence_type": "config",
       "expected_artifact_type_ids": [
-        "ART-container-image-51e2624252",
+        "ART-test-report-b11c5dfb8a",
         "ART-validation-evidence-79f6aaf0ec"
       ],
       "expected_artifacts": [
         {
-          "artifact_type_id": "ART-container-image-51e2624252",
-          "confidence": 0.64,
-          "name": "Container Image",
+          "artifact_type_id": "ART-test-report-b11c5dfb8a",
+          "confidence": 0.54,
+          "name": "Test Report",
           "shared_salient_tokens": [
-            "imagem"
+            "teste"
           ]
         },
         {
@@ -6139,10 +6158,10 @@
       "responsible_roles": [],
       "risk_level_hint": "L1+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Submeter um ficheiro com extensão permitida e conteúdo de outro tipo. Confirmar a rejeição pela verificação do conteúdo.",
       "verification_when": null
     },
     {
@@ -6151,10 +6170,21 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Antes de descomprimir: tamanho máximo descomprimido e número máximo de ficheiros verificados; *symlinks* rejeitados salvo allowlist explícita; a descompressão ignora caminhos fornecidos pelo utilizador (*zip slip*).",
+      "evidence_expectation": "Testes com arquivos maliciosos rejeitados. Limites configurados.",
       "evidence_type": "workflow",
-      "expected_artifact_type_ids": [],
-      "expected_artifacts": [],
+      "expected_artifact_type_ids": [
+        "ART-test-report-b11c5dfb8a"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-test-report-b11c5dfb8a",
+          "confidence": 0.54,
+          "name": "Test Report",
+          "shared_salient_tokens": [
+            "teste"
+          ]
+        }
+      ],
       "id": "EP-FIL-003",
       "maps_to_control_id": "CTRL-code-integrity-desenvolvimento-seguro-e-validacao-de-codigo-63dedd7460",
       "maps_to_control_name": "Desenvolvimento seguro e validação de código",
@@ -6164,10 +6194,10 @@
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Submeter arquivos com tamanho descomprimido excessivo, demasiados ficheiros, *symlinks* e caminhos relativos (*zip slip*). Confirmar a rejeição antes de descomprimir.",
       "verification_when": null
     },
     {
@@ -6176,7 +6206,7 @@
       "detectable_in": [
         "documentation"
       ],
-      "evidence_expectation": "Quota de espaço e número máximo de ficheiros por utilizador activos; tentativa de exceder é rejeitada com registo.",
+      "evidence_expectation": "Quota configurada. Registo da tentativa rejeitada.",
       "evidence_type": "document",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
@@ -6209,31 +6239,20 @@
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Exceder a quota de espaço ou o número de ficheiros de um utilizador. Confirmar a rejeição e o registo.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [],
-      "evidence_expectation": "Ficheiros de origem não confiável não são executáveis como código do servidor quando acedidos por HTTP; caminhos de operações de ficheiro usam nomes gerados internamente, ou validação estrita quando o nome do utilizador é inevitável.",
+      "evidence_expectation": "Ficheiro servido sem execução. Caminho de armazenamento fora da árvore servida.",
       "evidence_type": "artifact",
-      "expected_artifact_type_ids": [
-        "ART-validation-evidence-79f6aaf0ec"
-      ],
-      "expected_artifacts": [
-        {
-          "artifact_type_id": "ART-validation-evidence-79f6aaf0ec",
-          "confidence": 0.54,
-          "name": "Validation Evidence",
-          "shared_salient_tokens": [
-            "validacao"
-          ]
-        }
-      ],
+      "expected_artifact_type_ids": [],
+      "expected_artifacts": [],
       "id": "EP-FIL-005",
       "maps_to_control_id": "CTRL-code-integrity-desenvolvimento-seguro-e-validacao-de-codigo-63dedd7460",
       "maps_to_control_name": "Desenvolvimento seguro e validação de código",
@@ -6243,20 +6262,31 @@
       "responsible_roles": [],
       "risk_level_hint": "L1+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Carregar um ficheiro com código executável e pedi-lo por HTTP. Confirmar que não é executado e que o nome guardado é gerado internamente.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [],
-      "evidence_expectation": "Nomes de ficheiro servidos são validados ou sanitizados e declarados em Content-Disposition (RFC 6266); conteúdo de utilizador é servido de forma não interpretável como HTML ou script no domínio da aplicação.",
-      "evidence_type": "artifact",
-      "expected_artifact_type_ids": [],
-      "expected_artifacts": [],
+      "evidence_expectation": "Cabeçalhos de resposta. Teste de conteúdo ativo não interpretado.",
+      "evidence_type": "test",
+      "expected_artifact_type_ids": [
+        "ART-test-report-b11c5dfb8a"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-test-report-b11c5dfb8a",
+          "confidence": 0.54,
+          "name": "Test Report",
+          "shared_salient_tokens": [
+            "teste"
+          ]
+        }
+      ],
       "id": "EP-FIL-006",
       "maps_to_control_id": "CTRL-code-integrity-desenvolvimento-seguro-e-validacao-de-codigo-63dedd7460",
       "maps_to_control_name": "Desenvolvimento seguro e validação de código",
@@ -6266,10 +6296,10 @@
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Pedir um ficheiro de utilizador com conteúdo HTML ou script. Confirmar Content-Disposition e que o conteúdo não é interpretado no domínio da aplicação.",
       "verification_when": null
     },
     {
@@ -6278,8 +6308,8 @@
       "detectable_in": [
         "documentation"
       ],
-      "evidence_expectation": "Ficheiros recebidos de fontes não confiáveis passam por rastreio anti-malware antes de serem disponibilizados; detecção bloqueia a disponibilização e gera registo.",
-      "evidence_type": "document",
+      "evidence_expectation": "Registo da deteção. Ficheiro não disponibilizado.",
+      "evidence_type": "test",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
         "ART-finding-register-b39d52b4e7"
@@ -6311,22 +6341,24 @@
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Submeter um ficheiro de teste anti-malware. Confirmar o bloqueio da disponibilização e o registo.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "ci_cd",
+        "documentation"
       ],
-      "evidence_expectation": "Imagens com dimensão em píxeis acima do máximo definido são rejeitadas onde a aplicação processa imagens.",
+      "evidence_expectation": "Máximo definido. Registo da rejeição.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
-        "ART-container-image-51e2624252"
+        "ART-container-image-51e2624252",
+        "ART-approval-record-6fe32eb803"
       ],
       "expected_artifacts": [
         {
@@ -6335,6 +6367,14 @@
           "name": "Container Image",
           "shared_salient_tokens": [
             "imagem"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-approval-record-6fe32eb803",
+          "confidence": 0.54,
+          "name": "Approval Record",
+          "shared_salient_tokens": [
+            "registo"
           ]
         }
       ],
@@ -6347,10 +6387,10 @@
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Submeter uma imagem com dimensão em píxeis acima do máximo. Confirmar a rejeição.",
       "verification_when": null
     },
     {
@@ -6517,9 +6557,10 @@
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "ci_cd",
+        "documentation"
       ],
-      "evidence_expectation": "Todas as excepções activas têm data de expiração definida; existe mecanismo de alerta antes de expiração; excepções expiradas sem renovação são tratadas como não conformidade; a lista de excepções activas é revista em cada ciclo de auditoria.",
+      "evidence_expectation": "Todas as excepções activas têm data de expiração definida; existe mecanismo de alerta antes de expiração; excepções expiradas sem renovação são tratadas como não conformidade; a lista de excepções activas é revista em cada ciclo de auditoria. Em L1 basta a forma simples: um registo de uma linha por excepção, com dono, prazo de no máximo 90 dias e o aprovador da Política 05 §6; a expiração sem renovação é tratada como não conformidade.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
         "ART-log-stream-b67ee06f7e",
@@ -6536,7 +6577,7 @@
         },
         {
           "artifact_type_id": "ART-alert-policy-c55180d8ab",
-          "confidence": 0.54,
+          "confidence": 0.64,
           "name": "Alert Policy",
           "shared_salient_tokens": [
             "alerta"
@@ -6550,12 +6591,12 @@
       "requirement_category": "GOV",
       "requirement_name": "Excepções com validade, monitorização e revalidação obrigatória",
       "responsible_roles": [],
-      "risk_level_hint": "L2+",
+      "risk_level_hint": "L1+",
       "source_bundle": "14-governanca-contratacao",
       "source_document": "010-sbd-manual/14-governanca-contratacao/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Todas as excepções activas têm data de expiração definida; existe mecanismo de alerta antes de expiração; excepções expiradas sem renovação são tratadas como não conformidade; a lista de excepções activas é revista em cada ciclo de auditoria.",
+      "verification_logic": "Todas as excepções activas têm data de expiração definida; existe mecanismo de alerta antes de expiração; excepções expiradas sem renovação são tratadas como não conformidade; a lista de excepções activas é revista em cada ciclo de auditoria. Em L1 basta a forma simples: um registo de uma linha por excepção, com dono, prazo de no máximo 90 dias e o aprovador da Política 05 §6; a expiração sem renovação é tratada como não conformidade.",
       "verification_when": null
     },
     {
@@ -7193,27 +7234,27 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Pipeline com etapas de lint, análise de segurança (ex: tfsec, checkov) e validação de política; falha em qualquer etapa bloqueia o apply.",
+      "evidence_expectation": "Pipeline com etapas de lint, análise de segurança e validação de política; falha em qualquer etapa bloqueia o apply. Em L1 e L2, a validação de política faz-se com as regras dos scanners de IaC; as políticas próprias versionadas são as do IAC-009, obrigatórias em L3 e recomendadas em L2.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
-        "ART-policy-report-7e52280504",
-        "ART-artifact-provenance-8b1bffca3c"
+        "ART-sca-report-da2c6d2413",
+        "ART-test-report-b11c5dfb8a"
       ],
       "expected_artifacts": [
         {
-          "artifact_type_id": "ART-policy-report-7e52280504",
-          "confidence": 0.64,
-          "name": "Policy Report",
+          "artifact_type_id": "ART-sca-report-da2c6d2413",
+          "confidence": 0.88,
+          "name": "Sca Report",
           "shared_salient_tokens": [
-            "politica"
+            "scan"
           ]
         },
         {
-          "artifact_type_id": "ART-artifact-provenance-8b1bffca3c",
-          "confidence": 0.62,
-          "name": "Artifact Provenance",
+          "artifact_type_id": "ART-test-report-b11c5dfb8a",
+          "confidence": 0.76,
+          "name": "Test Report",
           "shared_salient_tokens": [
-            "pipeline"
+            "scan"
           ]
         }
       ],
@@ -8231,10 +8272,21 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Reprocessar a mesma mensagem não produz efeitos duplicados; a idempotência é testada.",
+      "evidence_expectation": "Teste de idempotência.",
       "evidence_type": "workflow",
-      "expected_artifact_type_ids": [],
-      "expected_artifacts": [],
+      "expected_artifact_type_ids": [
+        "ART-test-report-b11c5dfb8a"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-test-report-b11c5dfb8a",
+          "confidence": 0.54,
+          "name": "Test Report",
+          "shared_salient_tokens": [
+            "teste"
+          ]
+        }
+      ],
       "id": "EP-INT-009",
       "maps_to_control_id": "CTRL-code-integrity-desenvolvimento-seguro-e-validacao-de-codigo-63dedd7460",
       "maps_to_control_name": "Desenvolvimento seguro e validação de código",
@@ -8244,20 +8296,18 @@
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Reenviar a mesma mensagem ao consumidor. Confirmar que não há efeitos duplicados.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
-      "detectable_in": [
-        "ci_cd"
-      ],
-      "evidence_expectation": "Mensagens não processáveis vão para DLQ; a DLQ tem tratamento definido e alarme activo — nunca cresce em silêncio.",
-      "evidence_type": "workflow",
+      "detectable_in": [],
+      "evidence_expectation": "Mensagem na DLQ. Alarme disparado.",
+      "evidence_type": "document",
       "expected_artifact_type_ids": [],
       "expected_artifacts": [],
       "id": "EP-INT-010",
@@ -8269,10 +8319,10 @@
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Enviar uma mensagem não processável. Confirmar o encaminhamento para a DLQ, o tratamento definido e o alarme.",
       "verification_when": null
     },
     {
@@ -8281,7 +8331,7 @@
       "detectable_in": [
         "documentation"
       ],
-      "evidence_expectation": "Mensagens têm identificador único e janela de validade; a reinjeção fora da janela ou duplicada é rejeitada com registo.",
+      "evidence_expectation": "Registo da rejeição com o identificador da mensagem.",
       "evidence_type": "document",
       "expected_artifact_type_ids": [
         "ART-approval-record-6fe32eb803",
@@ -8314,22 +8364,42 @@
       "responsible_roles": [],
       "risk_level_hint": "L2+",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Reinjetar uma mensagem duplicada ou fora da janela de validade. Confirmar a rejeição e o registo.",
       "verification_when": null
     },
     {
       "authority_class": "normative",
       "confidence_model": "deterministic",
       "detectable_in": [
-        "ci_cd"
+        "documentation"
       ],
-      "evidence_expectation": "Onde a semântica do negócio exige ordem, o processamento garante-a (chave de partição, sequenciação) e a violação é detectável.",
-      "evidence_type": "workflow",
-      "expected_artifact_type_ids": [],
-      "expected_artifacts": [],
+      "evidence_expectation": "Teste de ordem. Registo da violação detetada.",
+      "evidence_type": "test",
+      "expected_artifact_type_ids": [
+        "ART-approval-record-6fe32eb803",
+        "ART-finding-register-b39d52b4e7"
+      ],
+      "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-approval-record-6fe32eb803",
+          "confidence": 0.54,
+          "name": "Approval Record",
+          "shared_salient_tokens": [
+            "registo"
+          ]
+        },
+        {
+          "artifact_type_id": "ART-finding-register-b39d52b4e7",
+          "confidence": 0.54,
+          "name": "Finding Register",
+          "shared_salient_tokens": [
+            "registo"
+          ]
+        }
+      ],
       "id": "EP-INT-012",
       "maps_to_control_id": "CTRL-code-integrity-desenvolvimento-seguro-e-validacao-de-codigo-63dedd7460",
       "maps_to_control_name": "Desenvolvimento seguro e validação de código",
@@ -8339,10 +8409,10 @@
       "responsible_roles": [],
       "risk_level_hint": "L3",
       "source_bundle": "02-requisitos-seguranca",
-      "source_document": "02-requisitos-seguranca/addon/02-lista-requisitos-base.md",
-      "source_mode": "catalog_criterion",
+      "source_document": "010-sbd-manual/02-requisitos-seguranca/addon/07-validacao-requisitos.md",
+      "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "",
+      "verification_logic": "Onde a ordem é exigida, enviar mensagens fora de ordem. Confirmar que o processamento a garante ou que a violação é detetada.",
       "verification_when": null
     },
     {
@@ -9266,7 +9336,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Para cada agente AI em nível A1+ (ver Cap. 02 — A0-A4) em uso operacional, cada *tool call* gera *audit event* estruturado com timestamp, agent_id, session_id, mandate_ref (Policy 38), autonomy_level, tool, tool_version, args (PII redactada), intent_event_ref (REQ-AGN-004 em A2+), outcome, external_effect. Eventos integrados no SIEM (OPS-004); divergência entre intent declarado e acção real gera alerta accionável; reúne-se a base para auditoria do mandate_ref e para reconstrução *post-mortem* de qualquer sessão.",
+      "evidence_expectation": "Para cada agente AI em nível A1+ (ver Cap. 02 — A0-A4) em uso operacional, cada *tool call* gera *audit event* estruturado com timestamp, agent_id, session_id, mandate_ref (Política 38), autonomy_level, tool, tool_version, args (PII redactada), intent_event_ref (REQ-AGN-004 em A2+), outcome, external_effect. Eventos integrados no SIEM (OPS-004); divergência entre intent declarado e acção real gera alerta accionável; reúne-se a base para auditoria do mandate_ref e para reconstrução *post-mortem* de qualquer sessão.",
       "evidence_type": "log",
       "expected_artifact_type_ids": [
         "ART-log-stream-b67ee06f7e",
@@ -9283,10 +9353,10 @@
         },
         {
           "artifact_type_id": "ART-alert-policy-c55180d8ab",
-          "confidence": 0.54,
+          "confidence": 0.64,
           "name": "Alert Policy",
           "shared_salient_tokens": [
-            "policy"
+            "alerta"
           ]
         }
       ],
@@ -9302,7 +9372,7 @@
       "source_document": "010-sbd-manual/12-monitorizacao-operacoes/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "Para cada agente AI em nível A1+ (ver Cap. 02 — A0-A4) em uso operacional, cada *tool call* gera *audit event* estruturado com timestamp, agent_id, session_id, mandate_ref (Policy 38), autonomy_level, tool, tool_version, args (PII redactada), intent_event_ref (REQ-AGN-004 em A2+), outcome, external_effect. Eventos integrados no SIEM (OPS-004); divergência entre intent declarado e acção real gera alerta accionável; reúne-se a base para auditoria do mandate_ref e para reconstrução *post-mortem* de qualquer sessão.",
+      "verification_logic": "Para cada agente AI em nível A1+ (ver Cap. 02 — A0-A4) em uso operacional, cada *tool call* gera *audit event* estruturado com timestamp, agent_id, session_id, mandate_ref (Política 38), autonomy_level, tool, tool_version, args (PII redactada), intent_event_ref (REQ-AGN-004 em A2+), outcome, external_effect. Eventos integrados no SIEM (OPS-004); divergência entre intent declarado e acção real gera alerta accionável; reúne-se a base para auditoria do mandate_ref e para reconstrução *post-mortem* de qualquer sessão.",
       "verification_when": null
     },
     {
@@ -10103,27 +10173,27 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "Cada agente em uso operacional (A1+) tem *mandate* documentado e versionado em VCS contendo: identidade, nível de autonomia, escopo de *tools* permitidas, ambientes onde opera, *owner* humano, periodicidade de revisão. Sem *mandate* válido o agente não opera além de A0. Operacionalizado por Policy 38 — Mandates de agentes AI.",
+      "evidence_expectation": "Cada agente em uso operacional (A1+) tem *mandate* documentado e versionado em VCS contendo: identidade, nível de autonomia, escopo de *tools* permitidas, ambientes onde opera, *owner* humano, periodicidade de revisão. Sem *mandate* válido o agente não opera além de A0. Operacionalizado por Política 38 — Mandates de agentes AI.",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
-        "ART-environment-inventory-154c4568fd",
-        "ART-operational-evidence-f5e852756f"
+        "ART-policy-report-7e52280504",
+        "ART-environment-inventory-154c4568fd"
       ],
       "expected_artifacts": [
+        {
+          "artifact_type_id": "ART-policy-report-7e52280504",
+          "confidence": 0.64,
+          "name": "Policy Report",
+          "shared_salient_tokens": [
+            "politica"
+          ]
+        },
         {
           "artifact_type_id": "ART-environment-inventory-154c4568fd",
           "confidence": 0.54,
           "name": "Environment Inventory",
           "shared_salient_tokens": [
             "ambiente"
-          ]
-        },
-        {
-          "artifact_type_id": "ART-operational-evidence-f5e852756f",
-          "confidence": 0.54,
-          "name": "Operational Evidence",
-          "shared_salient_tokens": [
-            "operacional"
           ]
         }
       ],
@@ -10778,7 +10848,7 @@
       "detectable_in": [
         "ci_cd"
       ],
-      "evidence_expectation": "O threat model tem controlo de versão explícito; é revisto e actualizado no máximo a cada ciclo de release significativo ou no prazo máximo de 30 dias após trigger de mudança (nova integração, alteração de trust boundary, incidente de segurança ou nova ameaça com impacto relevante); a versão do threat model é referenciada nos artefactos de arquitectura e no processo de go-live.",
+      "evidence_expectation": "O threat model tem controlo de versão explícito; é revisto e actualizado no máximo a cada ciclo de release significativo ou no prazo máximo de 30 dias após trigger de mudança (nova integração, alteração de trust boundary, incidente de segurança ou nova ameaça com impacto relevante); a versão do threat model é referenciada nos artefactos de arquitectura e no processo de go-live. Os riscos aceites cuja justificação assenta na dificuldade de exploração revêem-se em cada revisão do modelo (o atacante que usa IA).",
       "evidence_type": "workflow",
       "expected_artifact_type_ids": [
         "ART-threat-model-3a09510d13",
@@ -10815,7 +10885,7 @@
       "source_document": "010-sbd-manual/03-threat-modeling/addon/00-catalogo-requisitos.md",
       "source_mode": "explicit",
       "supported_signal_ids": [],
-      "verification_logic": "O threat model tem controlo de versão explícito; é revisto e actualizado no máximo a cada ciclo de release significativo ou no prazo máximo de 30 dias após trigger de mudança (nova integração, alteração de trust boundary, incidente de segurança ou nova ameaça com impacto relevante); a versão do threat model é referenciada nos artefactos de arquitectura e no processo de go-live.",
+      "verification_logic": "O threat model tem controlo de versão explícito; é revisto e actualizado no máximo a cada ciclo de release significativo ou no prazo máximo de 30 dias após trigger de mudança (nova integração, alteração de trust boundary, incidente de segurança ou nova ameaça com impacto relevante); a versão do threat model é referenciada nos artefactos de arquitectura e no processo de go-live. Os riscos aceites cuja justificação assenta na dificuldade de exploração revêem-se em cada revisão do modelo (o atacante que usa IA).",
       "verification_when": null
     },
     {

@@ -91,7 +91,10 @@ export const scenarios = [
       const ch13 = d.chapters?.find((x) => x.chapter_id === "13-formacao-onboarding");
       if (!ch06 || !ch13) return fail("ch06/ch13 absent at L1 — chapter excluded by level (defect regressed)");
       if (!(ch06.demand.obrigatorio > 0)) return fail(`ch06 L1 sem obrigatórios derivados: ${JSON.stringify(ch06.demand)}`);
-      if (ch13.dominant === "obrigatorio") return fail("ch13 L1 dominant=obrigatório — expected lighter demand (recomendado/opcional/specific)");
+      // KG v4.1.0 (Manual v1.22.0): a formação básica do cap. 13 passou a obrigatória em L1 (onboarding,
+      // trilho básico TRN-001, validação TRN-003): dominant=obrigatório é dado autorado, não exclusão.
+      // O que o cenário protege fica: presença em L1 e exigência que escala de L1 para L2.
+      if (!(ch13.demand.obrigatorio + ch13.demand.recomendado + ch13.demand.opcional + ch13.demand.specific > 0)) return fail(`ch13 L1 sem procura: ${JSON.stringify(ch13.demand)}`);
       const l2 = await c.tool("map_sbd_toe_applicability", { riskLevel: "L2" });
       const ob = (x) => x.data.chapters.reduce((n, y) => n + y.demand.obrigatorio, 0);
       if (!(ob(l2) > ob(r))) return fail(`demand does not scale: L2 obrig ${ob(l2)} ≤ L1 ${ob(r)}`);
@@ -1295,11 +1298,14 @@ export const scenarios = [
         medidas.push(`${detail} −${((1 - custo / custoFull) * 100).toFixed(0)}%`);
       }
       // item 7 — cobertura PARCIAL declarada
-      const m = await c.tool("get_sbd_toe_verification_matrix", { risk_level: "L2", requirement_ids: ["ENC-001", "ENC-003", "ENC-006", "ENC-007", "AUT-001"] });
+      // KG v4.1.0: os EP-ENC passaram a publicar validation_method (fixture antiga deixou de ter
+      // ausência). A ausência parcial ainda existe em L3 (17 EP), e é aí que se prova a declaração.
+      const m = await c.tool("get_sbd_toe_verification_matrix", { risk_level: "L3", limit: 500 });
       if (!m.ok) return fail(m.error);
       const g = (m.data.data ?? m.data).coverage_gaps;
       if (typeof g.evidence_patterns_without_validation_method !== "number") return fail("ausência parcial de validation_method não declarada (P1-3 vivo)");
-      if (g.evidence_patterns_without_validation_method === 0) return fail("fixture mudou: os EP-ENC já publicam validation_method");
+      if (g.evidence_patterns_without_validation_method === 0) return fail("fixture mudou: nenhum EP de L3 sem validation_method — escolher outra prova");
+      if (!/COBERTURA PARCIAL/.test(g.note)) return fail("ausência parcial contada mas não dita na nota");
       if (g.requirements_without_evidence_pattern === 0 && /codex/i.test(g.note))
         return fail("declara encaminhamento inexistente com 0 lacunas (P1-4 vivo)");
       // item 8 — cap. 01 explicado, não deixado por explicar
@@ -2458,7 +2464,8 @@ export const scenarios = [
       // (3) PO: go/no-go dos caps. 05 e 10 é linha delegada, não aprovação afirmada
       const g = await c.tool("get_guide_by_role", { risk_level: "L2", role: "product-owner" }); if (!g.ok) return fail(g.error);
       const di = g.data.decision_involvements;
-      const goNoGo = ["05-dependencias-sbom-sca/aplicacao-lifecycle.md:37", "10-testes-seguranca/aplicacao-lifecycle.md:40"];
+      // KG v4.1.0: a linha do cap. 10 desceu de :40 para :38 (revisão do capítulo); mesmo go/no-go.
+      const goNoGo = ["05-dependencias-sbom-sca/aplicacao-lifecycle.md:37", "10-testes-seguranca/aplicacao-lifecycle.md:38"];
       if ((di?.values ?? []).some((v) => v.kind === "approves" && goNoGo.includes(v.anchor))) return fail("o PO continua a ser dado como aprovador do go/no-go");
       const dl = di?.delegated_lines?.values ?? [];
       for (const a of goNoGo) {
@@ -2467,10 +2474,14 @@ export const scenarios = [
       }
       // (4) histórias sem atribuições: declaradas, com papéis nomeados, e a contagem bate com a da fonte
       const all = await c.tool("get_guide_by_role", { risk_level: "L2" }); if (!all.ok) return fail(all.error);
+      // KG v4.1.0 (Manual v1.23.0): 0 histórias sem atribuições (Codex). A banda é omitida quando não há
+      // nenhuma; a regra «omitida ⇔ zero na fonte» é verificada em level-status.test.ts contra o pino.
       const sw = all.data.stories_without_assignments;
-      if (!sw || sw.reason !== "story_without_assignments" || sw.declared_by_source !== sw.published_total) return fail(`stories_without_assignments=${JSON.stringify(sw)?.slice(0, 200)}`);
-      if (!/«sem papel»/.test(sw.note ?? "")) return fail("a nota não diz que a história sem atribuições não é «sem papel»");
-      return ok(`L1: ${recIds.length} recomendados em banda própria, 0 em excluded_by_level; explain DEP-014 recomendado@L1, DEP-011 obrigatório@L1; PO go/no-go (05:37, 10:40) delegado com alçada citada; ${sw.published_total} histórias sem atribuições declaradas (fonte: ${sw.declared_by_source})`); } },
+      if (sw) {
+        if (sw.reason !== "story_without_assignments" || sw.declared_by_source !== sw.published_total) return fail(`stories_without_assignments=${JSON.stringify(sw)?.slice(0, 200)}`);
+        if (!/«sem papel»/.test(sw.note ?? "")) return fail("a nota não diz que a história sem atribuições não é «sem papel»");
+      }
+      return ok(`L1: ${recIds.length} recomendados em banda própria, 0 em excluded_by_level; explain DEP-014 recomendado@L1, DEP-011 obrigatório@L1; PO go/no-go (05:37, 10:38) delegado com alçada citada; ${sw ? `${sw.published_total} histórias sem atribuições declaradas (fonte: ${sw.declared_by_source})` : "0 histórias sem atribuições (banda omitida)"}`); } },
   { id: "TC-F-79", axis: "F", title: "0.24.0 (KG v3.1.0, contrato v3.1): um involvement_id da 0.22.0 publicada resolve-se pelo mapa de migração; os ambíguos são declarados", tool: "resolve_entities",
     run: async (c) => {
       // DI-01-0432-gestao-executiva: um dos 38 ids do v2.0.0 sem mapa no KG v3.0.0 (achado 2 ao Codex, 2026-12-06).
@@ -2483,19 +2494,25 @@ export const scenarios = [
         const now = await c.tool("resolve_entities", { record_type: "decision_involvement", filters: { involvement_id: res.new_id } }); if (!now.ok) return fail(now.error);
         if (now.data.total !== 1) return fail(`new_id ${res.new_id} não é servido`);
       }
+      // KG v4.1.0 (contrato v4.1, mapa cumulativo): DI-01-0090-appsec-engineer deixou de ser ambíguo — o
+      // mapa leva-o ao mesmo destino de qualquer release. Sem from_release resolve-se igual a com ela.
       const amb = await c.tool("resolve_entities", { record_type: "decision_involvement", filters: { involvement_id: "DI-01-0090-appsec-engineer" } }); if (!amb.ok) return fail(amb.error);
+      const ambStrict = await c.tool("resolve_entities", { record_type: "decision_involvement", filters: { involvement_id: "DI-01-0090-appsec-engineer" }, from_release: "v2.0.0" }); if (!ambStrict.ok) return fail(ambStrict.error);
       const a = amb.data.meta?.id_migration?.resolutions?.[0];
-      if (!a || a.status !== "ambiguous_across_releases" || a.new_id || (a.candidates ?? []).length < 2) return fail(`id ambíguo resolvido por palpite: ${JSON.stringify(a)?.slice(0, 200)}`);
-      return ok(`${old} (v2.0.0) → ${res.status}${res.new_id ? ` ${res.new_id}` : ""}; DI-01-0090-appsec-engineer sem from_release → ambíguo (${a.candidates.length} candidatos), sem sucessor escolhido`); } },
+      const as = ambStrict.data.meta?.id_migration?.resolutions?.[0];
+      if (!a || !as || a.status === "ambiguous_across_releases" || a.status !== as.status || a.new_id !== as.new_id) return fail(`DI-01-0090-appsec-engineer: sem from_release ${JSON.stringify(a)?.slice(0, 160)} ≠ com v2.0.0 ${JSON.stringify(as)?.slice(0, 160)}`);
+      return ok(`${old} (v2.0.0) → ${res.status}${res.new_id ? ` ${res.new_id}` : ""}; DI-01-0090-appsec-engineer → ${a.status} com e sem from_release (mapa cumulativo)`); } },
   { id: "TC-F-80", axis: "F", title: "0.25.0 (KG v4.0.0, contrato v4.0): ids de secção da 0.22.0 pelo mapa; o cap. 10 cita e já não produz as duas checklists; as 3 histórias do tema 3", tool: "resolve_entities + get_sbd_toe_chapter_capability",
     run: async (c) => {
       // (1) um chunk_id que a 0.22.0 servia e o v4.0.0 renomeou (comentário de código deixou de ser cabeçalho)
-      const list = await c.tool("resolve_entities", { record_type: "id_migration", filters: { kind: "section", cause: "code_comment_not_heading" }, limit: 1 }); if (!list.ok) return fail(list.error);
-      const row = list.data.entities?.[0]; if (!row) return fail("mapa sem linhas de secção code_comment_not_heading");
+      // KG v4.1.0 (contrato v4.1): estas linhas passaram a cumulativas (cause «cumulative», a causa do
+      // v4.0.0 no último passo); lidas de v2.0.0 resolvem num passo, com steps e sem ressalva da base.
+      const list = await c.tool("resolve_entities", { record_type: "id_migration", filters: { kind: "section", cause: "cumulative" }, limit: 500 }); if (!list.ok) return fail(list.error);
+      const row = (list.data.entities ?? []).find((e) => e.new_id && (e.steps ?? []).some((s) => s.cause === "code_comment_not_heading")); if (!row) return fail("mapa sem linhas cumulativas de secção com passo code_comment_not_heading");
       const r = await c.tool("resolve_entities", { record_type: "id_migration", filters: { old_id: row.old_id }, from_release: "v2.0.0" }); if (!r.ok) return fail(r.error);
       const res = r.data.meta?.id_migration?.resolutions?.[0];
       if (!res || res.status !== "migrated" || res.new_id !== row.new_id) return fail(`resolução de ${row.old_id}: ${JSON.stringify(res)?.slice(0, 200)}`);
-      if (res.asserted_from !== r.data.meta.id_migration.map_base_release || !res.caveat) return fail("linha sem baseline_refs servida sem a ressalva da base");
+      if (!(res.steps ?? []).length || res.caveat) return fail("linha cumulativa servida sem steps, ou com ressalva da base");
       const never = await c.tool("resolve_entities", { record_type: "id_migration", filters: { old_id: "010-sbd-manual-nao-existe--seccao-inventada" } }); if (!never.ok) return fail(never.error);
       if (never.data.meta?.id_migration?.resolutions?.[0]?.status !== "not_in_map") return fail("id inventado não declarado not_in_map");
       // (2) cap. 10: as duas checklists deixam de ser produzidas/operadas (vinham de um falso cabeçalho num bloco de código)
@@ -2509,7 +2526,7 @@ export const scenarios = [
       // (3) as 3 histórias do tema 3
       const us = await c.tool("resolve_entities", { record_type: "user_story", filters: { id: { in: ["02-requisitos-seguranca-us-23", "04-arquitetura-segura-us-20", "10-testes-seguranca-us-24"] } } }); if (!us.ok) return fail(us.error);
       if (us.data.total !== 3) return fail(`histórias do tema 3: ${us.data.total}/3`);
-      return ok(`${row.old_id.slice(0, 50)}… → migrado (ressalva da base ${r.data.meta.id_migration.map_base_release}); id inventado not_in_map; cap. 10 cita sem produzir Onboarding/Review Checklist; 3/3 histórias do tema 3`); } },
+      return ok(`${row.old_id.slice(0, 50)}… → migrado num passo (steps; base ${r.data.meta.id_migration.map_base_release}); id inventado not_in_map; cap. 10 cita sem produzir Onboarding/Review Checklist; 3/3 histórias do tema 3`); } },
 
   { id: "TC-G-01", axis: "G", title: "trace válido: determinismo + paginação G1 (3 lentes, total, cursor, sem IRIs)", tool: "trace_sbd_toe_graph",
     run: async (c) => {

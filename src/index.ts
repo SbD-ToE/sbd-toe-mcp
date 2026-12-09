@@ -1117,8 +1117,8 @@ class McpRuntime {
             properties: {
               risk_level: { type: "string", enum: ["L1", "L2", "L3"], description: "Risk level (filters via the pattern's risk_level_hint; unhinted patterns apply broadly)." },
               requirement_ids: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 50, description: "Máx. 50 por chamada (tecto imposto 0.19.3; ~190 tk/id por medição — pagina por lotes). 0.17.0: «como provo ESTES?» — filtra a matriz pelos requisitos concretos (ex.: os selected do select_sbd_toe_requirements); ids sem EvidencePattern vêm DECLARADOS em unknown_requirement_ids." },
-              offset: { type: "number" },
-              limit: { type: "number" }
+              offset: { type: "number", description: "Row offset; follow coverage.nextOffset (the `next` entry gives the exact call)." },
+              limit: { type: "number", description: "Rows per page. Default 50 (~12k tokens; a full level is ~260 rows, ~64k). With requirement_ids the default is all rows for those ids." }
             },
             required: ["risk_level"],
             additionalProperties: false
@@ -2376,7 +2376,7 @@ class McpRuntime {
         case "trace_sbd_toe_requirement_sources": {
           try {
             const result = handleTraceRequirementSources(args ?? {});
-            this.sendResponse(request.id, { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] });
+            this.sendResponse(request.id, { content: [{ type: "text", text: this.toolText(result) }] });
           } catch (error) {
             const rpc = (error as { rpcError?: { code: number; message: string } }).rpcError;
             this.sendError(request.id, rpc?.code ?? -32603, error instanceof Error ? error.message : "trace failed");

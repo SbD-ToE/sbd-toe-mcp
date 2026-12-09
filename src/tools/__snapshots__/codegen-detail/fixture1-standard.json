@@ -487,12 +487,12 @@
         "would_add": 40
       },
       {
-        "signal": "authenticated",
-        "kind": "exposure",
-        "would_add": 39
+        "signal": "deployment",
+        "kind": "concern",
+        "would_add": 40
       },
       {
-        "signal": "internal",
+        "signal": "authenticated",
         "kind": "exposure",
         "would_add": 39
       }
@@ -517,6 +517,11 @@
         "would_add": 40
       },
       {
+        "signal": "deployment",
+        "kind": "concern",
+        "would_add": 40
+      },
+      {
         "signal": "authenticated",
         "kind": "exposure",
         "would_add": 39
@@ -524,11 +529,6 @@
       {
         "signal": "internal",
         "kind": "exposure",
-        "would_add": 39
-      },
-      {
-        "signal": "deployment",
-        "kind": "concern",
         "would_add": 39
       },
       {
@@ -547,18 +547,18 @@
         "would_add": 23
       },
       {
-        "signal": "monitoring",
-        "kind": "concern",
-        "would_add": 22
-      },
-      {
         "signal": "containers",
         "kind": "technology",
-        "would_add": 22
+        "would_add": 23
       },
       {
         "signal": "kubernetes",
         "kind": "technology",
+        "would_add": 23
+      },
+      {
+        "signal": "monitoring",
+        "kind": "concern",
         "would_add": 22
       },
       {
@@ -784,7 +784,7 @@
   },
   "manual_grounding": {
     "total_entries": 51,
-    "manual_commit_sha": "69e892f0980465772cac1297031a29c3055dd4e8",
+    "manual_commit_sha": "b9344f53a47cb2e642881fc42a4b3d9fa86f658c",
     "groups": [
       {
         "rastreabilidade_role": "substrate_landing",
@@ -911,7 +911,7 @@
         "note_id": "prepare.verification.by_ref"
       },
       "related_by_control_outside_scope": {
-        "count": 135,
+        "count": 136,
         "ref": {
           "tool": "resolve_entities",
           "with": "record_type=\"evidence_pattern\", filters={\"maps_to_control_id\":{\"in\":[activated_scope.controls[].control_id]}}",
@@ -959,7 +959,7 @@
     "note_id": "prepare.repeat_call_hint"
   },
   "provenance": {
-    "kg": "v4.0.0",
+    "kg": "v4.1.0",
     "server": "<pkg>",
     "runtime_v0": "data/publish/runtime/*.json + data/publish/ontology/*",
     "runtime_v1": "data/publish/runtime/v1/*",
@@ -980,7 +980,7 @@
     }
   ],
   "size_estimate": {
-    "chars": 33678,
+    "chars": 33679,
     "approx_tokens": 8420,
     "envelope_tk": 9200,
     "within_envelope": true

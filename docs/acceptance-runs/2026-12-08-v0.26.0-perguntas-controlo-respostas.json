@@ -1,0 +1,1958 @@
+{
+ "server": {
+  "name": "sbd-toe-mcp-poc",
+  "version": "0.25.0"
+ },
+ "kg": "v4.1.0",
+ "answers": {
+  "logs_L1": {
+   "tool": "explain_sbd_toe_topic",
+   "args": {
+    "category": "LOG",
+    "risk_level": "L1",
+    "limit": 50
+   },
+   "ok": true,
+   "result": {
+    "provenance": {
+     "kg": "v4.1.0",
+     "server": "0.25.0",
+     "content_type": "canonical",
+     "produced_by": "topic_crossing_projection",
+     "source_data": "runtime/requirements + practices + evidence_patterns + threats + antipatterns (+ links)",
+     "note": "manual-grounded: tudo o que vem aqui é entidade publicada do Manual. NADA é inferido e nada é selecionado para um projecto — esta é a leitura de CONHECIMENTO."
+    },
+    "reading": {
+     "id": "CONSULT",
+     "note": "Leitura CONSULT — «o que o Manual DIZ sobre X», sem tarefa e sem projecto. O `risk_level` é OPCIONAL aqui e ANOTA (`applies_at` por requisito), nunca filtra: uma pergunta de conhecimento não tem nível. Se o que queres é «o que se aplica ao MEU caso», isso é selecção — `select_sbd_toe_requirements`, onde o nível é obrigatório e com razão."
+    },
+    "topic": {
+     "category": "LOG",
+     "categories": [
+      "LOG"
+     ],
+     "chapters": [
+      "02-requisitos-seguranca"
+     ]
+    },
+    "your_level": {
+     "value": "L1",
+     "note": "ANOTAÇÃO: destaca o que se aplica a este nível. NÃO filtrou nada — a resposta é a mesma sem ele."
+    },
+    "requirements": {
+     "note": "REQUISITO — o que o Manual EXIGE. `applies_at` diz em que níveis é OBRIGATÓRIO; `recommended_at` (quando existe) diz em que níveis é só RECOMENDADO — recomendado não é exigível, mas também não é «não aplicável». Ambos são anotação, não filtro. Distingue-se da ORIENTAÇÃO (práticas), que descreve COMO fazer e não é exigível por si.",
+     "total": 10,
+     "values": [
+      {
+       "requirement_id": "LOG-001",
+       "name": "Registo de eventos críticos",
+       "category": "LOG",
+       "chapter": "02-requisitos-seguranca",
+       "kind": "requirement",
+       "applies_at": [
+        "L1",
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": true,
+       "status_at_your_level": "obrigatorio"
+      },
+      {
+       "requirement_id": "LOG-002",
+       "name": "Atributos mínimos em logs",
+       "category": "LOG",
+       "chapter": "02-requisitos-seguranca",
+       "kind": "requirement",
+       "applies_at": [
+        "L1",
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": true,
+       "status_at_your_level": "obrigatorio"
+      },
+      {
+       "requirement_id": "LOG-003",
+       "name": "Protecção de integridade e acesso aos logs",
+       "category": "LOG",
+       "chapter": "02-requisitos-seguranca",
+       "kind": "requirement",
+       "applies_at": [
+        "L1",
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": true,
+       "status_at_your_level": "obrigatorio"
+      },
+      {
+       "requirement_id": "LOG-004",
+       "name": "Análise periódica de logs",
+       "category": "LOG",
+       "chapter": "02-requisitos-seguranca",
+       "kind": "requirement",
+       "applies_at": [
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": false,
+       "status_at_your_level": "nao_aplicavel"
+      },
+      {
+       "requirement_id": "LOG-005",
+       "name": "Retenção mínima dos logs",
+       "category": "LOG",
+       "chapter": "02-requisitos-seguranca",
+       "kind": "requirement",
+       "applies_at": [
+        "L1",
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": true,
+       "status_at_your_level": "obrigatorio"
+      },
+      {
+       "requirement_id": "LOG-006",
+       "name": "Envio para sistema centralizado",
+       "category": "LOG",
+       "chapter": "02-requisitos-seguranca",
+       "kind": "requirement",
+       "applies_at": [
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": false,
+       "status_at_your_level": "nao_aplicavel"
+      },
+      {
+       "requirement_id": "LOG-007",
+       "name": "Classificação e detecção de anomalias",
+       "category": "LOG",
+       "chapter": "02-requisitos-seguranca",
+       "kind": "requirement",
+       "applies_at": [
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": false,
+       "status_at_your_level": "nao_aplicavel"
+      },
+      {
+       "requirement_id": "LOG-008",
+       "name": "Alarme em falhas do mecanismo de logging",
+       "category": "LOG",
+       "chapter": "02-requisitos-seguranca",
+       "kind": "requirement",
+       "applies_at": [
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": false,
+       "status_at_your_level": "nao_aplicavel"
+      },
+      {
+       "requirement_id": "LOG-009",
+       "name": "Logs suportam resposta a incidentes",
+       "category": "LOG",
+       "chapter": "02-requisitos-seguranca",
+       "kind": "requirement",
+       "applies_at": [
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": false,
+       "status_at_your_level": "nao_aplicavel"
+      },
+      {
+       "requirement_id": "LOG-010",
+       "name": "Logging de eventos críticos de negócio",
+       "category": "LOG",
+       "chapter": "02-requisitos-seguranca",
+       "kind": "requirement",
+       "applies_at": [
+        "L3"
+       ],
+       "applies_to_your_level": false,
+       "status_at_your_level": "nao_aplicavel"
+      }
+     ],
+     "coverage": {
+      "total": 10,
+      "returned": 10,
+      "offset": 0,
+      "nextOffset": null,
+      "hasMore": false
+     }
+    },
+    "anti_patterns_authored": {
+     "layer": "authored",
+     "source_mode": "authored",
+     "note": "Ligações que o MANUAL anota (marcador «Relaciona.»): o que cada antipadrão **viola** e o que **materializa**, com âncora ficheiro:linha. Camada DISTINTA da pontuada, que se mantém ao lado — esta afirma AUTORIA, aquela afirma correspondência derivada por scoring. Não se somam.",
+     "blocks": 0,
+     "links": 0,
+     "source_declares": "AUTORIA (marcador **Relaciona.** do Manual v1.14.0) — camada distinta da pontuada (antipattern_*_links scored, que se mantém). O casamento com as 26 entidades antipadrão actuais é DECLARADO por bloco; a reconciliação dos conjuntos é triagem própria, posterior (dispatch do Orchestrator).",
+     "catalog_match": {
+      "matched": 0,
+      "unmatched": 0,
+      "published_totals": {
+       "blocks": 30,
+       "matched_current_catalog": 5,
+       "unmatched_current_catalog": 25
+      },
+      "note": "**O descasamento é o achado, não um defeito a esconder.** Os blocos que não casam com as entidades de antipadrão publicadas ficam SEM entidade: as 26 actuais nascem de menções pontuadas, e as unidades que o Manual anota são outras. **O servidor não alinha os conjuntos** — qual deles É a entidade AntiPattern é decisão de modelo, em triagem. Lê estas ligações pela sua âncora, não como propriedades das entidades publicadas."
+     },
+     "values": []
+    },
+    "anti_patterns": {
+     "note": "NENHUM antipadrão ESTRUTURALMENTE ligado a este tópico. Isto NÃO significa que não haja nada a evitar — e a consequência de o deixar assim é conhecida: quem segue o atalho sai a pensar que o Manual nada diz sobre o que evitar aqui. Por isso o catálogo COMPLETO vem em `elsewhere`: são 26, com o capítulo de cada um e a chamada concreta para o ler. O servidor NÃO afirma quais são relevantes para este tópico — não tem ligação publicada que o diga, e não a inventa: lê os rótulos e decide tu. É a metade do Manual que não tinha caminho próprio até 0.20.0-beta.35. As ligações a requisitos e ameaças são as que o bundle publica (2 req · 5 ameaças no TOTAL do bundle — são POUCAS, e não se inventam: um antipadrão sem ligação continua a ser conhecimento válido do Manual).",
+     "total": 0,
+     "values": [],
+     "elsewhere": {
+      "note": "Todos os antipadrões publicados, com a chamada concreta por capítulo. Um deles pode ser exactamente sobre o teu tópico sem o bundle publicar a ligação — é por isso que vêm aqui inteiros.",
+      "by_chapter": [
+       {
+        "chapter": "01-classificacao-aplicacoes",
+        "total": 1,
+        "read_with": "explain_sbd_toe_topic(chapter=\"01-classificacao-aplicacoes\")",
+        "labels": [
+         "aceitação de risco inválida"
+        ]
+       },
+       {
+        "chapter": "03-threat-modeling",
+        "total": 2,
+        "read_with": "explain_sbd_toe_topic(chapter=\"03-threat-modeling\")",
+        "labels": [
+         "Ausência de ameaça no modelo",
+         "Omissão estrutural de ameaças"
+        ]
+       },
+       {
+        "chapter": "04-arquitetura-segura",
+        "total": 4,
+        "read_with": "explain_sbd_toe_topic(chapter=\"04-arquitetura-segura\")",
+        "labels": [
+         "dependência circular",
+         "Exceções não documentadas",
+         "Modelos inconsistentes, incompletos ou desatualizados",
+         "Threat modeling sem arquitetura clara"
+        ]
+       },
+       {
+        "chapter": "07-cicd-seguro",
+        "total": 2,
+        "read_with": "explain_sbd_toe_topic(chapter=\"07-cicd-seguro\")",
+        "labels": [
+         "exposição excessiva de contexto em logs e artefactos",
+         "uso de segredos estáticos"
+        ]
+       },
+       {
+        "chapter": "08-iac-infraestrutura",
+        "total": 6,
+        "read_with": "explain_sbd_toe_topic(chapter=\"08-iac-infraestrutura\")",
+        "labels": [
+         "Ambientes mal segregados",
+         "Confiança na experiência individual sem automação",
+         "Erros de configuração",
+         "Ignorar momentos críticos no ciclo de vida do IaC",
+         "Permissões excessivas",
+         "Uso de módulos maliciosos"
+        ]
+       },
+       {
+        "chapter": "12-monitorizacao-operacoes",
+        "total": 7,
+        "read_with": "explain_sbd_toe_topic(chapter=\"12-monitorizacao-operacoes\")",
+        "labels": [
+         "Alertas não acionáveis",
+         "Demasiados alertas",
+         "Deteção sem resposta",
+         "Falta de integração com IRP",
+         "Logs incompletos ou ignorados",
+         "Logs não estruturados",
+         "Retenção insuficiente"
+        ]
+       },
+       {
+        "chapter": "13-formacao-onboarding",
+        "total": 2,
+        "read_with": "explain_sbd_toe_topic(chapter=\"13-formacao-onboarding\")",
+        "labels": [
+         "dependência exclusiva de ferramentas automatizadas",
+         "Falta de Onboarding"
+        ]
+       },
+       {
+        "chapter": "14-governanca-contratacao",
+        "total": 2,
+        "read_with": "explain_sbd_toe_topic(chapter=\"14-governanca-contratacao\")",
+        "labels": [
+         "confiança exclusiva em mecanismos técnicos automatizados",
+         "limitação do SbD-ToE à prática técnica local"
+        ]
+       }
+      ]
+     }
+    },
+    "guidance": {
+     "note": "ORIENTAÇÃO — práticas: descrevem COMO fazer. Não são exigíveis por si; o que é exigível são os requisitos.",
+     "practices": 23,
+     "sample": [
+      {
+       "id": "02-requisitos-seguranca:ambiente-de-desenvolvimento-governado",
+       "label": "Ambiente de desenvolvimento governado"
+      },
+      {
+       "id": "02-requisitos-seguranca:avaliacao-da-exposicao-criptografica",
+       "label": "Avaliação da exposição criptográfica"
+      },
+      {
+       "id": "02-requisitos-seguranca:catalogo-de-requisitos-do-projeto-criacao-e-manutencao",
+       "label": "Catálogo de requisitos do projeto (criação e manutenção)"
+      },
+      {
+       "id": "02-requisitos-seguranca:classificacao-do-tipo-de-controlo-na-matriz-de-rastreabilidade",
+       "label": "Classificação do tipo de controlo na matriz de rastreabilidade"
+      },
+      {
+       "id": "02-requisitos-seguranca:classificacao-e-registo-do-mandate-de-agente-ai",
+       "label": "Classificação e registo do *mandate* de agente AI"
+      }
+     ]
+    },
+    "proof": {
+     "note": "PROVA — padrões de evidência que fecham requisito→prova.",
+     "evidence_patterns": 10
+    },
+    "threats": {
+     "note": "AMEAÇAS publicadas nos capítulos deste tópico.",
+     "total": 18
+    },
+    "where_in_lifecycle": {
+     "note": "Fases do ciclo onde este tópico tem trabalho atribuído.",
+     "phases": [
+      "build",
+      "deploy",
+      "design",
+      "develop",
+      "govern",
+      "operate",
+      "plan",
+      "test"
+     ]
+    },
+    "next": [
+     {
+      "intent": "O que NÃO fazer, em detalhe (todos os antipadrões)",
+      "tool": "resolve_entities",
+      "with": "record_type=\"antipattern\"",
+      "kind": "structural"
+     },
+     {
+      "intent": "O que se aplica ao MEU caso (aí sim, com nível)",
+      "tool": "select_sbd_toe_requirements",
+      "with": "risk_level=\"L2\"",
+      "kind": "structural"
+     },
+     {
+      "intent": "As provas destes requisitos",
+      "tool": "get_sbd_toe_verification_matrix",
+      "with": "risk_level=\"L2\", requirement_ids=[\"LOG-001\", \"LOG-002\", \"LOG-003\"]",
+      "kind": "structural"
+     }
+    ],
+    "size_estimate": {
+     "chars": 9825,
+     "approx_tokens": 2457
+    }
+   }
+  },
+  "logs_L1_select": {
+   "tool": "select_sbd_toe_requirements",
+   "args": {
+    "risk_level": "L1",
+    "concerns": [
+     "logging"
+    ],
+    "detail": "lista",
+    "limit": 200
+   },
+   "ok": true,
+   "result": {
+    "provenance": {
+     "kg": "v4.1.0",
+     "server": "0.25.0",
+     "content_type": "derived",
+     "produced_by": "mp1_selection_engine",
+     "source_data": "runtime/requirements.json + ontology requirement_selection_model (v2.2) + review-scope path map + activation vocabulary (sbd://toe/activation-vocabulary)",
+     "note": "Selecção DECLARATIVA (contrato v1.18-beta; o sufixo é NOME, não estado — a maturidade declara-se em sbd://toe/version → serving_contract.maturity): função apenas do que foi declarado — risk_level, concerns, exposure, data_sensitivity, technologies, changed_files. O `task` fica registado para auditoria e não influencia o resultado. Cada inclusão tem selection_trace; cada exclusão elegível está em narrowed_out com razão — nunca em silêncio. ÂMBITO da promessa (0.20.0-beta.24): ela vale para o UNIVERSO, não só para a baseline — `narrowed_out` cobre o que era elegível e ficou de fora, `excluded_by_level` o que existe noutro nível, e `out_of_scope_chapters` o que nenhuma declaração activou, por capítulo e por contagem, com o caminho para o trazer. Nada é inventado."
+    },
+    "risk_level": "L1",
+    "mode": "declarative",
+    "task": {
+     "text": "",
+     "role": "recorded_context",
+     "affects_selection": false
+    },
+    "detail": "lista",
+    "selection_trace_legend": [
+     {
+      "ref": "T1",
+      "layer": "baseline",
+      "source": "explicit_concern",
+      "trigger": "logging",
+      "score": 1,
+      "reason": "baseline cap. 02 (L1); categoria LOG com sinal: User supplied this concern in the `concerns` array.",
+      "basis": "declared"
+     }
+    ],
+    "selection": {
+     "selected": [
+      {
+       "requirement_id": "LOG-001",
+       "name": "Registo de eventos críticos",
+       "category": "LOG",
+       "trace": [
+        "T1"
+       ]
+      },
+      {
+       "requirement_id": "LOG-002",
+       "name": "Atributos mínimos em logs",
+       "category": "LOG",
+       "trace": [
+        "T1"
+       ]
+      },
+      {
+       "requirement_id": "LOG-003",
+       "name": "Protecção de integridade e acesso aos logs",
+       "category": "LOG",
+       "trace": [
+        "T1"
+       ]
+      },
+      {
+       "requirement_id": "LOG-005",
+       "name": "Retenção mínima dos logs",
+       "category": "LOG",
+       "trace": [
+        "T1"
+       ]
+      }
+     ],
+     "narrowed_out": [
+      {
+       "category": "ACC",
+       "count": 8,
+       "requirement_ids": [
+        "ACC-001",
+        "ACC-002",
+        "ACC-003",
+        "ACC-004",
+        "ACC-005",
+        "ACC-006",
+        "ACC-008",
+        "ACC-010"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "API",
+       "count": 5,
+       "requirement_ids": [
+        "API-001",
+        "API-002",
+        "API-003",
+        "API-005",
+        "API-006"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "AUT",
+       "count": 9,
+       "requirement_ids": [
+        "AUT-002",
+        "AUT-003",
+        "AUT-004",
+        "AUT-005",
+        "AUT-006",
+        "AUT-009",
+        "AUT-011",
+        "AUT-012",
+        "AUT-013"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "CFG",
+       "count": 4,
+       "requirement_ids": [
+        "CFG-001",
+        "CFG-002",
+        "CFG-003",
+        "CFG-004"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "DST",
+       "count": 3,
+       "requirement_ids": [
+        "DST-001",
+        "DST-004",
+        "DST-007"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "ENC",
+       "count": 6,
+       "requirement_ids": [
+        "ENC-001",
+        "ENC-003",
+        "ENC-004",
+        "ENC-005",
+        "ENC-006",
+        "ENC-010"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "ERR",
+       "count": 4,
+       "requirement_ids": [
+        "ERR-001",
+        "ERR-002",
+        "ERR-003",
+        "ERR-004"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "FIL",
+       "count": 3,
+       "requirement_ids": [
+        "FIL-001",
+        "FIL-002",
+        "FIL-005"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "IDE",
+       "count": 3,
+       "requirement_ids": [
+        "IDE-001",
+        "IDE-002",
+        "IDE-004"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "INT",
+       "count": 4,
+       "requirement_ids": [
+        "INT-001",
+        "INT-002",
+        "INT-003",
+        "INT-004"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "PRI",
+       "count": 5,
+       "requirement_ids": [
+        "PRI-001",
+        "PRI-002",
+        "PRI-003",
+        "PRI-006",
+        "PRI-007"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "REQ",
+       "count": 4,
+       "requirement_ids": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-004"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "SES",
+       "count": 5,
+       "requirement_ids": [
+        "SES-001",
+        "SES-002",
+        "SES-003",
+        "SES-004",
+        "SES-006"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      },
+      {
+       "category": "VAL",
+       "count": 6,
+       "requirement_ids": [
+        "VAL-001",
+        "VAL-002",
+        "VAL-004",
+        "VAL-005",
+        "VAL-006",
+        "VAL-008"
+       ],
+       "basis": "declared",
+       "reason": "elegível na baseline L1 (cap. 02) e não coberta por nenhuma declaração desta chamada (concerns/exposure/data_sensitivity/technologies/changed_files) — exclusão DETERMINÍSTICA e estável à redacção: declara o concern da categoria para a trazer"
+      }
+     ],
+     "excluded_by_level": [
+      {
+       "category": "ACC",
+       "count": 2,
+       "requirement_ids": [
+        "ACC-007",
+        "ACC-009"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "API",
+       "count": 2,
+       "requirement_ids": [
+        "API-004",
+        "API-007"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "AUT",
+       "count": 4,
+       "requirement_ids": [
+        "AUT-001",
+        "AUT-007",
+        "AUT-008",
+        "AUT-010"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "CFG",
+       "count": 3,
+       "requirement_ids": [
+        "CFG-005",
+        "CFG-006",
+        "CFG-007"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "DST",
+       "count": 4,
+       "requirement_ids": [
+        "DST-002",
+        "DST-003",
+        "DST-005",
+        "DST-006"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "ENC",
+       "count": 4,
+       "requirement_ids": [
+        "ENC-002",
+        "ENC-007",
+        "ENC-008",
+        "ENC-009"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "ERR",
+       "count": 3,
+       "requirement_ids": [
+        "ERR-005",
+        "ERR-006",
+        "ERR-007"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "FIL",
+       "count": 5,
+       "requirement_ids": [
+        "FIL-003",
+        "FIL-004",
+        "FIL-006",
+        "FIL-007",
+        "FIL-008"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "IDE",
+       "count": 3,
+       "requirement_ids": [
+        "IDE-003",
+        "IDE-005",
+        "IDE-006"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "INT",
+       "count": 8,
+       "requirement_ids": [
+        "INT-005",
+        "INT-006",
+        "INT-007",
+        "INT-008",
+        "INT-009",
+        "INT-010",
+        "INT-011",
+        "INT-012"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "LOG",
+       "count": 6,
+       "requirement_ids": [
+        "LOG-004",
+        "LOG-006",
+        "LOG-007",
+        "LOG-008",
+        "LOG-009",
+        "LOG-010"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "PRI",
+       "count": 2,
+       "requirement_ids": [
+        "PRI-004",
+        "PRI-005"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "REQ",
+       "count": 3,
+       "requirement_ids": [
+        "REQ-005",
+        "REQ-006",
+        "REQ-007"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "SES",
+       "count": 3,
+       "requirement_ids": [
+        "SES-005",
+        "SES-007",
+        "SES-008"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      },
+      {
+       "category": "VAL",
+       "count": 2,
+       "requirement_ids": [
+        "VAL-003",
+        "VAL-007"
+       ],
+       "basis": "declared",
+       "reason": "no âmbito (base/capítulo activado) mas não aplicável a L1 (level_status = nao_aplicavel; regra de DADOS, estável à redacção) — declarado, nunca em silêncio"
+      }
+     ],
+     "recommended_at_level": []
+    },
+    "out_of_scope_chapters": {
+     "scope_note": "ÂMBITO: esta resposta cobre a baseline do cap. 02 a L1, os capítulos activados pelo que declaraste e as categorias que o vocabulário promete. Fora dele ficaram 76 requisitos em 14 capítulos — NÃO são «não aplicáveis», são não-perguntados. «Nada falta sem aviso» vale para o universo, não só para a baseline: ficam aqui por contagem, com o caminho para os trazer.",
+     "count": 14,
+     "requirements_out_of_scope": 76,
+     "chapters": [
+      {
+       "chapter": "01-classificacao-aplicacoes",
+       "at_level": 8,
+       "out_of_scope": 8,
+       "activate_with": "chapters=[\"01-classificacao-aplicacoes\"]"
+      },
+      {
+       "chapter": "02-requisitos-seguranca",
+       "at_level": 75,
+       "out_of_scope": 2,
+       "activate_with": "concerns=[\"agents\"] · chapters=[\"02-requisitos-seguranca\"] — ou `changed_files=[\"src/**\"]` SE esses ficheiros existirem mesmo no teu repositório"
+      },
+      {
+       "chapter": "03-threat-modeling",
+       "at_level": 1,
+       "out_of_scope": 1,
+       "activate_with": "concerns=[\"threat_modeling\"] · chapters=[\"03-threat-modeling\"]"
+      },
+      {
+       "chapter": "04-arquitetura-segura",
+       "at_level": 5,
+       "out_of_scope": 5,
+       "activate_with": "concerns=[\"architecture\"] · chapters=[\"04-arquitetura-segura\"]"
+      },
+      {
+       "chapter": "05-dependencias-sbom-sca",
+       "at_level": 8,
+       "out_of_scope": 8,
+       "activate_with": "concerns=[\"supply_chain\"] · technologies=[\"sca-sbom\"] · chapters=[\"05-dependencias-sbom-sca\"] — ou `changed_files=[\"package.json\"]` SE esses ficheiros existirem mesmo no teu repositório"
+      },
+      {
+       "chapter": "06-desenvolvimento-seguro",
+       "at_level": 5,
+       "out_of_scope": 5,
+       "activate_with": "concerns=[\"build\"] · chapters=[\"06-desenvolvimento-seguro\"] — ou `changed_files=[\".env\"]` SE esses ficheiros existirem mesmo no teu repositório"
+      },
+      {
+       "chapter": "07-cicd-seguro",
+       "at_level": 5,
+       "out_of_scope": 5,
+       "activate_with": "concerns=[\"build\", \"supply_chain\"] · concerns=[\"build\"] · technologies=[\"ci-cd\"] · chapters=[\"07-cicd-seguro\"] — ou `changed_files=[\".github/**/*.yml\"]` SE esses ficheiros existirem mesmo no teu repositório"
+      },
+      {
+       "chapter": "08-iac-infraestrutura",
+       "at_level": 6,
+       "out_of_scope": 6,
+       "activate_with": "concerns=[\"iac\", \"deployment\"] · concerns=[\"iac\"] · technologies=[\"containers\", \"kubernetes\"] · chapters=[\"08-iac-infraestrutura\"] — ou `changed_files=[\"*.tf\"]` SE esses ficheiros existirem mesmo no teu repositório"
+      },
+      {
+       "chapter": "09-containers-imagens",
+       "at_level": 6,
+       "out_of_scope": 6,
+       "activate_with": "concerns=[\"deployment\"] · technologies=[\"containers\", \"kubernetes\"] · chapters=[\"09-containers-imagens\"] — ou `changed_files=[\"Dockerfile\"]` SE esses ficheiros existirem mesmo no teu repositório"
+      },
+      {
+       "chapter": "10-testes-seguranca",
+       "at_level": 4,
+       "out_of_scope": 4,
+       "activate_with": "concerns=[\"testing\"] · technologies=[\"sast\", \"dast\"] · chapters=[\"10-testes-seguranca\"] — ou `changed_files=[\".github/**/*.yml\"]` SE esses ficheiros existirem mesmo no teu repositório"
+      },
+      {
+       "chapter": "11-deploy-seguro",
+       "at_level": 6,
+       "out_of_scope": 6,
+       "activate_with": "concerns=[\"release\", \"deployment\"] · chapters=[\"11-deploy-seguro\"] — ou `changed_files=[\"release/**\"]` SE esses ficheiros existirem mesmo no teu repositório"
+      },
+      {
+       "chapter": "12-monitorizacao-operacoes",
+       "at_level": 3,
+       "out_of_scope": 3,
+       "activate_with": "concerns=[\"monitoring\", \"release\"] · concerns=[\"monitoring\"] · technologies=[\"monitoring\"] · chapters=[\"12-monitorizacao-operacoes\"]"
+      },
+      {
+       "chapter": "13-formacao-onboarding",
+       "at_level": 4,
+       "out_of_scope": 4,
+       "activate_with": "chapters=[\"13-formacao-onboarding\"] — ou `changed_files=[\"aos/**\"]` SE esses ficheiros existirem mesmo no teu repositório"
+      },
+      {
+       "chapter": "14-governanca-contratacao",
+       "at_level": 13,
+       "out_of_scope": 13,
+       "activate_with": "chapters=[\"14-governanca-contratacao\"] — ou `changed_files=[\"docs/**\"]` SE esses ficheiros existirem mesmo no teu repositório"
+      }
+     ]
+    },
+    "context": {
+     "activated_chapters": [],
+     "activated_categories": [
+      "LOG"
+     ]
+    },
+    "activation_trace": [
+     {
+      "source": "explicit_concern",
+      "produced": "logging",
+      "trigger": "logging",
+      "score": 1,
+      "confidence": "deterministic",
+      "reason": "User supplied this concern in the `concerns` array."
+     },
+     {
+      "source": "concern_slice_mapping",
+      "produced": "ACO-SLG",
+      "trigger": "logging",
+      "score": 1,
+      "confidence": "deterministic",
+      "reason": "Concern 'logging' maps to AppSec Core slice family 'ACO-SLG'."
+     },
+     {
+      "source": "risk_level",
+      "produced": "L1",
+      "trigger": "L1",
+      "score": 1,
+      "confidence": "deterministic",
+      "reason": "Risk level L1 filters runtime v0 requirements."
+     }
+    ],
+    "overlay": {
+     "status": "skipped",
+     "operator": "extend",
+     "obligations": [],
+     "note": "Overlay não pedido (include_regulatory_overlay / regulatory_frameworks ausentes)."
+    },
+    "basis_summary": {
+     "declared": 4,
+     "lexical_only": 0,
+     "lexical_share": 0
+    },
+    "coverage": {
+     "total": 4,
+     "returned": 4,
+     "offset": 0,
+     "nextOffset": null,
+     "hasMore": false,
+     "excluded_by_level_requirements": 54,
+     "recommended_at_level_requirements": 0,
+     "narrowed_out_requirements": 69
+    },
+    "cross_surface_check": {
+     "comparable": true,
+     "compared_on": [
+      "logging"
+     ],
+     "not_comparable": [],
+     "agreement": {
+      "select": 4,
+      "consult": 4,
+      "same_ids": true
+     },
+     "note": "As duas superfícies CONCORDAM na parte comparável (4 ids, iguais). Toda esta chamada foi comparável."
+    },
+    "denominators": {
+     "note": "Denominadores NOMEADOS: uma percentagem só significa alguma coisa com o denominador dito. `meta.eligible` é o `activated_at_level` — nem a baseline sozinha, nem o catálogo do nível.",
+     "baseline_at_level": {
+      "value": 73,
+      "definition": "Requisitos BASE (cap. 02) aplicáveis a L1. É o piso: existe sempre, com ou sem declarações."
+     },
+     "activated_at_level": {
+      "value": 73,
+      "definition": "Baseline de L1 ∪ capítulos de domínio activados pelo que foi DECLARADO ∪ categorias que o vocabulário promete. É o universo desta resposta, e é o denominador de `meta.eligible`: `selected + narrowed_out == activated_at_level`."
+     },
+     "catalogue_at_level": {
+      "value": 149,
+      "definition": "TODOS os requisitos publicados aplicáveis a L1, activados ou não. A diferença para `activated_at_level` está declarada em `out_of_scope_chapters` — não é «não aplicável», é não-perguntado."
+     },
+     "catalogue_total": {
+      "value": 285,
+      "definition": "Catálogo publicado inteiro, todos os níveis. Não é denominador de nada nesta resposta — vem nomeado para não voltar a aparecer só em prosa."
+     }
+    },
+    "meta": {
+     "eligible": 73,
+     "eligible_denominator": "activated_at_level",
+     "note": "`selected` is paginated by ID ORDER (ACC first, VAL last), NOT by relevance: to reach one category, declare the concern that activates it or ask by structure (`categories=[…]`) instead of paging to it. `narrowed_out` vem completo (agrupado por categoria). O veredicto de nível usa o catálogo publicado. `out_of_scope_chapters` fecha o âmbito: o que nenhuma declaração activou é dito por contagem, não por omissão. `eligible` é o denominador `activated_at_level` — os quatro denominadores vêm nomeados e definidos em `denominators`.",
+     "notes": [
+      "DIETA de serialização (detail=\"lista\"): as 1 justificações DISTINTAS vivem em `selection_trace_legend` e cada item refere-as em `trace` — nenhum id e nenhuma justificação se perdem, muda só a codificação. Reconstrói o `selection_trace` clássico substituindo cada ref pela entrada da legenda com o mesmo `ref`. Em `lista` saem também `type` e `source_chapter` (deriváveis: `trace_sbd_toe_requirement_sources(requirement_ids)`); pede `detail=\"standard\"` para os ter inline."
+     ]
+    },
+    "next": [
+     {
+      "intent": "provar os requisitos seleccionados (requisito → prova)",
+      "tool": "get_sbd_toe_verification_matrix",
+      "with": "risk_level=\"L1\", requirement_ids=[LOG-001, LOG-002, LOG-003, …]",
+      "kind": "structural"
+     },
+     {
+      "intent": "get the controls/artifacts behind the selected requirements",
+      "tool": "consult_security_requirements",
+      "with": "risk_level=\"L1\", <=5 concerns (recomendado <=3)",
+      "kind": "structural"
+     },
+     {
+      "intent": "prepare grounded codegen context for one concrete task (4 seleccionados: lista ≈1850 tk — ESTIMATIVA por médias de categoria; o prepare mede o payload real contra o envelope de 8450 tk; full sem envelope, preço declarado em size_estimate)",
+      "tool": "prepare_sbd_toe_codegen_context",
+      "with": "task + risk_level (+ changed_files)",
+      "kind": "semantic"
+     }
+    ],
+    "size_estimate": {
+     "chars": 19128,
+     "approx_tokens": 4782
+    }
+   }
+  },
+  "alcadas": {
+   "tool": "search_sbd_toe_manual",
+   "args": {
+    "question": "quem aprova uma excepção por nível de risco e severidade alçadas"
+   },
+   "ok": true,
+   "result": "⚠️  RECUPERAÇÃO, NÃO ÂMBITO — o que se segue é o que CASOU lexicalmente com a tua pergunta,\n    e não necessariamente a resposta à pergunta que fizeste. Esta superfície é NÃO-NORMATIVA.\n\n    O QUE ESTA VERIFICAÇÃO MEDE: se cada termo da tua pergunta OCORRE no corpus publicado.\n    NÃO mede relevância nem cobertura do tópico — um termo genérico («política», «processo»)\n    ancora em quase tudo e não significa que o Manual trate do teu assunto.\n\nContexto recuperado para resposta grounded:\n\n[M3147] 6. Alçadas de aprovação por nível e severidade\nFonte: mcp_chunks\nCapítulo: policies\nSecção: 6. Alçadas de aprovação por nível e severidade\nDocumento: 020-assets-policies-05-policy-gestao-excecoes — «Política de Gestão de Exceções de Segurança»\nURL: n/d\nExcerto: ## 6. Alçadas de aprovação por nível e severidade Esta tabela é a referência única de alçadas de aprovação de exceções no Manual. As Políticas 01, 12, 14 e 26 e os capítulos remetem para ela. | Severidade do risco introduzido | L1 | L2 | L3 | |---|---|---|---| | Low | Tech Lead | AppSec Engineer | AppSec Engineer | | Medium | AppSec Engineer | AppSec Engineer | AppSec Engineer + GRC | | High | AppSec Engineer | AppSec Engineer + Product Owner | CISO | | Critical | AppSec Engineer + CISO | CISO | Não aceitável como exceção | :::warning Exceções a controlos com impacto de risco **Critical** não são aceitáveis em L3. Em L1 requerem aprovação de AppSec Engineer e de CISO, e em L2 aprovação de CISO; em ambos os casos, com plano de remediação ativo e prazo máximo de 7 dias. A aceitação de risco Critical é sempre uma medida de último recurso. ::: ---\n\n[M2960] US-01 - Processo formal de exceções com alçadas por nível de risco\nFonte: mcp_chunks\nCapítulo: 14-governanca-contratacao\nSecção: US-01 - Processo formal de exceções com alçadas por nível de risco\nDocumento: 010-sbd-manual-14-governanca-contratacao-aplicacao-lifecycle — «Aplicação de Governança & Contratação no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/14-governanca-contratacao/aplicacao-lifecycle\nExcerto: ### US-01 - Processo formal de exceções com alçadas por nível de risco **Contexto.** Quando não há um processo formal de exceções, os controlos deixam de ser cumpridos sem que ninguém o saiba; quando as alçadas não estão definidas por nível de risco, as decisões ficam inconsistentes e a responsabilidade dispersa. :::userstory **História.** Como **Developer** (proponente), quero submeter exceções de segurança num fluxo formal que as encaminha para a alçada da Política 05 §6, pelo nível da aplicação e pela severidade, para assegurar aprovação proporcional ao risco, prazo e reavaliação. **Critérios de aceitação (BDD).** - **Dado** que um controlo não pode ser cumprido numa aplicação classificada como L1, L2 ou L3 **Quando** a exceção é submetida com justificação técnica e compensação **Então** ela é roteada para alçada apropriada, avaliada, e aprovada ou rejeitada - **E** a revalidação é a…\n\n[M3306] 5.2 Alçadas de aprovação\nFonte: mcp_chunks\nCapítulo: policies\nSecção: 5.2 Alçadas de aprovação\nDocumento: 020-assets-policies-12-policy-excecoes-cve — «Política de Exceções a CVEs»\nURL: n/d\nExcerto: ### 5.2 Alçadas de aprovação As alçadas de aprovação de exceções a CVE são as da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), com a severidade do CVE como severidade do risco introduzido. Em L3, uma exceção a um CVE Critical não é aceitável (§6.1).\n\n[M3567] 4. Alçadas de aprovação por nível\nFonte: mcp_chunks\nCapítulo: policies\nSecção: 4. Alçadas de aprovação por nível\nDocumento: 020-assets-policies-26-policy-aprovacao-release — «Política de Aprovação de Release»\nURL: n/d\nExcerto: ## 4. Alçadas de aprovação por nível\n\n[M409] ⚖️ Limiares de aceitação por nível\nFonte: mcp_chunks\nCapítulo: 01-classificacao-aplicacoes\nSecção: ⚖️ Limiares de aceitação por nível\nDocumento: 010-sbd-manual-01-classificacao-aplicacoes-addon-03-criterios-aceitacao-risco — «Critérios para Aceitação de Risco»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/01-classificacao-aplicacoes/addon/03-criterios-aceitacao-risco\nExcerto: ## ⚖️ Limiares de aceitação por nível O risco residual mede-se na escala de severidade da [Política 03 §5](/sbd-toe/assets/policies/policy-aceitacao-risco#5-limiares-de-aceitação-por-nível) (Low, Medium, High, Critical), a mesma em que a §7 fixa as alçadas de aprovação. | Nível da aplicação | Severidade máxima do risco residual aceitável | Observações | | -------------------------- | --------------------------------------------- | ----------- | | **L1** (baixa criticidade) | High, com justificação e compensação | Registo simplificado, aprovado pela alçada da Política 03 §7 | | **L2** (média criticidade) | Medium; High pela alçada da Política 03 §7 | Validação formal e registo | | **L3** (alta criticidade) | Medium e High pela alçada da Política 03 §7; Critical não é aceitável | Validação formal, registo e aprovação pela alçada (High: CISO) | Um risco residual Critical segue a regra próp…\n\n[M613] Aplicação de Requisitos por Nível de Risco\nFonte: mcp_chunks\nCapítulo: 02-requisitos-seguranca\nSecção: Aplicação de Requisitos por Nível de Risco\nDocumento: 010-sbd-manual-02-requisitos-seguranca-addon-06-matriz-controlos-por-risco — «Aplicação de Requisitos por Nível de Risco»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/02-requisitos-seguranca/addon/06-matriz-controlos-por-risco\nExcerto: # Aplicação de Requisitos por Nível de Risco A obrigatoriedade de cada requisito em L1, L2 e L3 está no próprio catálogo, e não se resume aqui numa tabela por tema, para não divergir dele. A [lista de requisitos base](./lista-requisitos-base) dá, para cada requisito transversal, a coluna de cada nível: «✔» é obrigatório, «rec.» é recomendado e «-» não se exige nesse nível. O [mapeamento de catálogos](./lista-requisitos-base#mapeamento-de-catalogos) indica onde está o catálogo de cada domínio técnico dos outros capítulos. Para seleccionar os requisitos de uma aplicação, filtram-se os catálogos pela coluna do seu nível e acrescentam-se os pisos regulatórios que se apliquem. A selecção regista-se com a [rastreabilidade](./rastreabilidade-controlo) do capítulo, e cada requisito seleccionado leva o critério de aceitação do [catálogo base](./lista-requisitos-base).\n\n[M1371] US-10 - Perfis de Validação por Nível de Risco (L1–L3)\nFonte: mcp_chunks\nCapítulo: 06-desenvolvimento-seguro\nSecção: US-10 - Perfis de Validação por Nível de Risco (L1–L3)\nDocumento: 010-sbd-manual-06-desenvolvimento-seguro-aplicacao-lifecycle — «Aplicação no Ciclo de Vida - Desenvolvimento Seguro»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/06-desenvolvimento-seguro/aplicacao-lifecycle\nExcerto: ### US-10 - Perfis de Validação por Nível de Risco (L1–L3) **Contexto.** A aplicação proporcional dos controlos garante eficiência e consistência. Cada aplicação deve herdar um perfil técnico de validação compatível com a sua classificação de risco. :::userstory **História.** Como **AppSec Engineer**, quero definir e aplicar perfis de validação L1–L3 que determinem regras, limiares e *quality gates* adequados ao risco, para uniformizar a execução e auditoria. **Critérios de aceitação (BDD).** - **Dado** que a aplicação tem classificação L1/L2/L3 **Quando** é executado o pipeline **Então** são aplicadas as regras e limiares correspondentes ao perfil definido **Checklist.** - [ ] Perfis L1–L3 documentados e aprovados - [ ] *Rulesets* correspondentes no pipeline - [ ] Métricas de severidade e cobertura definidas - [ ] Gates G1–G3 parametrizados por perfil (thresholds e exceções) - [ ] Audi…\n\n[M2892] Alçadas de aprovação\nFonte: mcp_chunks\nCapítulo: 14-governanca-contratacao\nSecção: Alçadas de aprovação\nDocumento: 010-sbd-manual-14-governanca-contratacao-addon-12-processo-excecoes — «Processo Canónico de Gestão de Excepções»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/14-governanca-contratacao/addon/12-processo-excecoes\nExcerto: ## Alçadas de aprovação A alçada é a da [Política 05 §6](/sbd-toe/assets/policies/policy-gestao-excecoes#6-alçadas-de-aprovação-por-nível-e-severidade), por nível e por severidade. Excepções sem aprovação pela alçada são não conformes independentemente do conteúdo do registo. A aceitação de risco residual segue a alçada da [Política 03 §7](/sbd-toe/assets/policies/policy-aceitacao-risco#7-alçadas-de-aprovação) e as excepções a CVE a da [Política 12 §5.2](/sbd-toe/assets/policies/policy-excecoes-cve#52-alçadas-de-aprovação). ---"
+  },
+  "cnt012": {
+   "tool": "resolve_entities",
+   "args": {
+    "record_type": "requirement",
+    "filters": {
+     "requirement_id": "CNT-012"
+    }
+   },
+   "ok": true,
+   "result": {
+    "provenance": {
+     "kg": "v4.1.0",
+     "server": "0.25.0",
+     "content_type": "canonical",
+     "produced_by": "direct_runtime_lookup",
+     "source_data": "data/publish/runtime/*.json",
+     "note": "Entities are canonical deterministic runtime records, projected only for response compactness."
+    },
+    "record_type": "requirement",
+    "entities": [
+     {
+      "requirement_id": "CNT-012",
+      "type": "domain-specific",
+      "category": "CNT",
+      "name": "Isolamento de namespace e políticas de rede em Kubernetes",
+      "description": "Network policies activas por namespace; sem acesso inter-namespace por omissão: política deny-all por defeito em cada namespace, com o tráfego de entrada permitido declarado explicitamente; evidência de enforcement activo. Em L3, também microssegmentação entre workloads dentro do namespace e workloads críticos em namespaces dedicados, com políticas de rede explícitas.",
+      "applicable_levels": {
+       "L1": false,
+       "L2": true,
+       "L3": true
+      },
+      "level_status": {
+       "L1": "recomendado",
+       "L2": "obrigatorio",
+       "L3": "obrigatorio"
+      },
+      "source_chapter": 9,
+      "source_file": "09-containers-imagens/addon/00-catalogo-requisitos.md",
+      "source_bundle": "09-containers-imagens",
+      "domain": "containers-and-images"
+     }
+    ],
+    "total": 1,
+    "limit": 50,
+    "offset": 0,
+    "meta": {
+     "filtersApplied": {
+      "requirement_id": "CNT-012"
+     },
+     "note": "Entities resolved from the published deterministic runtime bundle. Filters support dot-notation for nested fields, {gte,lte} for numeric comparisons, {in:[...]} for membership and direct array membership checks."
+    },
+    "coverage": {
+     "returned": 1,
+     "total": 1,
+     "truncated": false,
+     "limit": 50,
+     "offset": 0,
+     "nextOffset": null,
+     "hasMore": false,
+     "pagination": "offset",
+     "note": "1 de 1 — o conjunto veio completo."
+    },
+    "next": [
+     {
+      "intent": "read the entity schemas (ontology resource)",
+      "tool": "read_sbd_toe_resource",
+      "with": "uri=\"sbd://toe/ontology\"",
+      "kind": "structural"
+     },
+     {
+      "intent": "see how these entities map to role work",
+      "tool": "get_guide_by_role",
+      "with": "risk_level + role, include_detail=true",
+      "kind": "semantic"
+     }
+    ],
+    "size_estimate": {
+     "chars": 1950,
+     "approx_tokens": 488
+    }
+   }
+  },
+  "cnt012_L1": {
+   "tool": "explain_sbd_toe_topic",
+   "args": {
+    "category": "CNT",
+    "risk_level": "L1",
+    "limit": 200
+   },
+   "ok": true,
+   "result": {
+    "provenance": {
+     "kg": "v4.1.0",
+     "server": "0.25.0",
+     "content_type": "canonical",
+     "produced_by": "topic_crossing_projection",
+     "source_data": "runtime/requirements + practices + evidence_patterns + threats + antipatterns (+ links)",
+     "note": "manual-grounded: tudo o que vem aqui é entidade publicada do Manual. NADA é inferido e nada é selecionado para um projecto — esta é a leitura de CONHECIMENTO."
+    },
+    "reading": {
+     "id": "CONSULT",
+     "note": "Leitura CONSULT — «o que o Manual DIZ sobre X», sem tarefa e sem projecto. O `risk_level` é OPCIONAL aqui e ANOTA (`applies_at` por requisito), nunca filtra: uma pergunta de conhecimento não tem nível. Se o que queres é «o que se aplica ao MEU caso», isso é selecção — `select_sbd_toe_requirements`, onde o nível é obrigatório e com razão."
+    },
+    "topic": {
+     "category": "CNT",
+     "categories": [
+      "CNT"
+     ],
+     "chapters": [
+      "09-containers-imagens"
+     ]
+    },
+    "your_level": {
+     "value": "L1",
+     "note": "ANOTAÇÃO: destaca o que se aplica a este nível. NÃO filtrou nada — a resposta é a mesma sem ele."
+    },
+    "requirements": {
+     "note": "REQUISITO — o que o Manual EXIGE. `applies_at` diz em que níveis é OBRIGATÓRIO; `recommended_at` (quando existe) diz em que níveis é só RECOMENDADO — recomendado não é exigível, mas também não é «não aplicável». Ambos são anotação, não filtro. Distingue-se da ORIENTAÇÃO (práticas), que descreve COMO fazer e não é exigível por si.",
+     "total": 12,
+     "values": [
+      {
+       "requirement_id": "CNT-001",
+       "name": "Imagens base de origem confiável e aprovada",
+       "category": "CNT",
+       "chapter": "09-containers-imagens",
+       "kind": "requirement",
+       "applies_at": [
+        "L1",
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": true,
+       "status_at_your_level": "obrigatorio"
+      },
+      {
+       "requirement_id": "CNT-002",
+       "name": "Scanning de vulnerabilidades em imagens no CI/CD",
+       "category": "CNT",
+       "chapter": "09-containers-imagens",
+       "kind": "requirement",
+       "applies_at": [
+        "L1",
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": true,
+       "status_at_your_level": "obrigatorio"
+      },
+      {
+       "requirement_id": "CNT-003",
+       "name": "Imagens minimalistas - ausência de componentes não necessários",
+       "category": "CNT",
+       "chapter": "09-containers-imagens",
+       "kind": "requirement",
+       "applies_at": [
+        "L1",
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": true,
+       "status_at_your_level": "obrigatorio"
+      },
+      {
+       "requirement_id": "CNT-004",
+       "name": "Execução como utilizador não-root",
+       "category": "CNT",
+       "chapter": "09-containers-imagens",
+       "kind": "requirement",
+       "applies_at": [
+        "L1",
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": true,
+       "status_at_your_level": "obrigatorio"
+      },
+      {
+       "requirement_id": "CNT-005",
+       "name": "Sistema de ficheiros em modo de leitura em runtime",
+       "category": "CNT",
+       "chapter": "09-containers-imagens",
+       "kind": "requirement",
+       "applies_at": [
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": false,
+       "status_at_your_level": "nao_aplicavel"
+      },
+      {
+       "requirement_id": "CNT-006",
+       "name": "Restrição de capabilities do kernel e perfis de syscall",
+       "category": "CNT",
+       "chapter": "09-containers-imagens",
+       "kind": "requirement",
+       "applies_at": [
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": false,
+       "status_at_your_level": "nao_aplicavel"
+      },
+      {
+       "requirement_id": "CNT-007",
+       "name": "Assinatura e verificação de proveniência de imagens",
+       "category": "CNT",
+       "chapter": "09-containers-imagens",
+       "kind": "requirement",
+       "applies_at": [
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": false,
+       "status_at_your_level": "nao_aplicavel"
+      },
+      {
+       "requirement_id": "CNT-008",
+       "name": "SBOM por imagem publicada",
+       "category": "CNT",
+       "chapter": "09-containers-imagens",
+       "kind": "requirement",
+       "applies_at": [
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": false,
+       "status_at_your_level": "nao_aplicavel"
+      },
+      {
+       "requirement_id": "CNT-009",
+       "name": "Políticas de admission control activas",
+       "category": "CNT",
+       "chapter": "09-containers-imagens",
+       "kind": "requirement",
+       "applies_at": [
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": false,
+       "status_at_your_level": "nao_aplicavel"
+      },
+      {
+       "requirement_id": "CNT-010",
+       "name": "Renovação periódica de imagens base",
+       "category": "CNT",
+       "chapter": "09-containers-imagens",
+       "kind": "requirement",
+       "applies_at": [
+        "L1",
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": true,
+       "status_at_your_level": "obrigatorio"
+      },
+      {
+       "requirement_id": "CNT-011",
+       "name": "Acesso ao registry com autenticação e rastreabilidade",
+       "category": "CNT",
+       "chapter": "09-containers-imagens",
+       "kind": "requirement",
+       "applies_at": [
+        "L1",
+        "L2",
+        "L3"
+       ],
+       "applies_to_your_level": true,
+       "status_at_your_level": "obrigatorio"
+      },
+      {
+       "requirement_id": "CNT-012",
+       "name": "Isolamento de namespace e políticas de rede em Kubernetes",
+       "category": "CNT",
+       "chapter": "09-containers-imagens",
+       "kind": "requirement",
+       "applies_at": [
+        "L2",
+        "L3"
+       ],
+       "recommended_at": [
+        "L1"
+       ],
+       "applies_to_your_level": false,
+       "status_at_your_level": "recomendado"
+      }
+     ],
+     "coverage": {
+      "total": 12,
+      "returned": 12,
+      "offset": 0,
+      "nextOffset": null,
+      "hasMore": false
+     }
+    },
+    "anti_patterns_authored": {
+     "layer": "authored",
+     "source_mode": "authored",
+     "note": "Ligações que o MANUAL anota (marcador «Relaciona.»): o que cada antipadrão **viola** e o que **materializa**, com âncora ficheiro:linha. Camada DISTINTA da pontuada, que se mantém ao lado — esta afirma AUTORIA, aquela afirma correspondência derivada por scoring. Não se somam.",
+     "blocks": 5,
+     "links": 8,
+     "source_declares": "AUTORIA (marcador **Relaciona.** do Manual v1.14.0) — camada distinta da pontuada (antipattern_*_links scored, que se mantém). O casamento com as 26 entidades antipadrão actuais é DECLARADO por bloco; a reconciliação dos conjuntos é triagem própria, posterior (dispatch do Orchestrator).",
+     "catalog_match": {
+      "matched": 0,
+      "unmatched": 5,
+      "published_totals": {
+       "blocks": 30,
+       "matched_current_catalog": 5,
+       "unmatched_current_catalog": 25
+      },
+      "note": "**O descasamento é o achado, não um defeito a esconder.** Os blocos que não casam com as entidades de antipadrão publicadas ficam SEM entidade: as 26 actuais nascem de menções pontuadas, e as unidades que o Manual anota são outras. **O servidor não alinha os conjuntos** — qual deles É a entidade AntiPattern é decisão de modelo, em triagem. Lê estas ligações pela sua âncora, não como propriedades das entidades publicadas."
+     },
+     "authored_absences": {
+      "count": 2,
+      "note": "Blocos em que o autor declara explicitamente **não haver requisito/ameaça ligável no catálogo actual**. É recusa DELIBERADA de ligar fraco, não falha de extracção — e foi de uma destas declarações de escassez que nasceu o `CIC-011`.",
+      "values": [
+       {
+        "subject": "3 Promoção automática entre ambientes",
+        "anchor": "09-containers-imagens/addon/09-risco-processo-imagens.md:126",
+        "authored_absence": {
+         "requirement": false,
+         "threat": true
+        }
+       },
+       {
+        "subject": "2 Ilusão de segurança por automação bem-sucedida",
+        "anchor": "09-containers-imagens/addon/09-risco-processo-imagens.md:99",
+        "authored_absence": {
+         "requirement": true,
+         "threat": false
+        }
+       }
+      ]
+     },
+     "values": [
+      {
+       "subject": "3 Promoção automática entre ambientes",
+       "anchor": "09-containers-imagens/addon/09-risco-processo-imagens.md:126",
+       "clause": "Viola `CIC-004`; sem ameaça ligável no catálogo atual.",
+       "violates": [
+        "CIC-004"
+       ],
+       "materializes": [],
+       "has_published_entity": false
+      },
+      {
+       "subject": "4 Proveniência verificada  confiança concedida",
+       "anchor": "09-containers-imagens/addon/09-risco-processo-imagens.md:152",
+       "clause": "Viola `CNT-001`; materializa `MT-162`.",
+       "violates": [
+        "CNT-001"
+       ],
+       "materializes": [
+        "MT-162"
+       ],
+       "has_published_entity": false
+      },
+      {
+       "subject": "5 Ausência de rastreabilidade decisional",
+       "anchor": "09-containers-imagens/addon/09-risco-processo-imagens.md:179",
+       "clause": "Viola `CIC-005`; materializa `MT-155`, `MT-164`.",
+       "violates": [
+        "CIC-005"
+       ],
+       "materializes": [
+        "MT-155"
+       ],
+       "has_published_entity": false
+      },
+      {
+       "subject": "1 Confusão entre sinal automático e decisão",
+       "anchor": "09-containers-imagens/addon/09-risco-processo-imagens.md:71",
+       "clause": "Viola `CIC-011`; materializa `MT-128`.",
+       "violates": [
+        "CIC-011"
+       ],
+       "materializes": [
+        "MT-128"
+       ],
+       "has_published_entity": false
+      },
+      {
+       "subject": "2 Ilusão de segurança por automação bem-sucedida",
+       "anchor": "09-containers-imagens/addon/09-risco-processo-imagens.md:99",
+       "clause": "Sem requisito ligável no catálogo atual; materializa `MT-149`.",
+       "violates": [],
+       "materializes": [
+        "MT-149"
+       ],
+       "has_published_entity": false
+      }
+     ]
+    },
+    "anti_patterns": {
+     "note": "NENHUM antipadrão ESTRUTURALMENTE ligado a este tópico. Isto NÃO significa que não haja nada a evitar — e a consequência de o deixar assim é conhecida: quem segue o atalho sai a pensar que o Manual nada diz sobre o que evitar aqui. Por isso o catálogo COMPLETO vem em `elsewhere`: são 26, com o capítulo de cada um e a chamada concreta para o ler. O servidor NÃO afirma quais são relevantes para este tópico — não tem ligação publicada que o diga, e não a inventa: lê os rótulos e decide tu. É a metade do Manual que não tinha caminho próprio até 0.20.0-beta.35. As ligações a requisitos e ameaças são as que o bundle publica (2 req · 5 ameaças no TOTAL do bundle — são POUCAS, e não se inventam: um antipadrão sem ligação continua a ser conhecimento válido do Manual).",
+     "total": 0,
+     "values": [],
+     "elsewhere": {
+      "note": "Todos os antipadrões publicados, com a chamada concreta por capítulo. Um deles pode ser exactamente sobre o teu tópico sem o bundle publicar a ligação — é por isso que vêm aqui inteiros.",
+      "by_chapter": [
+       {
+        "chapter": "01-classificacao-aplicacoes",
+        "total": 1,
+        "read_with": "explain_sbd_toe_topic(chapter=\"01-classificacao-aplicacoes\")",
+        "labels": [
+         "aceitação de risco inválida"
+        ]
+       },
+       {
+        "chapter": "03-threat-modeling",
+        "total": 2,
+        "read_with": "explain_sbd_toe_topic(chapter=\"03-threat-modeling\")",
+        "labels": [
+         "Ausência de ameaça no modelo",
+         "Omissão estrutural de ameaças"
+        ]
+       },
+       {
+        "chapter": "04-arquitetura-segura",
+        "total": 4,
+        "read_with": "explain_sbd_toe_topic(chapter=\"04-arquitetura-segura\")",
+        "labels": [
+         "dependência circular",
+         "Exceções não documentadas",
+         "Modelos inconsistentes, incompletos ou desatualizados",
+         "Threat modeling sem arquitetura clara"
+        ]
+       },
+       {
+        "chapter": "07-cicd-seguro",
+        "total": 2,
+        "read_with": "explain_sbd_toe_topic(chapter=\"07-cicd-seguro\")",
+        "labels": [
+         "exposição excessiva de contexto em logs e artefactos",
+         "uso de segredos estáticos"
+        ]
+       },
+       {
+        "chapter": "08-iac-infraestrutura",
+        "total": 6,
+        "read_with": "explain_sbd_toe_topic(chapter=\"08-iac-infraestrutura\")",
+        "labels": [
+         "Ambientes mal segregados",
+         "Confiança na experiência individual sem automação",
+         "Erros de configuração",
+         "Ignorar momentos críticos no ciclo de vida do IaC",
+         "Permissões excessivas",
+         "Uso de módulos maliciosos"
+        ]
+       },
+       {
+        "chapter": "12-monitorizacao-operacoes",
+        "total": 7,
+        "read_with": "explain_sbd_toe_topic(chapter=\"12-monitorizacao-operacoes\")",
+        "labels": [
+         "Alertas não acionáveis",
+         "Demasiados alertas",
+         "Deteção sem resposta",
+         "Falta de integração com IRP",
+         "Logs incompletos ou ignorados",
+         "Logs não estruturados",
+         "Retenção insuficiente"
+        ]
+       },
+       {
+        "chapter": "13-formacao-onboarding",
+        "total": 2,
+        "read_with": "explain_sbd_toe_topic(chapter=\"13-formacao-onboarding\")",
+        "labels": [
+         "dependência exclusiva de ferramentas automatizadas",
+         "Falta de Onboarding"
+        ]
+       },
+       {
+        "chapter": "14-governanca-contratacao",
+        "total": 2,
+        "read_with": "explain_sbd_toe_topic(chapter=\"14-governanca-contratacao\")",
+        "labels": [
+         "confiança exclusiva em mecanismos técnicos automatizados",
+         "limitação do SbD-ToE à prática técnica local"
+        ]
+       }
+      ]
+     }
+    },
+    "guidance": {
+     "note": "ORIENTAÇÃO — práticas: descrevem COMO fazer. Não são exigíveis por si; o que é exigível são os requisitos.",
+     "practices": 22,
+     "sample": [
+      {
+       "id": "09-containers-imagens:aplicacao-de-politicas-formais-de-seguranca-no-runtime-por-policy-as-code",
+       "label": "Aplicação de políticas formais de segurança no runtime por policy-as-code"
+      },
+      {
+       "id": "09-containers-imagens:aprovacao-depreciacao-e-revogacao-de-golden-base-images-catalogo-organizacional",
+       "label": "Aprovação, depreciação e revogação de Golden Base Images (catálogo organizacional)"
+      },
+      {
+       "id": "09-containers-imagens:assinatura-e-verificacao-de-proveniencia-de-imagens",
+       "label": "Assinatura e verificação de proveniência de imagens"
+      },
+      {
+       "id": "09-containers-imagens:builders-e-runners-ephemerais-assinados-e-com-auditoria",
+       "label": "Builders e Runners Ephemerais, Assinados e com Auditoria"
+      },
+      {
+       "id": "09-containers-imagens:construcao-de-imagens-a-partir-de-bases-seguras-minimalistas-e-pinned-por-digest",
+       "label": "Construção de imagens a partir de bases seguras, minimalistas e pinned por digest"
+      }
+     ]
+    },
+    "proof": {
+     "note": "PROVA — padrões de evidência que fecham requisito→prova.",
+     "evidence_patterns": 12
+    },
+    "threats": {
+     "note": "AMEAÇAS publicadas nos capítulos deste tópico.",
+     "total": 18
+    },
+    "where_in_lifecycle": {
+     "note": "Fases do ciclo onde este tópico tem trabalho atribuído.",
+     "phases": [
+      "build",
+      "deploy",
+      "design",
+      "develop",
+      "govern",
+      "operate",
+      "test"
+     ]
+    },
+    "next": [
+     {
+      "intent": "O que NÃO fazer, em detalhe (todos os antipadrões)",
+      "tool": "resolve_entities",
+      "with": "record_type=\"antipattern\"",
+      "kind": "structural"
+     },
+     {
+      "intent": "O que se aplica ao MEU caso (aí sim, com nível)",
+      "tool": "select_sbd_toe_requirements",
+      "with": "risk_level=\"L2\"",
+      "kind": "structural"
+     },
+     {
+      "intent": "As provas destes requisitos",
+      "tool": "get_sbd_toe_verification_matrix",
+      "with": "risk_level=\"L2\", requirement_ids=[\"CNT-001\", \"CNT-002\", \"CNT-003\"]",
+      "kind": "structural"
+     }
+    ],
+    "size_estimate": {
+     "chars": 12631,
+     "approx_tokens": 3158
+    }
+   }
+  },
+  "fabrica": {
+   "tool": "resolve_entities",
+   "args": {
+    "record_type": "user_story",
+    "filters": {
+     "id": "03-threat-modeling-us-16"
+    }
+   },
+   "ok": true,
+   "result": {
+    "provenance": {
+     "kg": "v4.1.0",
+     "server": "0.25.0",
+     "content_type": "canonical",
+     "produced_by": "direct_runtime_lookup",
+     "source_data": "data/publish/runtime/*.json",
+     "note": "Entities are canonical deterministic runtime records, projected only for response compactness."
+    },
+    "record_type": "user_story",
+    "entities": [
+     {
+      "id": "03-threat-modeling-us-16",
+      "us_id": "US-16",
+      "title": "Modelo de ameaças da fábrica de software",
+      "chapter_id": "03-threat-modeling",
+      "practice_id": "03-threat-modeling:modelo-de-ameacas-da-fabrica-de-software",
+      "roles_normalized": [
+       "appsec-engineer",
+       "devops-sre"
+      ],
+      "bdd": [
+       "Dado uma aplicação que declara apetite AP2 ou AP3 numa fábrica",
+       "Quando a preparação do apetite é verificada",
+       "Então existe um modelo de ameaças dessa fábrica, aprovado e dentro do prazo de revisão -",
+       "Dado o modelo da fábrica",
+       "Quando se percorre a [tabela de ameaças](./addon/metodologias-e-ferramentas#fabrica)",
+       "Então cada ameaça aplicável está ligada a uma mitigação implementada e à condição de preparação que a trata, e as eliminadas têm justificação -",
+       "Dado uma mudança na fábrica (um agente, um verificador, uma fonte de conhecimento ou um critério novos)",
+       "Quando a mudança é proposta"
+      ],
+      "checklist_items": [
+       "Diagrama da fábrica com as quatro fronteiras (especificação, fontes de conhecimento, repositório, produção)",
+       "Inventário: agentes, modelos, fontes de conhecimento, verificadores e apetite declarado por classe de alteração",
+       "Tabela ameaça → mitigação → condição de preparação, com as eliminadas justificadas",
+       "Verificador com pelo menos uma parte da verificação independente das fontes do implementador (recomendado)",
+       "Revisão com o registo de apetite e a cada mudança da fábrica"
+      ],
+      "goal": "manter um modelo de ameaças da fábrica de software, com o diagrama e a ligação de cada ameaça à sua mitigação",
+      "document_path": "010-sbd-manual/03-threat-modeling/aplicacao-lifecycle.md",
+      "proportionality": {
+       "L1": "Exigido quando a aplicação declara AP2 ou AP3; recomendado em AP1 quando há agentes A2+ no ciclo",
+       "L2": "Idem",
+       "L3": "Idem"
+      },
+      "sdlc_integration": [
+       {
+        "phase": "plan",
+        "trigger": "Declaração de apetite AP2 ou AP3",
+        "responsible": "AppSec Engineer + DevOps / SRE",
+        "sla": "Antes de o apetite entrar em vigor"
+       },
+       {
+        "phase": "unassigned",
+        "trigger": "Agente, verificador, fonte de conhecimento ou critério novos na fábrica",
+        "responsible": "AppSec Engineer",
+        "sla": "Antes de a mudança entrar em uso"
+       },
+       {
+        "phase": "govern",
+        "trigger": "Revisão do registo de apetite",
+        "responsible": "AppSec Engineer",
+        "sla": "Na revisão"
+       }
+      ]
+     }
+    ],
+    "total": 1,
+    "limit": 50,
+    "offset": 0,
+    "meta": {
+     "filtersApplied": {
+      "id": "03-threat-modeling-us-16"
+     },
+     "note": "Entities resolved from the published deterministic runtime bundle. Filters support dot-notation for nested fields, {gte,lte} for numeric comparisons, {in:[...]} for membership and direct array membership checks."
+    },
+    "coverage": {
+     "returned": 1,
+     "total": 1,
+     "truncated": false,
+     "limit": 50,
+     "offset": 0,
+     "nextOffset": null,
+     "hasMore": false,
+     "pagination": "offset",
+     "note": "1 de 1 — o conjunto veio completo."
+    },
+    "next": [
+     {
+      "intent": "read the entity schemas (ontology resource)",
+      "tool": "read_sbd_toe_resource",
+      "with": "uri=\"sbd://toe/ontology\"",
+      "kind": "structural"
+     },
+     {
+      "intent": "see how these entities map to role work",
+      "tool": "get_guide_by_role",
+      "with": "risk_level + role, include_detail=true",
+      "kind": "semantic"
+     }
+    ],
+    "size_estimate": {
+     "chars": 3317,
+     "approx_tokens": 830
+    }
+   }
+  },
+  "fabrica_search": {
+   "tool": "search_sbd_toe_manual",
+   "args": {
+    "question": "quando é exigido o modelo de ameaças da fábrica de software e de quem é"
+   },
+   "ok": true,
+   "result": "⚠️  RECUPERAÇÃO, NÃO ÂMBITO — o que se segue é o que CASOU lexicalmente com a tua pergunta,\n    e não necessariamente a resposta à pergunta que fizeste. Esta superfície é NÃO-NORMATIVA.\n\n    O QUE ESTA VERIFICAÇÃO MEDE: se cada termo da tua pergunta OCORRE no corpus publicado.\n    NÃO mede relevância nem cobertura do tópico — um termo genérico («política», «processo»)\n    ancora em quase tudo e não significa que o Manual trate do teu assunto.\n\nContexto recuperado para resposta grounded:\n\n[M134] US-16 - Modelo de ameaças da fábrica de software\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: US-16 - Modelo de ameaças da fábrica de software\nDocumento: 010-sbd-manual-03-threat-modeling-aplicacao-lifecycle — «Aplicação de Threat Modeling no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/aplicacao-lifecycle\nExcerto: ### US-16 - Modelo de ameaças da fábrica de software Quando são agentes a escrever, verificar e promover o software, as ameaças ao próprio ciclo de desenvolvimento chegam ao produto sem passarem por nenhum fluxo da aplicação. **Contexto.** O apetite AP2 e o AP3 assentam numa fábrica: agentes que implementam a partir de uma especificação, com fontes de conhecimento próprias, um pipeline que classifica as alterações e um verificador distinto do autor, e uma amostra revista por uma pessoa ([anexo de automatismos, «Apetite»](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#apetite)). As mitigações estão nas condições de preparação do apetite e nas histórias que as aplicam; o modelo de ameaças da fábrica é o que as liga a ameaças concretas e mostra se falta alguma. Faz-se uma vez por fábrica, isto é, por plataforma e pipeline partilhados, e serve as aplicações que a usa…\n\n[M43] 6.1 Quando o modelo é feito com ajuda de IA\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: 6.1 Quando o modelo é feito com ajuda de IA\nDocumento: 010-sbd-manual-03-threat-modeling-addon-02-riscos-processo-threat-modeling — «Riscos de Processo no Threat Modeling»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/addon/02-riscos-processo-threat-modeling\nExcerto: ### 6.1 Quando o modelo é feito com ajuda de IA Um assistente de IA ajuda a percorrer categorias de ameaças, a sugerir casos de abuso e a redigir o artefacto, e é um instrumento normal do exercício. O risco é o deste ponto, mais acentuado: o assistente produz depressa uma lista coerente e completa na aparência, mas que não conhece o sistema, os fluxos reais nem as decisões já tomadas. Por isso: - a ajuda declara-se no artefacto, com a ferramenta e as fontes usadas, como qualquer outra fonte do modelo; - os fluxos, as fronteiras e as assunções são confirmados por quem conhece o sistema, antes da revisão; - uma ameaça só entra no modelo quando está ligada a um elemento ou a um fluxo real do diagrama; as ameaças genéricas sem essa ligação ficam como material de apoio; - a ferramenta usada está na lista aprovada, porque os diagramas e as decisões de mitigação são informação sensível (ponto…\n\n[M15] 🧠 Modelos existentes e quando aplicar\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: 🧠 Modelos existentes e quando aplicar\nDocumento: 010-sbd-manual-03-threat-modeling-addon-01-metodologias-e-ferramentas — «Metodologias e Ferramentas de Threat Modeling»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/addon/01-metodologias-e-ferramentas\nExcerto: ## 🧠 Modelos existentes e quando aplicar\n\n[M116] 📅 Quando aplicar Threat Modeling\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: 📅 Quando aplicar Threat Modeling\nDocumento: 010-sbd-manual-03-threat-modeling-aplicacao-lifecycle — «Aplicação de Threat Modeling no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/aplicacao-lifecycle\nExcerto: ## 📅 Quando aplicar Threat Modeling | Fase / Evento | Ação esperada | Quem participa | Evidência mínima (artefacto principal) | |----------------------------------|------------------------------------------------------------------------------|--------------------------------------------------------------------|----------------------------------------| | Início de projeto / épico | Criar baseline do Threat Model e definir âmbito/assunções | DevOps / SRE, Product Owner, Arquitetos de Software, AppSec Engineer, Tech Lead | DFD + lista inicial de ameaças + registo de decisão (*baseline*) | | Grooming / Planeamento | Rever impacto de novas user stories no Threat Model (delta) | Developer, Arquitetos de Software (quando aplicável), AppSec Engineer | Atualização versionada + ligação a backlog (`THREAT-*`) | | Revisão de Arquitetura / ADR | Validar ameaças antes de decisões arquiteturais irrev…\n\n[M117] 👥 Quem faz o quê\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: 👥 Quem faz o quê\nDocumento: 010-sbd-manual-03-threat-modeling-aplicacao-lifecycle — «Aplicação de Threat Modeling no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/aplicacao-lifecycle\nExcerto: ## 👥 Quem faz o quê | Papel / Função | Responsabilidades-chave | |----------------------------|--------------------------| | Arquitetos de Software | Facilitar sessões, manter modelos atualizados e garantir consistência arquitetural | | Tech Lead | **Responsável pela decisão final do modelo** no contexto da equipa/projeto (aprovação do baseline e revisões) | | Developer | Identificar fluxos, pontos de entrada, regras de negócio e mudanças técnicas relevantes | | QA | Traduzir ameaças em critérios de aceitação e validar evidência de mitigação/testes | | AppSec Engineer | Identificar ameaças técnicas, rever mitigação, validar risco residual e apoiar decisões de exceção | | Product Owner | Priorizar mitigação pelo impacto no negócio e aceitar trade-offs explícitos | | DevOps / SRE | Implementar gates determinísticos, assegurar rastreabilidade e retenção de evidência | ---\n\n[M119] US-01 - Criação do modelo de ameaça\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: US-01 - Criação do modelo de ameaça\nDocumento: 010-sbd-manual-03-threat-modeling-aplicacao-lifecycle — «Aplicação de Threat Modeling no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/aplicacao-lifecycle\nExcerto: ### US-01 - Criação do modelo de ameaça **Contexto.** No início do projeto, deve ser criado um modelo de ameaça proporcional ao risco da aplicação. :::userstory **História.** Como **Arquitetos de Software** e **Tech Lead**, quero criar um modelo de ameaça inicial com DFDs e STRIDE/LINDDUN, para que os riscos de arquitetura sejam visíveis e tratados desde o início. **Critérios de aceitação (BDD).** - **Dado** que o projeto inicia **Quando** a equipa constrói o modelo de ameaça com DFDs **Então** as ameaças identificadas ficam registadas com decisões explícitas e evidência mínima, **e** as assunções/limites do modelo ficam documentados. **Checklist.** - [ ] Sessão de threat modeling realizada - [ ] DFDs criados e documentados - [ ] Em L2/L3: trust boundaries marcadas e justificadas; cada fluxo de dados sensíveis com origem, destino, canal e nível de confiança; DFD alinhado com a arquitetu…\n\n[M121] US-03 - Atualização do modelo após alteração técnica\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: US-03 - Atualização do modelo após alteração técnica\nDocumento: 010-sbd-manual-03-threat-modeling-aplicacao-lifecycle — «Aplicação de Threat Modeling no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/aplicacao-lifecycle\nExcerto: ### US-03 - Atualização do modelo após alteração técnica **Contexto.** Sempre que ocorrer uma alteração significativa (nova feature, integração ou refactor), o modelo de ameaça deve ser atualizado. :::userstory **História.** Como **Arquitetos de Software** e **DevOps/SRE**, quero atualizar o modelo de ameaça sempre que há alterações significativas, para que o modelo permaneça válido e útil. **Critérios de aceitação (BDD).** - **Dado** que ocorre alteração significativa **Quando** o modelo é atualizado **Então** ameaças novas ou alteradas ficam registadas e mapeadas para requisitos **Checklist.** - [ ] Alteração significativa identificada - [ ] Modelo de ameaça atualizado; em L2/L3, no prazo máximo de 30 dias após o trigger de mudança (THR-006) - [ ] Ameaças novas registadas - [ ] Versão do threat model referenciada nos artefactos de arquitetura e no processo de go-live (THR-006) - [ ] E…\n\n[M140] 🔍 Ameaças identificadas (modelo LINDDUN)\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: 🔍 Ameaças identificadas (modelo LINDDUN)\nDocumento: 010-sbd-manual-03-threat-modeling-exemplo-privacidade — «Exemplo Prático - Threat Modeling com LINDDUN»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/exemplo-privacidade\nExcerto: ## 🔍 Ameaças identificadas (modelo LINDDUN) | Categoria | Ameaça identificada | Impacto | Requisito associado (Cap. 2) | | --------------- | ----------------------------------------------------------- | ------- | -------------------------------------------------------- | | Linking | JWT permite rastrear utilizadores entre sessões e apps | Alta | EX-DAT-008: JWT não deve conter IDs rastreáveis | | Identifying | Endpoint `/me` expõe `email` e `role` diretamente | Média | EX-DAT-002: Minimizar exposição de dados identificáveis | | Unawareness | Utilizador não informado sobre uso dos dados | Alta | EX-PRI-001: Política de privacidade obrigatória | | Non-compliance | Sem registo de consentimento ou base legal | Alta | EX-PRI-004: Consentimento explícito e auditável | | Data Disclosure | Logs acessíveis via `/admin/audits` contêm emails completos | Alta | EX-LOG-004: Pseudonimização de dados…\n\nExcertos do mesmo documento (pelo `document_id` publicado, não por proximidade):\n- 010-sbd-manual-03-threat-modeling-aplicacao-lifecycle: [M134], [M116], [M117], [M119], [M121]"
+  },
+  "atacante_ia": {
+   "tool": "search_sbd_toe_manual",
+   "args": {
+    "question": "atacante que usa IA exercício de threat modeling o que muda"
+   },
+   "ok": true,
+   "result": "⚠️  RECUPERAÇÃO, NÃO ÂMBITO — o que se segue é o que CASOU lexicalmente com a tua pergunta,\n    e não necessariamente a resposta à pergunta que fizeste. Esta superfície é NÃO-NORMATIVA.\n\n    O QUE ESTA VERIFICAÇÃO MEDE: se cada termo da tua pergunta OCORRE no corpus publicado.\n    NÃO mede relevância nem cobertura do tópico — um termo genérico («política», «processo»)\n    ancora em quase tudo e não significa que o Manual trate do teu assunto.\n\nContexto recuperado para resposta grounded:\n\n[M32] O atacante que usa IA\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: O atacante que usa IA\nDocumento: 010-sbd-manual-03-threat-modeling-addon-01-metodologias-e-ferramentas — «Metodologias e Ferramentas de Threat Modeling»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/addon/01-metodologias-e-ferramentas\nExcerto: ### O atacante que usa IA A IA usada por atacantes é uma mudança na capacidade do atacante e entra no passo do exercício em que se definem os perfis de atacante e se avalia a probabilidade de cada ameaça ([Política 08 §5.1](/sbd-toe/assets/policies/policy-threat-modeling#51-passos-obrigatórios)). Os controlos são os mesmos, mas alguns pressupostos habituais do exercício devem ser revistos: - **O tempo entre a divulgação de uma falha e a sua exploração encurta**, porque escrever um *exploit* a partir de um aviso ou de um *patch* ficou mais rápido. Isto pesa na priorização das ameaças; os prazos de correcção continuam a ser os da [Política 19 §4.3](/sbd-toe/assets/policies/policy-estrategia-testes#43-slas-de-triagem-e-resolução). - **«Difícil de explorar» pesa menos como justificação.** Um risco aceite porque a exploração exigia conhecimento raro deve ser revisto, porque esse conhecimento…\n\n[M30] Passos do exercício de threat modeling agentic\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: Passos do exercício de threat modeling agentic\nDocumento: 010-sbd-manual-03-threat-modeling-addon-01-metodologias-e-ferramentas — «Metodologias e Ferramentas de Threat Modeling»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/addon/01-metodologias-e-ferramentas\nExcerto: #### Passos do exercício de threat modeling agentic 1. **Inventário do agente**: qual o cliente AI, qual o modelo, qual o nível A0–A4 declarado no *mandate* (`REQ-AGN-001/002`), que *tools* estão na allowlist. 2. **Desenhar o DFD agentic**: marcar os cinco participantes e as quatro fronteiras; identificar onde está cada *tool* e o sistema externo associado. 3. **Marcar acções destrutivas**: que *tool calls* podem apagar, escrever externo, rotacionar segredos, *deploy*. Estas são as que pedem [`REQ-AGN-004`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/governanca-automatismos#req-agn) (intent declaration) e aprovação out-of-band. 4. **Aplicar threat library**: para cada fronteira, percorrer a tabela acima; eliminar as não aplicáveis com justificação curta. 5. **Mapear para controlos**: cada *threat* não eliminada gera uma entrada de controlo a aterrar em Cap. 04 (arquitetura), Cap. 07…\n\n[M39] 3. Confusão entre análise intermédia e decisão formal\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: 3. Confusão entre análise intermédia e decisão formal\nDocumento: 010-sbd-manual-03-threat-modeling-addon-02-riscos-processo-threat-modeling — «Riscos de Processo no Threat Modeling»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/addon/02-riscos-processo-threat-modeling\nExcerto: ## 3. Confusão entre análise intermédia e decisão formal Durante o processo são produzidos múltiplos artefactos intermédios: - listas de ameaças potenciais; - notas de sessão; - diagramas exploratórios; - hipóteses de ataque. Estes artefactos **não constituem, por si só**, um modelo de ameaças aprovado. A ausência de distinção clara entre: - material de apoio, - e decisão validada, introduz ambiguidade e fragiliza a governação do risco. **Relaciona.** Viola `THR-004`; sem ameaça ligável no catálogo actual. ---\n\n[M72] 🔐 Ameaças criptográficas e os requisitos que as tratam\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: 🔐 Ameaças criptográficas e os requisitos que as tratam\nDocumento: 010-sbd-manual-03-threat-modeling-addon-07-mapeamento-threats-requisitos — «Mapeamento de Ameaças para Requisitos de Segurança»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/addon/07-mapeamento-threats-requisitos\nExcerto: ## 🔐 Ameaças criptográficas e os requisitos que as tratam Algumas ameaças à criptografia não se vêem num diagrama de fluxo de dados, porque dependem do tempo ou de decisões tomadas fora da aplicação. Convém percorrê-las sempre que o modelo inclui dados cifrados ou assinados: | Ameaça | O que acontece | Requisitos | |---|---|---| | Recolher agora, decifrar depois | Tráfego ou dados cifrados hoje com troca de chaves clássica são guardados por um adversário e decifrados quando a computação quântica o permitir | [`ENC-010`](/sbd-toe/sbd-manual/requisitos-seguranca/addon/lista-requisitos-base#enc), `ENC-003` | | Forja futura de assinaturas | Documentos ou artefactos assinados hoje deixam de ser fiáveis quando a assinatura puder ser forjada, se tiverem de ser verificáveis durante muitos anos | `ENC-010`, `ENC-009` | | *Downgrade* criptográfico | Um atacante força a negociação de um mecanismo…\n\n[M107] Relação com o threat modeling estruturado\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: Relação com o threat modeling estruturado\nDocumento: 010-sbd-manual-03-threat-modeling-addon-12-abuse-misuse-cases — «Método de Abuse e Misuse Cases»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/addon/12-abuse-misuse-cases\nExcerto: ## Relação com o threat modeling estruturado Os abuse cases e o threat modeling estruturado respondem a perguntas diferentes e complementares. O abuse case parte da **função** (\"como se abusa deste fluxo?\"); o STRIDE parte da **propriedade de segurança** (\"onde falha a integridade, a confidencialidade, a disponibilidade?\"). Aplicados juntos, cobrem o que cada um isoladamente deixa escapar. Os abuse cases são, tipicamente, o ponto de entrada mais acessível para equipas sem prática de threat modeling formal. ---\n\n[M117] 👥 Quem faz o quê\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: 👥 Quem faz o quê\nDocumento: 010-sbd-manual-03-threat-modeling-aplicacao-lifecycle — «Aplicação de Threat Modeling no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/aplicacao-lifecycle\nExcerto: ## 👥 Quem faz o quê | Papel / Função | Responsabilidades-chave | |----------------------------|--------------------------| | Arquitetos de Software | Facilitar sessões, manter modelos atualizados e garantir consistência arquitetural | | Tech Lead | **Responsável pela decisão final do modelo** no contexto da equipa/projeto (aprovação do baseline e revisões) | | Developer | Identificar fluxos, pontos de entrada, regras de negócio e mudanças técnicas relevantes | | QA | Traduzir ameaças em critérios de aceitação e validar evidência de mitigação/testes | | AppSec Engineer | Identificar ameaças técnicas, rever mitigação, validar risco residual e apoiar decisões de exceção | | Product Owner | Priorizar mitigação pelo impacto no negócio e aceitar trade-offs explícitos | | DevOps / SRE | Implementar gates determinísticos, assegurar rastreabilidade e retenção de evidência | ---\n\n[M133] US-15 - Tratamento explícito dos riscos de processo do threat modeling\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: US-15 - Tratamento explícito dos riscos de processo do threat modeling\nDocumento: 010-sbd-manual-03-threat-modeling-aplicacao-lifecycle — «Aplicação de Threat Modeling no Ciclo de Vida»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/aplicacao-lifecycle\nExcerto: ### US-15 - Tratamento explícito dos riscos de processo do threat modeling **Contexto.** Um threat model plausível mas incompleto dá uma confiança que não tem fundamento. Os [riscos de processo do threat modeling](./addon/riscos-processo-threat-modeling) — omissão estrutural, enviesamento de perspetiva, confusão entre análise intermédia e decisão formal, dependência acrítica de modelos prévios, resultados plausíveis mas incorretos — são falíveis por natureza e independentes do método. Esta história obriga a reconhecê-los e a tratá-los no artefacto. Sem isso, a equipa trata o threat model como verdade validada em vez de hipótese sujeita a erro. :::userstory **História.** Como **AppSec Engineer** e **Arquitetos de Software**, quero reconhecer e tratar explicitamente os riscos de processo do threat modeling em cada modelo produzido, para que omissões, enviesamentos e plausibilidade enganos…\n\n[M156] 📌 O que deve ser feito\nFonte: mcp_chunks\nCapítulo: 03-threat-modeling\nSecção: 📌 O que deve ser feito\nDocumento: 010-sbd-manual-03-threat-modeling-intro — «Capítulo 3 - Threat Modeling»\nURL: https://www.securitybydesign.dev/sbd-toe/sbd-manual/03-threat-modeling/intro\nExcerto: ### 📌 O que deve ser feito - Realizar threat modeling com base no **nível de risco da aplicação** - Modelar fluxos de dados e limites de confiança com base em artefactos de arquitetura - Identificar ameaças relevantes usando modelos reconhecidos - Associar cada ameaça a: - um ou mais requisitos de mitigação, - controlos técnicos ou organizacionais, - e critérios de validação - Documentar decisões, riscos aceites e ações futuras - Validar o modelo de ameaças como parte da revisão de arquitetura\n\nExcertos do mesmo documento (pelo `document_id` publicado, não por proximidade):\n- 010-sbd-manual-03-threat-modeling-addon-01-metodologias-e-ferramentas: [M32], [M30]\n- 010-sbd-manual-03-threat-modeling-aplicacao-lifecycle: [M117], [M133]"
+  },
+  "thr006": {
+   "tool": "resolve_entities",
+   "args": {
+    "record_type": "requirement",
+    "filters": {
+     "requirement_id": "THR-006"
+    }
+   },
+   "ok": true,
+   "result": {
+    "provenance": {
+     "kg": "v4.1.0",
+     "server": "0.25.0",
+     "content_type": "canonical",
+     "produced_by": "direct_runtime_lookup",
+     "source_data": "data/publish/runtime/*.json",
+     "note": "Entities are canonical deterministic runtime records, projected only for response compactness."
+    },
+    "record_type": "requirement",
+    "entities": [
+     {
+      "requirement_id": "THR-006",
+      "type": "domain-specific",
+      "category": "THR",
+      "name": "Threat model versionado e actualizado dentro do ciclo ou após trigger",
+      "description": "O threat model tem controlo de versão explícito; é revisto e actualizado no máximo a cada ciclo de release significativo ou no prazo máximo de 30 dias após trigger de mudança (nova integração, alteração de trust boundary, incidente de segurança ou nova ameaça com impacto relevante); a versão do threat model é referenciada nos artefactos de arquitectura e no processo de go-live. Os riscos aceites cuja justificação assenta na dificuldade de exploração revêem-se em cada revisão do modelo ([o atacante que usa IA](/sbd-toe/sbd-manual/threat-modeling/addon/metodologias-e-ferramentas#atacante-com-ia)).",
+      "applicable_levels": {
+       "L1": false,
+       "L2": true,
+       "L3": true
+      },
+      "level_status": {
+       "L1": "nao_aplicavel",
+       "L2": "obrigatorio",
+       "L3": "obrigatorio"
+      },
+      "source_chapter": 3,
+      "source_file": "03-threat-modeling/addon/00-catalogo-requisitos.md",
+      "source_bundle": "03-threat-modeling"
+     }
+    ],
+    "total": 1,
+    "limit": 50,
+    "offset": 0,
+    "meta": {
+     "filtersApplied": {
+      "requirement_id": "THR-006"
+     },
+     "note": "Entities resolved from the published deterministic runtime bundle. Filters support dot-notation for nested fields, {gte,lte} for numeric comparisons, {in:[...]} for membership and direct array membership checks."
+    },
+    "coverage": {
+     "returned": 1,
+     "total": 1,
+     "truncated": false,
+     "limit": 50,
+     "offset": 0,
+     "nextOffset": null,
+     "hasMore": false,
+     "pagination": "offset",
+     "note": "1 de 1 — o conjunto veio completo."
+    },
+    "next": [
+     {
+      "intent": "read the entity schemas (ontology resource)",
+      "tool": "read_sbd_toe_resource",
+      "with": "uri=\"sbd://toe/ontology\"",
+      "kind": "structural"
+     },
+     {
+      "intent": "see how these entities map to role work",
+      "tool": "get_guide_by_role",
+      "with": "risk_level + role, include_detail=true",
+      "kind": "semantic"
+     }
+    ],
+    "size_estimate": {
+     "chars": 2157,
+     "approx_tokens": 540
+    }
+   }
+  },
+  "ztcs": {
+   "tool": "query_sbd_toe_entities",
+   "args": {
+    "query": "ZTCs"
+   },
+   "ok": true,
+   "result": {
+    "provenance": {
+     "kg": "v4.1.0",
+     "server": "0.25.0",
+     "content_type": "derived",
+     "produced_by": "entity_query_projection",
+     "source_data": "runtime/* + indexes/* (bundle publicado)",
+     "note": "Resolução semântica de entidades: id exacto quando o `query` é um id publicado, senão pesquisa sobre o bundle. É RECUPERAÇÃO, não decisão de âmbito — o `match` diz por que via foi resolvido."
+    },
+    "entities": [
+     {
+      "citationId": "M1",
+      "source": "mcp",
+      "objectID": "mcp::000-teory-of-everything-intro--security-by-design-theory-of-everything",
+      "title": "Security by Design – Theory of Everything",
+      "excerpt": "# Security by Design – Theory of Everything O **Security by Design – Theory of Everything (SbD–ToE)** é um modelo operativo unificado para engenharia de software seguro que transforma princípios, frameworks e requisitos diversos em práticas executáveis, proporcionais ao risco e verificáveis. Em vez de acrescentar mais um referencial, o SbD-ToE funciona como uma camada de unificação e racionalização do ecossistema existente, organizando normas, frameworks, recomendações e práticas dispersas num modelo coerente e operativo. Esta abordagem assegura uma continuidade explícita entre obrigações normativas, decisões de arquitetura, práticas de desenvolvimento, validações em pipeline e evidência operacional, ao longo de todo o ciclo de vida do software. --- --- O SbD–ToE nasce da observação sistemática de falhas recorrentes na forma como a segurança é concebida, implementada e governada nas org…",
+      "chapter": "000-teory-of-everything",
+      "section": "Security by Design – Theory of Everything",
+      "pageLabel": "L9-L28",
+      "documentPath": "000-teory-of-everything/intro.mdx",
+      "documentTitle": "000-teory-of-everything-intro",
+      "tags": [
+       "supporting",
+       "000-teory-of-everything",
+       "narrative_section",
+       "supporting_reference",
+       "consult"
+      ],
+      "traceability": {
+       "sourcePath": "000-teory-of-everything/intro.mdx",
+       "lineStart": 9,
+       "lineEnd": 28,
+       "unitId": "000-teory-of-everything-intro--security-by-design-theory-of-everything"
+      }
+     },
+     {
+      "citationId": "M2",
+      "source": "mcp",
+      "objectID": "mcp::000-teory-of-everything-intro--security-by-design-theory-of-everything--o-problema-estrutural-do-security-by-design-moderno",
+      "title": "🧠 O problema estrutural do Security by Design moderno",
+      "excerpt": "## 🧠 O problema estrutural do Security by Design moderno No contexto organizacional contemporâneo, a segurança tende a manifestar-se de forma assimétrica: - a **regulação** define obrigações de alto nível, frequentemente tecnicamente neutras; - as **normas e frameworks** descrevem capacidades esperadas e níveis de maturidade, mas raramente prescrevem execução concreta; - as **ameaças reais** evoluem de forma adversarial, empírica e mais rápida do que os modelos normativos; - a **engenharia** opera sob constrangimentos severos de tempo, custo, competências e legado tecnológico. Cada uma destas dimensões é legítima por si só. O problema surge quando **não existe um mecanismo disciplinado que as faça convergir**. O resultado típico inclui: - conformidade declarativa sem mitigação efetiva; - práticas técnicas desconectadas do risco e da norma; - decisões implícitas sem atribuição de respon…",
+      "chapter": "000-teory-of-everything",
+      "section": "🧠 O problema estrutural do Security by Design moderno",
+      "pageLabel": "L29-L50",
+      "documentPath": "000-teory-of-everything/intro.mdx",
+      "documentTitle": "000-teory-of-everything-intro",
+      "tags": [
+       "supporting",
+       "000-teory-of-everything",
+       "narrative_section",
+       "supporting_reference",
+       "consult"
+      ],
+      "traceability": {
+       "sourcePath": "000-teory-of-everything/intro.mdx",
+       "lineStart": 29,
+       "lineEnd": 50,
+       "unitId": "000-teory-of-everything-intro--security-by-design-theory-of-everything--o-problema-estrutural-do-security-by-design-moderno"
+      }
+     },
+     {
+      "citationId": "M3",
+      "source": "mcp",
+      "objectID": "mcp::000-teory-of-everything-intro--security-by-design-theory-of-everything--os-tres-vetores-basilares-do-sbdtoe",
+      "title": "🧭 Os três vetores basilares do SbD–ToE",
+      "excerpt": "## 🧭 Os três vetores basilares do SbD–ToE O SbD–ToE assenta em **três vetores fundamentais**, que representam forças estruturais irredutíveis presentes em qualquer sistema de engenharia segura. Estes vetores são **necessários e suficientes**; tudo o que é relevante para o *Security by Design* emerge da sua interação disciplinada. ---",
+      "chapter": "000-teory-of-everything",
+      "section": "🧭 Os três vetores basilares do SbD–ToE",
+      "pageLabel": "L51-L56",
+      "documentPath": "000-teory-of-everything/intro.mdx",
+      "documentTitle": "000-teory-of-everything-intro",
+      "tags": [
+       "supporting",
+       "000-teory-of-everything",
+       "narrative_section",
+       "supporting_reference",
+       "consult"
+      ],
+      "traceability": {
+       "sourcePath": "000-teory-of-everything/intro.mdx",
+       "lineStart": 51,
+       "lineEnd": 56,
+       "unitId": "000-teory-of-everything-intro--security-by-design-theory-of-everything--os-tres-vetores-basilares-do-sbdtoe"
+      }
+     },
+     {
+      "citationId": "M4",
+      "source": "mcp",
+      "objectID": "mcp::000-teory-of-everything-intro--security-by-design-theory-of-everything--os-tres-vetores-basilares-do-sbdtoe--vetor-top-down-normativo-regulatorio-e-intencional",
+      "title": "🏛️ Vetor Top-Down — Normativo, regulatório e intencional",
+      "excerpt": "### 🏛️ Vetor Top-Down — Normativo, regulatório e intencional O vetor **top-down** representa aquilo que é **exigido, esperado ou considerado aceitável** por reguladores, clientes e pela própria organização. Inclui: - regulação e legislação (ex.: NIS2, DORA, CRA, GDPR); - normas e standards técnicos (ISO/IEC, NIST); - frameworks de maturidade e boas práticas (OWASP SAMM, BSIMM, SSDF, DSOMM, SLSA, CIS, ENISA). Este vetor define o **espaço de obrigação**: - o que tem de existir; - quem responde; - o que deve ser demonstrável; - quando e em que condições a segurança é avaliada. Por natureza, este vetor é **declarativo e abstrato**. Não descreve como desenvolver software seguro, mas condiciona todas as decisões técnicas e organizacionais. ---",
+      "chapter": "000-teory-of-everything",
+      "section": "🏛️ Vetor Top-Down — Normativo, regulatório e intencional",
+      "pageLabel": "L57-L75",
+      "documentPath": "000-teory-of-everything/intro.mdx",
+      "documentTitle": "000-teory-of-everything-intro",
+      "tags": [
+       "supporting",
+       "000-teory-of-everything",
+       "narrative_section",
+       "supporting_reference",
+       "consult"
+      ],
+      "traceability": {
+       "sourcePath": "000-teory-of-everything/intro.mdx",
+       "lineStart": 57,
+       "lineEnd": 75,
+       "unitId": "000-teory-of-everything-intro--security-by-design-theory-of-everything--os-tres-vetores-basilares-do-sbdtoe--vetor-top-down-normativo-regulatorio-e-intencional"
+      }
+     },
+     {
+      "citationId": "M5",
+      "source": "mcp",
+      "objectID": "mcp::000-teory-of-everything-intro--security-by-design-theory-of-everything--os-tres-vetores-basilares-do-sbdtoe--vetor-bottom-up-ameacas-falhas-e-impacto-real",
+      "title": "🔍 Vetor Bottom-Up — Ameaças, falhas e impacto real",
+      "excerpt": "### 🔍 Vetor Bottom-Up — Ameaças, falhas e impacto real O vetor **bottom-up** representa a realidade empírica da falha: como os sistemas são efetivamente comprometidos, abusados ou degradados no mundo real. Inclui: - ameaças e taxonomias de ataque (STRIDE, CAPEC, ATT&CK, OSC&R); - classes recorrentes de vulnerabilidades e fraquezas estruturais (CWE, OWASP Top 10); - incidentes reais, *post-mortems* e padrões de falha observados. Este vetor define o **espaço de risco real** e atua como força corretiva sobre o pensamento puramente normativo. Sem ele, a segurança degrada-se rapidamente em conformidade abstrata e mitigação teórica. ---",
+      "chapter": "000-teory-of-everything",
+      "section": "🔍 Vetor Bottom-Up — Ameaças, falhas e impacto real",
+      "pageLabel": "L76-L88",
+      "documentPath": "000-teory-of-everything/intro.mdx",
+      "documentTitle": "000-teory-of-everything-intro",
+      "tags": [
+       "supporting",
+       "000-teory-of-everything",
+       "narrative_section",
+       "supporting_reference",
+       "consult"
+      ],
+      "traceability": {
+       "sourcePath": "000-teory-of-everything/intro.mdx",
+       "lineStart": 76,
+       "lineEnd": 88,
+       "unitId": "000-teory-of-everything-intro--security-by-design-theory-of-everything--os-tres-vetores-basilares-do-sbdtoe--vetor-bottom-up-ameacas-falhas-e-impacto-real"
+      }
+     }
+    ],
+    "total": 3846,
+    "next": [
+     {
+      "intent": "resolve full structured detail by type + filters",
+      "tool": "resolve_entities",
+      "with": "record_type, filters",
+      "kind": "structural"
+     },
+     {
+      "intent": "look up an exact id (CTRL-…/MT-…/ART-…)",
+      "tool": "query_sbd_toe_entities",
+      "with": "query=\"<exact-id>\"",
+      "kind": "structural"
+     }
+    ],
+    "size_estimate": {
+     "chars": 8236,
+     "approx_tokens": 2059
+    }
+   }
+  }
+ }
+}

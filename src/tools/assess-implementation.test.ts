@@ -6,14 +6,15 @@ import { handleAssessImplementation } from "./assess-implementation.js";
 
 describe("assess_sbd_toe_implementation", () => {
   it("evaluates a submitted KPI against its per-level threshold (gte)", () => {
-    const pass = handleAssessImplementation({ risk_level: "L2", kpi_values: { "ARC-K01": 85 } });
+    // KG v4.1.0 (Manual v1.22.0): o limiar L2 do ARC-K01 passou de «≥ 80%» a «100%» (cap. 04 revisto).
+    const pass = handleAssessImplementation({ risk_level: "L2", kpi_values: { "ARC-K01": 100 } });
     const arcPass = pass.data.per_kpi.find((k) => k.metric_id === "ARC-K01");
-    expect(arcPass?.threshold_value).toBe(80);
+    expect(arcPass?.threshold_value).toBe(100);
     expect(arcPass?.operator).toBe("gte");
-    expect(arcPass?.status).toBe("meets"); // 85 >= 80
+    expect(arcPass?.status).toBe("meets"); // 100 >= 100
 
-    const fail = handleAssessImplementation({ risk_level: "L2", kpi_values: { "ARC-K01": 50 } });
-    expect(fail.data.per_kpi.find((k) => k.metric_id === "ARC-K01")?.status).toBe("below"); // 50 < 80
+    const fail = handleAssessImplementation({ risk_level: "L2", kpi_values: { "ARC-K01": 85 } });
+    expect(fail.data.per_kpi.find((k) => k.metric_id === "ARC-K01")?.status).toBe("below"); // 85 < 100
   });
 
   it("marks an applicable KPI with no submitted value as not_reported (never a pass)", () => {
@@ -24,7 +25,7 @@ describe("assess_sbd_toe_implementation", () => {
   });
 
   it("posture distingue AVALIADO de NÃO-avaliado (0.15.1): meets+not_reported → 'at' declarado", () => {
-    const r = handleAssessImplementation({ risk_level: "L2", kpi_values: { "ARC-K01": 85 } });
+    const r = handleAssessImplementation({ risk_level: "L2", kpi_values: { "ARC-K01": 100 } });
     expect(r.data.posture).toBe("at"); // cumpriu o avaliado; extensão declarada em totals
     expect(r.data.totals.meets).toBeGreaterThanOrEqual(1);
     expect(r.data.totals.not_reported).toBeGreaterThan(0);

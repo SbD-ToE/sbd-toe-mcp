@@ -1,0 +1,401 @@
+{
+  "version": "0.25.0",
+  "stamp": "2026-12-08",
+  "method": "argumentos obrigatórios + omissões do servidor; tokens ≈ bytes/4",
+  "rows": [
+    {
+      "tool": "get_sbd_toe_verification_matrix",
+      "kind": "obrigatórios",
+      "args": {
+        "risk_level": "L2"
+      },
+      "status": "ok",
+      "bytes": 256357,
+      "declared_tokens": 62804,
+      "approx_tokens": 64089
+    },
+    {
+      "tool": "generate_sbd_toe_skill",
+      "kind": "obrigatórios",
+      "args": {},
+      "status": "ok",
+      "bytes": 52622,
+      "declared_tokens": 12887,
+      "approx_tokens": 13156
+    },
+    {
+      "tool": "read_sbd_toe_resource",
+      "kind": "obrigatórios",
+      "args": {
+        "uri": "sbd://toe/agent-guide"
+      },
+      "status": "ok",
+      "bytes": 51844,
+      "declared_tokens": 12312,
+      "approx_tokens": 12961
+    },
+    {
+      "tool": "consult_security_requirements",
+      "kind": "obrigatórios",
+      "args": {
+        "risk_level": "L2"
+      },
+      "status": "ok",
+      "bytes": 49622,
+      "declared_tokens": 12253,
+      "approx_tokens": 12406
+    },
+    {
+      "tool": "inspect_sbd_toe_retrieval",
+      "kind": "obrigatórios",
+      "args": {
+        "question": "Como guardar segredos numa pipeline de CI?"
+      },
+      "status": "ok",
+      "bytes": 36441,
+      "approx_tokens": 9110
+    },
+    {
+      "tool": "prepare_sbd_toe_codegen_context",
+      "kind": "típica (concerns)",
+      "args": {
+        "task": "Implementar login com sessões de utilizador",
+        "risk_level": "L2",
+        "concerns": [
+          "auth"
+        ]
+      },
+      "status": "ok",
+      "bytes": 35558,
+      "declared_tokens": 8761,
+      "approx_tokens": 8890
+    },
+    {
+      "tool": "resolve_entities",
+      "kind": "obrigatórios",
+      "args": {
+        "record_type": "requirement"
+      },
+      "status": "ok",
+      "bytes": 34429,
+      "declared_tokens": 8483,
+      "approx_tokens": 8607
+    },
+    {
+      "tool": "select_sbd_toe_requirements",
+      "kind": "típica (concerns)",
+      "args": {
+        "risk_level": "L2",
+        "concerns": [
+          "auth"
+        ]
+      },
+      "status": "ok",
+      "bytes": 25608,
+      "declared_tokens": 6294,
+      "approx_tokens": 6402
+    },
+    {
+      "tool": "get_guide_by_role",
+      "kind": "obrigatórios",
+      "args": {
+        "risk_level": "L2"
+      },
+      "status": "ok",
+      "bytes": 25486,
+      "declared_tokens": 6254,
+      "approx_tokens": 6372
+    },
+    {
+      "tool": "get_sbd_toe_chapter_capability",
+      "kind": "obrigatórios",
+      "args": {},
+      "status": "ok",
+      "bytes": 25329,
+      "declared_tokens": 6230,
+      "approx_tokens": 6332
+    },
+    {
+      "tool": "get_threat_landscape",
+      "kind": "típica (concerns)",
+      "args": {
+        "risk_level": "L2",
+        "concerns": [
+          "auth"
+        ]
+      },
+      "status": "ok",
+      "bytes": 25232,
+      "declared_tokens": 6250,
+      "approx_tokens": 6308
+    },
+    {
+      "tool": "get_threat_landscape",
+      "kind": "obrigatórios",
+      "args": {
+        "risk_level": "L2"
+      },
+      "status": "ok",
+      "bytes": 23004,
+      "declared_tokens": 5707,
+      "approx_tokens": 5751
+    },
+    {
+      "tool": "plan_sbd_toe_repo_governance",
+      "kind": "obrigatórios",
+      "args": {},
+      "status": "ok",
+      "bytes": 22433,
+      "declared_tokens": 5594,
+      "approx_tokens": 5608
+    },
+    {
+      "tool": "get_sbd_toe_chapter_capability",
+      "kind": "mínimo útil",
+      "args": {
+        "chapter": "07-cicd-seguro"
+      },
+      "status": "ok",
+      "bytes": 20246,
+      "declared_tokens": 4990,
+      "approx_tokens": 5062
+    },
+    {
+      "tool": "get_sbd_toe_operating_model",
+      "kind": "obrigatórios",
+      "args": {},
+      "status": "ok",
+      "bytes": 13334,
+      "declared_tokens": 3136,
+      "approx_tokens": 3334
+    },
+    {
+      "tool": "assess_sbd_toe_implementation",
+      "kind": "obrigatórios",
+      "args": {
+        "kpi_values": {
+          "CIC-K01": 90
+        },
+        "risk_level": "L2"
+      },
+      "status": "ok",
+      "bytes": 13108,
+      "declared_tokens": 3238,
+      "approx_tokens": 3277
+    },
+    {
+      "tool": "get_sbd_toe_macro_processes",
+      "kind": "obrigatórios",
+      "args": {},
+      "status": "ok",
+      "bytes": 11710,
+      "declared_tokens": 2855,
+      "approx_tokens": 2928
+    },
+    {
+      "tool": "explain_sbd_toe_topic",
+      "kind": "mínimo útil",
+      "args": {
+        "concern": "secrets"
+      },
+      "status": "ok",
+      "bytes": 10753,
+      "declared_tokens": 2621,
+      "approx_tokens": 2688
+    },
+    {
+      "tool": "get_sbd_toe_playbook",
+      "kind": "obrigatórios",
+      "args": {},
+      "status": "ok",
+      "bytes": 9654,
+      "declared_tokens": 2400,
+      "approx_tokens": 2414
+    },
+    {
+      "tool": "search_sbd_toe_manual",
+      "kind": "obrigatórios",
+      "args": {
+        "question": "Como guardar segredos numa pipeline de CI?"
+      },
+      "status": "ok",
+      "bytes": 8967,
+      "approx_tokens": 2242
+    },
+    {
+      "tool": "consult_security_requirements",
+      "kind": "típica (concerns)",
+      "args": {
+        "risk_level": "L2",
+        "concerns": [
+          "auth"
+        ]
+      },
+      "status": "ok",
+      "bytes": 8401,
+      "declared_tokens": 2082,
+      "approx_tokens": 2100
+    },
+    {
+      "tool": "map_sbd_toe_regulatory_activation",
+      "kind": "obrigatórios",
+      "args": {
+        "framework": "nis2"
+      },
+      "status": "ok",
+      "bytes": 7744,
+      "declared_tokens": 1901,
+      "approx_tokens": 1936
+    },
+    {
+      "tool": "plan_sbd_toe_rollout",
+      "kind": "obrigatórios",
+      "args": {},
+      "status": "ok",
+      "bytes": 7665,
+      "declared_tokens": 1883,
+      "approx_tokens": 1916
+    },
+    {
+      "tool": "trace_sbd_toe_requirement_sources",
+      "kind": "obrigatórios",
+      "args": {
+        "requirement_ids": [
+          "VAL-001"
+        ]
+      },
+      "status": "ok",
+      "bytes": 7349,
+      "approx_tokens": 1837
+    },
+    {
+      "tool": "map_sbd_toe_applicability",
+      "kind": "obrigatórios",
+      "args": {
+        "riskLevel": "L2"
+      },
+      "status": "ok",
+      "bytes": 6513,
+      "declared_tokens": 1613,
+      "approx_tokens": 1628
+    },
+    {
+      "tool": "select_sbd_toe_requirements",
+      "kind": "obrigatórios",
+      "args": {
+        "risk_level": "L2"
+      },
+      "status": "ok",
+      "bytes": 5876,
+      "declared_tokens": 1437,
+      "approx_tokens": 1469
+    },
+    {
+      "tool": "trace_sbd_toe_graph",
+      "kind": "obrigatórios",
+      "args": {
+        "lens": "slice_implementation"
+      },
+      "status": "ok",
+      "bytes": 5194,
+      "declared_tokens": 1299,
+      "approx_tokens": 1299
+    },
+    {
+      "tool": "get_sbd_toe_chapter_brief",
+      "kind": "obrigatórios",
+      "args": {
+        "chapterId": "07-cicd-seguro"
+      },
+      "status": "ok",
+      "bytes": 5096,
+      "declared_tokens": 1245,
+      "approx_tokens": 1274
+    },
+    {
+      "tool": "list_sbd_toe_chapters",
+      "kind": "obrigatórios",
+      "args": {},
+      "status": "ok",
+      "bytes": 4334,
+      "declared_tokens": 1072,
+      "approx_tokens": 1084
+    },
+    {
+      "tool": "get_sbd_toe_chapter_implementation_checklist",
+      "kind": "obrigatórios",
+      "args": {
+        "chapter": "07-cicd-seguro"
+      },
+      "status": "ok",
+      "bytes": 4004,
+      "declared_tokens": 971,
+      "approx_tokens": 1001
+    },
+    {
+      "tool": "answer_sbd_toe_manual",
+      "kind": "obrigatórios",
+      "args": {
+        "question": "Como guardar segredos numa pipeline de CI?"
+      },
+      "status": "ok",
+      "bytes": 3967,
+      "approx_tokens": 992
+    },
+    {
+      "tool": "map_sbd_toe_review_scope",
+      "kind": "obrigatórios",
+      "args": {
+        "changedFiles": [
+          "src/auth/login.ts"
+        ],
+        "riskLevel": "L2"
+      },
+      "status": "ok",
+      "bytes": 2982,
+      "declared_tokens": 731,
+      "approx_tokens": 746
+    },
+    {
+      "tool": "prepare_sbd_toe_codegen_context",
+      "kind": "mínimo útil",
+      "args": {
+        "task": "Implementar login com sessões de utilizador",
+        "risk_level": "L2"
+      },
+      "status": "ok",
+      "bytes": 2703,
+      "declared_tokens": 665,
+      "approx_tokens": 676
+    },
+    {
+      "tool": "prepare_sbd_toe_codegen_context",
+      "kind": "obrigatórios",
+      "args": {},
+      "status": "ok",
+      "bytes": 2357,
+      "declared_tokens": 580,
+      "approx_tokens": 589
+    },
+    {
+      "tool": "query_sbd_toe_entities",
+      "kind": "obrigatórios",
+      "args": {
+        "query": "VAL-001"
+      },
+      "status": "ok",
+      "bytes": 1332,
+      "declared_tokens": 327,
+      "approx_tokens": 333
+    },
+    {
+      "tool": "explain_sbd_toe_topic",
+      "kind": "obrigatórios",
+      "args": {},
+      "status": "ok",
+      "bytes": 1066,
+      "declared_tokens": 259,
+      "approx_tokens": 267
+    }
+  ]
+}

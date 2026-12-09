@@ -20,6 +20,9 @@ import { readFileSync } from "node:fs";
 import { resolveAppPath } from "../config.js";
 import { getOntologyData } from "./ontology-loader.js";
 import { paginate, type PageCoverage } from "../serving/response-shaping.js";
+
+/** 0.26.0 — linhas por página quando o cliente não pede `limit` (sem `requirement_ids`). */
+export const VERIFICATION_MATRIX_DEFAULT_LIMIT = 50;
 import { boundAffordances, type ProtocolEnvelope } from "../serving/protocol-envelope.js";
 
 const VALID_RISK = ["L1", "L2", "L3"] as const;
@@ -189,13 +192,18 @@ export function handleGetVerificationMatrix(
 
   const offsetArg = args["offset"];
   const limitArg = args["limit"];
+  // 0.26.0 (decisão do lead, 2026-12-08): página por omissão FINITA. A medição de tamanhos
+  // encontrou a matriz como a única resposta acima do corte habitual dos clientes (L2: 260
+  // linhas, ~64k tk; o Claude Code corta a 25k). 50 linhas ≈ 12k tk. Com requirement_ids
+  // (máx. 50, ~190 tk/id) a omissão continua a ser «todas as linhas desses ids».
+  const defaultLimit = reqIdsArg.length > 0 ? rows.length || 1 : VERIFICATION_MATRIX_DEFAULT_LIMIT;
   const page = paginate(
     rows,
     {
       offset: typeof offsetArg === "number" ? offsetArg : undefined,
       limit: typeof limitArg === "number" ? limitArg : undefined
     },
-    rows.length || 1
+    defaultLimit
   );
 
   const coverage: PageCoverage & { evidence_patterns: number } = {
@@ -244,6 +252,16 @@ export function handleGetVerificationMatrix(
     },
     coverage,
     next: boundAffordances([
+      ...(page.coverage.hasMore
+        ? [
+            {
+              intent: `continue the matrix: ${page.coverage.returned} of ${rows.length} rows served, next page from offset ${page.coverage.nextOffset}`,
+              tool: "get_sbd_toe_verification_matrix",
+              with: `risk_level="${riskLevel}", offset=${page.coverage.nextOffset}${typeof limitArg === "number" ? `, limit=${limitArg}` : ""}${reqIdsArg.length > 0 ? ", requirement_ids (same)" : ""}`,
+              kind: "structural" as const
+            }
+          ]
+        : []),
       {
         intent: "get the role's work that produces this evidence",
         tool: "get_guide_by_role",

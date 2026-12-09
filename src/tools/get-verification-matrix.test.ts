@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { handleGetVerificationMatrix } from "./get-verification-matrix.js";
+import { handleGetVerificationMatrix, VERIFICATION_MATRIX_DEFAULT_LIMIT } from "./get-verification-matrix.js";
 
 // get_sbd_toe_verification_matrix — the EXPECTED side of verification (EvidencePatterns).
 // Contract: agentic/em-curso/2026-06-14-pontifex-implementation-view-tool-contracts-v0.1.md
@@ -71,6 +71,38 @@ describe("get_sbd_toe_verification_matrix", () => {
     const page = handleGetVerificationMatrix({ risk_level: "L2", offset: 0, limit: 5 });
     expect(page.data.rows.length).toBe(5);
     expect(page.data.totals.evidence_patterns).toBe(full.data.totals.evidence_patterns);
+  });
+
+  it("0.26.0: default page is finite (50 rows) and the continuation is the first `next`", () => {
+    const r = handleGetVerificationMatrix({ risk_level: "L2" });
+    expect(r.coverage.total).toBeGreaterThan(VERIFICATION_MATRIX_DEFAULT_LIMIT);
+    expect(r.data.rows.length).toBe(VERIFICATION_MATRIX_DEFAULT_LIMIT);
+    expect(r.coverage.hasMore).toBe(true);
+    expect(r.coverage.nextOffset).toBe(VERIFICATION_MATRIX_DEFAULT_LIMIT);
+    expect(r.next?.[0]?.tool).toBe("get_sbd_toe_verification_matrix");
+    expect(r.next?.[0]?.with).toContain(`offset=${VERIFICATION_MATRIX_DEFAULT_LIMIT}`);
+  });
+
+  it("0.26.0: following nextOffset from the default page covers every row exactly once", () => {
+    const total = handleGetVerificationMatrix({ risk_level: "L2", limit: 10_000 }).data.rows;
+    const seen: string[] = [];
+    let offset: number | null = 0;
+    while (offset !== null) {
+      const p = handleGetVerificationMatrix({ risk_level: "L2", offset });
+      seen.push(...p.data.rows.map((row) => row.evidence_pattern_id));
+      offset = p.coverage.hasMore ? p.coverage.nextOffset : null;
+    }
+    expect(seen).toEqual(total.map((row) => row.evidence_pattern_id));
+  });
+
+  it("0.26.0: with requirement_ids the default stays «all rows for those ids»", () => {
+    const ids = handleGetVerificationMatrix({ risk_level: "L2", limit: 10_000 })
+      .data.rows.map((row) => row.requirement_id)
+      .filter((x): x is string => typeof x === "string");
+    const distinct = [...new Set(ids)].slice(0, 50);
+    const r = handleGetVerificationMatrix({ risk_level: "L2", requirement_ids: distinct });
+    expect(r.coverage.hasMore).toBe(false);
+    expect(r.data.rows.length).toBe(r.coverage.total);
   });
 
   it("validates risk_level", () => {

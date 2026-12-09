@@ -37,8 +37,9 @@ describe("level_status — dados do pino", () => {
     expect(offenders, `\n${offenders.join("\n")}`).toEqual([]);
   });
 
-  it("os recomendados do pino são os 5 de L1 do KG v3.1.0 (DEP-011 e DEP-012 passaram a obrigatórios)", () => {
-    expect(recommendedAt("L1")).toEqual(["DEP-014", "GOV-013", "REQ-AGN-003", "REQ-AGN-004", "TRN-007"]);
+  it("os recomendados do pino são os 6 de L1 do KG v4.1.0 (CNT-012 passa de «só L3» a recomendado em L1)", () => {
+    // KG v3.1.0: 5 (DEP-011 e DEP-012 passaram a obrigatórios). KG v4.1.0 (Manual v1.22.0): + CNT-012.
+    expect(recommendedAt("L1")).toEqual(["CNT-012", "DEP-014", "GOV-013", "REQ-AGN-003", "REQ-AGN-004", "TRN-007"]);
     expect(recommendedAt("L2")).toEqual([]);
     expect(recommendedAt("L3")).toEqual([]);
   });
@@ -69,8 +70,8 @@ describe("selecção — recomendado tem banda própria, fora de excluded_by_lev
     expect(offenders, `\n${offenders.join("\n")}`).toEqual([]);
   });
 
-  it("por estrutura (categorias DEP, GOV, TRN, AGN) a L1, os recomendados aparecem todos na banda, com razão de recomendado", () => {
-    const r = runSelection({ risk_level: "L1", categories: ["DEP", "GOV", "TRN", "AGN"] } as Parameters<typeof runSelection>[0]);
+  it("por estrutura (categorias CNT, DEP, GOV, TRN, AGN) a L1, os recomendados aparecem todos na banda, com razão de recomendado", () => {
+    const r = runSelection({ risk_level: "L1", categories: ["CNT", "DEP", "GOV", "TRN", "AGN"] } as Parameters<typeof runSelection>[0]);
     const ids = r.recommended_at_level.flatMap((g) => g.requirement_ids).sort();
     expect(ids).toEqual(recommendedAt("L1"));
     for (const g of r.recommended_at_level) expect(g.reason).toMatch(/RECOMENDADO a L1/);
@@ -116,7 +117,8 @@ describe("get_guide_by_role — linhas que delegam e histórias sem atribuiçõe
     };
     stories_without_assignments?: { total: number; published_total: number; declared_by_source?: number; values: Array<{ story_id: string; roles_named: string[] }> };
   };
-  const goNoGo = ["05-dependencias-sbom-sca/aplicacao-lifecycle.md:37", "10-testes-seguranca/aplicacao-lifecycle.md:40"];
+  // KG v4.1.0: a linha do cap. 10 desceu de :40 para :38 (revisão do capítulo); o texto é o mesmo go/no-go.
+  const goNoGo = ["05-dependencias-sbom-sca/aplicacao-lifecycle.md:37", "10-testes-seguranca/aplicacao-lifecycle.md:38"];
 
   it("o Product Owner deixa de ser aprovador do go/no-go (caps. 05 e 10): as linhas vêm como delegadas, papel não afirmado", () => {
     const out = handleGetGuideByRole({ risk_level: "L2", role: "product-owner" }) as unknown as GuideOut;
@@ -143,6 +145,15 @@ describe("get_guide_by_role — linhas que delegam e histórias sem atribuiçõe
 
   it("as histórias sem atribuições são declaradas — e a contagem servida bate com a da fonte", () => {
     const out = handleGetGuideByRole({ risk_level: "L2" }) as unknown as GuideOut;
+    // KG v4.1.0: o Manual v1.23.0 deixa 0 histórias sem atribuições (Codex). A banda é omitida, e a
+    // fonte não declara nenhuma. O resto do teste vale quando houver.
+    const withAssignment = new Set(ontology.assignments.map((a) => a.user_story_id));
+    const orphans = (ontology.userStories ?? []).filter((u) => u.id !== undefined && !withAssignment.has(u.id));
+    if (orphans.length === 0) {
+      expect(out.stories_without_assignments).toBeUndefined();
+      expect(ontology.assignmentExtractionDeclarations?.summary["story_without_assignments"] ?? 0).toBe(0);
+      return;
+    }
     const band = out.stories_without_assignments!;
     expect(band.declared_by_source).toBe(band.published_total);
     expect(band.total).toBe(band.published_total);
